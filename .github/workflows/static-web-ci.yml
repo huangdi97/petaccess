@@ -1,0 +1,129 @@
+name: Static Local CI
+
+# Static-First / Local-First channel gate (R1). Deliberately separate from
+# release-ci.yml: the Connected release gates keep applying to Connected builds,
+# and none of their API-base / map-key / AI-key requirements apply here.
+on:
+  pull_request:
+    branches: [master, main]
+  push:
+    branches:
+      - feat/static-local-web-miniprogram-r1
+      - master
+
+concurrency:
+  group: static-local-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-web:
+    name: Static web + dataset + mini program
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.4.1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck (canonical consumer + shared packages)
+        run: pnpm --filter @petaccess/client-h5 exec vue-tsc --noEmit
+
+      - name: Lint (static mode + shared packages)
+        run: pnpm exec eslint apps/client-h5/src/static packages/domain-core/src packages/static-data/src packages/storage-adapters/src
+
+      - name: Domain parity (Python-recorded expectations, TypeScript evaluator)
+        run: node --experimental-strip-types --test tests/domain-parity/evaluator-parity.test.mjs
+
+      - name: Local-first storage
+        run: node --experimental-strip-types --test tests/local-first/storage.test.mjs
+
+      - name: Public dataset validation + search
+        run: node --experimental-strip-types --test tests/static-data/dataset.test.mjs
+
+      - name: Static mode network-independence scan
+        run: node --experimental-strip-types --test tests/web-static/no-backend.test.mjs
+
+      - name: Build public dataset bundle
+        run: pnpm data:build
+
+      - name: Validate public dataset bundle (recomputes SHA-256)
+        run: pnpm data:validate
+
+      - name: Build static web (no API base, no map key, no AI key)
+        run: pnpm build:web:static
+
+      - name: Static bundle must not embed an API base
+        run: |
+          if grep -r "/api/v1" apps/client-h5/dist-static/assets/ ; then
+            echo "static bundle references the API base"; exit 1
+          fi
+
+      - name: Mini program build + core tests
+        run: |
+          node tools/wechat/build.mjs
+          node --experimental-strip-types --test tests/wechat/
+
+      - name: Upload static site + dataset
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-local-web
+          path: |
+            apps/client-h5/dist-static
+            datasets/public-data
+
+      - name: Upload mini program
+        uses: actions/upload-artifact@v4
+        with:
+          name: wechat-miniprogram
+          path: apps/client-wechat/miniprogram
+
+  domain-parity-python:
+    name: Python engine still produces the recorded verdicts
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Sync Python deps
+        run: uv sync --dev --all-packages
+
+      - name: Re-record golden expectations from the real engine
+        run: uv run python tests/domain-parity/record_python_expected.py
+
+      - name: Recorded expectations must not change silently
+        run: git diff --exit-code -- tests/domain-parity/expected
+
+  connected-regression:
+    name: Connected mode still typechecks and builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.4.1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Connected consumer build (unchanged command)
+        run: pnpm --filter @petaccess/client-h5 build
