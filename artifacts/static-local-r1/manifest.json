@@ -1,0 +1,46 @@
+{
+  "artifact": "static-local-r1",
+  "work_code": "v0.3-R1-STATIC-LOCAL-WEB-MINIPROGRAM",
+  "generated_at": "12/05/2026 04:22:38.ToString('s')",
+  "source_head_code": "075a13d26f8b335de5d57a80bc55b114e12cd73d",
+  "base_branch": "master",
+  "base_commit": "58826da21c173b26bdcdc56d336bfcb2c480885a",
+  "branch": "feat/static-local-web-miniprogram-r1",
+  "dataset": {
+    "version": "2026.12.04",
+    "publication_status": "development_fixture",
+    "cities": 1,
+    "places": 2,
+    "rules": 6,
+    "reality_records": 1,
+    "sources": 4,
+    "real_published_records": 0,
+    "note": "Fictional fixture venues. Zero real public records are published; see docs/reports/R1_DATA_GOVERNANCE_REPORT.md"
+  },
+  "checks": {
+    "domain_parity_python_vs_ts": { "pass": 51, "fail": 0 },
+    "local_first_storage": { "pass": 16, "fail": 0 },
+    "static_data_validation": { "pass": 18, "fail": 0 },
+    "web_static_no_backend_scan": { "pass": 4, "fail": 0 },
+    "wechat_core": { "pass": 14, "fail": 0 },
+    "browser_acceptance": { "checks": 13, "failed": 0, "cross_origin_requests": 0 },
+    "vue_tsc": "0 errors",
+    "connected_build": "pass (unchanged command)",
+    "wechat_build_kb": 123.1
+  },
+  "contents": {
+    "web-dist": "apps/client-h5/dist-static (static.html + assets + data + pwa)",
+    "wechat-dist": "apps/client-wechat/miniprogram (importable project root: apps/client-wechat)",
+    "dataset": "datasets/public-data",
+    "tests": "TAP logs + summary.json",
+    "network-audit": "web-acceptance.json (all requests, origin-checked)",
+    "screenshots": "web-mobile 6 + web-desktop 2"
+  },
+  "not_verified": [
+    "WeChat DevTools / real device",
+    "iOS Safari / Android Chrome / WeChat in-app browser",
+    "public hosting, domain, ICP filing",
+    "PWA installation on WeChat browser",
+    "dependency vulnerability scan (SCA)"
+  ]
+}

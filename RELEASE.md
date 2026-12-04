@@ -246,3 +246,32 @@ Engineering readiness != legal/platform/governance authorization.
 ```
 
 永远以 GitHub Release 对象、当前 branch tip、同 HEAD CI artifact 和具名人类授权为事实源。
+
+---
+
+# R1 静态渠道发布（v0.3-R1）
+
+Connected 发布流程（本节以上）保持不变，仍要求 `PETACCESS_PUBLIC_API_BASE`、HTTPS 与 API 身份校验。
+以下与 Connected 并行，互不替代。
+
+## 产物
+
+| 渠道 | 命令 | 产物 | 外部依赖 |
+|---|---|---|---|
+| Web 静态 | `pnpm build:web:static` | `apps/client-h5/dist-static/` | 无 |
+| 数据集 | `pnpm data:build` + `pnpm data:validate` | `datasets/public-data/` | 无 |
+| 小程序 | `node tools/wechat/build.mjs` | `apps/client-wechat/miniprogram/` | 无 |
+
+## 发布前必须成立
+
+1. `pnpm test:static-local` 全绿（domain-parity / local-first / static-data / web-static / wechat）。
+2. `pnpm data:validate` 退出码 0（哈希与引用完整）。
+3. `pnpm accept:web:static` 13/13 PASS。
+4. `publication_status` 与数据真实状态一致：虚构夹具必须为 `development_fixture` 且界面标注。
+5. 真人视觉验收完成（`artifacts/static-local-r1/human-review/`）。
+
+## 明确不承诺
+
+- 未实现在线远程数据更新/回滚与 manifest 签名。
+- 未验证微信内置浏览器、iOS Safari、Android Chrome 的实机行为。
+- 未做正式托管、域名、备案与小程序审核（需授权，见 `BLOCKERS.md` B-33…B-35）。

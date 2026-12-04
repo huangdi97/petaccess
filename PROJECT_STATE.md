@@ -1,3 +1,20 @@
+## Current phase（2026-12-04 — v0.3-R1 STATIC-LOCAL：Web + 微信小程序首发通道打通）
+
+- **发行路径正式调整**（ADR-032…036）：首发 = `STATIC_LOCAL_WEB` + `STATIC_LOCAL_WECHAT`，
+  默认 Local-First；Connected（`services/api` + `apps/admin` + 现有 H5/Tauri）完整保留，
+  原 release fail-closed 门禁仅对 Connected 生效。
+- **已实测通过**：`pnpm build:web:static`（vue-tsc 0 error）、静态服务器无 API 运行、
+  浏览器验收 13/13 PASS（含断网刷新）、`node tools/wechat/build.mjs`（39 文件 / 123.1 KB）、
+  `pnpm test:static-local`（103 pass / 0 fail：domain-parity 51、local-first 16、static-data 18、
+  web-static 4、wechat 14）、`pnpm --filter @petaccess/client-h5 build`（Connected 回归）。
+- **数据**：真实公共数据发布 **0 条**。pilot 33 条候选的人工决定为 APPROVED 23 / HOLD 9 / REJECTED 5，
+  获批条目尚未补齐一手来源与公开发布授权，因此随包数据是显式标注的虚构夹具
+  （`publication_status=development_fixture`）。详见 `docs/reports/R1_DATA_GOVERNANCE_REPORT.md`。
+- **阻塞**：小程序 DevTools/真机（BLOCKED_EXTERNAL）、正式托管/域名/备案（BLOCKED_HUMAN/EXTERNAL）、
+  真人视觉验收（PENDING_REVIEW）、`v05_resolver` 语义移植（DEFERRED）。
+- **本机工具链缺陷**：Git 2.55 缺 `git-remote-https`，`git fetch/push` 不可用；
+  本轮用 `gh api` + dulwich 取回真实远端对象，**因此无法推送分支或创建 PR**（BLOCKED_EXTERNAL）。
+- 证据目录：`artifacts/static-local-r1/`；报告：`docs/reports/R1_*.md`。
 ## Current phase（2026-11-05 — v0.2.0 已打 tag；Release CI 因缺公共 API 配置而阻塞）
 
 - **`v0.2.0` 已打 tag**（`8eb5f32e`）：版本 SSOT 全量升到 0.2.0（7 个 `package.json` + `tauri.conf.json` + `Cargo.toml` + `Cargo.lock` 的 crate 条目 + `check_version_drift.py` 的 `EXPECTED`），`VERSION_DRIFT = 0`。`release-ci.yml` 的产物名改为按 tag 派生（`github.ref_name` / `GITHUB_REF_NAME#v`），不再硬编码版本；否则下一版会产出标着旧版本号的文件。`tauri.conf.json` 的 `longDescription` 与 `Cargo.toml` 的 `description` 中的 "0.1.0 Early Preview" 同步为 0.2.0 —— 这两处是用户可见文案，不同步就会对用户说谎。`apps/client/manifest.json` 的 `versionName` 同步；其 `versionCode` 保持 100（升 `versionCode` 属上架发布决策，不是版本 SSOT 的事），需要你定。
@@ -946,3 +963,4 @@ direct-v8 在若干页面达到了机器契约，但出现了「结构正确、�
 
 ## Truth rule
 Never infer PASS。
+

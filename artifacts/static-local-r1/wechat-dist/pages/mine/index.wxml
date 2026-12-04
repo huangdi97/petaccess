@@ -1,0 +1,34 @@
+<view class="pa-page">
+  <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view class="pa-title">我的</view>
+  <view class="pa-lede">无需登录，没有账号。偏好只影响你自己的阅读，不会变成对场所的公开评价。</view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">查询语境</view>
+    <view class="pa-button-plain" bindtap="toggleRole">{{role === 'with_animal' ? '当前：按我的宠物判断' : '当前：只浏览公共事实'}} · 点击切换</view>
+    <view class="pa-fine">未指定动物语境时不给出个体结论。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">收藏（{{favorites.length}}）</view>
+    <view wx:if="{{favorites.length === 0}}" class="pa-empty">还没有收藏。</view>
+    <view class="pa-row" wx:for="{{favorites}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
+      <view class="pa-row-main">{{item.label}}…</view>
+      <view class="pa-meta">{{item.city}}</view>
+    </view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">本设备数据</view>
+    <view class="pa-meta">宠物 {{pets}} · 私人观察 {{observations}} · 草稿 {{drafts}} · 存储 {{storageKind}}</view>
+    <view class="pa-button-plain" style="margin-top:8px" bindtap="exportAll">复制我的数据（JSON）</view>
+    <view class="pa-button-plain" bindtap="clearAll">清除本设备数据</view>
+    <view class="pa-fine">清除微信缓存同样会丢失这些数据，且无法从服务器恢复（没有服务器）。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">关于</view>
+    <view class="pa-button-plain" bindtap="goData">数据版本与覆盖</view>
+    <view class="pa-button-plain" bindtap="goAbout">方法说明</view>
+  </view>
+</view>

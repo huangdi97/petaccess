@@ -1,0 +1,109 @@
+TAP version 13
+# (node:30772) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pets persist across repository instances on the same storage
+ok 1 - pets persist across repository instances on the same storage
+  ---
+  duration_ms: 6.8559
+  type: 'test'
+  ...
+# Subtest: saving an existing pet updates instead of duplicating
+ok 2 - saving an existing pet updates instead of duplicating
+  ---
+  duration_ms: 0.5211
+  type: 'test'
+  ...
+# Subtest: deleting the active pet clears the selection
+ok 3 - deleting the active pet clears the selection
+  ---
+  duration_ms: 0.9307
+  type: 'test'
+  ...
+# Subtest: first migration writes defaults and reports the version
+ok 4 - first migration writes defaults and reports the version
+  ---
+  duration_ms: 1.2541
+  type: 'test'
+  ...
+# Subtest: a future schema version is refused instead of silently rewritten
+ok 5 - a future schema version is refused instead of silently rewritten
+  ---
+  duration_ms: 0.7049
+  type: 'test'
+  ...
+# Subtest: a corrupted record degrades that record, not the whole app
+ok 6 - a corrupted record degrades that record, not the whole app
+  ---
+  duration_ms: 0.5478
+  type: 'test'
+  ...
+# Subtest: invalid records are dropped during migration and reported
+ok 7 - invalid records are dropped during migration and reported
+  ---
+  duration_ms: 0.6951
+  type: 'test'
+  ...
+# Subtest: quota failure surfaces as StorageQuotaError
+ok 8 - quota failure surfaces as StorageQuotaError
+  ---
+  duration_ms: 0.4302
+  type: 'test'
+  ...
+# Subtest: export contains the user's data and no credentials
+ok 9 - export contains the user's data and no credentials
+  ---
+  duration_ms: 1.5387
+  type: 'test'
+  ...
+# Subtest: import rejects an unknown schema and a file over the size cap
+ok 10 - import rejects an unknown schema and a file over the size cap
+  ---
+  duration_ms: 42.2123
+  type: 'test'
+  ...
+# Subtest: a failed import restores the previous state
+ok 11 - a failed import restores the previous state
+  ---
+  duration_ms: 1.4598
+  type: 'test'
+  ...
+# Subtest: clearing personal data removes every personal key
+ok 12 - clearing personal data removes every personal key
+  ---
+  duration_ms: 0.4321
+  type: 'test'
+  ...
+# Subtest: favorites toggle and survive a reload
+ok 13 - favorites toggle and survive a reload
+  ---
+  duration_ms: 0.3998
+  type: 'test'
+  ...
+# Subtest: history keeps only the most recent 30 places
+ok 14 - history keeps only the most recent 30 places
+  ---
+  duration_ms: 2.7524
+  type: 'test'
+  ...
+# Subtest: a contribution export is whitelisted and never claims delivery
+ok 15 - a contribution export is whitelisted and never claims delivery
+  ---
+  duration_ms: 0.9246
+  type: 'test'
+  ...
+# Subtest: personal observations never appear in a public dataset file
+ok 16 - personal observations never appear in a public dataset file
+  ---
+  duration_ms: 4.4893
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 309.0553
+

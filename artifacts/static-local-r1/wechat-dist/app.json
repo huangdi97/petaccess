@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "pages/discovery/index",
+    "pages/spaces/index",
+    "pages/place/index",
+    "pages/records/index",
+    "pages/pets/index",
+    "pages/mine/index",
+    "pages/data/index",
+    "pages/about/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "PetAccess",
+    "navigationBarBackgroundColor": "#faf8f4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#faf8f4"
+  },
+  "tabBar": {
+    "color": "#6b7b73",
+    "selectedColor": "#23503b",
+    "backgroundColor": "#faf8f4",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/discovery/index", "text": "发现" },
+      { "pagePath": "pages/spaces/index", "text": "空间" },
+      { "pagePath": "pages/records/index", "text": "记录" },
+      { "pagePath": "pages/pets/index", "text": "宠物" },
+      { "pagePath": "pages/mine/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

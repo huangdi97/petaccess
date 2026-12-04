@@ -1,0 +1,97 @@
+TAP version 13
+# (node:11280) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: boot loads the bundled dataset with no network
+ok 1 - boot loads the bundled dataset with no network
+  ---
+  duration_ms: 3.5715
+  type: 'test'
+  ...
+# Subtest: discovery lists the city's places
+ok 2 - discovery lists the city's places
+  ---
+  duration_ms: 0.3349
+  type: 'test'
+  ...
+# Subtest: searching by alias finds the place
+ok 3 - searching by alias finds the place
+  ---
+  duration_ms: 0.9233
+  type: 'test'
+  ...
+# Subtest: searching for something absent reports no_match, not 'no restriction'
+ok 4 - searching for something absent reports no_match, not 'no restriction'
+  ---
+  duration_ms: 0.7335
+  type: 'test'
+  ...
+# Subtest: opening a place produces a rule summary and no verdict without an animal
+ok 5 - opening a place produces a rule summary and no verdict without an animal
+  ---
+  duration_ms: 1.8982
+  type: 'test'
+  ...
+# Subtest: a local pet produces a deterministic ClientAccessAnswer
+ok 6 - a local pet produces a deterministic ClientAccessAnswer
+  ---
+  duration_ms: 8.2208
+  type: 'test'
+  ...
+# Subtest: the same query in the same context yields the same answer
+ok 7 - the same query in the same context yields the same answer
+  ---
+  duration_ms: 0.8125
+  type: 'test'
+  ...
+# Subtest: zone-scoped rules only apply when that zone is selected
+ok 8 - zone-scoped rules only apply when that zone is selected
+  ---
+  duration_ms: 1.7278
+  type: 'test'
+  ...
+# Subtest: pet profiles persist in wx storage across a new repository instance
+ok 9 - pet profiles persist in wx storage across a new repository instance
+  ---
+  duration_ms: 1.4612
+  type: 'test'
+  ...
+# Subtest: a private observation stays local and never enters the public bundle
+ok 10 - a private observation stays local and never enters the public bundle
+  ---
+  duration_ms: 4.1771
+  type: 'test'
+  ...
+# Subtest: contribution export is whitelisted, marked EXPORTED, and not delivered
+ok 11 - contribution export is whitelisted, marked EXPORTED, and not delivered
+  ---
+  duration_ms: 1.2912
+  type: 'test'
+  ...
+# Subtest: an unknown place id yields a not-in-dataset state instead of a crash
+ok 12 - an unknown place id yields a not-in-dataset state instead of a crash
+  ---
+  duration_ms: 0.2177
+  type: 'test'
+  ...
+# Subtest: the fixture bundle announces itself
+ok 13 - the fixture bundle announces itself
+  ---
+  duration_ms: 0.2117
+  type: 'test'
+  ...
+# Subtest: the compiled bundle contains no network or login API
+ok 14 - the compiled bundle contains no network or login API
+  ---
+  duration_ms: 1.8594
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 498.801
+

@@ -1,0 +1,37 @@
+{
+  "index_version": "petaccess-search/1",
+  "entries": [
+    {
+      "place_id": "11111111-1111-4111-8111-111111111111",
+      "city_id": "demo",
+      "category": "park",
+      "administrative_area_id": "demo-area-a",
+      "terms": [
+        "示例滨江公园虚构",
+        "演示公园",
+        "demoriversidepark",
+        "shilibinjiangongyuan",
+        "演示甲区示例路1号虚构地址",
+        "演示甲区"
+      ],
+      "name": "示例滨江公园虚构",
+      "brand_name": null
+    },
+    {
+      "place_id": "11111111-1111-4111-8111-111111111112",
+      "city_id": "demo",
+      "category": "mall",
+      "administrative_area_id": "demo-area-b",
+      "terms": [
+        "示例城市广场虚构",
+        "演示商场",
+        "shilichengshiguangchang",
+        "示例品牌虚构",
+        "演示乙区示例大道88号虚构地址",
+        "演示乙区"
+      ],
+      "name": "示例城市广场虚构",
+      "brand_name": "示例品牌虚构"
+    }
+  ]
+}

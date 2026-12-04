@@ -1,0 +1,14 @@
+{
+  "schema_version": "petaccess-public/1",
+  "dataset_version": "2026.12.04",
+  "cities": [
+    {
+      "city_id": "demo",
+      "display_name": "演示城市（虚构）",
+      "place_count": 2,
+      "rule_count": 6,
+      "reality_count": 1,
+      "updated_at": "2026-11-02T00:00:00"
+    }
+  ]
+}

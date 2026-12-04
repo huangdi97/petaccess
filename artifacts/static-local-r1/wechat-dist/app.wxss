@@ -1,0 +1,23 @@
+page {
+  background: #faf8f4;
+  color: #1c2b24;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.pa-page { padding: 16px 18px 90px; }
+.pa-title { font-size: 22px; margin-bottom: 6px; }
+.pa-lede { color: #6b7b73; font-size: 13px; margin-bottom: 14px; }
+.pa-banner { background: #fbf3e4; color: #7a4b12; font-size: 12px; padding: 8px 10px; margin-bottom: 12px; }
+.pa-section { border-top: 1px solid rgba(28, 43, 36, 0.12); padding-top: 12px; margin-top: 14px; }
+.pa-section-title { font-size: 14px; margin-bottom: 8px; }
+.pa-row { padding: 11px 0; border-bottom: 1px solid rgba(28, 43, 36, 0.08); }
+.pa-row-main { font-size: 15px; }
+.pa-meta { font-size: 12px; color: #6b7b73; }
+.pa-fine { font-size: 12px; color: #6b7b73; line-height: 1.7; margin-top: 8px; }
+.pa-empty { font-size: 13px; color: #6b7b73; padding: 12px 0; }
+.pa-input { border: 1px solid rgba(28, 43, 36, 0.18); background: #fff; padding: 9px 10px; font-size: 14px; border-radius: 3px; }
+.pa-button { background: #23503b; color: #faf8f4; font-size: 14px; padding: 10px; border-radius: 3px; text-align: center; margin-top: 10px; }
+.pa-button-plain { background: #fff; color: #23503b; border: 1px solid rgba(28, 43, 36, 0.2); font-size: 13px; padding: 8px 12px; border-radius: 3px; display: inline-block; margin-right: 8px; }
+.pa-effect { font-size: 17px; line-height: 1.5; }
+.pa-tag { display: inline-block; font-size: 11px; color: #6b7b73; border: 1px solid rgba(28, 43, 36, 0.2); border-radius: 2px; padding: 1px 5px; margin-right: 6px; }

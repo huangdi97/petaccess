@@ -1,0 +1,85 @@
+{
+  "schema_version": "petaccess-public/1",
+  "dataset_version": "2026.12.04",
+  "published_at": "2026-12-04T18:30:04Z",
+  "minimum_client_version": "0.3.0",
+  "publication_status": "development_fixture",
+  "source_commit": null,
+  "supported_cities": [
+    {
+      "city_id": "demo",
+      "display_name": "演示城市（虚构）",
+      "place_count": 2,
+      "rule_count": 6,
+      "reality_count": 1,
+      "updated_at": "2026-11-02T00:00:00"
+    }
+  ],
+  "coverage_statistics": {
+    "cities": 1,
+    "places": 2,
+    "rules": 6,
+    "reality_records": 1,
+    "sources": 4,
+    "places_with_coordinates": 1,
+    "places_without_coordinates": 1
+  },
+  "files": [
+    {
+      "path": "cities/demo/places.json",
+      "city_id": "demo",
+      "bytes": 1318,
+      "sha256": "0cf2a251f6a4bd77ce9104f94813b80ac2ddfbd9b63a96a7c913242b4e36f2b3"
+    },
+    {
+      "path": "cities/demo/zones.json",
+      "city_id": "demo",
+      "bytes": 842,
+      "sha256": "3a373aa4703e8dbf9d9f342c993c345be2ba496e3b8d8c32f2651402073da295"
+    },
+    {
+      "path": "cities/demo/rules.json",
+      "city_id": "demo",
+      "bytes": 5445,
+      "sha256": "f3b5398212f764fc2ef349bae12c2c2dc56ab546d89dc067d8551aa2cb8d2dfa"
+    },
+    {
+      "path": "cities/demo/reality.json",
+      "city_id": "demo",
+      "bytes": 529,
+      "sha256": "c615ed011f03b5eaa492261b815a885c6ff26243095b20bc8da97ec4176c600d"
+    },
+    {
+      "path": "cities/demo/facilities.json",
+      "city_id": "demo",
+      "bytes": 275,
+      "sha256": "d038d5e33b02d3337f20711e6385bac33588b3054e57ba106997f4280bd24e50"
+    },
+    {
+      "path": "cities/demo/sources.json",
+      "city_id": "demo",
+      "bytes": 2094,
+      "sha256": "89f7febd7c08027265772fdee4458dcdd4c837ed16772a84c3ebae8717170249"
+    },
+    {
+      "path": "cities/demo/evidence.json",
+      "city_id": "demo",
+      "bytes": 1875,
+      "sha256": "657b259947e92f92f28afc9d5537a061e579717c324589afdac612a7ebd27607"
+    },
+    {
+      "path": "cities/demo/search-index.json",
+      "city_id": "demo",
+      "bytes": 997,
+      "sha256": "177b7e13407aad425c2dc5c9f5ae7ece999c12b7bd0545953ecd9070b286ffe5"
+    },
+    {
+      "path": "cities/index.json",
+      "city_id": "",
+      "bytes": 301,
+      "sha256": "b98c9ae6a5abff46f3809f3c34569c975d8a698272000cd8cbdfa322f8b8fd58"
+    }
+  ],
+  "redirects": {},
+  "tombstones": []
+}

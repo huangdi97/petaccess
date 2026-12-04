@@ -1,0 +1,37 @@
+[
+  {
+    "recorded_at": "2026-12-05T04:13:38",
+    "suite": "domain-parity",
+    "pass": 51,
+    "fail": 0,
+    "file": "tests/domain-parity/evaluator-parity.test.mjs"
+  },
+  {
+    "recorded_at": "2026-12-05T04:13:38",
+    "suite": "local-first",
+    "pass": 16,
+    "fail": 0,
+    "file": "tests/local-first/storage.test.mjs"
+  },
+  {
+    "recorded_at": "2026-12-05T04:13:39",
+    "suite": "static-data",
+    "pass": 18,
+    "fail": 0,
+    "file": "tests/static-data/dataset.test.mjs"
+  },
+  {
+    "recorded_at": "2026-12-05T04:13:39",
+    "suite": "web-static",
+    "pass": 4,
+    "fail": 0,
+    "file": "tests/web-static/no-backend.test.mjs"
+  },
+  {
+    "recorded_at": "2026-12-05T04:13:40",
+    "suite": "wechat",
+    "pass": 14,
+    "fail": 0,
+    "file": "tests/wechat/core.test.mjs"
+  }
+]

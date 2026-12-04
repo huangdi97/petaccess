@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-04T20:15:25.240Z",
+  "base": "http://127.0.0.1:4180",
+  "dataset_version": null,
+  "checks": 13,
+  "failed": 0,
+  "cross_origin_requests": 0,
+  "network_requests": 0,
+  "results": [
+    {
+      "check": "A:static shell renders without any API",
+      "ok": true
+    },
+    {
+      "check": "A:spaces list renders",
+      "ok": true
+    },
+    {
+      "check": "A:spaces lists published places",
+      "ok": true,
+      "detail": "2 rows"
+    },
+    {
+      "check": "A:place detail renders rules",
+      "ok": true
+    },
+    {
+      "check": "A:place detail shows a source with time",
+      "ok": true
+    },
+    {
+      "check": "A:header states dataset version",
+      "ok": true
+    },
+    {
+      "check": "A:fixture banner is visible for fixture data",
+      "ok": true
+    },
+    {
+      "check": "B:pets page is reachable without login",
+      "ok": true
+    },
+    {
+      "check": "B:pet profile is created locally",
+      "ok": true
+    },
+    {
+      "check": "B:pet profile survives a reload",
+      "ok": true
+    },
+    {
+      "check": "B:coexistence preference persists",
+      "ok": true
+    },
+    {
+      "check": "E:service worker active after first load",
+      "ok": true
+    },
+    {
+      "check": "E:reload while offline still serves the shell",
+      "ok": true,
+      "detail": "PA\nPetAccess\n城市动物准入与共处信息\n演示城市（虚构）\n数据版本 2026.12.04 · 测试数据\n当前展示的是虚构测试数据（developmen"
+    }
+  ]
+}

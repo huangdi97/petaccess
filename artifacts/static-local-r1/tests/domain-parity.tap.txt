@@ -1,0 +1,319 @@
+TAP version 13
+# (node:40620) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: every fixture case has a recorded Python expectation
+ok 1 - every fixture case has a recorded Python expectation
+  ---
+  duration_ms: 3.4381
+  type: 'test'
+  ...
+# Subtest: parity: no_rules_unknown
+ok 2 - parity: no_rules_unknown
+  ---
+  duration_ms: 1.7588
+  type: 'test'
+  ...
+# Subtest: parity: rule_other_place_out_of_scope
+ok 3 - parity: rule_other_place_out_of_scope
+  ---
+  duration_ms: 0.6561
+  type: 'test'
+  ...
+# Subtest: parity: bare_rule_without_spatial_owner_out_of_scope
+ok 4 - parity: bare_rule_without_spatial_owner_out_of_scope
+  ---
+  duration_ms: 0.3397
+  type: 'test'
+  ...
+# Subtest: parity: explicitly_allowed_match
+ok 5 - parity: explicitly_allowed_match
+  ---
+  duration_ms: 0.569
+  type: 'test'
+  ...
+# Subtest: parity: explicit_prohibition_restricted
+ok 6 - parity: explicit_prohibition_restricted
+  ---
+  duration_ms: 0.1939
+  type: 'test'
+  ...
+# Subtest: parity: conditional_obligation_unmet
+ok 7 - parity: conditional_obligation_unmet
+  ---
+  duration_ms: 0.5381
+  type: 'test'
+  ...
+# Subtest: parity: conditional_obligation_flag_false_satisfied
+ok 8 - parity: conditional_obligation_flag_false_satisfied
+  ---
+  duration_ms: 0.1863
+  type: 'test'
+  ...
+# Subtest: parity: conditional_rule_without_conditions_match
+ok 9 - parity: conditional_rule_without_conditions_match
+  ---
+  duration_ms: 0.4063
+  type: 'test'
+  ...
+# Subtest: parity: max_weight_missing_input_unknown
+ok 10 - parity: max_weight_missing_input_unknown
+  ---
+  duration_ms: 1.0217
+  type: 'test'
+  ...
+# Subtest: parity: max_weight_within_limit_match
+ok 11 - parity: max_weight_within_limit_match
+  ---
+  duration_ms: 0.5611
+  type: 'test'
+  ...
+# Subtest: parity: max_weight_exceeded_conditional
+ok 12 - parity: max_weight_exceeded_conditional
+  ---
+  duration_ms: 0.3266
+  type: 'test'
+  ...
+# Subtest: parity: min_weight_missing_input_unknown
+ok 13 - parity: min_weight_missing_input_unknown
+  ---
+  duration_ms: 0.1988
+  type: 'test'
+  ...
+# Subtest: parity: shoulder_height_missing_input_unknown
+ok 14 - parity: shoulder_height_missing_input_unknown
+  ---
+  duration_ms: 0.1428
+  type: 'test'
+  ...
+# Subtest: parity: shoulder_height_within_limit_match
+ok 15 - parity: shoulder_height_within_limit_match
+  ---
+  duration_ms: 0.0896
+  type: 'test'
+  ...
+# Subtest: parity: max_count_missing_input_unknown
+ok 16 - parity: max_count_missing_input_unknown
+  ---
+  duration_ms: 0.0769
+  type: 'test'
+  ...
+# Subtest: parity: malformed_threshold_no_numeric_does_not_block
+ok 17 - parity: malformed_threshold_no_numeric_does_not_block
+  ---
+  duration_ms: 0.062
+  type: 'test'
+  ...
+# Subtest: parity: time_window_inside_match
+ok 18 - parity: time_window_inside_match
+  ---
+  duration_ms: 0.6583
+  type: 'test'
+  ...
+# Subtest: parity: time_window_outside_conditional
+ok 19 - parity: time_window_outside_conditional
+  ---
+  duration_ms: 0.2555
+  type: 'test'
+  ...
+# Subtest: parity: time_window_wrong_weekday_conditional
+ok 20 - parity: time_window_wrong_weekday_conditional
+  ---
+  duration_ms: 0.1064
+  type: 'test'
+  ...
+# Subtest: parity: time_window_overnight_wraparound_match
+ok 21 - parity: time_window_overnight_wraparound_match
+  ---
+  duration_ms: 0.0889
+  type: 'test'
+  ...
+# Subtest: parity: date_window_inside_match
+ok 22 - parity: date_window_inside_match
+  ---
+  duration_ms: 0.2604
+  type: 'test'
+  ...
+# Subtest: parity: zone_rule_shadows_place_rule
+ok 23 - parity: zone_rule_shadows_place_rule
+  ---
+  duration_ms: 0.1249
+  type: 'test'
+  ...
+# Subtest: parity: zone_query_without_zone_rule_uses_place_rule
+ok 24 - parity: zone_query_without_zone_rule_uses_place_rule
+  ---
+  duration_ms: 0.0738
+  type: 'test'
+  ...
+# Subtest: parity: zone_rule_ignored_when_no_zone_requested
+ok 25 - parity: zone_rule_ignored_when_no_zone_requested
+  ---
+  duration_ms: 0.0582
+  type: 'test'
+  ...
+# Subtest: parity: conflict_allowed_vs_prohibited
+ok 26 - parity: conflict_allowed_vs_prohibited
+  ---
+  duration_ms: 0.1303
+  type: 'test'
+  ...
+# Subtest: parity: superseded_rule_excluded
+ok 27 - parity: superseded_rule_excluded
+  ---
+  duration_ms: 0.0665
+  type: 'test'
+  ...
+# Subtest: parity: withdrawn_rule_excluded
+ok 28 - parity: withdrawn_rule_excluded
+  ---
+  duration_ms: 0.0511
+  type: 'test'
+  ...
+# Subtest: parity: archived_rule_excluded
+ok 29 - parity: archived_rule_excluded
+  ---
+  duration_ms: 0.0607
+  type: 'test'
+  ...
+# Subtest: parity: pending_review_status_still_governs
+ok 30 - parity: pending_review_status_still_governs
+  ---
+  duration_ms: 0.0756
+  type: 'test'
+  ...
+# Subtest: parity: disputed_status_still_governs
+ok 31 - parity: disputed_status_still_governs
+  ---
+  duration_ms: 0.0694
+  type: 'test'
+  ...
+# Subtest: parity: effective_from_future_out_of_scope
+ok 32 - parity: effective_from_future_out_of_scope
+  ---
+  duration_ms: 0.2305
+  type: 'test'
+  ...
+# Subtest: parity: effective_to_past_out_of_scope
+ok 33 - parity: effective_to_past_out_of_scope
+  ---
+  duration_ms: 0.178
+  type: 'test'
+  ...
+# Subtest: parity: effective_window_in_scope
+ok 34 - parity: effective_window_in_scope
+  ---
+  duration_ms: 0.1446
+  type: 'test'
+  ...
+# Subtest: parity: ordinary_pet_rule_does_not_govern_service_dog
+ok 35 - parity: ordinary_pet_rule_does_not_govern_service_dog
+  ---
+  duration_ms: 0.0634
+  type: 'test'
+  ...
+# Subtest: parity: service_dog_rule_governs_working_dog
+ok 36 - parity: service_dog_rule_governs_working_dog
+  ---
+  duration_ms: 0.0591
+  type: 'test'
+  ...
+# Subtest: parity: service_dog_rule_does_not_govern_ordinary_dog
+ok 37 - parity: service_dog_rule_does_not_govern_ordinary_dog
+  ---
+  duration_ms: 0.0515
+  type: 'test'
+  ...
+# Subtest: parity: service_dog_rule_governs_unknown_role
+ok 38 - parity: service_dog_rule_governs_unknown_role
+  ---
+  duration_ms: 0.0548
+  type: 'test'
+  ...
+# Subtest: parity: ordinary_pet_rule_governs_plain_dog
+ok 39 - parity: ordinary_pet_rule_governs_plain_dog
+  ---
+  duration_ms: 0.0579
+  type: 'test'
+  ...
+# Subtest: parity: cat_rule_does_not_govern_dog
+ok 40 - parity: cat_rule_does_not_govern_dog
+  ---
+  duration_ms: 0.0783
+  type: 'test'
+  ...
+# Subtest: parity: other_scope_governs_any_species
+ok 41 - parity: other_scope_governs_any_species
+  ---
+  duration_ms: 0.0637
+  type: 'test'
+  ...
+# Subtest: parity: action_mismatch_out_of_scope
+ok 42 - parity: action_mismatch_out_of_scope
+  ---
+  duration_ms: 0.057
+  type: 'test'
+  ...
+# Subtest: parity: exception_with_source_exempts_prohibition
+ok 43 - parity: exception_with_source_exempts_prohibition
+  ---
+  duration_ms: 0.2945
+  type: 'test'
+  ...
+# Subtest: parity: exception_without_source_never_applies
+ok 44 - parity: exception_without_source_never_applies
+  ---
+  duration_ms: 0.0857
+  type: 'test'
+  ...
+# Subtest: parity: exception_withdrawn_status_ignored
+ok 45 - parity: exception_withdrawn_status_ignored
+  ---
+  duration_ms: 0.0761
+  type: 'test'
+  ...
+# Subtest: parity: exception_expired_ignored
+ok 46 - parity: exception_expired_ignored
+  ---
+  duration_ms: 0.0879
+  type: 'test'
+  ...
+# Subtest: parity: conflicting_exceptions_keep_base_rule
+ok 47 - parity: conflicting_exceptions_keep_base_rule
+  ---
+  duration_ms: 0.3328
+  type: 'test'
+  ...
+# Subtest: parity: unknown_input_with_unmet_condition_is_unknown
+ok 48 - parity: unknown_input_with_unmet_condition_is_unknown
+  ---
+  duration_ms: 0.1693
+  type: 'test'
+  ...
+# Subtest: parity: multiple_rules_same_effect_sorted_source_refs
+ok 49 - parity: multiple_rules_same_effect_sorted_source_refs
+  ---
+  duration_ms: 0.0839
+  type: 'test'
+  ...
+# Subtest: parity: rule_without_source_reports_empty_source_refs
+ok 50 - parity: rule_without_source_reports_empty_source_refs
+  ---
+  duration_ms: 0.0955
+  type: 'test'
+  ...
+# Subtest: unknown is never rendered as allowed or prohibited
+ok 51 - unknown is never rendered as allowed or prohibited
+  ---
+  duration_ms: 0.5868
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 293.3805
+
