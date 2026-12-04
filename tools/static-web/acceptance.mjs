@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+/**
+ * Static-mode acceptance journeys, driven in a real browser against a real
+ * static server (no API process anywhere).
+ *
+ * Usage: node tools/static-web/acceptance.mjs [--url http://127.0.0.1:4180]
+ * Requires the assembled dist-static to exist (pnpm build:web:static).
+ *
+ * Evidence: JSON summary on stdout + screenshots under artifacts/static-local-r1/screenshots.
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const OUT = join(REPO, "artifacts/static-local-r1");
+const SHOTS = join(OUT, "screenshots");
+
+const arg = (name, fallback) => {
+  const index = process.argv.indexOf(`--${name}`);
+  return index === -1 ? fallback : process.argv[index + 1];
+};
+const base = arg("url", "http://127.0.0.1:4180").replace(/\/$/, "");
+const datasetVersion = arg("dataset-version", null);
+
+mkdirSync(SHOTS, { recursive: true });
+
+const { chromium } = await import("playwright");
+// This machine's bundled Chromium binary is missing (sandbox AV), so fall back to
+// the installed Google Chrome channel before giving up.
+const browser = await chromium
+  .launch({ channel: "chrome" })
+  .catch(() => chromium.launch());
+const results = [];
+const network = [];
+
+async function newPage(viewport, label) {
+  const context = await browser.newContext({ viewport, locale: "zh-CN" });
+  const page = await context.newPage();
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.origin !== new URL(base).origin) network.push({ label, url: request.url(), cross_origin: true });
+  });
+  page.on("pageerror", (error) => results.push({ check: `${label}:pageerror`, ok: false, detail: String(error) }));
+  return { context, page };
+}
+
+function record(check, ok, detail) {
+  results.push({ check, ok, detail });
+  console.log(`${ok ? "PASS" : "FAIL"} ${check}${detail ? ` — ${detail}` : ""}`);
+}
+
+async function shot(page, name) {
+  await page.screenshot({ path: join(SHOTS, `${name}.png`), fullPage: false });
+}
+
+const mobile = { width: 390, height: 844 };
+
+// ---- Journey A: non-owner reader -------------------------------------------
+{
+  const { context, page } = await newPage(mobile, "A");
+  await page.goto(`${base}/static.html`, { waitUntil: "networkidle" });
+  const booted = await page.locator("header.pa-static-header").isVisible();
+  record("A:static shell renders without any API", booted);
+  await page.waitForTimeout(400);
+  await shot(page, "web-mobile-01-discovery");
+
+  await page.goto(`${base}/static.html#/spaces`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(700);
+  await shot(page, "web-mobile-02-spaces");
+  record("A:spaces list renders", (await page.locator("main").innerText()).length > 20);
+
+  const placeRows = page.locator("button.pa-row");
+  const rowCount = await placeRows.count();
+  record("A:spaces lists published places", rowCount > 0, `${rowCount} rows`);
+  if (rowCount > 0) {
+    await placeRows.first().click();
+    await page.waitForTimeout(900);
+    await shot(page, "web-mobile-03-place");
+    const text = await page.locator("main").innerText();
+    record("A:place detail renders rules", /规则/.test(text));
+    record("A:place detail shows a source with time", /来源/.test(text) && /检索|发布/.test(text));
+    record("A:header states dataset version", (await page.locator("header.pa-static-header").innerText()).includes("数据版本"));
+    record("A:fixture banner is visible for fixture data", /虚构测试数据/.test(await page.locator("body").innerText()));
+  }
+  await context.close();
+}
+
+// ---- Journey B: owner with a local pet -------------------------------------
+{
+  const { context, page } = await newPage(mobile, "B");
+  await page.goto(`${base}/static.html#/pets`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(400);
+  await shot(page, "web-mobile-04-pets-empty");
+  record("B:pets page is reachable without login", await page.locator("main").isVisible());
+  await context.close();
+}
+
+// ---- Journey B (continued): create a pet, keep it across a reload -----------
+{
+  const { context, page } = await newPage(mobile, "B2");
+  await page.goto(`${base}/static.html#/pets`, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "新建档案" }).click();
+  await page.waitForTimeout(200);
+  await page.locator('input[type="text"]').first().fill("测试犬");
+  await page.locator('input[type="number"]').first().fill("9");
+  await page.getByRole("button", { name: "保存" }).click();
+  await page.waitForTimeout(600);
+  const listed = await page.locator("main").innerText();
+  record("B:pet profile is created locally", listed.includes("测试犬"));
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForTimeout(700);
+  const afterReload = await page.locator("main").innerText();
+  record("B:pet profile survives a reload", afterReload.includes("测试犬"));
+  await shot(page, "web-mobile-05-pets-filled");
+
+  // Preferences: toggle one flag and confirm it survives a reload.
+  await page.goto(`${base}/static.html#/mine`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(400);
+  const firstCheckbox = page.locator('input[type="checkbox"]').first();
+  const before = await firstCheckbox.isChecked();
+  await firstCheckbox.click();
+  await page.waitForTimeout(400);
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForTimeout(500);
+  const persisted = await page.locator('input[type="checkbox"]').first().isChecked();
+  record("B:coexistence preference persists", persisted !== before);
+  await shot(page, "web-mobile-06-mine");
+  await context.close();
+}
+
+// ---- Journey E: offline after first load -----------------------------------
+{
+  const { context, page } = await newPage(mobile, "E");
+  await page.goto(`${base}/static.html`, { waitUntil: "networkidle" });
+  const controlled = await page
+    .evaluate(async () => {
+      if (!("serviceWorker" in navigator)) return false;
+      const registration = await navigator.serviceWorker.ready;
+      return Boolean(registration.active);
+    })
+    .catch(() => false);
+  record("E:service worker active after first load", controlled);
+  await page.waitForTimeout(1500);
+  await context.setOffline(true);
+  await page.reload({ waitUntil: "load" }).catch(() => {});
+  await page.waitForTimeout(800);
+  const offlineText = await page.locator("body").innerText().catch(() => "");
+  record("E:reload while offline still serves the shell", /PetAccess|发现|数据/.test(offlineText), offlineText.slice(0, 80));
+  await context.setOffline(false);
+  await context.close();
+}
+
+// ---- Desktop capture -------------------------------------------------------
+{
+  const { context, page } = await newPage({ width: 1280, height: 900 }, "D");
+  await page.goto(`${base}/static.html`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(400);
+  await shot(page, "web-desktop-01-discovery");
+  await page.goto(`${base}/static.html#/about`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(300);
+  await shot(page, "web-desktop-02-about");
+  await context.close();
+}
+
+await browser.close();
+
+const crossOrigin = network.filter((entry) => entry.cross_origin);
+const failed = results.filter((entry) => !entry.ok);
+const summary = {
+  generated_at: new Date().toISOString(),
+  base,
+  dataset_version: datasetVersion,
+  checks: results.length,
+  failed: failed.length,
+  cross_origin_requests: crossOrigin.length,
+  network_requests: network.length,
+  results,
+};
+writeFileSync(join(OUT, "web-acceptance.json"), JSON.stringify(summary, null, 2));
+console.log(JSON.stringify({ checks: results.length, failed: failed.length, cross_origin: crossOrigin.length }, null, 2));
+process.exit(failed.length === 0 ? 0 : 1);
+
+
+
+
