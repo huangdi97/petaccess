@@ -1,0 +1,12 @@
+{
+  "name": "@petaccess/static-data",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Versioned public dataset contract, validation gate, local search index and the static PublicPlaceRepository shared by Web and the WeChat Mini Program.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@petaccess/domain-core": "workspace:*" },
+  "devDependencies": { "typescript": "^5.7.0" }
+}

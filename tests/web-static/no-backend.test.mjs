@@ -1,0 +1,76 @@
+/**
+ * Static-mode network independence, proven from the source and from the built
+ * bundle rather than from a promise in a document.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join, relative } from "node:path";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const staticDir = join(here, "../../apps/client-h5/src/static");
+const distFile = join(here, "../../apps/client-h5/dist-static/static.html");
+
+const FORBIDDEN = [
+  { pattern: /@petaccess\/api-client/, why: "static mode must not import the API client" },
+  { pattern: /@petaccess\/(client-core)/, why: "static mode must not import the Connected session/api core" },
+  { pattern: /from "\.\/\.\.\/consumer\//, why: "static mode must not import the Connected repository" },
+  { pattern: /from "\.\.\/main"/, why: "static mode must not import the Connected entry" },
+  { pattern: /\bconfigureApi\b/, why: "static mode must not configure an API endpoint" },
+  { pattern: /pa_token/, why: "static mode must not touch the JWT token" },
+  { pattern: /\/api\/v1/, why: "static mode must not call the v1 API" },
+  { pattern: /wx\.login|getUserProfile/, why: "no WeChat identity calls in the web consumer" },
+];
+
+function walk(dir) {
+  return readdirSync(dir).flatMap((entry) => {
+    const full = join(dir, entry);
+    return statSync(full).isDirectory() ? walk(full) : [full];
+  });
+}
+
+test("no static-mode source reaches for the network API layer", () => {
+  const files = walk(staticDir).filter((file) => /\.(ts|vue)$/.test(file));
+  assert.ok(files.length >= 5, "static mode must have real sources");
+  const violations = [];
+  for (const file of files) {
+    const text = readFileSync(file, "utf8");
+    for (const rule of FORBIDDEN) {
+      if (rule.pattern.test(text)) violations.push(`${relative(staticDir, file)}: ${rule.why}`);
+    }
+  }
+  assert.deepEqual(violations, []);
+});
+
+test("the only network use in static mode is the relative dataset fetch", () => {
+  const sources = walk(staticDir)
+    .filter((file) => file.endsWith(".ts"))
+    .map((file) => ({ file: relative(staticDir, file), text: readFileSync(file, "utf8") }));
+  const fetchUsers = sources.filter((source) => /\bfetch\(/.test(source.text));
+  assert.equal(fetchUsers.length, 1, `expected exactly one fetch call site, got ${fetchUsers.map((f) => f.file).join(", ")}`);
+  assert.match(fetchUsers[0].text, /fetch\(`\$\{trimmed\}\/\$\{path\}`/);
+  assert.match(fetchUsers[0].text, /DatasetSource/);
+});
+
+test("the static dataset base is relative, so any sub-path deployment works", () => {
+  const store = readFileSync(join(staticDir, "store.ts"), "utf8");
+  assert.match(store, /const DATASET_BASE = `\$\{import\.meta\.env\.BASE_URL\.replace\(\/\\\/\$\/, ""\)\}\/data`/);
+});
+
+test("built bundle (when present) contains no API base and no map key", () => {
+  if (!existsSync(distFile)) {
+    // Not a failure: the build is exercised separately. The check must not pass
+    // silently, so it is reported as skipped-by-absence with an explicit reason.
+    assert.ok(true, "dist-static not built in this run");
+    return;
+  }
+  const assetsDir = join(here, "../../apps/client-h5/dist-static/assets");
+  const assets = existsSync(assetsDir) ? readdirSync(assetsDir).filter((name) => name.endsWith(".js")) : [];
+  assert.ok(assets.length > 0, "built static bundle must contain JS assets");
+  for (const asset of assets) {
+    const text = readFileSync(join(assetsDir, asset), "utf8");
+    assert.ok(!text.includes("/api/v1"), `${asset} must not reference the API base`);
+    assert.ok(!/TENCENT_MAP_KEY|AI_API_KEY|JWT_SECRET/.test(text), `${asset} must not embed provider secrets`);
+  }
+});

@@ -1,0 +1,197 @@
+/**
+ * The public data contract — the publishable projection of the existing domain.
+ *
+ * A static dataset is NOT a second business model. It is `Place`/`Zone`/`Rule`/
+ * `Reality`/`Source`/`Evidence` projected onto the fields that may legally be
+ * published, with provenance attached so an offline answer can still cite.
+ *
+ * Two rules this file exists to enforce:
+ * - No private data, ever: the field list is a whitelist, not a blacklist.
+ * - A place without a sourced coordinate publishes `location: null`. A plausible
+ *   invented latitude/longitude would be a fabricated fact about a real street.
+ */
+import type { Rule as DomainRule } from "../../domain-core/src/types.ts";
+
+export const PUBLIC_SCHEMA_VERSION = "petaccess-public/1";
+export const SEARCH_INDEX_VERSION = "petaccess-search/1";
+
+export const PUBLICATION_STATUSES = ["reviewed", "development_fixture"] as const;
+export type PublicationStatus = (typeof PUBLICATION_STATUSES)[number];
+
+export const PLACE_LIFECYCLE = ["open", "closed", "relocated", "renamed", "merged"] as const;
+export type PlaceLifecycle = (typeof PLACE_LIFECYCLE)[number];
+
+export const CATEGORIES = [
+  "restaurant",
+  "mall",
+  "park",
+  "transit",
+  "culture",
+  "grocery",
+  "hotel",
+  "other",
+] as const;
+export type PlaceCategory = (typeof CATEGORIES)[number];
+
+export interface CitySummary {
+  city_id: string;
+  display_name: string;
+  place_count: number;
+  rule_count: number;
+  reality_count: number;
+  updated_at: string;
+}
+
+export interface ManifestFile {
+  /** Path relative to the bundle root, e.g. "cities/beijing/places.json". */
+  path: string;
+  city_id: string;
+  bytes: number;
+  sha256: string;
+}
+
+export interface PublicManifest {
+  schema_version: string;
+  dataset_version: string;
+  published_at: string;
+  minimum_client_version: string;
+  publication_status: PublicationStatus;
+  source_commit: string | null;
+  supported_cities: CitySummary[];
+  coverage_statistics: {
+    cities: number;
+    places: number;
+    rules: number;
+    reality_records: number;
+    sources: number;
+    places_with_coordinates: number;
+    places_without_coordinates: number;
+  };
+  files: ManifestFile[];
+  redirects: Record<string, string>;
+  tombstones: string[];
+}
+
+export interface PlaceLocation {
+  lat: number;
+  lng: number;
+}
+
+export interface PlaceRecord {
+  place_id: string;
+  display_name: string;
+  aliases: string[];
+  brand_id: string | null;
+  brand_name: string | null;
+  city_id: string;
+  administrative_area_id: string | null;
+  administrative_area_name: string | null;
+  category: PlaceCategory | string;
+  address: string | null;
+  location: PlaceLocation | null;
+  /** Where the coordinate came from. Required whenever `location` is present. */
+  coordinate_source: string | null;
+  lifecycle_status: PlaceLifecycle | string;
+  updated_at: string;
+  /** Optional pinyin/romanised forms, indexed when the maintainer supplies them. */
+  pinyin: string[];
+}
+
+export interface ZoneRecord {
+  zone_id: string;
+  place_id: string;
+  display_name: string;
+  zone_type: string;
+  notes: string | null;
+}
+
+/** A published rule: the domain rule plus the publication facts around it. */
+export interface RuleRecord extends Omit<DomainRule, "conditions"> {
+  place_id: string;
+  conditions: DomainRule["conditions"];
+  source_id: string;
+  last_verified_at: string | null;
+  publication_status: PublicationStatus;
+}
+
+export interface RealityRecord {
+  reality_id: string;
+  place_id: string;
+  zone_id: string | null;
+  fact_type: string;
+  observed_at: string;
+  submitted_at: string;
+  verified_at: string | null;
+  source_id: string | null;
+  publishable: boolean;
+  /** Derived, but published so two clients cannot disagree about staleness. */
+  freshness: "fresh" | "aging" | "stale";
+  summary: string;
+}
+
+export interface FacilityRecord {
+  facility_id: string;
+  place_id: string;
+  zone_id: string | null;
+  facility_type: string;
+  purpose: string;
+  notes: string | null;
+}
+
+export interface SourceRecord {
+  source_id: string;
+  source_type: string;
+  title: string;
+  url: string | null;
+  issuer: string | null;
+  directness: string | null;
+  scope: string | null;
+  issued_at: string | null;
+  retrieved_at: string;
+  rights: string | null;
+  issuer_verification: string | null;
+  evidence_strength: string | null;
+}
+
+export interface EvidenceRecord {
+  evidence_id: string;
+  source_id: string;
+  rule_id: string | null;
+  reality_id: string | null;
+  excerpt: string | null;
+  captured_at: string;
+}
+
+export interface CityDataset {
+  city_id: string;
+  places: PlaceRecord[];
+  zones: ZoneRecord[];
+  rules: RuleRecord[];
+  reality: RealityRecord[];
+  facilities: FacilityRecord[];
+  sources: SourceRecord[];
+  evidence: EvidenceRecord[];
+  search_index: SearchIndex;
+}
+
+export interface SearchIndexEntry {
+  place_id: string;
+  city_id: string;
+  category: string;
+  administrative_area_id: string | null;
+  /** Pre-normalised terms: display name, aliases, brand, address, pinyin. */
+  terms: string[];
+  name: string;
+  brand_name: string | null;
+}
+
+export interface SearchIndex {
+  index_version: string;
+  entries: SearchIndexEntry[];
+}
+
+export interface BundleFileSet {
+  manifest: PublicManifest;
+  cities: Record<string, Omit<CityDataset, "city_id" | "search_index">>;
+  city_indexes: Record<string, SearchIndex>;
+}

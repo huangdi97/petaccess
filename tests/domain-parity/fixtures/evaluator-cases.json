@@ -1,0 +1,284 @@
+{
+  "schema": "domain-parity/1",
+  "generated_from": "services/api/app/rulespec/evaluator.py",
+  "notes": "Language-neutral cases. The Python engine records the expected result; the TypeScript port must reproduce it exactly. Cases are also the executable specification of the semantics matrix in docs/reports/R1_DOMAIN_PARITY.md.",
+  "cases": [
+    {
+      "name": "no_rules_unknown",
+      "description": "No rules at all: unknown, never allowed.",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": []
+    },
+    {
+      "name": "rule_other_place_out_of_scope",
+      "description": "A rule published for another place does not govern.",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-place2", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-2"}]
+    },
+    {
+      "name": "bare_rule_without_spatial_owner_out_of_scope",
+      "description": "A rule with neither place nor zone cannot govern a place query.",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-bare", "animal_scope": "dog", "action": "enter", "effect": "prohibited"}]
+    },
+    {
+      "name": "explicitly_allowed_match",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-allow", "animal_scope": "ordinary_pet", "action": "enter", "effect": "allowed", "place_id": "place-1", "source_id": "source-b"}]
+    },
+    {
+      "name": "explicit_prohibition_restricted",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-deny", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}]
+    },
+    {
+      "name": "conditional_obligation_unmet",
+      "description": "A leash obligation is unmet unless the query states it does not apply.",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-cond", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "leash_required", "value_flag": true}]}]
+    },
+    {
+      "name": "conditional_obligation_flag_false_satisfied",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-cond", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "leash_required", "value_flag": false}]}]
+    },
+    {
+      "name": "conditional_rule_without_conditions_match",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-cond-empty", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": []}]
+    },
+    {
+      "name": "max_weight_missing_input_unknown",
+      "description": "Unknown is not allowed: a threshold without the animal's weight is UNKNOWN.",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-weight", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "max_weight_kg", "value_numeric": 10}]}]
+    },
+    {
+      "name": "max_weight_within_limit_match",
+      "query": {"animal": {"species": "dog", "service_role": "none", "weight_kg": 7.5}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-weight", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "max_weight_kg", "value_numeric": 10}]}]
+    },
+    {
+      "name": "max_weight_exceeded_conditional",
+      "description": "Exceeding a threshold is a failed check reported as an unmet condition, not a prohibition.",
+      "query": {"animal": {"species": "dog", "service_role": "none", "weight_kg": 18}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-weight", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "max_weight_kg", "value_numeric": 10}]}]
+    },
+    {
+      "name": "min_weight_missing_input_unknown",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-min", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "min_weight_kg", "value_numeric": 5}]}]
+    },
+    {
+      "name": "shoulder_height_missing_input_unknown",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-height", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "max_shoulder_height_cm", "value_numeric": 40}]}]
+    },
+    {
+      "name": "shoulder_height_within_limit_match",
+      "query": {"animal": {"species": "dog", "service_role": "none", "shoulder_height_cm": 32}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-height", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "max_shoulder_height_cm", "value_numeric": 40}]}]
+    },
+    {
+      "name": "max_count_missing_input_unknown",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-count", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "max_count", "value_numeric": 2}]}]
+    },
+    {
+      "name": "malformed_threshold_no_numeric_does_not_block",
+      "description": "A malformed threshold never fabricates a verdict.",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-bad", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "max_weight_kg"}]}]
+    },
+    {
+      "name": "time_window_inside_match",
+      "description": "2026-09-21 is a Monday (weekday 0).",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T21:30:00", "intended_action": "walk"},
+      "rules": [{"id": "r-window", "animal_scope": "dog", "action": "walk", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "time_windows", "value_json": [{"days": [0, 1, 2], "start": "21:00", "end": "23:30"}]}]}]
+    },
+    {
+      "name": "time_window_outside_conditional",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T15:00:00", "intended_action": "walk"},
+      "rules": [{"id": "r-window", "animal_scope": "dog", "action": "walk", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "time_windows", "value_json": [{"days": [0, 1, 2], "start": "21:00", "end": "23:30"}]}]}]
+    },
+    {
+      "name": "time_window_wrong_weekday_conditional",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-24T21:30:00", "intended_action": "walk"},
+      "rules": [{"id": "r-window", "animal_scope": "dog", "action": "walk", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "time_windows", "value_json": [{"days": [0, 1, 2], "start": "21:00", "end": "23:30"}]}]}]
+    },
+    {
+      "name": "time_window_overnight_wraparound_match",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-22T01:30:00", "intended_action": "walk"},
+      "rules": [{"id": "r-window", "animal_scope": "dog", "action": "walk", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "time_windows", "value_json": [{"start": "22:00", "end": "02:00"}]}]}]
+    },
+    {
+      "name": "date_window_inside_match",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-date", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "date_windows", "value_json": [{"days": [0], "start": "00:00", "end": "23:59"}]}]}]
+    },
+    {
+      "name": "zone_rule_shadows_place_rule",
+      "description": "Zone 覆盖 Place: a zone's explicit prohibition beats the place's blanket allowance.",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "zone_id": "zone-a", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [
+        {"id": "r-place-allow", "animal_scope": "dog", "action": "enter", "effect": "allowed", "place_id": "place-1", "source_id": "source-b"},
+        {"id": "r-zone-deny", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "zone_id": "zone-a", "source_id": "source-a"}
+      ]
+    },
+    {
+      "name": "zone_query_without_zone_rule_uses_place_rule",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "zone_id": "zone-b", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-place-allow", "animal_scope": "dog", "action": "enter", "effect": "allowed", "place_id": "place-1", "source_id": "source-b"}]
+    },
+    {
+      "name": "zone_rule_ignored_when_no_zone_requested",
+      "description": "A zone rule does not govern a place-level query.",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [
+        {"id": "r-zone-deny", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "zone_id": "zone-a", "source_id": "source-a"}
+      ]
+    },
+    {
+      "name": "conflict_allowed_vs_prohibited",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [
+        {"id": "r-allow", "animal_scope": "dog", "action": "enter", "effect": "allowed", "place_id": "place-1", "source_id": "source-b"},
+        {"id": "r-deny", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}
+      ]
+    },
+    {
+      "name": "superseded_rule_excluded",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-old", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "status": "superseded", "place_id": "place-1", "source_id": "source-a"}]
+    },
+    {
+      "name": "withdrawn_rule_excluded",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-withdrawn", "animal_scope": "dog", "action": "enter", "effect": "allowed", "status": "withdrawn", "place_id": "place-1", "source_id": "source-a"}]
+    },
+    {
+      "name": "archived_rule_excluded",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-archived", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "status": "archived", "place_id": "place-1", "source_id": "source-a"}]
+    },
+    {
+      "name": "pending_review_status_still_governs",
+      "description": "Stated limitation of the engine: only superseded/withdrawn/archived are non-governing. Publication gating happens at dataset build time, not here.",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-pending", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "status": "pending_review", "place_id": "place-1", "source_id": "source-a"}]
+    },
+    {
+      "name": "disputed_status_still_governs",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-disputed", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "status": "disputed", "place_id": "place-1", "source_id": "source-a"}]
+    },
+    {
+      "name": "effective_from_future_out_of_scope",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-future", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a", "effective_from": "2026-10-01T00:00:00"}]
+    },
+    {
+      "name": "effective_to_past_out_of_scope",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-expired", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a", "effective_to": "2026-09-01T00:00:00"}]
+    },
+    {
+      "name": "effective_window_in_scope",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-live", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a", "effective_from": "2026-01-01T00:00:00", "effective_to": "2026-12-31T00:00:00"}]
+    },
+    {
+      "name": "ordinary_pet_rule_does_not_govern_service_dog",
+      "description": "A service dog carries its own access right; an ordinary-pet rule is a different instrument.",
+      "query": {"animal": {"species": "dog", "service_role": "working"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-pet-deny", "animal_scope": "ordinary_pet", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}]
+    },
+    {
+      "name": "service_dog_rule_governs_working_dog",
+      "query": {"animal": {"species": "dog", "service_role": "working"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-service-allow", "animal_scope": "service_dog", "action": "enter", "effect": "allowed", "place_id": "place-1", "source_id": "source-b"}]
+    },
+    {
+      "name": "service_dog_rule_does_not_govern_ordinary_dog",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-service-allow", "animal_scope": "service_dog", "action": "enter", "effect": "allowed", "place_id": "place-1", "source_id": "source-b"}]
+    },
+    {
+      "name": "service_dog_rule_governs_unknown_role",
+      "query": {"animal": {"species": "dog", "service_role": "unknown"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-service-allow", "animal_scope": "service_dog", "action": "enter", "effect": "allowed", "place_id": "place-1", "source_id": "source-b"}]
+    },
+    {
+      "name": "ordinary_pet_rule_governs_plain_dog",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-pet-allow", "animal_scope": "ordinary_pet", "action": "enter", "effect": "allowed", "place_id": "place-1", "source_id": "source-b"}]
+    },
+    {
+      "name": "cat_rule_does_not_govern_dog",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-cat", "animal_scope": "cat", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}]
+    },
+    {
+      "name": "other_scope_governs_any_species",
+      "query": {"animal": {"species": "cat", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-other", "animal_scope": "other", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}]
+    },
+    {
+      "name": "action_mismatch_out_of_scope",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-stay", "animal_scope": "dog", "action": "stay", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}]
+    },
+    {
+      "name": "exception_with_source_exempts_prohibition",
+      "description": "A carve-out replaces the base rule for the exempt scope; the synthetic exception rule carries the source.",
+      "query": {"animal": {"species": "dog", "service_role": "working"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-base", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}],
+      "exceptions": [{"id": "e1", "rule_id": "r-base", "animal_scope": "service_dog", "effect": "allowed", "source_id": "source-law"}]
+    },
+    {
+      "name": "exception_without_source_never_applies",
+      "query": {"animal": {"species": "dog", "service_role": "working"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-base", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}],
+      "exceptions": [{"id": "e1", "rule_id": "r-base", "animal_scope": "service_dog", "effect": "allowed"}]
+    },
+    {
+      "name": "exception_withdrawn_status_ignored",
+      "query": {"animal": {"species": "dog", "service_role": "working"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-base", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}],
+      "exceptions": [{"id": "e1", "rule_id": "r-base", "animal_scope": "service_dog", "effect": "allowed", "source_id": "source-law", "status": "withdrawn"}]
+    },
+    {
+      "name": "exception_expired_ignored",
+      "query": {"animal": {"species": "dog", "service_role": "working"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-base", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}],
+      "exceptions": [{"id": "e1", "rule_id": "r-base", "animal_scope": "service_dog", "effect": "allowed", "source_id": "source-law", "effective_to": "2026-01-01T00:00:00"}]
+    },
+    {
+      "name": "conflicting_exceptions_keep_base_rule",
+      "query": {"animal": {"species": "dog", "service_role": "working"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-base", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}],
+      "exceptions": [
+        {"id": "e1", "rule_id": "r-base", "animal_scope": "service_dog", "effect": "allowed", "source_id": "source-law"},
+        {"id": "e2", "rule_id": "r-base", "animal_scope": "service_dog", "effect": "conditional", "source_id": "source-law2"}
+      ]
+    },
+    {
+      "name": "unknown_input_with_unmet_condition_is_unknown",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-mixed", "animal_scope": "dog", "action": "enter", "effect": "conditional", "place_id": "place-1", "source_id": "source-c", "conditions": [{"condition_type": "leash_required", "value_flag": true}, {"condition_type": "max_weight_kg", "value_numeric": 10}]}]
+    },
+    {
+      "name": "multiple_rules_same_effect_sorted_source_refs",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [
+        {"id": "r-b", "animal_scope": "dog", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-z"},
+        {"id": "r-a", "animal_scope": "ordinary_pet", "action": "enter", "effect": "prohibited", "place_id": "place-1", "source_id": "source-a"}
+      ]
+    },
+    {
+      "name": "rule_without_source_reports_empty_source_refs",
+      "query": {"animal": {"species": "dog", "service_role": "none"}, "place_id": "place-1", "date_time": "2026-09-21T10:00:00", "intended_action": "enter"},
+      "rules": [{"id": "r-nosource", "animal_scope": "dog", "action": "enter", "effect": "allowed", "place_id": "place-1"}]
+    }
+  ]
+}
