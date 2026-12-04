@@ -1,0 +1,71 @@
+<view class="pa-page">
+  <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+
+  <view wx:if="{{loading}}" class="pa-empty">正在读取场所数据…</view>
+
+  <view wx:elif="{{missing}}">
+    <view class="pa-title">场所不可用</view>
+    <view class="pa-empty">{{notFoundText}}</view>
+    <view class="pa-fine">数据版本 {{version}}。你可以先更新数据包，或返回空间列表。</view>
+    <view class="pa-button" bindtap="goRecords" hidden>记录</view>
+  </view>
+
+  <block wx:else>
+    <view class="pa-title">{{name}}</view>
+    <view class="pa-meta">{{meta.category}} · {{meta.area}} · {{meta.address}}</view>
+    <view class="pa-meta">{{meta.coordinate}} · 更新于 {{meta.updated}}</view>
+    <view wx:if="{{meta.aliases}}" class="pa-meta">别名：{{meta.aliases}}</view>
+
+    <view class="pa-section">
+      <view class="pa-section-title">判断</view>
+      <view wx:if="{{answer}}" class="pa-effect">{{answer}}</view>
+      <view wx:if="{{summary}}" class="pa-meta">已发布规则 {{summary.current}} 条 · 条件 {{summary.conditional}} · 区域级 {{summary.zoneScoped}}</view>
+      <view wx:else class="pa-empty">未指定动物语境，不给出个体结论。规则不等于现场事实。</view>
+      <view class="pa-fine">未知不等于允许，也不等于禁止。</view>
+    </view>
+
+    <view class="pa-section">
+      <view class="pa-section-title">规则</view>
+      <view wx:if="{{rules.length === 0}}" class="pa-empty">该场所尚无已发布规则。没有规则不等于允许进入。</view>
+      <view class="pa-row" wx:for="{{rules}}" wx:key="id">
+        <view><text class="pa-tag">{{item.scope}}</text><text class="pa-tag">{{item.action}}</text><text class="pa-tag">{{item.effect}}</text><text class="pa-tag">{{item.zone}}</text></view>
+        <view wx:if="{{item.conditions}}" class="pa-meta">条件：{{item.conditions}}</view>
+        <view class="pa-meta">{{item.layer}} · 生效 {{item.valid}} · 最后核验 {{item.verified}}</view>
+        <view class="pa-meta">来源：{{item.sourceTitle}}</view>
+        <view wx:if="{{item.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{item.sourceUrl}}" bindtap="openSource">复制来源链接</view>
+      </view>
+    </view>
+
+    <view class="pa-section">
+      <view class="pa-section-title">现场事实</view>
+      <view wx:if="{{reality.length === 0}}" class="pa-empty">暂无已发布的现场记录。没有记录不等于从来没有动物出现。</view>
+      <view class="pa-row" wx:for="{{reality}}" wx:key="id">
+        <view class="pa-row-main">{{item.summary}}</view>
+        <view class="pa-meta">观察于 {{item.observed}} · {{item.zone}} · {{item.freshness}}</view>
+      </view>
+    </view>
+
+    <view class="pa-section" wx:if="{{facilities.length}}">
+      <view class="pa-section-title">设施</view>
+      <view class="pa-meta" wx:for="{{facilities}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="pa-section">
+      <view class="pa-section-title">来源与证据</view>
+      <view class="pa-row" wx:for="{{sources}}" wx:key="id">
+        <view class="pa-row-main">{{item.title}}</view>
+        <view class="pa-meta">{{item.meta}}</view>
+      </view>
+      <view class="pa-row" wx:for="{{evidence}}" wx:key="id">
+        <view class="pa-meta">“{{item.excerpt}}”</view>
+      </view>
+    </view>
+
+    <view class="pa-section">
+      <view class="pa-button-plain" bindtap="toggleRole">{{role === 'with_animal' ? '切换为只浏览公共事实' : '按我的宠物判断'}}</view>
+      <view class="pa-button-plain" bindtap="toggleFavorite">{{favorite ? '已收藏' : '收藏'}}</view>
+      <view class="pa-button-plain" bindtap="goRecords">记录现场</view>
+      <button class="pa-button-plain" open-type="share">分享此场所</button>
+    </view>
+  </block>
+</view>

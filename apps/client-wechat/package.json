@@ -1,0 +1,22 @@
+{
+  "name": "@petaccess/client-wechat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PetAccess 静态本地版微信小程序：零自建后端、零运行时网络请求，数据与规则引擎全部离线内置。",
+  "scripts": {
+    "build": "node ../../tools/wechat/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --experimental-strip-types --test ../../tests/wechat/"
+  },
+  "dependencies": {
+    "@petaccess/domain-core": "workspace:*",
+    "@petaccess/static-data": "workspace:*",
+    "@petaccess/storage-adapters": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "typescript": "^5.7.0"
+  },
+  "petaccessRole": "static-local-consumer-wechat"
+}
