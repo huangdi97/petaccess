@@ -6,6 +6,7 @@
 import { computed, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
+import PlaceAnswerSection from "../components/PlaceAnswerSection.vue";
 import PlaceDetailsSections from "../components/PlaceDetailsSections.vue";
 import {
   isFavorite,
@@ -18,13 +19,7 @@ import {
   toggleFavorite,
   type QueryRole,
 } from "../store";
-import {
-  actionLabel,
-  categoryLabel,
-  conditionLabel,
-  formatTimestamp,
-  ROLE_LABELS,
-} from "../labels";
+import { actionLabel, categoryLabel, formatTimestamp, ROLE_LABELS } from "../labels";
 
 const route = useRoute();
 const router = useRouter();
@@ -164,182 +159,11 @@ watch(
         </p>
       </section>
 
-      <section class="pa-block pa-answer">
-        <h2>判断</h2>
-        <template v-if="state.answer">
-          <p class="pa-effect" :data-effect="state.answer.normative_result.effect">
-            {{ state.answer.normative_result.summary }}
-          </p>
-          <p class="pa-fine">
-            判定状态：{{ state.answer.normative_result.status }} · 生效范围：{{
-              state.answer.scope_summary.scope_level
-            }}
-          </p>
-          <p v-if="state.answer.condition_evaluation.missing_inputs.length" class="pa-warn">
-            缺少输入：{{ state.answer.condition_evaluation.missing_inputs.join("、") }} ——
-            未知不等于允许。
-          </p>
-          <ul v-if="state.answer.condition_evaluation.unmet.length" class="pa-list-plain">
-            <li
-              v-for="item in state.answer.condition_evaluation.unmet"
-              :key="`${item.rule_id}-${item.condition_type}`"
-            >
-              未满足：{{ conditionLabel(item.condition_type) }}（规则
-              {{ item.rule_id.slice(0, 8) }}）
-            </li>
-          </ul>
-          <div class="pa-why">
-            <h3>为什么</h3>
-            <ol>
-              <li v-for="step in state.answer.explanation_items" :key="step.key">
-                <strong>{{ step.title }}</strong
-                >：{{ step.detail }}
-              </li>
-            </ol>
-          </div>
-          <ul v-if="state.answer.next_actions.length" class="pa-list-plain">
-            <li v-for="action in state.answer.next_actions" :key="action">{{ action }}</li>
-          </ul>
-          <p
-            v-for="entry in state.answer.evidence_state.rules"
-            :key="entry.rule_id"
-            class="pa-provenance"
-          >
-            {{ entry.provenance_statement }}
-          </p>
-        </template>
-        <p v-else class="pa-note">
-          未指定动物语境，因此不给出个体结论。以下是该场所已发布的规则本身 —— 规则不等于现场事实。
-        </p>
-      </section>
+      <PlaceAnswerSection />
 
       <PlaceDetailsSections :bundle="bundle" />
     </template>
   </section>
 </template>
 
-<style scoped>
-.pa-page {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-.pa-identity h1 {
-  font-size: 24px;
-  margin: 4px 0 6px;
-}
-.pa-eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--pa-color-accent);
-}
-.pa-alias,
-.pa-note,
-.pa-empty,
-.pa-fine {
-  font-size: 13px;
-  color: var(--pa-color-text-muted);
-  line-height: 1.7;
-}
-.pa-meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 10px 16px;
-  margin: 12px 0;
-}
-.pa-meta dt {
-  font-size: 11px;
-  color: var(--pa-color-text-muted);
-}
-.pa-meta dd {
-  font-size: 13px;
-  margin: 2px 0 0;
-}
-.pa-place-actions,
-.pa-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.pa-secondary {
-  padding: 8px 12px;
-  font-size: 13px;
-  border: 1px solid var(--pa-color-border);
-  background: var(--pa-color-bg-surface);
-  border-radius: 3px;
-}
-.pa-block {
-  border-top: 1px solid var(--pa-color-border-subtle);
-  padding-top: 14px;
-}
-.pa-block h2 {
-  font-size: 14px;
-  margin-bottom: 10px;
-  letter-spacing: 0.02em;
-}
-.pa-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 11px;
-  color: var(--pa-color-text-muted);
-}
-.pa-field select {
-  padding: 8px;
-  font-size: 13px;
-  border: 1px solid var(--pa-color-border);
-  border-radius: 3px;
-  background: var(--pa-color-bg-surface);
-}
-.pa-effect {
-  font-size: 17px;
-  line-height: 1.55;
-  margin-bottom: 6px;
-}
-.pa-effect[data-effect="prohibited"] {
-  color: var(--pa-color-status-restricted);
-}
-.pa-effect[data-effect="allowed"] {
-  color: var(--pa-color-accent);
-}
-.pa-effect[data-effect="unknown"] {
-  color: var(--pa-color-status-conditional);
-}
-.pa-list-plain {
-  list-style: none;
-  padding: 0;
-  margin: 8px 0;
-  font-size: 13px;
-  line-height: 1.8;
-}
-.pa-list-plain li {
-  border-bottom: 1px dotted var(--pa-color-border-subtle);
-  padding: 4px 0;
-}
-.pa-why {
-  margin: 12px 0;
-}
-.pa-why h3 {
-  font-size: 12px;
-  color: var(--pa-color-text-muted);
-}
-.pa-why ol {
-  margin: 6px 0 0;
-  padding-left: 18px;
-  font-size: 13px;
-  line-height: 1.8;
-}
-.pa-provenance {
-  font-size: 12px;
-  color: var(--pa-color-text-muted);
-  margin-top: 6px;
-}
-.pa-warn {
-  margin: 8px 0;
-  color: var(--pa-color-status-conditional);
-  background: var(--pa-color-status-conditional-bg);
-  padding: 8px 10px;
-  border-radius: 3px;
-  font-size: 13px;
-}
-</style>
+<style scoped src="./StaticPlaceView.css"></style>

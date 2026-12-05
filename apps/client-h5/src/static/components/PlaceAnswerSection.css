@@ -1,0 +1,71 @@
+/* Style for PlaceAnswerSection.vue — tokens only. */
+.pa-block {
+  border-top: 1px solid var(--pa-color-border-subtle);
+  padding-top: 14px;
+}
+.pa-block h2 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+.pa-effect {
+  font-size: 17px;
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+.pa-effect[data-effect="prohibited"] {
+  color: var(--pa-color-status-restricted);
+}
+.pa-effect[data-effect="allowed"] {
+  color: var(--pa-color-accent);
+}
+.pa-effect[data-effect="unknown"] {
+  color: var(--pa-color-status-conditional);
+}
+.pa-list-plain {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.pa-list-plain li {
+  border-bottom: 1px dotted var(--pa-color-border-subtle);
+  padding: 4px 0;
+}
+.pa-why {
+  margin: 12px 0;
+}
+.pa-why h3 {
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-why ol {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.pa-provenance {
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+  margin-top: 6px;
+}
+.pa-warn {
+  margin: 8px 0;
+  color: var(--pa-color-status-conditional);
+  background: var(--pa-color-status-conditional-bg);
+  padding: 8px 10px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+.pa-fine {
+  font-size: 13px;
+  color: var(--pa-color-text-muted);
+  line-height: 1.7;
+}
+.pa-note {
+  font-size: 13px;
+  color: var(--pa-color-text-muted);
+  line-height: 1.7;
+}
