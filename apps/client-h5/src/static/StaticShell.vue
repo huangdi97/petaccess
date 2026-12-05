@@ -14,7 +14,6 @@ import { state, notify } from "./store";
 const route = useRoute();
 const router = useRouter();
 
-const isTab = computed(() => primaryTabs.some((tab) => tab.path === route.path));
 const datasetLabel = computed(() => {
   if (!state.manifest) return "数据加载中";
   return `数据版本 ${state.manifest.dataset_version}`;
@@ -47,6 +46,24 @@ function go(path: string): void {
       </div>
     </header>
 
+    <nav class="pa-static-rail" aria-label="主导航（桌面）">
+      <button
+        v-for="tab in primaryTabs"
+        :key="tab.name"
+        type="button"
+        class="pa-static-rail-link"
+        :class="{ 'is-active': route.path === tab.path }"
+        :aria-current="route.path === tab.path ? 'page' : undefined"
+        @click="go(tab.path)"
+      >
+        {{ tab.label }}
+      </button>
+      <span class="pa-static-rail-spacer" />
+      <button type="button" class="pa-static-rail-link" @click="go('/data')">数据</button>
+      <button type="button" class="pa-static-rail-link" @click="go('/privacy')">隐私</button>
+      <button type="button" class="pa-static-rail-link" @click="go('/about')">方法说明</button>
+    </nav>
+
     <div v-if="isFixture" class="pa-static-fixture-banner" role="status">
       当前展示的是虚构测试数据（development fixture），不代表任何真实场所。真实公共数据尚未发布。
     </div>
@@ -64,7 +81,7 @@ function go(path: string): void {
       <router-view v-else />
     </main>
 
-    <nav v-if="isTab" class="pa-static-tabbar" aria-label="主导航">
+    <nav class="pa-static-tabbar" aria-label="主导航">
       <button
         v-for="tab in primaryTabs"
         :key="tab.name"

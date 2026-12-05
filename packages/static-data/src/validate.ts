@@ -73,6 +73,22 @@ export const FORBIDDEN_KEYS = [
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?/;
 
+/** Condition types that require the visitor to do something (see evaluator.ts). */
+const OBLIGATION_CONDITION_TYPES = new Set([
+  "leash_required",
+  "muzzle_required",
+  "carrier_required",
+  "stroller_required",
+  "no_ground",
+  "registration_required",
+  "vaccination_required",
+  "reservation_required",
+  "advance_notice_required",
+  "designated_entrance",
+  "designated_elevator",
+  "designated_route",
+]);
+
 function isIso(value: unknown): boolean {
   return typeof value === "string" && ISO_DATE.test(value);
 }
@@ -220,6 +236,18 @@ export function validateCityDataset(
       fail(at, "effective_from must be an ISO date");
     if (rule.effective_to != null && !isIso(rule.effective_to))
       fail(at, "effective_to must be an ISO date");
+    // An `allowed` rule that carries obligations would publish as an unconditional
+    // yes: the engine only evaluates conditions on `conditional` rules. Authoring it
+    // as `conditional` is the only way the condition actually gets evaluated.
+    const obligations = (rule.conditions ?? [])
+      .map((condition) => condition.condition_type)
+      .filter((type) => OBLIGATION_CONDITION_TYPES.has(type));
+    if (rule.effect === "allowed" && obligations.length > 0) {
+      fail(
+        at,
+        `an "allowed" rule carries obligation conditions (${obligations.join(", ")}); author it as "conditional" so the condition is evaluated`,
+      );
+    }
     for (const [index, condition] of (rule.conditions ?? []).entries()) {
       if (!isNonEmptyString(condition.condition_type))
         fail(at, `condition[${index}] needs condition_type`);

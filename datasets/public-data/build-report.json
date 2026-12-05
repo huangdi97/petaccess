@@ -1,7 +1,7 @@
 {
   "registry": "datasets\\fixtures\\dev-registry.json",
   "publication_status": "development_fixture",
-  "dataset_version": "2026.12.04",
+  "dataset_version": "2026.12.05",
   "candidates_total": 2,
   "rules_total": 8,
   "rules_published": 6,

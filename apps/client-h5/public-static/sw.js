@@ -6,7 +6,7 @@
  * the Cache API), and a cache-version bump evicts every older cache after the new
  * one activates — an old worker must not be able to keep blocking a new build.
  */
-const CACHE = "pa-static-r1-4";
+const CACHE = "pa-static-r1-5";
 const FALLBACK_SHELL = ["./", "./static.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -78,7 +78,28 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Everything else (assets, dataset JSON, icons): cache first, then network.
+  // Published dataset: network first, cache as the offline fallback. A dataset
+  // update replaces files under the same URLs, so cache-first would keep serving
+  // the previous version indefinitely.
+  if (url.pathname.includes("/data/")) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches
+              .open(CACHE)
+              .then((cache) => cache.put(request, copy))
+              .catch(() => undefined);
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((hit) => hit ?? Response.error())),
+    );
+    return;
+  }
+
+  // Everything else (hashed assets, icons): cache first, then network.
   event.respondWith(
     caches.match(request).then((hit) => {
       if (hit) return hit;

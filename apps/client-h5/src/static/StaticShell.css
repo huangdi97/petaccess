@@ -151,3 +151,40 @@
     padding-bottom: 40px;
   }
 }
+
+/* Desktop navigation: the bottom tabbar is hidden above 900px, so the same five
+   destinations must exist as a horizontal rail — otherwise a wide window can
+   only reach 发现 from the footer links. */
+.pa-static-rail {
+  display: none;
+}
+@media (min-width: 900px) {
+  .pa-static-rail {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--pa-color-border-subtle);
+    background: var(--pa-color-bg-surface);
+    position: sticky;
+    top: 58px;
+    z-index: 19;
+  }
+  .pa-static-rail-link {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 2px 0;
+    font-size: 13px;
+    color: var(--pa-color-text-muted);
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+  }
+  .pa-static-rail-link.is-active {
+    color: var(--pa-color-accent);
+    border-bottom-color: var(--pa-color-accent);
+  }
+  .pa-static-rail-spacer {
+    flex: 1;
+  }
+}

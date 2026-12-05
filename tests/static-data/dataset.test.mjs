@@ -91,6 +91,18 @@ test("a rule citing an unknown source is rejected", () => {
   assert.ok(report.errors.some((e) => /unknown source/.test(e.message)));
 });
 
+test("an `allowed` rule that carries obligations is rejected", () => {
+  // Otherwise it would publish as an unconditional yes: the engine only evaluates
+  // conditions on `conditional` rules.
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  const rule = tampered.demo.rules.find((entry) => entry.effect === "conditional");
+  assert.ok(rule, "the fixture must contain a conditional rule");
+  rule.effect = "allowed";
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /carries obligation conditions/.test(e.message)));
+});
+
 test("duplicate place ids are rejected", () => {
   const { manifest, cities, indexes } = readBundle();
   const tampered = structuredClone(cities);

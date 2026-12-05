@@ -87,6 +87,7 @@ for (const candidate of registry.candidates) {
     if (publicationStatus === "reviewed" && !rule.decision?.reviewer) {
       throw new Error(`rule ${rule.id} is marked APPROVED without a named reviewer`);
     }
+
     bucket.rules.push(projectRule(rule, publicationStatus));
     report.rules_published += 1;
   }
