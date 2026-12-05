@@ -143,12 +143,12 @@ onMounted(loadCity);
               · {{ place.administrative_area_name }}</template
             >
             <template v-if="!place.location"> · 未收录坐标</template>
-          </span>
-          <span class="pa-row-rules">
-            已发布规则 {{ summaries.get(place.place_id)?.current ?? 0 }} · 条件
-            {{ summaries.get(place.place_id)?.conditional ?? 0 }} · 区域级
-            {{ summaries.get(place.place_id)?.zoneScoped ?? 0 }} · 来源
-            {{ summaries.get(place.place_id)?.sources ?? 0 }}
+            <template v-if="summaries.get(place.place_id)?.current">
+              · {{ summaries.get(place.place_id)?.current }} 条规则</template
+            >
+            <template v-if="summaries.get(place.place_id)?.sources">
+              · 来源 {{ summaries.get(place.place_id)?.sources }}</template
+            >
           </span>
         </button>
       </li>

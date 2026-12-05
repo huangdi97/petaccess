@@ -86,8 +86,9 @@ page {
   margin-right: 8px;
 }
 .pa-effect {
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 .pa-tag {
   display: inline-block;

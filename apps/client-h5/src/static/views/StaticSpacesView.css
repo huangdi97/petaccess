@@ -58,16 +58,16 @@
 }
 
 .pa-row-title {
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
 }
 .pa-row-meta {
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--pa-color-text-muted);
 }
-.pa-row-rules {
-  font-size: 12px;
-  color: var(--pa-color-accent);
-}
+
 .pa-note,
 .pa-empty {
   font-size: 13px;

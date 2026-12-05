@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-05T17:30:04.115Z",
-  "base": "http://127.0.0.1:4206",
+  "generated_at": "2026-12-05T17:57:58.987Z",
+  "base": "http://127.0.0.1:4209",
   "dataset_version": null,
-  "checks": 33,
+  "checks": 37,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -35,6 +35,21 @@
     {
       "check": "A:fixture banner is visible for fixture data",
       "ok": true
+    },
+    {
+      "check": "A:judgement is a lead even without a context",
+      "ok": true,
+      "detail": "18px"
+    },
+    {
+      "check": "A:judgement leads the page as one sentence",
+      "ok": true,
+      "detail": "20px / unknown"
+    },
+    {
+      "check": "A:judgement sits above the sections",
+      "ok": true,
+      "detail": "top"
     },
     {
       "check": "A:place aggregates every cited source",
@@ -117,6 +132,11 @@
       "check": "A:external links are noopener noreferrer",
       "ok": true,
       "detail": "noopener noreferrer"
+    },
+    {
+      "check": "A:listing rows keep one secondary line",
+      "ok": true,
+      "detail": "5/5 rows"
     },
     {
       "check": "A:listing rows carry cover thumbnails",

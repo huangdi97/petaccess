@@ -1,83 +1,95 @@
-/* Style for PlaceAnswerSection.vue — tokens only. */
-.pa-block {
-  border-top: 1px solid var(--pa-color-border-subtle);
-  padding-top: 14px;
+/* The judgement as a lead sentence, then one scope line, then a disclosure. */
+.pa-answer {
+  margin-top: 4px;
 }
-.pa-block h2 {
-  font-size: 16px;
+.pa-lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.4;
-  margin-bottom: 8px;
 }
-.pa-effect {
-  font-size: 17px;
-  line-height: 1.55;
-  margin-bottom: 6px;
+.pa-lead :deep(.pa-icon) {
+  flex: none;
+  margin-top: 4px;
 }
-.pa-effect[data-effect="prohibited"] {
+.pa-lead[data-effect="prohibited"] {
   color: var(--pa-color-status-restricted);
 }
-.pa-effect[data-effect="allowed"] {
+.pa-lead[data-effect="allowed"] {
   color: var(--pa-color-accent);
 }
-.pa-effect[data-effect="unknown"] {
+.pa-lead[data-effect="neutral"] {
+  color: var(--pa-color-text);
+  font-size: 18px;
+  font-weight: 400;
+}
+.pa-lead[data-effect="conditional"],
+.pa-lead[data-effect="unknown"] {
   color: var(--pa-color-status-conditional);
+}
+.pa-scope {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pa-color-text-muted);
+}
+.pa-more {
+  margin-top: 8px;
+}
+.pa-more > summary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pa-color-accent);
+  cursor: pointer;
 }
 .pa-list-plain {
   list-style: none;
   padding: 0;
   margin: 8px 0;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.6;
 }
 .pa-list-plain li {
-  border-bottom: 1px dotted var(--pa-color-border-subtle);
-  padding: 4px 0;
+  border-bottom: 1px solid var(--pa-color-border-subtle);
+  padding: 6px 0;
 }
 .pa-why {
-  margin: 12px 0;
+  margin: 10px 0;
 }
 .pa-why h3 {
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
   color: var(--pa-color-text-muted);
+  margin: 0 0 4px;
 }
 .pa-why ol {
-  margin: 6px 0 0;
+  margin: 0;
   padding-left: 18px;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.6;
 }
 .pa-provenance {
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--pa-color-text-muted);
-  margin-top: 6px;
+  margin: 6px 0 0;
 }
 .pa-warn {
-  margin: 8px 0;
+  margin: 8px 0 0;
   color: var(--pa-color-status-conditional);
   background: var(--pa-color-status-conditional-bg);
   padding: 8px 10px;
   border-radius: 3px;
-  font-size: 13px;
-}
-.pa-fine {
-  font-size: 13px;
-  color: var(--pa-color-text-muted);
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.6;
 }
 .pa-note {
-  font-size: 13px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
-  line-height: 1.7;
-}
-
-/* Status reads as icon + text + colour (design spec §3), never colour alone. */
-.pa-effect {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-.pa-effect :deep(.pa-icon) {
-  flex: none;
-  margin-top: 3px;
 }

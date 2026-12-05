@@ -133,6 +133,8 @@ watch(
         </div>
       </header>
 
+      <PlaceAnswerSection />
+
       <section class="pa-block">
         <h2>查询语境</h2>
         <div class="pa-controls">
@@ -175,8 +177,6 @@ watch(
           「整个场所」不会把区域级规则读成场所结论；区域级规则只在指定该区域时生效。
         </p>
       </section>
-
-      <PlaceAnswerSection />
 
       <PlaceDetailsSections :bundle="bundle" />
     </template>

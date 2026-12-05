@@ -103,6 +103,36 @@ const mobile = { width: 390, height: 844 };
   } else {
     await page.goto(`${base}/static.html#/place/${placeId}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(900);
+    const readLead = () =>
+      page.evaluate(() => {
+        const el = document.querySelector(".pa-lead");
+        if (!el) return null;
+        return {
+          size: parseFloat(getComputedStyle(el).fontSize),
+          top: el.getBoundingClientRect().top,
+          effect: el.getAttribute("data-effect"),
+          text: el.innerText.trim(),
+        };
+      });
+    const neutralLead = await readLead();
+    record(
+      "A:judgement is a lead even without a context",
+      neutralLead !== null && neutralLead.size >= 18 && /未指定/.test(neutralLead.text),
+      neutralLead ? `${neutralLead.size}px` : "missing",
+    );
+    await page.locator("select").first().selectOption("with_animal");
+    await page.waitForTimeout(700);
+    const judged = await readLead();
+    record(
+      "A:judgement leads the page as one sentence",
+      judged !== null && judged.size >= 18 && judged.effect !== "neutral",
+      judged ? `${judged.size}px / ${judged.effect}` : "missing",
+    );
+    record(
+      "A:judgement sits above the sections",
+      judged !== null && judged.top < (await page.locator(".pa-block").first().boundingBox()).y,
+      "top",
+    );
     const sourceRows = page.locator(".pa-source");
     const sourceTexts = await sourceRows.allInnerTexts();
     record(
@@ -211,6 +241,19 @@ const mobile = { width: 390, height: 844 };
   await page.waitForTimeout(900);
   const thumbs = page.locator(".pa-row-thumb");
   const thumbCount = await thumbs.count();
+  const rowLines = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll("li .pa-row")];
+    return {
+      rows: rows.length,
+      metas: document.querySelectorAll("li .pa-row-meta").length,
+      leftovers: document.querySelectorAll("li .pa-row-rules").length,
+    };
+  });
+  record(
+    "A:listing rows keep one secondary line",
+    rowLines.metas === rowLines.rows && rowLines.leftovers === 0,
+    `${rowLines.metas}/${rowLines.rows} rows`,
+  );
   record("A:listing rows carry cover thumbnails", thumbCount >= 4, `${thumbCount} thumbnails`);
   const thumbWidth = thumbCount
     ? await thumbs.first().evaluate((img) => img.complete && img.naturalWidth)
