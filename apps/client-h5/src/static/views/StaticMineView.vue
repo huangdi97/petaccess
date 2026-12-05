@@ -1,6 +1,5 @@
 <script setup lang="ts">
 /** 我的：偏好、收藏、入口。没有账号，也没有需要登录的空账户系统。 */
-import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { savePreferences, state } from "../store";
 import { ROLE_LABELS, formatTimestamp } from "../labels";
@@ -101,4 +100,5 @@ async function setRole(role: QueryRole): Promise<void> {
 .pa-links { display: flex; flex-direction: column; gap: 8px; }
 .pa-link { background: none; border: 0; padding: 4px 0; text-align: left; font-size: 14px; color: var(--pa-color-forest, #23503b); text-decoration: underline; }
 </style>
+
 
