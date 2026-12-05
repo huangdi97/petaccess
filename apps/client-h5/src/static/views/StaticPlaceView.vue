@@ -44,6 +44,13 @@ async function copyLink(): Promise<void> {
   }
 }
 
+/** The source a published picture came from, so the picture can be traced back. */
+const mediaSource = computed(() => {
+  const first = bundle.value?.media[0];
+  if (!first) return null;
+  return bundle.value?.sources.find((source) => source.source_id === first.source_id) ?? null;
+});
+
 async function toggleFavoriteHere(): Promise<void> {
   const placeId = bundle.value?.place.place_id;
   if (placeId) await toggleFavorite(placeId);
@@ -88,6 +95,13 @@ watch(
             {{ bundle.media[0].caption }}
             <span class="pa-media-rights">已审核 · {{ bundle.media[0].rights }}</span>
           </figcaption>
+          <p v-if="mediaSource?.url" class="pa-media-source">
+            图片来源：{{ mediaSource.title }}
+            <a :href="mediaSource.url" target="_blank" rel="noopener noreferrer">打开原始来源</a>
+          </p>
+          <p v-else class="pa-media-source">
+            来源：{{ mediaSource?.title ?? "未收录" }}（无公开链接）
+          </p>
         </figure>
         <template v-else>
           <SpatialSketch

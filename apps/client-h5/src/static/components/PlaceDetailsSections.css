@@ -49,6 +49,11 @@
   color: var(--pa-color-text-muted);
   line-height: 1.7;
 }
+.pa-rule-source a,
+.pa-source a {
+  color: var(--pa-color-accent);
+  text-decoration: underline;
+}
 .pa-zone-group {
   margin-top: 12px;
 }

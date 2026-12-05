@@ -36,9 +36,20 @@ const zoneGroups = computed(() => {
     rules,
   }));
 });
+/**
+ * Every source this place actually stands on — rules, observations and published
+ * media alike — in first-citation order. A cited source that is missing from the
+ * dataset is kept as an explicit hole instead of silently vanishing.
+ */
 const citedSources = computed(() => {
-  const ids = new Set(props.bundle.rules.map((rule) => rule.source_id));
-  return props.bundle.sources.filter((source) => ids.has(source.source_id));
+  const ids: string[] = [];
+  const push = (id: string | null | undefined) => {
+    if (id && !ids.includes(id)) ids.push(id);
+  };
+  for (const rule of props.bundle.rules) push(rule.source_id);
+  for (const record of props.bundle.reality) push(record.source_id);
+  for (const media of props.bundle.media) push(media.source_id);
+  return ids.map((id) => ({ id, source: sourceOf(id) }));
 });
 
 function sourceOf(sourceId: string | null | undefined) {
@@ -135,9 +146,21 @@ function zoneName(zoneId: string | null): string {
         </p>
         <p class="pa-rule-meta">
           观察于 {{ formatTimestamp(record.observed_at) }} · 区域 {{ zoneName(record.zone_id) }} ·
-          核验 {{ formatTimestamp(record.verified_at) }} · 来源
-          {{ record.source_id?.slice(0, 8) ?? "未记录" }}
+          核验 {{ formatTimestamp(record.verified_at) }}
         </p>
+        <p v-if="sourceOf(record.source_id)" class="pa-rule-source">
+          来源：{{ sourceOf(record.source_id)?.title }}（{{
+            sourceTypeLabel(sourceOf(record.source_id)?.source_type)
+          }}）
+          <a
+            v-if="sourceOf(record.source_id)?.url"
+            :href="sourceOf(record.source_id)?.url ?? '#'"
+            target="_blank"
+            rel="noopener noreferrer"
+            >打开来源</a
+          >
+        </p>
+        <p v-else class="pa-rule-source">来源未收录。没有来源的现场记录不会发布。</p>
       </article>
     </section>
 
@@ -154,16 +177,27 @@ function zoneName(zoneId: string | null): string {
 
     <section class="pa-block">
       <h2><PaIcon :name="'document'" size="sm" />来源与证据</h2>
-      <div v-for="source in citedSources" :key="source.source_id" class="pa-source">
-        <p class="pa-source-title">{{ source.title }}</p>
+      <div v-for="entry in citedSources" :key="entry.id" class="pa-source">
+        <p class="pa-source-title">{{ entry.source?.title ?? "来源未收录" }}</p>
         <p class="pa-rule-meta">
-          {{ sourceTypeLabel(source.source_type) }} · {{ directnessLabel(source.directness) }} ·
-          发布主体 {{ source.issuer ?? "未记录" }} · 发布 {{ formatTimestamp(source.issued_at) }} ·
-          检索 {{ formatTimestamp(source.retrieved_at) }} · 权利 {{ source.rights ?? "未标注" }}
+          {{ sourceTypeLabel(entry.source?.source_type) }} ·
+          {{ directnessLabel(entry.source?.directness) }} · 发布主体
+          {{ entry.source?.issuer ?? "未记录" }} · 发布
+          {{ formatTimestamp(entry.source?.issued_at) }} · 检索
+          {{ formatTimestamp(entry.source?.retrieved_at) }} · 权利
+          {{ entry.source?.rights ?? "未标注" }}
         </p>
-        <a v-if="source.url" :href="source.url" target="_blank" rel="noopener noreferrer"
-          >打开来源</a
+        <p v-if="entry.source?.issuer_verification === 'unverified_fixture'" class="pa-rule-meta">
+          演示数据：该来源为虚构，链接不会指向真实页面。
+        </p>
+        <a
+          v-if="entry.source?.url"
+          :href="entry.source.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          >打开原始来源</a
         >
+        <p v-else class="pa-rule-meta">该来源没有公开链接（如现场标识、内部通知）。</p>
       </div>
       <div v-for="evidence in bundle.evidence" :key="evidence.evidence_id" class="pa-evidence">
         <p>“{{ evidence.excerpt ?? "（未收录摘录）" }}”</p>

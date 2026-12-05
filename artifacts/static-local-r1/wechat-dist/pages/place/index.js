@@ -78,13 +78,18 @@ Page({
           sourceUrl: source ? source.url : null,
         };
       }),
-      reality: bundle.reality.map((record) => ({
-        id: record.reality_id,
-        summary: record.summary || record.fact_type,
-        observed: labels.shortTime(record.observed_at),
-        zone: zoneName(record.zone_id),
-        freshness: record.freshness,
-      })),
+      reality: bundle.reality.map((record) => {
+        const source = sourcesById.get(record.source_id);
+        return {
+          id: record.reality_id,
+          summary: record.summary || record.fact_type,
+          observed: labels.shortTime(record.observed_at),
+          zone: zoneName(record.zone_id),
+          freshness: record.freshness,
+          sourceTitle: source ? source.title : "来源未收录",
+          sourceUrl: source ? source.url : null,
+        };
+      }),
       facilities: bundle.facilities.map(
         (facility) =>
           `${facility.facility_type} · ${facility.purpose} · ${zoneName(facility.zone_id)}`,
@@ -102,6 +107,23 @@ Page({
           .join(" · "),
         url: source.url,
       })),
+      media: bundle.media.length
+        ? (() => {
+            const first = bundle.media[0];
+            const source = sourcesById.get(first.source_id);
+            // WeChat renders raster images only; an SVG stays a caption plus a link.
+            const renderable = /\.(png|jpe?g|webp|gif)$/i.test(first.url);
+            return {
+              caption: first.caption,
+              rights: first.rights,
+              src: renderable ? first.url : null,
+              hasImage: renderable,
+              formatNote: renderable ? null : "该图片格式在小程序内不显示，请在网页端查看。",
+              sourceTitle: source ? source.title : "来源未收录",
+              sourceUrl: source ? source.url : null,
+            };
+          })()
+        : null,
       evidence: bundle.evidence.map((entry) => ({
         id: entry.evidence_id,
         excerpt: entry.excerpt || "（未收录摘录）",
@@ -139,7 +161,13 @@ Page({
 
   openSource(event) {
     const url = event.currentTarget.dataset.url;
-    if (url) wx.setClipboardData({ data: url });
+    if (!url) return;
+    // Mini programs cannot open an external page, so the link is handed to the user
+    // rather than pretending we host the source.
+    wx.setClipboardData({
+      data: url,
+      success: () => wx.showToast({ title: "链接已复制，可在浏览器打开", icon: "none" }),
+    });
   },
 
   onShareAppMessage() {

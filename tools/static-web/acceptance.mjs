@@ -93,6 +93,48 @@ const mobile = { width: 390, height: 844 };
   await context.close();
 }
 
+// ---- Journey A2: the source trail on a place that carries an image ---------
+{
+  const { context, page } = await newPage(mobile, "A2");
+  const media = await (await fetch(`${base}/data/cities/demo/media.json`)).json();
+  const placeId = media[0]?.place_id;
+  if (!placeId) {
+    record("A:dataset ships a published image to audit", false, "no media row");
+  } else {
+    await page.goto(`${base}/static.html#/place/${placeId}`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(900);
+    const sourceRows = page.locator(".pa-source");
+    const sourceTexts = await sourceRows.allInnerTexts();
+    record(
+      "A:place aggregates every cited source",
+      sourceTexts.length >= 3,
+      `${sourceTexts.length} sources`,
+    );
+    record(
+      "A:observation-cited source is listed",
+      sourceTexts.some((text) => text.includes("现场标识")),
+      "onsite signage",
+    );
+    record(
+      "A:a source without a page says so",
+      sourceTexts.some((text) => text.includes("没有公开链接")),
+      "explicit hole",
+    );
+    const sourceLinks = await page.locator(".pa-source a[href^='https://']").count();
+    record("A:each source with a page is one click away", sourceLinks >= 1, `${sourceLinks} links`);
+    const mediaLinks = await page.locator(".pa-media-source a").count();
+    record("A:image names its origin", mediaLinks >= 1, `${mediaLinks} link`);
+    const rel = await page.locator(".pa-source a[href^='https']").first().getAttribute("rel");
+    record(
+      "A:external links are noopener noreferrer",
+      rel === "noopener noreferrer",
+      rel ?? "missing",
+    );
+    await shot(page, "web-mobile-07-place-sources");
+  }
+  await context.close();
+}
+
 // ---- Journey B: owner with a local pet -------------------------------------
 {
   const { context, page } = await newPage(mobile, "B");

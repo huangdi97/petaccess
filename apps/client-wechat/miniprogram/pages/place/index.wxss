@@ -2,3 +2,9 @@
 .pa-effect {
   color: #23503b;
 }
+.pa-media-img {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  border-radius: 6px;
+}

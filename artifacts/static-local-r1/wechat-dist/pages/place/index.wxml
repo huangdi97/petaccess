@@ -42,7 +42,21 @@
       <view class="pa-row" wx:for="{{reality}}" wx:key="id">
         <view class="pa-row-main">{{item.summary}}</view>
         <view class="pa-meta">观察于 {{item.observed}} · {{item.zone}} · {{item.freshness}}</view>
+        <view class="pa-meta">来源：{{item.sourceTitle}}</view>
+        <view wx:if="{{item.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{item.sourceUrl}}" bindtap="openSource">复制来源链接</view>
+        <view wx:else class="pa-fine">该来源没有公开链接。</view>
       </view>
+    </view>
+
+    <view class="pa-section" wx:if="{{media}}">
+      <view class="pa-section-title">图片</view>
+      <image wx:if="{{media.hasImage}}" class="pa-media-img" src="{{media.src}}" mode="widthFix"></image>
+      <view class="pa-fine" wx:if="{{media.formatNote}}">{{media.formatNote}}</view>
+      <view class="pa-meta">{{media.caption}}</view>
+      <view class="pa-meta">已审核 · {{media.rights}}</view>
+      <view class="pa-meta">图片来源：{{media.sourceTitle}}</view>
+      <view wx:if="{{media.sourceUrl}}" class="pa-button-plain" data-url="{{media.sourceUrl}}" bindtap="openSource">复制来源链接</view>
+      <view wx:else class="pa-fine">该来源没有公开链接。</view>
     </view>
 
     <view class="pa-section" wx:if="{{facilities.length}}">
@@ -55,6 +69,8 @@
       <view class="pa-row" wx:for="{{sources}}" wx:key="id">
         <view class="pa-row-main">{{item.title}}</view>
         <view class="pa-meta">{{item.meta}}</view>
+        <view wx:if="{{item.url}}" class="pa-button-plain" style="margin-top:6px" data-url="{{item.url}}" bindtap="openSource">复制原始来源</view>
+        <view wx:else class="pa-fine">该来源没有公开链接（如现场标识、内部通知）。</view>
       </view>
       <view class="pa-row" wx:for="{{evidence}}" wx:key="id">
         <view class="pa-meta">“{{item.excerpt}}”</view>

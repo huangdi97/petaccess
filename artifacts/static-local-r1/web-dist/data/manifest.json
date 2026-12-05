@@ -1,7 +1,7 @@
 {
   "schema_version": "petaccess-public/1",
   "dataset_version": "2026.12.05",
-  "published_at": "2026-12-05T10:24:21Z",
+  "published_at": "2026-12-05T14:08:48Z",
   "minimum_client_version": "0.3.0",
   "publication_status": "development_fixture",
   "source_commit": null,
@@ -58,8 +58,8 @@
     {
       "path": "cities/demo/sources.json",
       "city_id": "demo",
-      "bytes": 3749,
-      "sha256": "0b7754ccbe446788efc9c54b9524ced0896cfcd0bd8b22d82778e0620fb6a2eb"
+      "bytes": 3826,
+      "sha256": "71c7059b1ec03c95a289056d9ff925926d1671e950f5ba51dace029e2bd1c41c"
     },
     {
       "path": "cities/demo/evidence.json",

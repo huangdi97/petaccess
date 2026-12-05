@@ -160,6 +160,17 @@
   padding: 6px 10px;
   border-top: 1px solid var(--pa-color-border-subtle);
 }
+.pa-media-source {
+  margin: 0;
+  padding: 0 10px 10px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--pa-color-text-muted);
+}
+.pa-media-source a {
+  color: var(--pa-color-accent);
+  text-decoration: underline;
+}
 .pa-media-rights {
   font-size: 11px;
   color: var(--pa-color-accent);
