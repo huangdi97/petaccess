@@ -39,6 +39,12 @@ export async function runSearch(text: string, options: { keepText?: boolean } = 
     });
     state.searchResults = outcome.places;
     state.searchReason = outcome.reason;
+    const city = await getRuntime().publicRepository.loadCity(state.cityId);
+    state.covers = Object.fromEntries(
+      (city?.media ?? [])
+        .filter((item) => item.role === "cover")
+        .map((item) => [item.place_id, item.url]),
+    );
   } catch (error) {
     state.searchResults = [];
     state.searchReason = "city_not_loaded";

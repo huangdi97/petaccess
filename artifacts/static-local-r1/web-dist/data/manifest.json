@@ -1,7 +1,7 @@
 {
   "schema_version": "petaccess-public/1",
   "dataset_version": "2026.12.05",
-  "published_at": "2026-12-05T15:52:56Z",
+  "published_at": "2026-12-05T16:37:49Z",
   "minimum_client_version": "0.3.0",
   "publication_status": "development_fixture",
   "source_commit": null,
@@ -20,7 +20,7 @@
     "places": 5,
     "rules": 11,
     "reality_records": 1,
-    "sources": 10,
+    "sources": 14,
     "places_with_coordinates": 4,
     "places_without_coordinates": 1
   },
@@ -58,8 +58,8 @@
     {
       "path": "cities/demo/sources.json",
       "city_id": "demo",
-      "bytes": 5308,
-      "sha256": "92b49370c290ffd8324fa91bd04e768380176da95f4a7efc4a47535ff6cf7c96"
+      "bytes": 7313,
+      "sha256": "203b2e5c60d108bab3621211ac906cf8801c0245f54585b006a5e839ce715f54"
     },
     {
       "path": "cities/demo/evidence.json",
@@ -70,8 +70,8 @@
     {
       "path": "cities/demo/media.json",
       "city_id": "demo",
-      "bytes": 2414,
-      "sha256": "a0e1941e9d57751b00050c48d7634ab23e2ae08336c4956379be51f62d6faa0b"
+      "bytes": 5624,
+      "sha256": "38c839faca299aadda309f9527b38649328670292cfa1768fbbc94e281393083"
     },
     {
       "path": "cities/demo/search-index.json",
@@ -96,6 +96,30 @@
       "city_id": "demo",
       "bytes": 67104,
       "sha256": "27b7f7224095bc5c18cdbc9a454d0a3647224e102b51d83c6c30caa3067ff943"
+    },
+    {
+      "path": "media/demo-mall-cover.jpg",
+      "city_id": "demo",
+      "bytes": 53323,
+      "sha256": "8200edd9c40cd1a1eebfed7dca79d193fc18332021fc6a36f676d9f1b9e77d67"
+    },
+    {
+      "path": "media/demo-cafe-cover.jpg",
+      "city_id": "demo",
+      "bytes": 48066,
+      "sha256": "b825d8fe1c8f535bccadecf7fee01093ffa2e188cf19b1a83c5ea4e420dcc58b"
+    },
+    {
+      "path": "media/demo-mall-branch-cover.jpg",
+      "city_id": "demo",
+      "bytes": 105798,
+      "sha256": "83b75f171d8d735a43d1d5963d87aef44ea8ea208424b4e7c4001c0aedce3184"
+    },
+    {
+      "path": "media/demo-metro-cover.jpg",
+      "city_id": "demo",
+      "bytes": 40405,
+      "sha256": "d6506f394b80a38a17c6b7e4dca2ce866cbda87c20620cac0c83b646ed54ef63"
     },
     {
       "path": "cities/index.json",

@@ -3,7 +3,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { getRuntime, runSearch, setCity, state } from "../store";
-import { summarizeRules, type RuleSummary } from "../runtime";
+import { datasetFileUrl, summarizeRules, type RuleSummary } from "../runtime";
 import { CATEGORY_LABELS, categoryLabel, formatTimestamp } from "../labels";
 import type { CityDataset } from "@petaccess/static-data";
 import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
@@ -119,6 +119,13 @@ onMounted(loadCity);
     <ul v-else class="pa-list">
       <li v-for="place in state.searchResults" :key="place.place_id">
         <button type="button" class="pa-row" @click="router.push(`/place/${place.place_id}`)">
+          <img
+            v-if="state.covers[place.place_id]"
+            class="pa-row-thumb"
+            :src="datasetFileUrl(state.covers[place.place_id])"
+            alt=""
+            loading="lazy"
+          />
           <span class="pa-row-title">
             <PlaceTypeGlyph :place-type="place.category" size="sm" />
             {{ place.display_name }}

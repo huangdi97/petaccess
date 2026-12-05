@@ -98,6 +98,20 @@
     "evidence_strength": "official_statement"
   },
   {
+    "source_id": "44444444-4444-4444-8444-444444444458",
+    "source_type": "open_license_media",
+    "title": "Shopping Mall interior（shankar s.，CC BY 2.0）",
+    "url": "https://www.flickr.com/photos/77742560@N06/8348779376",
+    "issuer": "shankar s.",
+    "directness": null,
+    "scope": null,
+    "issued_at": null,
+    "retrieved_at": "2026-12-06T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "verified_by_reviewer",
+    "evidence_strength": null
+  },
+  {
     "source_id": "44444444-4444-4444-8444-444444444452",
     "source_type": "official_operator_policy",
     "title": "示例咖啡馆携宠规则说明（虚构）",
@@ -110,6 +124,20 @@
     "rights": "public_statement",
     "issuer_verification": "unverified_fixture",
     "evidence_strength": "official_statement"
+  },
+  {
+    "source_id": "44444444-4444-4444-8444-444444444459",
+    "source_type": "open_license_media",
+    "title": "17 Bell Street, Shaftesbury - Brasserie Cafe Shop Patisserie（ell brown，CC BY 2.0）",
+    "url": "https://www.flickr.com/photos/39415781@N06/7241552864",
+    "issuer": "ell brown",
+    "directness": null,
+    "scope": null,
+    "issued_at": null,
+    "retrieved_at": "2026-12-06T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "verified_by_reviewer",
+    "evidence_strength": null
   },
   {
     "source_id": "44444444-4444-4444-8444-444444444453",
@@ -126,6 +154,20 @@
     "evidence_strength": "official_statement"
   },
   {
+    "source_id": "44444444-4444-4444-8444-444444444460",
+    "source_type": "open_license_media",
+    "title": "Shopping Mall interior（shankar s.，CC BY 2.0）",
+    "url": "https://www.flickr.com/photos/77742560@N06/8348781630",
+    "issuer": "shankar s.",
+    "directness": null,
+    "scope": null,
+    "issued_at": null,
+    "retrieved_at": "2026-12-06T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "verified_by_reviewer",
+    "evidence_strength": null
+  },
+  {
     "source_id": "44444444-4444-4444-8444-444444444454",
     "source_type": "official_operator_policy",
     "title": "示例城市轨道交通动物携带规定（虚构）",
@@ -138,5 +180,19 @@
     "rights": "public_statement",
     "issuer_verification": "unverified_fixture",
     "evidence_strength": "official_statement"
+  },
+  {
+    "source_id": "44444444-4444-4444-8444-444444444461",
+    "source_type": "open_license_media",
+    "title": "Metrô do Rio de Janeiro（Rodrigo_Soldon，CC BY 2.0）",
+    "url": "https://www.flickr.com/photos/8865243@N02/4011930278",
+    "issuer": "Rodrigo_Soldon",
+    "directness": null,
+    "scope": null,
+    "issued_at": null,
+    "retrieved_at": "2026-12-06T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "verified_by_reviewer",
+    "evidence_strength": null
   }
 ]

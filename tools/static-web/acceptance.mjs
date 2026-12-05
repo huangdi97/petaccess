@@ -174,6 +174,37 @@ const mobile = { width: 390, height: 844 };
   await context.close();
 }
 
+// ---- Journey A3: the listing looks like a listing, and every place has its cover --
+{
+  const { context, page } = await newPage(mobile, "A3");
+  await page.goto(`${base}/static.html#/spaces`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  const thumbs = page.locator(".pa-row-thumb");
+  const thumbCount = await thumbs.count();
+  record("A:listing rows carry cover thumbnails", thumbCount >= 4, `${thumbCount} thumbnails`);
+  const thumbWidth = thumbCount
+    ? await thumbs.first().evaluate((img) => img.complete && img.naturalWidth)
+    : 0;
+  record("A:listing thumbnail renders", thumbWidth > 0, `${thumbWidth}px wide`);
+  await shot(page, "web-mobile-08-spaces-covers");
+  const places = await (await fetch(`${base}/data/cities/demo/places.json`)).json();
+  const missing = [];
+  for (const place of places) {
+    await page.goto(`${base}/static.html#/place/${place.place_id}`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(500);
+    const width = await page
+      .locator("figure.pa-media > img")
+      .evaluate((img) => img.complete && img.naturalWidth)
+      .catch(() => 0);
+    if (!width) missing.push(place.display_name);
+  }
+  record(
+    "A:every listed place shows its published cover",
+    missing.length === 0,
+    missing.join(", ") || `${places.length} places`,
+  );
+  await context.close();
+}
 // ---- Journey B: owner with a local pet -------------------------------------
 {
   const { context, page } = await newPage(mobile, "B");

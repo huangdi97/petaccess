@@ -23,11 +23,11 @@
     "places": 5,
     "rules": 11,
     "reality_records": 1,
-    "sources": 10,
+    "sources": 14,
     "places_with_coordinates": 4,
     "places_without_coordinates": 1
   },
-  "manifest_files": 13,
+  "manifest_files": 17,
   "validation_warnings": [
     {
       "path": "manifest.publication_status",

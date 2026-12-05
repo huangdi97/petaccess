@@ -53,6 +53,7 @@ __export(index_exports, {
   animalScopeLabel: () => animalScopeLabel,
   boot: () => boot,
   categoryLabel: () => categoryLabel,
+  cityCovers: () => cityCovers,
   clearPersonalData: () => clearPersonalData,
   conditionTypeLabel: () => conditionTypeLabel,
   contributionKindLabel: () => contributionKindLabel,
@@ -1787,6 +1788,13 @@ async function search(text) {
   } finally {
     state.searching = false;
   }
+}
+async function cityCovers(cityId) {
+  if (!runtime) return {};
+  const city = await runtime.publicRepository.loadCity(cityId);
+  return Object.fromEntries(
+    (city?.media ?? []).filter((item) => item.role === "cover").map((item) => [item.place_id, `/${item.url}`])
+  );
 }
 async function openPlace(placeId) {
   if (!runtime) return;

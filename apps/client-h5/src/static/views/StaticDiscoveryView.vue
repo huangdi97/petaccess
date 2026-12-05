@@ -4,6 +4,7 @@ import { computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { state, runSearch, setCity } from "../store";
 import { CATEGORY_LABELS, categoryLabel, formatTimestamp } from "../labels";
+import { datasetFileUrl } from "../runtime";
 import SpatialSketch from "../components/SpatialSketch.vue";
 
 const router = useRouter();
@@ -81,6 +82,13 @@ onMounted(() => {
     <ul v-else class="pa-list">
       <li v-for="place in state.searchResults.slice(0, 8)" :key="place.place_id">
         <button type="button" class="pa-row" @click="router.push(`/place/${place.place_id}`)">
+          <img
+            v-if="state.covers[place.place_id]"
+            class="pa-row-thumb"
+            :src="datasetFileUrl(state.covers[place.place_id])"
+            alt=""
+            loading="lazy"
+          />
           <span class="pa-row-title">{{ place.display_name }}</span>
           <span class="pa-row-meta">
             {{ categoryLabel(place.category) }}

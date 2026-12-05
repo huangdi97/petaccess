@@ -185,6 +185,17 @@ export async function search(text: string): Promise<void> {
   }
 }
 
+/** Published cover images for a city, keyed by place, as package-relative paths. */
+export async function cityCovers(cityId: string): Promise<Record<string, string>> {
+  if (!runtime) return {};
+  const city = await runtime.publicRepository.loadCity(cityId);
+  return Object.fromEntries(
+    (city?.media ?? [])
+      .filter((item) => item.role === "cover")
+      .map((item) => [item.place_id, `/${item.url}`]),
+  );
+}
+
 export async function openPlace(placeId: string): Promise<void> {
   if (!runtime) return;
   state.bundleError = null;

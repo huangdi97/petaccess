@@ -55,6 +55,8 @@ export interface StaticState {
   searchAreaId: string | null;
   searchResults: PlaceRecord[];
   searchReason: SearchReason | null;
+  /** Cover image path per place, as published in the dataset (media/<file>). */
+  covers: Record<string, string>;
   searching: boolean;
   bundle: PlaceBundle | null;
   bundleLoading: boolean;
@@ -95,6 +97,7 @@ export const state = reactive<StaticState>({
   searchAreaId: null,
   searchResults: [],
   searchReason: null,
+  covers: {},
   searching: false,
   bundle: null,
   bundleLoading: false,
