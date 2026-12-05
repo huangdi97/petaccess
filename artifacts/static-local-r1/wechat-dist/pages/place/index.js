@@ -41,6 +41,31 @@ Page({
       return;
     }
     const sourcesById = new Map(bundle.sources.map((source) => [source.source_id, source]));
+    const renderable = (url) => Boolean(url && /\.(png|jpe?g|webp|gif)$/i.test(url));
+    // Evidence is what proves one specific claim; a cover proves nothing and never
+    // appears in these lists.
+    const evidenceFor = (targetType, targetId) =>
+      bundle.media
+        .filter(
+          (item) =>
+            item.role === "evidence" &&
+            item.target_type === targetType &&
+            item.target_id === targetId,
+        )
+        .map((item) => {
+          const source = sourcesById.get(item.source_id);
+          return {
+            id: item.media_id,
+            image: item.media_type === "image" && renderable(item.url) ? `/${item.url}` : null,
+            poster: item.poster_url && renderable(item.poster_url) ? `/${item.poster_url}` : null,
+            video: item.media_type === "video",
+            caption: item.caption,
+            captured: item.captured_at ? labels.shortTime(item.captured_at) : null,
+            rights: item.rights,
+            sourceTitle: source ? source.title : "来源未收录",
+            sourceUrl: source ? source.url : null,
+          };
+        });
     const zoneName = (zoneId) =>
       zoneId
         ? (bundle.zones.find((zone) => zone.zone_id === zoneId) || {}).display_name ||
@@ -76,6 +101,7 @@ Page({
           verified: labels.shortTime(rule.last_verified_at),
           sourceTitle: source ? source.title : "来源未记录",
           sourceUrl: source ? source.url : null,
+          evidence: evidenceFor("rule", rule.id),
         };
       }),
       reality: bundle.reality.map((record) => {
@@ -88,6 +114,7 @@ Page({
           freshness: record.freshness,
           sourceTitle: source ? source.title : "来源未收录",
           sourceUrl: source ? source.url : null,
+          evidence: evidenceFor("observation", record.reality_id),
         };
       }),
       facilities: bundle.facilities.map(
@@ -107,23 +134,22 @@ Page({
           .join(" · "),
         url: source.url,
       })),
-      media: bundle.media.length
-        ? (() => {
-            const first = bundle.media[0];
-            const source = sourcesById.get(first.source_id);
-            // WeChat renders raster images only; an SVG stays a caption plus a link.
-            const renderable = /\.(png|jpe?g|webp|gif)$/i.test(first.url);
+      cover:
+        bundle.media
+          .filter((item) => item.role === "cover")
+          .map((item) => {
+            const source = sourcesById.get(item.source_id);
+            const show = item.media_type === "image" && renderable(item.url);
             return {
-              caption: first.caption,
-              rights: first.rights,
-              src: renderable ? first.url : null,
-              hasImage: renderable,
-              formatNote: renderable ? null : "该图片格式在小程序内不显示，请在网页端查看。",
+              src: show ? `/${item.url}` : null,
+              hasImage: show,
+              formatNote: show ? null : "该图片格式在小程序内不显示，请在网页端查看。",
+              caption: item.caption,
+              rights: item.rights,
               sourceTitle: source ? source.title : "来源未收录",
               sourceUrl: source ? source.url : null,
             };
-          })()
-        : null,
+          })[0] ?? null,
       evidence: bundle.evidence.map((entry) => ({
         id: entry.evidence_id,
         excerpt: entry.excerpt || "（未收录摘录）",

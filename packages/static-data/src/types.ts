@@ -176,13 +176,33 @@ export const MEDIA_RIGHTS = [
 ] as const;
 export type MediaRights = (typeof MEDIA_RIGHTS)[number];
 
+/**
+ * Why a picture exists on a place page. A cover is decoration and carries no claim;
+ * evidence is attached to the rule or observation it documents and is judged as
+ * evidence. Keeping them apart stops a pretty photo from reading as proof.
+ */
+export const MEDIA_ROLES = ["cover", "evidence"] as const;
+export type MediaRole = (typeof MEDIA_ROLES)[number];
+
+export const MEDIA_TARGETS = ["place", "rule", "observation"] as const;
+export type MediaTargetType = (typeof MEDIA_TARGETS)[number];
+
 export interface PlaceMediaRecord {
   media_id: string;
   /** Which place this media belongs to; media never floats freely. */
   place_id: string;
+  /** cover = decoration for the place header; evidence = proof of one claim. */
+  role: MediaRole;
+  /** What the item is about: the place itself, one rule, or one observation. */
+  target_type: MediaTargetType;
+  target_id: string;
   /** https URL, or a path relative to the bundle (media/<file>). */
   url: string;
   media_type: "image" | "video";
+  /** Video only: the still shown before playback. Without it a list shows a hole. */
+  poster_url: string | null;
+  /** When the picture was taken, not when we imported it. */
+  captured_at: string | null;
   /** Why we are allowed to publish it. No rights grant => no publish. */
   rights: MediaRights;
   /** Human-readable caption; must not claim a quality judgement. */

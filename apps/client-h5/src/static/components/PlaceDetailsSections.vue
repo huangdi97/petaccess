@@ -7,6 +7,9 @@
  */
 import { computed } from "vue";
 import PaIcon from "../../components/ui/PaIcon.vue";
+import PlaceFacilities from "./PlaceFacilities.vue";
+import PlaceMediaList from "./PlaceMediaList.vue";
+import PlaceSourceList from "./PlaceSourceList.vue";
 import type { PlaceBundle } from "../runtime";
 import {
   actionLabel,
@@ -55,6 +58,17 @@ const citedSources = computed(() => {
 function sourceOf(sourceId: string | null | undefined) {
   return props.bundle.sources.find((source) => source.source_id === sourceId) ?? null;
 }
+/**
+ * Evidence bound to one target. A cover is decoration and never shows up here: a
+ * pretty picture must not borrow the authority of a claim it does not document.
+ */
+function mediaFor(targetType: "rule" | "observation", targetId: string) {
+  return props.bundle.media.filter(
+    (item) =>
+      item.role === "evidence" && item.target_type === targetType && item.target_id === targetId,
+  );
+}
+
 function zoneName(zoneId: string | null): string {
   if (!zoneId) return "全场所";
   return (
@@ -92,6 +106,7 @@ function zoneName(zoneId: string | null): string {
           {{ formatTimestamp(rule.effective_from) }} → {{ formatTimestamp(rule.effective_to) }} ·
           最后核验 {{ formatTimestamp(rule.last_verified_at) }}
         </p>
+        <PlaceMediaList :items="mediaFor('rule', rule.id)" :sources="bundle.sources" />
         <p v-if="sourceOf(rule.source_id)" class="pa-rule-source">
           来源：{{ sourceOf(rule.source_id)?.title }}（{{
             sourceTypeLabel(sourceOf(rule.source_id)?.source_type)
@@ -125,6 +140,7 @@ function zoneName(zoneId: string | null): string {
                 .join(" · ")
             }}
           </p>
+          <PlaceMediaList :items="mediaFor('rule', rule.id)" :sources="bundle.sources" />
           <p class="pa-rule-meta">
             {{ rule.rule_layer ?? "层级未记录" }} · 生效
             {{ formatTimestamp(rule.effective_from) }} →
@@ -148,6 +164,10 @@ function zoneName(zoneId: string | null): string {
           观察于 {{ formatTimestamp(record.observed_at) }} · 区域 {{ zoneName(record.zone_id) }} ·
           核验 {{ formatTimestamp(record.verified_at) }}
         </p>
+        <PlaceMediaList
+          :items="mediaFor('observation', record.reality_id)"
+          :sources="bundle.sources"
+        />
         <p v-if="sourceOf(record.source_id)" class="pa-rule-source">
           来源：{{ sourceOf(record.source_id)?.title }}（{{
             sourceTypeLabel(sourceOf(record.source_id)?.source_type)
@@ -166,43 +186,12 @@ function zoneName(zoneId: string | null): string {
 
     <section v-if="(bundle?.facilities ?? []).length" class="pa-block">
       <h2><PaIcon :name="'check-circle'" size="sm" />设施</h2>
-      <ul class="pa-list-plain">
-        <li v-for="facility in bundle?.facilities ?? []" :key="facility.facility_id">
-          {{ facility.facility_type }} · 用途 {{ facility.purpose }} · 区域
-          {{ zoneName(facility.zone_id) }}
-          <template v-if="facility.notes"> · {{ facility.notes }}</template>
-        </li>
-      </ul>
+      <PlaceFacilities :items="bundle.facilities" :zone-name="zoneName" />
     </section>
 
     <section class="pa-block">
       <h2><PaIcon :name="'document'" size="sm" />来源与证据</h2>
-      <div v-for="entry in citedSources" :key="entry.id" class="pa-source">
-        <p class="pa-source-title">{{ entry.source?.title ?? "来源未收录" }}</p>
-        <p class="pa-rule-meta">
-          {{ sourceTypeLabel(entry.source?.source_type) }} ·
-          {{ directnessLabel(entry.source?.directness) }} · 发布主体
-          {{ entry.source?.issuer ?? "未记录" }} · 发布
-          {{ formatTimestamp(entry.source?.issued_at) }} · 检索
-          {{ formatTimestamp(entry.source?.retrieved_at) }} · 权利
-          {{ entry.source?.rights ?? "未标注" }}
-        </p>
-        <p v-if="entry.source?.issuer_verification === 'unverified_fixture'" class="pa-rule-meta">
-          演示数据：该来源为虚构，链接不会指向真实页面。
-        </p>
-        <a
-          v-if="entry.source?.url"
-          :href="entry.source.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          >打开原始来源</a
-        >
-        <p v-else class="pa-rule-meta">该来源没有公开链接（如现场标识、内部通知）。</p>
-      </div>
-      <div v-for="evidence in bundle.evidence" :key="evidence.evidence_id" class="pa-evidence">
-        <p>“{{ evidence.excerpt ?? "（未收录摘录）" }}”</p>
-        <p class="pa-rule-meta">采集于 {{ formatTimestamp(evidence.captured_at) }}</p>
-      </div>
+      <PlaceSourceList :entries="citedSources" :evidence="bundle.evidence" />
     </section>
   </div>
 </template>

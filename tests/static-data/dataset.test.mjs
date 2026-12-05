@@ -104,6 +104,68 @@ test("an `allowed` rule that carries obligations is rejected", () => {
   assert.ok(report.errors.some((e) => /carries obligation conditions/.test(e.message)));
 });
 
+test("media without a role is rejected", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  delete tampered.demo.media[0].role;
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /media role must be one of/.test(e.message)));
+});
+
+test("evidence may not be attached to the place as a whole", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  const evidence = tampered.demo.media.find((item) => item.role === "evidence");
+  evidence.target_type = "place";
+  evidence.target_id = evidence.place_id;
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(
+    /evidence must target the rule or observation/.test(
+      report.errors.map((e) => e.message).join(" "),
+    ),
+  );
+});
+
+test("evidence must point at a rule or observation that exists", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  const evidence = tampered.demo.media.find((item) => item.role === "evidence");
+  evidence.target_type = "rule";
+  evidence.target_id = "99999999-9999-4999-8999-999999999999";
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /media targets unknown rule/.test(e.message)));
+});
+
+test("a place may carry only one cover", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  const cover = tampered.demo.media.find((item) => item.role === "cover");
+  tampered.demo.media.push({ ...cover, media_id: "88888888-8888-4888-8888-888888888889" });
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /already has cover/.test(e.message)));
+});
+
+test("a video without a poster is rejected", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  const evidence = tampered.demo.media.find((item) => item.role === "evidence");
+  evidence.media_type = "video";
+  evidence.poster_url = null;
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /poster_url/.test(e.message)));
+});
+
+test("a cover may not name a rule as its target", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  const cover = tampered.demo.media.find((item) => item.role === "cover");
+  const rule = tampered.demo.rules[0];
+  cover.target_type = "rule";
+  cover.target_id = rule.id;
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /cover belongs to the place itself/.test(e.message)));
+});
+
 test("media without a rights grant is rejected", () => {
   const { manifest, cities, indexes } = readBundle();
   const tampered = structuredClone(cities);

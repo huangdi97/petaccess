@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-05T14:14:09.420Z",
-  "base": "http://127.0.0.1:4189",
+  "generated_at": "2026-12-05T15:34:50.971Z",
+  "base": "http://127.0.0.1:4194",
   "dataset_version": null,
-  "checks": 19,
+  "checks": 25,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -57,9 +57,37 @@
       "detail": "1 links"
     },
     {
-      "check": "A:image names its origin",
+      "check": "A:cover names its origin",
       "ok": true,
       "detail": "1 link"
+    },
+    {
+      "check": "A:cover image renders from the dataset",
+      "ok": true,
+      "detail": "1200px wide"
+    },
+    {
+      "check": "A:cover is labelled as a header, not evidence",
+      "ok": true
+    },
+    {
+      "check": "A:evidence media is attached to its claim",
+      "ok": true,
+      "detail": "2 cards"
+    },
+    {
+      "check": "A:evidence image renders",
+      "ok": true,
+      "detail": "800px wide"
+    },
+    {
+      "check": "A:evidence cards carry caption, rights and capture time",
+      "ok": true
+    },
+    {
+      "check": "A:observation keeps its own evidence",
+      "ok": true,
+      "detail": "1 on observations"
     },
     {
       "check": "A:external links are noopener noreferrer",

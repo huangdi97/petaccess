@@ -123,7 +123,41 @@ const mobile = { width: 390, height: 844 };
     const sourceLinks = await page.locator(".pa-source a[href^='https://']").count();
     record("A:each source with a page is one click away", sourceLinks >= 1, `${sourceLinks} links`);
     const mediaLinks = await page.locator(".pa-media-source a").count();
-    record("A:image names its origin", mediaLinks >= 1, `${mediaLinks} link`);
+    record("A:cover names its origin", mediaLinks >= 1, `${mediaLinks} link`);
+    const coverWidth = await page
+      .locator("figure.pa-media > img")
+      .first()
+      .evaluate((img) => img.complete && img.naturalWidth);
+    record("A:cover image renders from the dataset", coverWidth > 0, `${coverWidth}px wide`);
+    record(
+      "A:cover is labelled as a header, not evidence",
+      /头图/.test(await page.locator("figure.pa-media figcaption").innerText()),
+    );
+    const evidenceCards = page.locator("li.pa-evidence-item");
+    const evidenceCount = await evidenceCards.count();
+    record(
+      "A:evidence media is attached to its claim",
+      evidenceCount >= 2,
+      `${evidenceCount} cards`,
+    );
+    const evidenceWidth = await evidenceCards
+      .first()
+      .locator("img.pa-evidence-frame")
+      .evaluate((img) => img.complete && img.naturalWidth);
+    record("A:evidence image renders", evidenceWidth > 0, `${evidenceWidth}px wide`);
+    record(
+      "A:evidence cards carry caption, rights and capture time",
+      (await evidenceCards.first().innerText()).includes("证据 · 已审核") &&
+        /拍摄于/.test(await evidenceCards.first().innerText()),
+    );
+    const evidenceOnObservation = await page
+      .locator("article.pa-reality li.pa-evidence-item")
+      .count();
+    record(
+      "A:observation keeps its own evidence",
+      evidenceOnObservation >= 1,
+      `${evidenceOnObservation} on observations`,
+    );
     const rel = await page.locator(".pa-source a[href^='https']").first().getAttribute("rel");
     record(
       "A:external links are noopener noreferrer",

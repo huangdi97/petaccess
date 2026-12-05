@@ -13,6 +13,8 @@ import {
   PLACE_LIFECYCLE,
   PUBLIC_SCHEMA_VERSION,
   MEDIA_RIGHTS,
+  MEDIA_ROLES,
+  MEDIA_TARGETS,
   PUBLICATION_STATUSES,
 } from "./types.ts";
 import type {
@@ -290,6 +292,22 @@ export function validateCityDataset(
     if (!placeIds.has(media.place_id)) fail(at, `media references unknown place ${media.place_id}`);
     if (media.media_type !== "image" && media.media_type !== "video")
       fail(at, "media_type must be image or video");
+    if (!(MEDIA_ROLES as readonly string[]).includes(media.role))
+      fail(at, `media role must be one of ${MEDIA_ROLES.join(", ")}`);
+    if (!(MEDIA_TARGETS as readonly string[]).includes(media.target_type))
+      fail(at, `media target_type must be one of ${MEDIA_TARGETS.join(", ")}`);
+    if (media.role === "cover" && media.target_type !== "place")
+      fail(at, "a cover belongs to the place itself, never to a single claim");
+    if (media.role === "evidence" && media.target_type === "place")
+      fail(at, "evidence must target the rule or observation it documents");
+    if (media.target_type === "rule" && !ruleIds.has(media.target_id))
+      fail(at, `media targets unknown rule ${media.target_id}`);
+    if (media.target_type === "observation" && !realityIds.has(media.target_id))
+      fail(at, `media targets unknown observation ${media.target_id}`);
+    if (media.media_type === "video" && !isNonEmptyString(media.poster_url))
+      fail(at, "a video needs a poster_url so lists never show an empty frame");
+    if (media.captured_at != null && !isIso(media.captured_at))
+      fail(at, "media captured_at must be an ISO timestamp when present");
     // The whole point of this field: no rights grant, no publication.
     if (!(MEDIA_RIGHTS as readonly string[]).includes(media.rights)) {
       fail(at, `media rights must be one of ${MEDIA_RIGHTS.join(", ")}`);
@@ -309,6 +327,33 @@ export function validateCityDataset(
     if (/dianping|meituan|xiaohongshu|weibo/.test(media.url)) {
       fail(at, "third-party platform imagery must not be republished; link to the source instead");
     }
+    if (media.poster_url != null) {
+      const posterExternal =
+        media.poster_url.startsWith("http://") || media.poster_url.startsWith("https://");
+      if (!posterExternal && !/^media\/[A-Za-z0-9._-]+$/.test(media.poster_url)) {
+        fail(at, "poster_url must be https or a bundled media/<file> path");
+      }
+      if (/dianping|meituan|xiaohongshu|weibo/.test(media.poster_url)) {
+        fail(
+          at,
+          "third-party platform imagery must not be republished; link to the source instead",
+        );
+      }
+    }
+  }
+
+  // More than one cover per place makes "the header image" a lie about importance.
+  const coverByPlace = new Map<string, string>();
+  for (const media of dataset.media ?? []) {
+    if (media.role !== "cover") continue;
+    const existing = coverByPlace.get(media.place_id);
+    if (existing) {
+      fail(
+        `cities/${cityId}/media/${media.media_id}`,
+        `place ${media.place_id} already has cover ${existing}; one header image only`,
+      );
+    }
+    coverByPlace.set(media.place_id, media.media_id);
   }
 
   for (const evidence of dataset.evidence) {

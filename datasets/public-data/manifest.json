@@ -1,7 +1,7 @@
 {
   "schema_version": "petaccess-public/1",
   "dataset_version": "2026.12.05",
-  "published_at": "2026-12-05T14:08:48Z",
+  "published_at": "2026-12-05T15:05:47Z",
   "minimum_client_version": "0.3.0",
   "publication_status": "development_fixture",
   "source_commit": null,
@@ -70,8 +70,8 @@
     {
       "path": "cities/demo/media.json",
       "city_id": "demo",
-      "bytes": 481,
-      "sha256": "258ac2afdfb123498fa78afa094887b9d974f4d84b7d67c20bdadf36f1ef9ac0"
+      "bytes": 1911,
+      "sha256": "4822efd4975266fcac0b601314138a8cbadb72f7446c4828b806f0d6a2dc60c8"
     },
     {
       "path": "cities/demo/search-index.json",
@@ -80,10 +80,22 @@
       "sha256": "e53d41063958ca33de6aa7f3b221960aa81d61595cda16c6ac6aa6412964de8e"
     },
     {
-      "path": "media/demo-park-sketch.svg",
+      "path": "media/demo-park-cover.png",
       "city_id": "demo",
-      "bytes": 1819,
-      "sha256": "82f2a312a1f71728a6f6118ff48252ede96e0abcb26752e0d9bcf0edb5f73ec9"
+      "bytes": 19890,
+      "sha256": "c24976ed4b993dca1259f1d0012f5940623b49a86e8dcaa4efa4a862deb6d03c"
+    },
+    {
+      "path": "media/demo-signboard.png",
+      "city_id": "demo",
+      "bytes": 38707,
+      "sha256": "265a69f91155e4079a5dbd1639f4bb67be6b4dc20d2bf3c651cba46299a63dbd"
+    },
+    {
+      "path": "media/demo-path-evidence.png",
+      "city_id": "demo",
+      "bytes": 5086,
+      "sha256": "50de42791150debcbcf8e6c73e04347041ce6c15b5627656fd77476a00781530"
     },
     {
       "path": "cities/index.json",

@@ -8,8 +8,7 @@ import { useRoute, useRouter } from "vue-router";
 import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
 import PlaceAnswerSection from "../components/PlaceAnswerSection.vue";
 import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
-import SpatialSketch from "../components/SpatialSketch.vue";
-import { datasetFileUrl } from "../runtime.ts";
+import PlaceCover from "../components/PlaceCover.vue";
 import PlaceDetailsSections from "../components/PlaceDetailsSections.vue";
 import {
   isFavorite,
@@ -44,11 +43,15 @@ async function copyLink(): Promise<void> {
   }
 }
 
-/** The source a published picture came from, so the picture can be traced back. */
-const mediaSource = computed(() => {
-  const first = bundle.value?.media[0];
-  if (!first) return null;
-  return bundle.value?.sources.find((source) => source.source_id === first.source_id) ?? null;
+/**
+ * The header image: a cover, never evidence. A picture proves nothing about access
+ * unless it is bound to a rule or an observation, so the two are kept apart.
+ */
+const cover = computed(() => bundle.value?.media.find((item) => item.role === "cover") ?? null);
+const coverSource = computed(() => {
+  const item = cover.value;
+  if (!item) return null;
+  return bundle.value?.sources.find((source) => source.source_id === item.source_id) ?? null;
 });
 
 async function toggleFavoriteHere(): Promise<void> {
@@ -85,35 +88,7 @@ watch(
           {{ categoryLabel(bundle.place.category) }}
         </p>
         <h1>{{ bundle.place.display_name }}</h1>
-        <figure v-if="bundle.media.length > 0" class="pa-media">
-          <img
-            :src="datasetFileUrl(bundle.media[0].url)"
-            :alt="bundle.media[0].caption"
-            loading="lazy"
-          />
-          <figcaption>
-            {{ bundle.media[0].caption }}
-            <span class="pa-media-rights">已审核 · {{ bundle.media[0].rights }}</span>
-          </figcaption>
-          <p v-if="mediaSource?.url" class="pa-media-source">
-            图片来源：{{ mediaSource.title }}
-            <a :href="mediaSource.url" target="_blank" rel="noopener noreferrer">打开原始来源</a>
-          </p>
-          <p v-else class="pa-media-source">
-            来源：{{ mediaSource?.title ?? "未收录" }}（无公开链接）
-          </p>
-        </figure>
-        <template v-else>
-          <SpatialSketch
-            :location="bundle.place.location"
-            :label="bundle.place.administrative_area_name ?? bundle.place.display_name"
-            variant="place"
-            :height="150"
-          />
-          <p class="pa-sketch-note">
-            简化位置示意，非真实地图。不提供路线、导航与比例尺；只有坐标可信时才显示直线距离。
-          </p>
-        </template>
+        <PlaceCover :cover="cover" :source="coverSource" :place="bundle.place" />
         <p v-if="bundle.place.aliases.length" class="pa-alias">
           别名：{{ bundle.place.aliases.join(" · ") }}
         </p>

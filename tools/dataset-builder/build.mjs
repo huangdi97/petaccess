@@ -198,7 +198,9 @@ for (const [cityId, bucket] of cityBuckets.entries()) {
     if (!existsSync(from))
       throw new Error(`bundled media file missing: ${media.url} (referenced by ${media.media_id})`);
     const raw = readFileSync(from);
-    files.set(media.url, raw.toString("utf8"));
+    // Binary stays binary: hashing the utf8 re-encoding of a PNG never matches the
+    // bytes the client assembles, and a re-encoded image is a corrupted image.
+    files.set(media.url, raw);
     manifestFiles.push({
       path: media.url,
       city_id: cityId,
@@ -231,7 +233,7 @@ mkdirSync(outDir, { recursive: true });
 for (const [path, text] of files) {
   const target = join(outDir, path);
   mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, text, "utf8");
+  writeFileSync(target, text, typeof text === "string" ? "utf8" : undefined);
 }
 
 report.coverage = coverage;
@@ -378,8 +380,13 @@ function projectMedia(media) {
   return {
     media_id: media.media_id,
     place_id: media.place_id,
+    role: media.role,
+    target_type: media.target_type,
+    target_id: media.target_id,
     url: media.url,
     media_type: media.media_type ?? "image",
+    poster_url: media.poster_url ?? null,
+    captured_at: media.captured_at ?? null,
     rights: media.rights,
     caption: media.caption,
     source_id: media.source_id,
