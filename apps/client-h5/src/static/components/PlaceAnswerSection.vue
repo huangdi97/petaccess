@@ -4,8 +4,25 @@
  * actions and provenance. Extracted from the page to keep both inside the
  * engineering gate's vue budget; it holds no logic of its own.
  */
+import { computed } from "vue";
+import type { IconName } from "@petaccess/design-tokens";
+import PaIcon from "../../components/ui/PaIcon.vue";
 import { state } from "../store";
 import { conditionLabel } from "../labels";
+
+/** Status is icon + text + colour — never colour alone (design spec §3). */
+const statusIcon = computed<IconName>(() => {
+  switch (state.answer?.normative_result.effect) {
+    case "allowed":
+      return "check-circle";
+    case "prohibited":
+      return "x-circle";
+    case "conditional":
+      return "warning";
+    default:
+      return "question-circle";
+  }
+});
 </script>
 
 <template>
@@ -13,7 +30,8 @@ import { conditionLabel } from "../labels";
     <h2>判断</h2>
     <template v-if="state.answer">
       <p class="pa-effect" :data-effect="state.answer.normative_result.effect">
-        {{ state.answer.normative_result.summary }}
+        <PaIcon :name="statusIcon" size="md" />
+        <span>{{ state.answer.normative_result.summary }}</span>
       </p>
       <p class="pa-fine">
         判定状态：{{ state.answer.normative_result.status }} · 生效范围：{{

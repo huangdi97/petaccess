@@ -4,6 +4,7 @@ import { computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { state, runSearch, setCity } from "../store";
 import { CATEGORY_LABELS, categoryLabel, formatTimestamp } from "../labels";
+import SpatialSketch from "../components/SpatialSketch.vue";
 
 const router = useRouter();
 
@@ -35,6 +36,7 @@ onMounted(() => {
       <p class="pa-lede">
         这里收录城市公共空间的动物准入规则、现场事实与来源。不需要登录，也不要求你开定位。
       </p>
+      <SpatialSketch variant="city" :height="112" />
     </header>
 
     <div class="pa-city-row">

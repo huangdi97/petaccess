@@ -7,6 +7,8 @@ import { computed, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
 import PlaceAnswerSection from "../components/PlaceAnswerSection.vue";
+import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
+import SpatialSketch from "../components/SpatialSketch.vue";
 import PlaceDetailsSections from "../components/PlaceDetailsSections.vue";
 import {
   isFavorite,
@@ -70,8 +72,20 @@ watch(
 
     <template v-else-if="bundle">
       <header class="pa-identity">
-        <p class="pa-eyebrow">{{ categoryLabel(bundle.place.category) }}</p>
+        <p class="pa-eyebrow">
+          <PlaceTypeGlyph :place-type="bundle.place.category" size="sm" />
+          {{ categoryLabel(bundle.place.category) }}
+        </p>
         <h1>{{ bundle.place.display_name }}</h1>
+        <SpatialSketch
+          :location="bundle.place.location"
+          :label="bundle.place.administrative_area_name ?? bundle.place.display_name"
+          variant="place"
+          :height="150"
+        />
+        <p class="pa-sketch-note">
+          简化位置示意，非真实地图。不提供路线、导航与比例尺；只有坐标可信时才显示直线距离。
+        </p>
         <p v-if="bundle.place.aliases.length" class="pa-alias">
           别名：{{ bundle.place.aliases.join(" · ") }}
         </p>

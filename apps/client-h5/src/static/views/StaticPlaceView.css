@@ -123,3 +123,15 @@
   border-radius: 3px;
   font-size: 13px;
 }
+
+/* Sketch caption: the honesty note that must accompany every spatial drawing. */
+.pa-sketch-note {
+  font-size: 11px;
+  color: var(--pa-color-text-muted);
+  line-height: 1.6;
+  margin-top: 4px;
+}
+.pa-eyebrow :deep(.place-type-glyph) {
+  vertical-align: -3px;
+  margin-right: 4px;
+}

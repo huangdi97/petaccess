@@ -1,4 +1,5 @@
 import type { RouteRecordRaw } from "vue-router";
+import type { IconName } from "@petaccess/design-tokens";
 
 /**
  * Static-mode routes. The IA is 发现 / 空间 / 记录 / 宠物 / 我的, authorised for the
@@ -72,9 +73,9 @@ export const staticRoutes: RouteRecordRaw[] = [
 ];
 
 export const primaryTabs = [
-  { name: "discovery", path: "/", label: "发现" },
-  { name: "spaces", path: "/spaces", label: "空间" },
-  { name: "records", path: "/records", label: "记录" },
-  { name: "pets", path: "/pets", label: "宠物" },
-  { name: "mine", path: "/mine", label: "我的" },
-] as const;
+  { name: "discovery", path: "/", label: "发现", icon: "search" },
+  { name: "spaces", path: "/spaces", label: "空间", icon: "map" },
+  { name: "records", path: "/records", label: "记录", icon: "document" },
+  { name: "pets", path: "/pets", label: "宠物", icon: "user" },
+  { name: "mine", path: "/mine", label: "我的", icon: "settings" },
+] as const satisfies readonly { name: string; path: string; label: string; icon: IconName }[];

@@ -9,6 +9,7 @@
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { primaryTabs } from "./router-static";
+import PaIcon from "../components/ui/PaIcon.vue";
 import { state, notify } from "./store";
 
 const route = useRoute();
@@ -56,6 +57,7 @@ function go(path: string): void {
         :aria-current="route.path === tab.path ? 'page' : undefined"
         @click="go(tab.path)"
       >
+        <PaIcon :name="tab.icon" size="sm" />
         {{ tab.label }}
       </button>
       <span class="pa-static-rail-spacer" />
@@ -91,7 +93,8 @@ function go(path: string): void {
         :aria-current="route.path === tab.path ? 'page' : undefined"
         @click="go(tab.path)"
       >
-        {{ tab.label }}
+        <PaIcon :name="tab.icon" size="sm" />
+        <span>{{ tab.label }}</span>
       </button>
     </nav>
 

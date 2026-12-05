@@ -6,6 +6,7 @@
  * context and the individual judgement.
  */
 import { computed } from "vue";
+import PaIcon from "../../components/ui/PaIcon.vue";
 import type { PlaceBundle } from "../runtime";
 import {
   actionLabel,
@@ -54,7 +55,7 @@ function zoneName(zoneId: string | null): string {
 <template>
   <div class="place-sections">
     <section class="pa-block">
-      <h2>规则</h2>
+      <h2><PaIcon :name="'shield'" size="sm" />规则</h2>
       <p v-if="bundle.rules.length === 0" class="pa-empty">
         该场所尚无已发布规则。没有规则不等于允许进入。
       </p>
@@ -123,7 +124,7 @@ function zoneName(zoneId: string | null): string {
     </section>
 
     <section class="pa-block">
-      <h2>现场事实</h2>
+      <h2><PaIcon :name="'eye'" size="sm" />现场事实</h2>
       <p v-if="bundle.reality.length === 0" class="pa-empty">
         该场所暂无已发布的现场记录。没有记录不等于从来没有动物出现，也不等于不允许。
       </p>
@@ -141,7 +142,7 @@ function zoneName(zoneId: string | null): string {
     </section>
 
     <section v-if="(bundle?.facilities ?? []).length" class="pa-block">
-      <h2>设施</h2>
+      <h2><PaIcon :name="'check-circle'" size="sm" />设施</h2>
       <ul class="pa-list-plain">
         <li v-for="facility in bundle?.facilities ?? []" :key="facility.facility_id">
           {{ facility.facility_type }} · 用途 {{ facility.purpose }} · 区域
@@ -152,7 +153,7 @@ function zoneName(zoneId: string | null): string {
     </section>
 
     <section class="pa-block">
-      <h2>来源与证据</h2>
+      <h2><PaIcon :name="'document'" size="sm" />来源与证据</h2>
       <div v-for="source in citedSources" :key="source.source_id" class="pa-source">
         <p class="pa-source-title">{{ source.title }}</p>
         <p class="pa-rule-meta">

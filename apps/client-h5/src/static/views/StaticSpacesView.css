@@ -75,3 +75,9 @@
     grid-template-columns: 1fr;
   }
 }
+
+.pa-row-title :deep(.place-type-glyph) {
+  vertical-align: -3px;
+  margin-right: 6px;
+  color: var(--pa-color-accent);
+}

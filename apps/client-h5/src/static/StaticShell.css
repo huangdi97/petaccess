@@ -188,3 +188,20 @@
     flex: 1;
   }
 }
+
+/* Navigation icons sit above the label on the mobile tabbar, inline on the rail. */
+.pa-static-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.pa-static-rail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pa-static-rail-link.is-active .pa-icon,
+.pa-static-tab.is-active .pa-icon {
+  color: var(--pa-color-accent);
+}

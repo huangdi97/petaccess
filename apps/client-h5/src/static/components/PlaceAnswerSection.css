@@ -69,3 +69,14 @@
   color: var(--pa-color-text-muted);
   line-height: 1.7;
 }
+
+/* Status reads as icon + text + colour (design spec §3), never colour alone. */
+.pa-effect {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.pa-effect :deep(.pa-icon) {
+  flex: none;
+  margin-top: 3px;
+}
