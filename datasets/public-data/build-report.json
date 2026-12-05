@@ -2,9 +2,9 @@
   "registry": "datasets\\fixtures\\dev-registry.json",
   "publication_status": "development_fixture",
   "dataset_version": "2026.12.05",
-  "candidates_total": 2,
-  "rules_total": 8,
-  "rules_published": 6,
+  "candidates_total": 5,
+  "rules_total": 13,
+  "rules_published": 11,
   "rules_dropped_unsigned_or_rejected": [
     {
       "rule_id": "33333333-3333-4333-8333-333333333343",
@@ -20,11 +20,11 @@
   "dropped_reality_unpublished": [],
   "coverage": {
     "cities": 1,
-    "places": 2,
-    "rules": 6,
+    "places": 5,
+    "rules": 11,
     "reality_records": 1,
-    "sources": 4,
-    "places_with_coordinates": 1,
+    "sources": 7,
+    "places_with_coordinates": 4,
     "places_without_coordinates": 1
   },
   "manifest_files": 9,

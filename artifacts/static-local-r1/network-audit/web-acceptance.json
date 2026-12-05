@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T09:52:54.764Z",
-  "base": "http://127.0.0.1:4186",
+  "generated_at": "2026-12-05T10:16:14.445Z",
+  "base": "http://127.0.0.1:4187",
   "dataset_version": null,
   "checks": 13,
   "failed": 0,
@@ -18,7 +18,7 @@
     {
       "check": "A:spaces lists published places",
       "ok": true,
-      "detail": "2 rows"
+      "detail": "5 rows"
     },
     {
       "check": "A:place detail renders rules",

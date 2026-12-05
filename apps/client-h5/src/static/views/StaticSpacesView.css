@@ -81,3 +81,39 @@
   margin-right: 6px;
   color: var(--pa-color-accent);
 }
+
+/* View toggle: the list stays the primary path; the schematic is optional. */
+.pa-view-toggle {
+  display: inline-flex;
+  gap: 0;
+  border: 1px solid var(--pa-color-border);
+  border-radius: 3px;
+  overflow: hidden;
+  align-self: flex-start;
+}
+.pa-view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  font-size: 13px;
+  border: 0;
+  background: var(--pa-color-bg-surface);
+  color: var(--pa-color-text-muted);
+  cursor: pointer;
+}
+.pa-view-toggle button.is-on {
+  background: var(--pa-color-accent-weak);
+  color: var(--pa-color-accent);
+}
+.pa-row-index {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 6px;
+  padding: 0 4px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--pa-color-accent);
+  background: var(--pa-color-accent-weak);
+  border-radius: 9px;
+}
