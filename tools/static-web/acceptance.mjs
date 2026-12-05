@@ -133,6 +133,36 @@ const mobile = { width: 390, height: 844 };
       "A:cover is labelled as a header, not evidence",
       /头图/.test(await page.locator("figure.pa-media figcaption").innerText()),
     );
+    const typography = await page.evaluate(() => {
+      const rule = document.querySelector(".pa-rule");
+      const verdict = rule
+        ? parseFloat(getComputedStyle(rule.querySelector(".pa-verdict")).fontSize)
+        : 0;
+      const scope = rule
+        ? parseFloat(getComputedStyle(rule.querySelector(".pa-scope")).fontSize)
+        : 0;
+      const section = parseFloat(
+        getComputedStyle(document.querySelector(".pa-block > h2")).fontSize,
+      );
+      const tiny = [
+        ...document.querySelectorAll(".pa-block p, .pa-block span, .pa-block dt, .pa-block dd"),
+      ].filter(
+        (el) => el.innerText.trim() && parseFloat(getComputedStyle(el).fontSize) < 12,
+      ).length;
+      return { verdict, scope, section, tiny };
+    });
+    record(
+      "A:rule verdict leads at body size",
+      typography.verdict >= 16,
+      `${typography.verdict}px`,
+    );
+    record("A:section headings are body size", typography.section >= 16, `${typography.section}px`);
+    record("A:secondary copy stays above 12px", typography.scope >= 13, `${typography.scope}px`);
+    record(
+      "A:no published text below 12px",
+      typography.tiny === 0,
+      `${typography.tiny} tiny nodes`,
+    );
     const evidenceCards = page.locator("li.pa-evidence-item");
     const evidenceCount = await evidenceCards.count();
     record(

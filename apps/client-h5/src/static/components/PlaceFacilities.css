@@ -1,0 +1,12 @@
+/* Facilities: a plain list at body size, one per line, no ranking. */
+.pa-list-plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pa-list-plain li {
+  padding: 8px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  border-bottom: 1px solid var(--pa-color-border-subtle);
+}

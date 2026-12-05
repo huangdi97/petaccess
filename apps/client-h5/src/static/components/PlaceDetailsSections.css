@@ -1,106 +1,69 @@
-/* Style for PlaceDetailsSections.vue — kept out of the SFC so the file stays inside
-   the engineering gate's vue budget. Tokens only: no raw colour literals. */
+/* Sections: section headings, observation rows. Rules and sources own their own
+   scoped CSS, because a parent's scoped styles never reach a child's elements. */
 .place-sections {
   display: contents;
 }
 .pa-block {
   border-top: 1px solid var(--pa-color-border-subtle);
-  padding-top: 14px;
-  margin-top: 20px;
+  padding-top: 16px;
+  margin-top: 24px;
 }
-.pa-block h2 {
-  font-size: 14px;
-  margin-bottom: 10px;
-  letter-spacing: 0.02em;
+.pa-block > h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 8px;
 }
-.pa-rule {
-  padding: 10px 0;
+.pa-block > h2 :deep(.pa-icon) {
+  color: var(--pa-color-accent);
+}
+.pa-zone-group {
+  margin-top: 18px;
+}
+.pa-zone-group h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 4px;
+  color: var(--pa-color-text-muted);
+}
+.pa-reality {
+  padding: 14px 0;
   border-bottom: 1px solid var(--pa-color-border-subtle);
 }
-.pa-rule-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 4px;
+.pa-verdict {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
 }
-.pa-tag {
-  font-size: 11px;
-  padding: 2px 6px;
-  border: 1px solid var(--pa-color-border);
-  border-radius: 2px;
+.pa-verdict-effect {
+  font-weight: 600;
+}
+.pa-scope {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--pa-color-text-muted);
 }
-.pa-tag-effect[data-effect="prohibited"] {
-  color: var(--pa-color-status-restricted);
-  border-color: var(--pa-color-status-restricted-bg);
-}
-.pa-tag-effect[data-effect="allowed"] {
-  color: var(--pa-color-accent);
-  border-color: var(--pa-color-status-allowed-bg);
-}
-.pa-tag-effect[data-effect="conditional"] {
-  color: var(--pa-color-status-conditional);
-  border-color: var(--pa-color-status-conditional-bg);
-}
-.pa-rule-conditions,
-.pa-rule-meta,
-.pa-rule-source {
-  font-size: 12px;
-  color: var(--pa-color-text-muted);
-  line-height: 1.7;
-}
-.pa-rule-source a,
-.pa-source a {
+.pa-scope a {
   color: var(--pa-color-accent);
   text-decoration: underline;
 }
-.pa-zone-group {
-  margin-top: 12px;
+.pa-more {
+  margin-top: 6px;
 }
-.pa-zone-group h3 {
-  font-size: 13px;
-  margin-bottom: 6px;
-}
-.pa-reality {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--pa-color-border-subtle);
-}
-.pa-reality-head {
+.pa-more > summary {
   font-size: 14px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.pa-source,
-.pa-evidence {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--pa-color-border-subtle);
-}
-.pa-source-title {
-  font-size: 14px;
-}
-.pa-list-plain {
-  list-style: none;
-  padding: 0;
-  margin: 8px 0;
-  font-size: 13px;
-  line-height: 1.8;
-}
-.pa-list-plain li {
-  border-bottom: 1px dotted var(--pa-color-border-subtle);
-  padding: 4px 0;
+  line-height: 1.6;
+  color: var(--pa-color-accent);
+  cursor: pointer;
 }
 .pa-empty {
-  font-size: 13px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--pa-color-text-muted);
-  line-height: 1.7;
-}
-
-.pa-block h2 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.pa-block h2 :deep(.pa-icon) {
-  color: var(--pa-color-accent);
 }

@@ -2,7 +2,7 @@ page {
   background: #faf8f4;
   color: #1c2b24;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 .pa-page {
@@ -14,7 +14,7 @@ page {
 }
 .pa-lede {
   color: #6b7b73;
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 14px;
 }
 .pa-banner {
@@ -30,7 +30,9 @@ page {
   margin-top: 14px;
 }
 .pa-section-title {
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
   margin-bottom: 8px;
 }
 .pa-row {
@@ -38,16 +40,18 @@ page {
   border-bottom: 1px solid rgba(28, 43, 36, 0.08);
 }
 .pa-row-main {
-  font-size: 15px;
+  font-size: 16px;
+  line-height: 1.45;
 }
 .pa-meta {
-  font-size: 12px;
+  font-size: 14px;
+  line-height: 1.6;
   color: #6b7b73;
 }
 .pa-fine {
-  font-size: 12px;
+  font-size: 13px;
   color: #6b7b73;
-  line-height: 1.7;
+  line-height: 1.6;
   margin-top: 8px;
 }
 .pa-empty {

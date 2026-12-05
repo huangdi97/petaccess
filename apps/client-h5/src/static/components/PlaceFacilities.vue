@@ -14,6 +14,8 @@ defineProps<{
       {{ facility.facility_type }} · 用途 {{ facility.purpose }} · 区域
       {{ zoneName(facility.zone_id) }}
       <template v-if="facility.notes"> · {{ facility.notes }}</template>
+
+      <style scoped src="./PlaceFacilities.css"></style>
     </li>
   </ul>
 </template>

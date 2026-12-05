@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-05T16:39:23.694Z",
-  "base": "http://127.0.0.1:4202",
+  "generated_at": "2026-12-05T17:30:04.115Z",
+  "base": "http://127.0.0.1:4206",
   "dataset_version": null,
-  "checks": 29,
+  "checks": 33,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -39,7 +39,7 @@
     {
       "check": "A:place aggregates every cited source",
       "ok": true,
-      "detail": "6 sources"
+      "detail": "12 sources"
     },
     {
       "check": "A:observation-cited source is listed",
@@ -69,6 +69,26 @@
     {
       "check": "A:cover is labelled as a header, not evidence",
       "ok": true
+    },
+    {
+      "check": "A:rule verdict leads at body size",
+      "ok": true,
+      "detail": "16px"
+    },
+    {
+      "check": "A:section headings are body size",
+      "ok": true,
+      "detail": "16px"
+    },
+    {
+      "check": "A:secondary copy stays above 12px",
+      "ok": true,
+      "detail": "14px"
+    },
+    {
+      "check": "A:no published text below 12px",
+      "ok": true,
+      "detail": "0 tiny nodes"
     },
     {
       "check": "A:evidence media is attached to its claim",

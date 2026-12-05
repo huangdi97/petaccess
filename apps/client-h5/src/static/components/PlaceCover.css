@@ -16,16 +16,16 @@
   flex-wrap: wrap;
   gap: 6px;
   align-items: baseline;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--pa-color-text-muted);
-  padding: 6px 10px;
+  padding: 8px 10px;
   border-top: 1px solid var(--pa-color-border-subtle);
 }
 .pa-media-credit {
   margin: 0;
   padding: 0 10px 6px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--pa-color-text-muted);
 }
@@ -36,7 +36,7 @@
 .pa-media-source {
   margin: 0;
   padding: 0 10px 10px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--pa-color-text-muted);
 }

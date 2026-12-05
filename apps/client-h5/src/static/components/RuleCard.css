@@ -1,0 +1,68 @@
+/* Rule card: verdict → scope → disclosure. No raw colours; tokens only. */
+.pa-rule {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--pa-color-border-subtle);
+}
+.pa-verdict {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.pa-verdict-scope {
+  color: var(--pa-color-text);
+}
+.pa-verdict-effect {
+  font-weight: 600;
+  color: var(--pa-color-text);
+}
+.pa-rule[data-effect="prohibited"] .pa-verdict-effect {
+  color: var(--pa-color-status-restricted);
+}
+.pa-rule[data-effect="allowed"] .pa-verdict-effect {
+  color: var(--pa-color-accent);
+}
+.pa-rule[data-effect="conditional"] .pa-verdict-effect {
+  color: var(--pa-color-status-conditional);
+}
+.pa-scope {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pa-color-text-muted);
+}
+.pa-more {
+  margin-top: 6px;
+}
+.pa-more > summary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pa-color-accent);
+  cursor: pointer;
+}
+.pa-pairs {
+  margin: 6px 0 0;
+  padding: 0;
+}
+.pa-pairs > div {
+  display: flex;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pa-pairs dt {
+  flex: 0 0 5.5em;
+  color: var(--pa-color-text-muted);
+}
+.pa-pairs dd {
+  margin: 0;
+  min-width: 0;
+}
+.pa-pairs a {
+  color: var(--pa-color-accent);
+  text-decoration: underline;
+}

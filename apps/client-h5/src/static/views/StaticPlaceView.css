@@ -10,7 +10,7 @@
   margin: 4px 0 6px;
 }
 .pa-eyebrow {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.1em;
   color: var(--pa-color-accent);
 }
@@ -18,9 +18,9 @@
 .pa-note,
 .pa-empty,
 .pa-fine {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--pa-color-text-muted);
-  line-height: 1.7;
+  line-height: 1.6;
 }
 .pa-meta {
   display: grid;
@@ -29,11 +29,11 @@
   margin: 12px 0;
 }
 .pa-meta dt {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--pa-color-text-muted);
 }
 .pa-meta dd {
-  font-size: 13px;
+  font-size: 15px;
   margin: 2px 0 0;
 }
 .pa-place-actions,
@@ -54,20 +54,21 @@
   padding-top: 14px;
 }
 .pa-block h2 {
-  font-size: 14px;
-  margin-bottom: 10px;
-  letter-spacing: 0.02em;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 8px;
 }
 .pa-field {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--pa-color-text-muted);
 }
 .pa-field select {
   padding: 8px;
-  font-size: 13px;
+  font-size: 15px;
   border: 1px solid var(--pa-color-border);
   border-radius: 3px;
   background: var(--pa-color-bg-surface);
@@ -137,7 +138,7 @@
 }
 
 .pa-media-rights {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--pa-color-accent);
   background: var(--pa-color-accent-weak);
   border-radius: 2px;
