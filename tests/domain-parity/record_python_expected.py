@@ -114,8 +114,12 @@ def main() -> int:
         recorded[case["name"]] = normalize(result)
     OUT.write_text(
         json.dumps(
-            {"schema": "domain-parity/1", "source": "services/api/app/rulespec/evaluator.py",
-             "case_count": len(recorded), "results": recorded},
+            {
+                "schema": "domain-parity/1",
+                "source": "services/api/app/rulespec/evaluator.py",
+                "case_count": len(recorded),
+                "results": recorded,
+            },
             ensure_ascii=False,
             indent=2,
         )
