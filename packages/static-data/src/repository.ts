@@ -133,19 +133,27 @@ export class StaticPublicRepository implements PublicPlaceRepository {
   }
 
   async getZones(placeId: string): Promise<ZoneRecord[]> {
-    return this.#forPlace(placeId, (city) => city.zones.filter((zone) => zone.place_id === placeId));
+    return this.#forPlace(placeId, (city) =>
+      city.zones.filter((zone) => zone.place_id === placeId),
+    );
   }
 
   async getRules(placeId: string): Promise<RuleRecord[]> {
-    return this.#forPlace(placeId, (city) => city.rules.filter((rule) => rule.place_id === placeId));
+    return this.#forPlace(placeId, (city) =>
+      city.rules.filter((rule) => rule.place_id === placeId),
+    );
   }
 
   async getReality(placeId: string): Promise<RealityRecord[]> {
-    return this.#forPlace(placeId, (city) => city.reality.filter((record) => record.place_id === placeId));
+    return this.#forPlace(placeId, (city) =>
+      city.reality.filter((record) => record.place_id === placeId),
+    );
   }
 
   async getFacilities(placeId: string): Promise<FacilityRecord[]> {
-    return this.#forPlace(placeId, (city) => city.facilities.filter((record) => record.place_id === placeId));
+    return this.#forPlace(placeId, (city) =>
+      city.facilities.filter((record) => record.place_id === placeId),
+    );
   }
 
   async getEvidence(placeId: string): Promise<EvidenceRecord[]> {

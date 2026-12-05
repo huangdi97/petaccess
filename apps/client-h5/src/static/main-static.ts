@@ -10,7 +10,7 @@ import { createApp } from "vue";
 import { createRouter, createWebHashHistory } from "vue-router";
 import StaticShell from "./StaticShell.vue";
 import { staticRoutes } from "./router-static";
-import { boot } from "./store";
+import { boot, runSearch, state } from "./store";
 import "../styles.css";
 
 const app = createApp(StaticShell);
@@ -26,7 +26,9 @@ app.use(router);
 app.mount("#app");
 registerStaticWorker();
 
-void boot().then(() => {
+void boot().then(async () => {
+  // The first query runs after boot so `store-state` never has to import an action.
+  await runSearch(state.searchText, { keepText: true });
   // The runtime starts at the hash route the link carried in, if any.
   if (router.currentRoute.value.fullPath === "/") void router.replace("/");
 });

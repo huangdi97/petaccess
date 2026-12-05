@@ -14,8 +14,14 @@ const distFile = join(here, "../../apps/client-h5/dist-static/static.html");
 
 const FORBIDDEN = [
   { pattern: /@petaccess\/api-client/, why: "static mode must not import the API client" },
-  { pattern: /@petaccess\/(client-core)/, why: "static mode must not import the Connected session/api core" },
-  { pattern: /from "\.\/\.\.\/consumer\//, why: "static mode must not import the Connected repository" },
+  {
+    pattern: /@petaccess\/(client-core)/,
+    why: "static mode must not import the Connected session/api core",
+  },
+  {
+    pattern: /from "\.\/\.\.\/consumer\//,
+    why: "static mode must not import the Connected repository",
+  },
   { pattern: /from "\.\.\/main"/, why: "static mode must not import the Connected entry" },
   { pattern: /\bconfigureApi\b/, why: "static mode must not configure an API endpoint" },
   { pattern: /pa_token/, why: "static mode must not touch the JWT token" },
@@ -48,14 +54,29 @@ test("the only network use in static mode is the relative dataset fetch", () => 
     .filter((file) => file.endsWith(".ts"))
     .map((file) => ({ file: relative(staticDir, file), text: readFileSync(file, "utf8") }));
   const fetchUsers = sources.filter((source) => /\bfetch\(/.test(source.text));
-  assert.equal(fetchUsers.length, 1, `expected exactly one fetch call site, got ${fetchUsers.map((f) => f.file).join(", ")}`);
+  assert.equal(
+    fetchUsers.length,
+    1,
+    `expected exactly one fetch call site, got ${fetchUsers.map((f) => f.file).join(", ")}`,
+  );
   assert.match(fetchUsers[0].text, /fetch\(`\$\{trimmed\}\/\$\{path\}`/);
   assert.match(fetchUsers[0].text, /DatasetSource/);
 });
 
 test("the static dataset base is relative, so any sub-path deployment works", () => {
-  const store = readFileSync(join(staticDir, "store.ts"), "utf8");
-  assert.match(store, /const DATASET_BASE = `\$\{import\.meta\.env\.BASE_URL\.replace\(\/\\\/\$\/, ""\)\}\/data`/);
+  // Property of the mode, not of one file: the base is derived from Vite's
+  // BASE_URL, and no absolute dataset host may appear anywhere in the tree.
+  const sources = walk(staticDir)
+    .filter((file) => file.endsWith(".ts"))
+    .map((file) => readFileSync(file, "utf8"));
+  assert.ok(
+    sources.some((text) => /DATASET_BASE[^\n]*BASE_URL/.test(text)),
+    "the dataset base must be derived from import.meta.env.BASE_URL",
+  );
+  assert.ok(
+    !sources.some((text) => /DATASET_BASE[^\n]*https?:\/\//.test(text)),
+    "no absolute dataset host",
+  );
 });
 
 test("built bundle (when present) contains no API base and no map key", () => {
@@ -66,11 +87,16 @@ test("built bundle (when present) contains no API base and no map key", () => {
     return;
   }
   const assetsDir = join(here, "../../apps/client-h5/dist-static/assets");
-  const assets = existsSync(assetsDir) ? readdirSync(assetsDir).filter((name) => name.endsWith(".js")) : [];
+  const assets = existsSync(assetsDir)
+    ? readdirSync(assetsDir).filter((name) => name.endsWith(".js"))
+    : [];
   assert.ok(assets.length > 0, "built static bundle must contain JS assets");
   for (const asset of assets) {
     const text = readFileSync(join(assetsDir, asset), "utf8");
     assert.ok(!text.includes("/api/v1"), `${asset} must not reference the API base`);
-    assert.ok(!/TENCENT_MAP_KEY|AI_API_KEY|JWT_SECRET/.test(text), `${asset} must not embed provider secrets`);
+    assert.ok(
+      !/TENCENT_MAP_KEY|AI_API_KEY|JWT_SECRET/.test(text),
+      `${asset} must not embed provider secrets`,
+    );
   }
 });

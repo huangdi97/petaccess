@@ -43,7 +43,13 @@ export const RULE_STATUSES = [
 ] as const;
 export type RuleStatus = (typeof RULE_STATUSES)[number];
 
-export const RESULT_STATUSES = ["MATCH", "CONDITIONAL", "RESTRICTED", "UNKNOWN", "CONFLICT"] as const;
+export const RESULT_STATUSES = [
+  "MATCH",
+  "CONDITIONAL",
+  "RESTRICTED",
+  "UNKNOWN",
+  "CONFLICT",
+] as const;
 export type ResultStatus = (typeof RESULT_STATUSES)[number];
 
 export const SERVICE_ROLES = ["none", "in_training", "working", "unknown"] as const;

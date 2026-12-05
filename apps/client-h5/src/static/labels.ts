@@ -131,5 +131,8 @@ export function directnessLabel(value: string | null | undefined): string {
 /** Day-precision display; time-of-day is kept when the data actually has it. */
 export function formatTimestamp(value: string | null | undefined): string {
   if (!value) return "未记录";
-  return value.replace("T", " ").replace(/:00(\.000)?(Z)?$/, "").replace(/Z$/, "");
+  return value
+    .replace("T", " ")
+    .replace(/:00(\.000)?(Z)?$/, "")
+    .replace(/Z$/, "");
 }

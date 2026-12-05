@@ -16,7 +16,10 @@ Page({
         coverage: info.coverage,
       },
       warnings: state.warnings,
-      cities: state.cities.map((city) => `${city.display_name}：${city.place_count} 场所 · ${city.rule_count} 规则 · ${city.reality_count} 现场`),
+      cities: state.cities.map(
+        (city) =>
+          `${city.display_name}：${city.place_count} 场所 · ${city.rule_count} 规则 · ${city.reality_count} 现场`,
+      ),
     });
   },
 });

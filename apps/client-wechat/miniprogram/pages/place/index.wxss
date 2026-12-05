@@ -1,2 +1,4 @@
 /* 场所页复用 app.wxss */
-.pa-effect { color: #23503b; }
+.pa-effect {
+  color: #23503b;
+}

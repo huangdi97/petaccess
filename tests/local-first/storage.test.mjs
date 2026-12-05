@@ -100,10 +100,16 @@ test("invalid records are dropped during migration and reported", async () => {
 test("quota failure surfaces as StorageQuotaError", async () => {
   const storage = {
     kind: "memory",
-    async get() { return null; },
-    async set() { throw new StorageQuotaError("full"); },
+    async get() {
+      return null;
+    },
+    async set() {
+      throw new StorageQuotaError("full");
+    },
     async remove() {},
-    async keys() { return []; },
+    async keys() {
+      return [];
+    },
   };
   const repo = new LocalPersonalRepository(storage);
   await assert.rejects(() => repo.savePet(pet()), StorageQuotaError);
@@ -134,8 +140,15 @@ test("export contains the user's data and no credentials", async () => {
 test("import rejects an unknown schema and a file over the size cap", async () => {
   const repo = new LocalPersonalRepository(new MemoryStorage());
   await repo.migrate();
-  await assert.rejects(() => repo.importAll(JSON.stringify({ schema: "other/1", data: {} })), /unsupported import schema/);
-  const big = JSON.stringify({ schema: "petaccess-personal/1", data: { pets: [] }, pad: "x".repeat(2 * 1024 * 1024) });
+  await assert.rejects(
+    () => repo.importAll(JSON.stringify({ schema: "other/1", data: {} })),
+    /unsupported import schema/,
+  );
+  const big = JSON.stringify({
+    schema: "petaccess-personal/1",
+    data: { pets: [] },
+    pad: "x".repeat(2 * 1024 * 1024),
+  });
   await assert.rejects(() => repo.importAll(big), /exceeds/);
 });
 
@@ -146,7 +159,10 @@ test("a failed import restores the previous state", async () => {
   await repo.savePet(pet());
   const broken = JSON.stringify({
     schema: "petaccess-personal/1",
-    data: { pets: [pet({ id: "pet-2" })], preferences: { coexistence: {}, query_role: "nonsense" } },
+    data: {
+      pets: [pet({ id: "pet-2" })],
+      preferences: { coexistence: {}, query_role: "nonsense" },
+    },
   });
   await repo.importAll(broken).catch(() => {});
   const pets = await repo.listPets();
@@ -160,7 +176,10 @@ test("clearing personal data removes every personal key", async () => {
   await repo.savePet(pet());
   await repo.clearAll();
   assert.deepEqual(await repo.listPets(), []);
-  assert.deepEqual((await storage.keys()).filter((key) => key.startsWith("pa:v1:")), []);
+  assert.deepEqual(
+    (await storage.keys()).filter((key) => key.startsWith("pa:v1:")),
+    [],
+  );
 });
 
 test("favorites toggle and survive a reload", async () => {
@@ -203,7 +222,10 @@ test("a contribution export is whitelisted and never claims delivery", async () 
   assert.equal(marked_as, "EXPORTED");
   assert.equal(parsed.delivery_status, "EXPORTED_BY_USER");
   assert.equal(parsed.not_delivered, true);
-  assert.ok(!/小白|weight_kg|shoulder_height|query_role|preference/.test(document), "no pet or preference data may leak");
+  assert.ok(
+    !/小白|weight_kg|shoulder_height|query_role|preference/.test(document),
+    "no pet or preference data may leak",
+  );
   assert.equal((await repo.listDrafts())[0].state, "EXPORTED");
 });
 
@@ -223,4 +245,3 @@ test("personal observations never appear in a public dataset file", async () => 
   assert.ok(!/"observations"/.test(haystack));
   assert.ok(!/pa:v1:/.test(haystack));
 });
-

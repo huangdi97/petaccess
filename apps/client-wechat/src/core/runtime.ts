@@ -59,7 +59,11 @@ export interface StaticRuntime {
  */
 export function wechatStorageFromGlobal(): StorageAdapter {
   const wxApi = (globalThis as { wx?: WechatStorageApi }).wx;
-  if (!wxApi || typeof wxApi.getStorageSync !== "function" || typeof wxApi.setStorageSync !== "function") {
+  if (
+    !wxApi ||
+    typeof wxApi.getStorageSync !== "function" ||
+    typeof wxApi.setStorageSync !== "function"
+  ) {
     throw new Error("微信本地存储（wx）不可用，个人数据层无法启动。");
   }
   return new WechatStorage(wxApi);
@@ -167,7 +171,11 @@ export function evaluatePlace(
   }
   for (const rule of bundle.rules) {
     if (!facts[rule.id]) {
-      facts[rule.id] = { rule_id: rule.id, source_id: rule.source_id, effective_from: rule.effective_from ?? null };
+      facts[rule.id] = {
+        rule_id: rule.id,
+        source_id: rule.source_id,
+        effective_from: rule.effective_from ?? null,
+      };
     }
   }
   const answer = buildClientAnswer({
@@ -188,7 +196,9 @@ export function evaluatePlace(
 }
 
 /** The domain answer model speaks {id,name}; the dataset speaks {zone_id,display_name}. */
-function toZoneFacts(zone: { zone_id: string; display_name: string; zone_type: string } | null): { id: string; name: string; zone_type: string } | null {
+function toZoneFacts(
+  zone: { zone_id: string; display_name: string; zone_type: string } | null,
+): { id: string; name: string; zone_type: string } | null {
   if (!zone) return null;
   return { id: zone.zone_id, name: zone.display_name, zone_type: zone.zone_type };
 }
@@ -227,7 +237,9 @@ export async function searchCity(
   const city = await runtime.publicRepository.loadCity(filters.cityId);
   const byId = new Map((city?.places ?? []).map((place) => [place.place_id, place]));
   return {
-    places: outcome.hits.map((hit) => byId.get(hit.place_id)).filter((place): place is PlaceRecord => place != null),
+    places: outcome.hits
+      .map((hit) => byId.get(hit.place_id))
+      .filter((place): place is PlaceRecord => place != null),
     reason: outcome.reason,
   };
 }
@@ -237,7 +249,10 @@ export async function searchCity(
  * is missing (or tombstoned) yields null; redirect entries are followed first
  * so a renamed place still resolves inside the same bundle.
  */
-export async function loadPlaceBundle(runtime: StaticRuntime, placeId: string): Promise<PlaceBundle | null> {
+export async function loadPlaceBundle(
+  runtime: StaticRuntime,
+  placeId: string,
+): Promise<PlaceBundle | null> {
   const manifest = await runtime.publicRepository.getManifest();
   let found = await runtime.publicRepository.findPlace(placeId);
   if (!found) {

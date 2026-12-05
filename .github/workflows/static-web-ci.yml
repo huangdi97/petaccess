@@ -123,4 +123,3 @@ jobs:
 
       - name: Connected consumer build (unchanged command)
         run: pnpm --filter @petaccess/client-h5 build
-

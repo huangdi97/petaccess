@@ -18,14 +18,42 @@ const CONDITION_LABELS = {
   date_windows: "日期限制",
 };
 
-const EFFECT_LABELS = { allowed: "允许", prohibited: "禁止", conditional: "有条件允许", unknown: "信息不足" };
-const SCOPE_LABELS = { dog: "犬", cat: "猫", ordinary_pet: "普通宠物", service_dog: "服务犬", other: "其他动物" };
-const ACTION_LABELS = { enter: "进入", pass_through: "穿行", stay: "停留", walk: "散步", dine: "就餐", ground_contact: "落地活动" };
+const EFFECT_LABELS = {
+  allowed: "允许",
+  prohibited: "禁止",
+  conditional: "有条件允许",
+  unknown: "信息不足",
+};
+const SCOPE_LABELS = {
+  dog: "犬",
+  cat: "猫",
+  ordinary_pet: "普通宠物",
+  service_dog: "服务犬",
+  other: "其他动物",
+};
+const ACTION_LABELS = {
+  enter: "进入",
+  pass_through: "穿行",
+  stay: "停留",
+  walk: "散步",
+  dine: "就餐",
+  ground_contact: "落地活动",
+};
 
-function conditionLabel(type) { return CONDITION_LABELS[type] || type; }
-function effectLabel(effect) { return EFFECT_LABELS[effect] || effect; }
-function scopeLabel(scope) { return SCOPE_LABELS[scope] || scope; }
-function actionLabel(action) { return ACTION_LABELS[action] || action; }
-function shortTime(value) { return value ? String(value).replace("T", " ").slice(0, 16) : "未记录"; }
+function conditionLabel(type) {
+  return CONDITION_LABELS[type] || type;
+}
+function effectLabel(effect) {
+  return EFFECT_LABELS[effect] || effect;
+}
+function scopeLabel(scope) {
+  return SCOPE_LABELS[scope] || scope;
+}
+function actionLabel(action) {
+  return ACTION_LABELS[action] || action;
+}
+function shortTime(value) {
+  return value ? String(value).replace("T", " ").slice(0, 16) : "未记录";
+}
 
 module.exports = { conditionLabel, effectLabel, scopeLabel, actionLabel, shortTime };

@@ -68,15 +68,20 @@ function importContributions() {
   const registryPath = resolve(REPO, flag("registry", "datasets/registry/contributions.json"));
   const registry = existsSync(registryPath)
     ? readJson(registryPath)
-    : { registry_version: REGISTRY_VERSION, publication_status: "development_fixture", contributions: [], candidates: [] };
+    : {
+        registry_version: REGISTRY_VERSION,
+        publication_status: "development_fixture",
+        contributions: [],
+        candidates: [],
+      };
 
   const files = statSync(input).isDirectory()
-    ? readdirSync(input).filter((name) => name.endsWith(".json")).map((name) => join(input, name))
+    ? readdirSync(input)
+        .filter((name) => name.endsWith(".json"))
+        .map((name) => join(input, name))
     : [input];
 
-  const existing = new Set(
-    (registry.contributions ?? []).map((entry) => entry.dedupe_key),
-  );
+  const existing = new Set((registry.contributions ?? []).map((entry) => entry.dedupe_key));
   const imported = [];
   const skipped = [];
 
@@ -95,7 +100,12 @@ function importContributions() {
       skipped.push({ file, reason: "missing place_id or kind" });
       continue;
     }
-    const key = [contribution.kind, contribution.place_id, contribution.observed_at ?? "", contribution.source_url ?? ""].join("|");
+    const key = [
+      contribution.kind,
+      contribution.place_id,
+      contribution.observed_at ?? "",
+      contribution.source_url ?? "",
+    ].join("|");
     if (existing.has(key)) {
       skipped.push({ file, reason: "duplicate contribution" });
       continue;
@@ -114,7 +124,13 @@ function importContributions() {
 
   registry.contributions = [...(registry.contributions ?? []), ...imported];
   writeJson(registryPath, registry);
-  console.log(JSON.stringify({ ok: true, registry: registryPath, imported: imported.length, skipped }, null, 2));
+  console.log(
+    JSON.stringify(
+      { ok: true, registry: registryPath, imported: imported.length, skipped },
+      null,
+      2,
+    ),
+  );
 }
 
 /** Structural validation of a registry. No network, no DB, no trust in the file. */
@@ -129,12 +145,17 @@ function validateCandidates() {
   }
   for (const entry of registry.contributions ?? []) {
     if (entry.status !== "PENDING_REVIEW") {
-      errors.push(`contribution ${entry.contribution_id}: imported contributions must stay PENDING_REVIEW`);
+      errors.push(
+        `contribution ${entry.contribution_id}: imported contributions must stay PENDING_REVIEW`,
+      );
     }
     if ("decision" in entry) {
-      errors.push(`contribution ${entry.contribution_id}: an imported contribution must not carry a decision`);
+      errors.push(
+        `contribution ${entry.contribution_id}: an imported contribution must not carry a decision`,
+      );
     }
-    if (!isIso(entry.imported_at)) errors.push(`contribution ${entry.contribution_id}: imported_at must be ISO`);
+    if (!isIso(entry.imported_at))
+      errors.push(`contribution ${entry.contribution_id}: imported_at must be ISO`);
   }
 
   const candidateIds = new Set();
@@ -143,11 +164,13 @@ function validateCandidates() {
     if (!candidate.candidate_id) errors.push("candidate without candidate_id");
     if (candidateIds.has(candidate.candidate_id)) errors.push(`${at}: duplicate candidate_id`);
     candidateIds.add(candidate.candidate_id);
-    if (!candidate.place || !candidate.place.place_id) errors.push(`${at}: place.place_id is required`);
+    if (!candidate.place || !candidate.place.place_id)
+      errors.push(`${at}: place.place_id is required`);
 
     const decision = candidate.decision;
     if (decision) {
-      if (!DECISIONS.has(decision.final_decision)) errors.push(`${at}: unknown decision ${decision.final_decision}`);
+      if (!DECISIONS.has(decision.final_decision))
+        errors.push(`${at}: unknown decision ${decision.final_decision}`);
       if (!decision.reviewer) errors.push(`${at}: a decision must name its reviewer`);
       if (!isIso(decision.reviewed_at)) errors.push(`${at}: a decision must carry reviewed_at`);
     } else {
@@ -156,21 +179,35 @@ function validateCandidates() {
 
     for (const rule of candidate.rules ?? []) {
       if (!rule.source_id) errors.push(`${at}: rule ${rule.id} has no source_id`);
-      if (!rule.animal_scope || !rule.action || !rule.effect) errors.push(`${at}: rule ${rule.id} is missing scope/action/effect`);
+      if (!rule.animal_scope || !rule.action || !rule.effect)
+        errors.push(`${at}: rule ${rule.id} is missing scope/action/effect`);
       if (rule.decision && !DECISIONS.has(rule.decision.final_decision)) {
         errors.push(`${at}: rule ${rule.id} has an unknown decision`);
       }
-      if (rule.decision && !rule.decision.reviewer) errors.push(`${at}: rule ${rule.id} decision must name its reviewer`);
+      if (rule.decision && !rule.decision.reviewer)
+        errors.push(`${at}: rule ${rule.id} decision must name its reviewer`);
     }
     const sourceIds = new Set((candidate.sources ?? []).map((source) => source.source_id));
     for (const rule of candidate.rules ?? []) {
-      if (rule.source_id && !sourceIds.has(rule.source_id)) errors.push(`${at}: rule ${rule.id} cites unknown source`);
+      if (rule.source_id && !sourceIds.has(rule.source_id))
+        errors.push(`${at}: rule ${rule.id} cites unknown source`);
     }
   }
 
   for (const warning of warnings) console.warn(`WARN  ${warning}`);
   for (const error of errors) console.error(`ERROR ${error}`);
-  console.log(JSON.stringify({ ok: errors.length === 0, registry: registryPath, errors: errors.length, warnings: warnings.length }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        ok: errors.length === 0,
+        registry: registryPath,
+        errors: errors.length,
+        warnings: warnings.length,
+      },
+      null,
+      2,
+    ),
+  );
   process.exit(errors.length === 0 ? 0 : 1);
 }
 
@@ -194,16 +231,23 @@ function reviewRegistry() {
 
   for (const decision of packet.decisions) {
     if (!DECISIONS.has(decision.final_decision)) {
-      fail(`unknown final_decision ${decision.final_decision} for ${decision.candidate_id ?? decision.contribution_id}`);
+      fail(
+        `unknown final_decision ${decision.final_decision} for ${decision.candidate_id ?? decision.contribution_id}`,
+      );
     }
-    const contribution = contributions.find((entry) => entry.contribution_id === (decision.contribution_id ?? decision.candidate_id));
+    const contribution = contributions.find(
+      (entry) => entry.contribution_id === (decision.contribution_id ?? decision.candidate_id),
+    );
     if (contribution) {
       // Promote: the contribution becomes a candidate fact, still without a
       // place/rule projection — that projection is written by the reviewer.
       const candidate = {
         candidate_id: randomUUID(),
         promoted_from: contribution.contribution_id,
-        place: { place_id: contribution.contribution.place_id, city_id: contribution.contribution.city_id },
+        place: {
+          place_id: contribution.contribution.place_id,
+          city_id: contribution.contribution.city_id,
+        },
         zones: [],
         rules: [],
         reality: [],
@@ -220,7 +264,11 @@ function reviewRegistry() {
       };
       candidates.push(candidate);
       contribution.status = decision.final_decision === "REJECTED" ? "REJECTED" : "PROMOTED";
-      applied.push({ candidate_id: candidate.candidate_id, from: contribution.contribution_id, decision: decision.final_decision });
+      applied.push({
+        candidate_id: candidate.candidate_id,
+        from: contribution.contribution_id,
+        decision: decision.final_decision,
+      });
       continue;
     }
 
@@ -252,7 +300,19 @@ function reviewRegistry() {
 
   registry.candidates = candidates;
   writeJson(registryPath, registry);
-  console.log(JSON.stringify({ ok: true, registry: registryPath, applied: applied.length, unknown, reviewer: packet.reviewer }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        ok: true,
+        registry: registryPath,
+        applied: applied.length,
+        unknown,
+        reviewer: packet.reviewer,
+      },
+      null,
+      2,
+    ),
+  );
   if (unknown.length > 0) process.exit(1);
 }
 
@@ -261,8 +321,10 @@ function runBuild({ registry, out, publicationStatus, dryRun }) {
   const args = [
     "--experimental-strip-types",
     join(REPO, "tools/dataset-builder/build.mjs"),
-    "--registry", registry,
-    "--out", out,
+    "--registry",
+    registry,
+    "--out",
+    out,
   ];
   if (publicationStatus) args.push("--publication-status", publicationStatus);
   const result = spawnSync(process.execPath, args, { cwd: REPO, encoding: "utf8" });
@@ -270,7 +332,9 @@ function runBuild({ registry, out, publicationStatus, dryRun }) {
   if (!dryRun) process.stdout.write(result.stdout ?? "");
   if (result.stderr) process.stderr.write(result.stderr);
   if (result.status !== 0) {
-    fail(`${dryRun ? "publish-dry-run" : "build-public-dataset"} failed (see builder output above)`);
+    fail(
+      `${dryRun ? "publish-dry-run" : "build-public-dataset"} failed (see builder output above)`,
+    );
   }
   return result.stdout ?? "";
 }
@@ -284,10 +348,19 @@ function buildPublicDataset() {
 
 function validatePublicDataset() {
   const bundle = resolve(REPO, flag("bundle", "datasets/public-data"));
-  const result = spawnSync(process.execPath, ["--experimental-strip-types", join(REPO, "tools/dataset-validator/validate.mjs"), "--bundle", bundle], {
-    cwd: REPO,
-    encoding: "utf8",
-  });
+  const result = spawnSync(
+    process.execPath,
+    [
+      "--experimental-strip-types",
+      join(REPO, "tools/dataset-validator/validate.mjs"),
+      "--bundle",
+      bundle,
+    ],
+    {
+      cwd: REPO,
+      encoding: "utf8",
+    },
+  );
   process.stdout.write(result.stdout ?? "");
   process.stderr.write(result.stderr ?? "");
   process.exit(result.status ?? 1);
@@ -317,7 +390,12 @@ function generateSearchIndex() {
       entry.bytes = stats.size;
       entry.sha256 = sha;
     } else {
-      manifest.files.push({ path: relative, city_id: city.city_id, bytes: stats.size, sha256: sha });
+      manifest.files.push({
+        path: relative,
+        city_id: city.city_id,
+        bytes: stats.size,
+        sha256: sha,
+      });
     }
     rebuilt.push({ city_id: city.city_id, entries: index.entries.length, sha256: sha });
   }
@@ -396,8 +474,9 @@ const COMMANDS = {
 
 const command = process.argv[2];
 if (!command || command === "--help" || !COMMANDS[command]) {
-  console.error(`usage: node --experimental-strip-types tools/maintainer/cli.mjs <command>\n\ncommands:\n  ${[...new Set(Object.keys(COMMANDS))].join("\n  ")}`);
+  console.error(
+    `usage: node --experimental-strip-types tools/maintainer/cli.mjs <command>\n\ncommands:\n  ${[...new Set(Object.keys(COMMANDS))].join("\n  ")}`,
+  );
   process.exit(command && command !== "--help" ? 1 : 0);
 }
 COMMANDS[command]();
-

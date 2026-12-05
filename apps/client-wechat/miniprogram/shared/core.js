@@ -353,7 +353,9 @@ function resolveSpecificity(inScope, ctx) {
   return resolved;
 }
 function sourceRefs(rules) {
-  return [...new Set(rules.map((rule) => rule.source_id).filter((id) => Boolean(id)))].sort();
+  return [
+    ...new Set(rules.map((rule) => rule.source_id).filter((id) => Boolean(id)))
+  ].sort();
 }
 function evaluate(ctx, rules, exceptions = []) {
   const now = ctx.date_time;
@@ -576,7 +578,9 @@ function buildClientAnswer(input) {
       });
     }
   }
-  const normativeEffects = [...new Set(governing.map((r) => r.normative_effect).filter((v) => Boolean(v)))].sort();
+  const normativeEffects = [
+    ...new Set(governing.map((r) => r.normative_effect).filter((v) => Boolean(v)))
+  ].sort();
   const obligations = [];
   for (const rule of governing) {
     for (const obligation of rule.operator_obligations ?? []) {
@@ -597,8 +601,12 @@ function buildClientAnswer(input) {
       status: result.status,
       summary: normativeSummary(effect, place.canonical_name, zone?.name ?? null, result.status),
       governing_rule_ids: governingIds,
-      governing_layer: [...new Set(governing.map((r) => r.rule_layer).filter((v) => Boolean(v)))].sort(),
-      mandatory_levels: [...new Set(governing.map((r) => r.mandatory_level).filter((v) => Boolean(v)))].sort()
+      governing_layer: [
+        ...new Set(governing.map((r) => r.rule_layer).filter((v) => Boolean(v)))
+      ].sort(),
+      mandatory_levels: [
+        ...new Set(governing.map((r) => r.mandatory_level).filter((v) => Boolean(v)))
+      ].sort()
     },
     condition_evaluation: {
       conditions,
@@ -633,7 +641,9 @@ function buildClientAnswer(input) {
       normative_effects: normativeEffects,
       operator_obligations: obligations,
       facilitation_required: normativeEffects.includes("facilitation_required"),
-      holder_scopes: [...new Set(governing.map((r) => r.holder_scope).filter((v) => Boolean(v)))].sort()
+      holder_scopes: [
+        ...new Set(governing.map((r) => r.holder_scope).filter((v) => Boolean(v)))
+      ].sort()
     },
     matched_rule_versions: governing.map((rule) => ({
       rule_id: rule.id,
@@ -678,7 +688,9 @@ function buildNextActions(effect, missingInputs, level, zoneRequested, status) {
   if (effect === "unknown") {
     actions.push("\u5F53\u524D\u6CA1\u6709\u5DF2\u53D1\u5E03\u89C4\u5219\u8986\u76D6\u8FD9\u6B21\u67E5\u8BE2 \u2014\u2014 \u672A\u77E5\u4E0D\u7B49\u4E8E\u5141\u8BB8\u3002");
     if (!zoneRequested) {
-      actions.push("\u8BE5\u573A\u6240\u7684\u89C4\u5219\u53EF\u80FD\u843D\u5728\u5177\u4F53\u533A\u57DF\u4E0A\u3002\u6307\u5B9A\u533A\u57DF\u540E\u91CD\u65B0\u6C42\u503C\uFF0C\u4E0D\u8981\u628A\u573A\u6240\u6574\u4F53\u8BFB\u6210\u4EFB\u4F55\u4E00\u4E2A\u7ED3\u8BBA\u3002");
+      actions.push(
+        "\u8BE5\u573A\u6240\u7684\u89C4\u5219\u53EF\u80FD\u843D\u5728\u5177\u4F53\u533A\u57DF\u4E0A\u3002\u6307\u5B9A\u533A\u57DF\u540E\u91CD\u65B0\u6C42\u503C\uFF0C\u4E0D\u8981\u628A\u573A\u6240\u6574\u4F53\u8BFB\u6210\u4EFB\u4F55\u4E00\u4E2A\u7ED3\u8BBA\u3002"
+      );
     } else if (level === "none") {
       actions.push("\u53EF\u4EE5\u73B0\u573A\u62CD\u6444\u89C4\u5219\u724C\u63D0\u4EA4\u6838\u9A8C\u3002");
     }
@@ -688,19 +700,28 @@ function buildNextActions(effect, missingInputs, level, zoneRequested, status) {
 }
 function buildWhySteps(query, place, zone, governing, result, evidence) {
   const animal = query.animal;
-  const animalParts = [animal.species === "dog" ? "\u72AC" : animal.species === "cat" ? "\u732B" : "\u5176\u4ED6\u52A8\u7269"];
-  if (animal.service_role === "working" || animal.service_role === "in_training") animalParts.push("\u670D\u52A1\u72AC\u8EAB\u4EFD");
+  const animalParts = [
+    animal.species === "dog" ? "\u72AC" : animal.species === "cat" ? "\u732B" : "\u5176\u4ED6\u52A8\u7269"
+  ];
+  if (animal.service_role === "working" || animal.service_role === "in_training")
+    animalParts.push("\u670D\u52A1\u72AC\u8EAB\u4EFD");
   if (animal.weight_kg != null) animalParts.push(`${animal.weight_kg}kg`);
   if (animal.shoulder_height_cm != null) animalParts.push(`\u80A9\u9AD8 ${animal.shoulder_height_cm}cm`);
   const steps = [
     { key: "animal", title: "\u5F53\u524D\u52A8\u7269", detail: animalParts.join(" \xB7 ") },
     { key: "action", title: "\u5F53\u524D\u884C\u4E3A", detail: query.intended_action },
-    { key: "space", title: "\u5F53\u524D\u7A7A\u95F4", detail: zone ? `${place.canonical_name} \xB7 ${zone.name}` : place.canonical_name }
+    {
+      key: "space",
+      title: "\u5F53\u524D\u7A7A\u95F4",
+      detail: zone ? `${place.canonical_name} \xB7 ${zone.name}` : place.canonical_name
+    }
   ];
   steps.push({
     key: "rules",
     title: "\u9002\u7528\u89C4\u5219",
-    detail: governing.length === 0 ? "\u6CA1\u6709\u5DF2\u53D1\u5E03\u89C4\u5219\u8986\u76D6\u8FD9\u6B21\u67E5\u8BE2\u3002" : governing.map((rule) => `${rule.id}\uFF08${rule.effect}${rule.mandatory_level ? ` \xB7 ${rule.mandatory_level}` : ""}\uFF09`).join("\uFF1B")
+    detail: governing.length === 0 ? "\u6CA1\u6709\u5DF2\u53D1\u5E03\u89C4\u5219\u8986\u76D6\u8FD9\u6B21\u67E5\u8BE2\u3002" : governing.map(
+      (rule) => `${rule.id}\uFF08${rule.effect}${rule.mandatory_level ? ` \xB7 ${rule.mandatory_level}` : ""}\uFF09`
+    ).join("\uFF1B")
   });
   const unmet = result.unmet_conditions;
   steps.push({
@@ -764,13 +785,20 @@ function searchPlaces(input) {
   const candidates = input.index.entries.filter((entry) => {
     if (filters.cityId && entry.city_id !== filters.cityId) return false;
     if (filters.category && entry.category !== filters.category) return false;
-    if (filters.administrativeAreaId && entry.administrative_area_id !== filters.administrativeAreaId) return false;
-    if (filters.hasRules && input.placeIdsWithRules && !input.placeIdsWithRules.has(entry.place_id)) return false;
+    if (filters.administrativeAreaId && entry.administrative_area_id !== filters.administrativeAreaId)
+      return false;
+    if (filters.hasRules && input.placeIdsWithRules && !input.placeIdsWithRules.has(entry.place_id))
+      return false;
     return true;
   });
   if (input.places.length === 0) return { hits: [], reason: "city_not_loaded" };
   if (text.length === 0) {
-    const hits2 = candidates.slice().sort((a, b) => a.name.localeCompare(b.name, "zh-Hans-CN")).map((entry) => ({ place_id: entry.place_id, score: 0, matched_on: "partial", distance_m: null }));
+    const hits2 = candidates.slice().sort((a, b) => a.name.localeCompare(b.name, "zh-Hans-CN")).map((entry) => ({
+      place_id: entry.place_id,
+      score: 0,
+      matched_on: "partial",
+      distance_m: null
+    }));
     return { hits: hits2, reason: hits2.length > 0 ? "ok" : "city_not_loaded" };
   }
   const hits = [];
@@ -814,7 +842,8 @@ function searchPlaces(input) {
       continue;
     }
     if (filters.cityId && place.city_id === filters.cityId) score += 20;
-    if (filters.administrativeAreaId && place.administrative_area_id === filters.administrativeAreaId) score += 10;
+    if (filters.administrativeAreaId && place.administrative_area_id === filters.administrativeAreaId)
+      score += 10;
     const distance = input.near && place.location ? distanceMeters(input.near, place.location) : null;
     if (distance != null) score += Math.max(0, 5 - Math.min(5, Math.floor(distance / 1e3)));
     hits.push({ place_id: entry.place_id, score, matched_on: matchedOn, distance_m: distance });
@@ -1066,7 +1095,8 @@ var LocalPersonalRepository = class {
   async deletePet(id) {
     await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.pets, (await this.listPets()).filter((pet) => pet.id !== id));
     const settings = await this.getSettings();
-    if (settings.selected_pet_id === id) await this.saveSettings({ ...settings, selected_pet_id: null });
+    if (settings.selected_pet_id === id)
+      await this.saveSettings({ ...settings, selected_pet_id: null });
   }
   async getPreferences() {
     const stored = await __privateMethod(this, _LocalPersonalRepository_instances, readJson_fn).call(this, KEYS.preferences, {});
@@ -1079,7 +1109,10 @@ var LocalPersonalRepository = class {
     await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.preferences, value);
   }
   async getSettings() {
-    return { ...DEFAULT_SETTINGS, ...await __privateMethod(this, _LocalPersonalRepository_instances, readJson_fn).call(this, KEYS.settings, {}) };
+    return {
+      ...DEFAULT_SETTINGS,
+      ...await __privateMethod(this, _LocalPersonalRepository_instances, readJson_fn).call(this, KEYS.settings, {})
+    };
   }
   async saveSettings(value) {
     await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.settings, value);
@@ -1147,7 +1180,12 @@ var LocalPersonalRepository = class {
   async exportAll() {
     const snapshot = await this.snapshot();
     return JSON.stringify(
-      { schema: EXPORT_SCHEMA, exported_at: (/* @__PURE__ */ new Date()).toISOString(), storage: this.storageKind, data: snapshot },
+      {
+        schema: EXPORT_SCHEMA,
+        exported_at: (/* @__PURE__ */ new Date()).toISOString(),
+        storage: this.storageKind,
+        data: snapshot
+      },
       null,
       2
     );
@@ -1168,22 +1206,30 @@ var LocalPersonalRepository = class {
     }
     const document = parsed;
     if (document.schema !== EXPORT_SCHEMA) {
-      throw new Error(`unsupported import schema: ${String(document.schema)} (expected ${EXPORT_SCHEMA})`);
+      throw new Error(
+        `unsupported import schema: ${String(document.schema)} (expected ${EXPORT_SCHEMA})`
+      );
     }
     const data = document.data;
     if (!data || typeof data !== "object") throw new Error("import file has no data section");
     const backup = await this.snapshot();
     try {
       if (Array.isArray(data.pets)) await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.pets, data.pets.filter(isPet));
-      if (Array.isArray(data.favorites)) await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.favorites, data.favorites.filter(isFavorite));
+      if (Array.isArray(data.favorites))
+        await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.favorites, data.favorites.filter(isFavorite));
       if (Array.isArray(data.observations)) {
         await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.observations, data.observations.filter(isObservation));
       }
-      if (Array.isArray(data.drafts)) await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.drafts, data.drafts.filter(isDraft));
-      if (Array.isArray(data.history)) await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.history, data.history.filter(isHistory));
+      if (Array.isArray(data.drafts))
+        await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.drafts, data.drafts.filter(isDraft));
+      if (Array.isArray(data.history))
+        await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.history, data.history.filter(isHistory));
       if (data.preferences) {
         await this.savePreferences({
-          coexistence: { ...DEFAULT_PREFERENCES.coexistence, ...data.preferences.coexistence ?? {} },
+          coexistence: {
+            ...DEFAULT_PREFERENCES.coexistence,
+            ...data.preferences.coexistence ?? {}
+          },
           query_role: data.preferences.query_role ?? DEFAULT_PREFERENCES.query_role
         });
       }
@@ -1367,7 +1413,11 @@ function evaluatePlace(bundle, options, dataset) {
   }
   for (const rule of bundle.rules) {
     if (!facts[rule.id]) {
-      facts[rule.id] = { rule_id: rule.id, source_id: rule.source_id, effective_from: rule.effective_from ?? null };
+      facts[rule.id] = {
+        rule_id: rule.id,
+        source_id: rule.source_id,
+        effective_from: rule.effective_from ?? null
+      };
     }
   }
   const answer = buildClientAnswer({
@@ -1712,7 +1762,11 @@ async function selectCity(cityId) {
   state.bundleError = null;
   state.answer = null;
   const settings = await runtime.personal.getSettings();
-  await runtime.personal.saveSettings({ ...settings, city_id: cityId, dataset_version: runtime.manifest.dataset_version });
+  await runtime.personal.saveSettings({
+    ...settings,
+    city_id: cityId,
+    dataset_version: runtime.manifest.dataset_version
+  });
   await search(state.searchText);
 }
 async function search(text) {
@@ -1759,7 +1813,10 @@ function recomputeAnswer() {
   const evaluated = evaluatePlace(
     state.bundle,
     { animal, action: state.action, zoneId: state.zoneId, declaredRole: null, dateTime: nowIso() },
-    { dataset_version: runtime.manifest.dataset_version, published_at: runtime.manifest.published_at }
+    {
+      dataset_version: runtime.manifest.dataset_version,
+      published_at: runtime.manifest.published_at
+    }
   );
   state.answer = evaluated?.answer ?? null;
   state.answerStatus = evaluated?.result.status ?? null;
@@ -1775,7 +1832,10 @@ async function setActivePet(petId) {
 async function setQueryRole(role) {
   if (!runtime) return;
   state.queryRole = role;
-  const preferences = { ...state.preferences, query_role: role === "with_animal" ? "with_animal" : "browse_public_facts" };
+  const preferences = {
+    ...state.preferences,
+    query_role: role === "with_animal" ? "with_animal" : "browse_public_facts"
+  };
   state.preferences = preferences;
   await runtime.personal.savePreferences(preferences);
   recomputeAnswer();

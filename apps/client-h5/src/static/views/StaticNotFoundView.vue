@@ -15,9 +15,28 @@ const router = useRouter();
 </template>
 
 <style scoped>
-.pa-page { display: flex; flex-direction: column; gap: 14px; padding-top: 32px; }
-h1 { font-size: 22px; }
-.pa-lede { font-size: 14px; color: var(--pa-color-text-muted); }
-.pa-actions { display: flex; gap: 8px; }
-.pa-secondary { padding: 9px 14px; font-size: 13px; border: 1px solid var(--pa-color-border-subtle); background: var(--pa-color-bg-surface); border-radius: 3px; }
+.pa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 32px;
+}
+h1 {
+  font-size: 22px;
+}
+.pa-lede {
+  font-size: 14px;
+  color: var(--pa-color-text-muted);
+}
+.pa-actions {
+  display: flex;
+  gap: 8px;
+}
+.pa-secondary {
+  padding: 9px 14px;
+  font-size: 13px;
+  border: 1px solid var(--pa-color-border-subtle);
+  background: var(--pa-color-bg-surface);
+  border-radius: 3px;
+}
 </style>

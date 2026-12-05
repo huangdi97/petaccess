@@ -29,7 +29,9 @@ Page({
     core.openPlace(placeId).then(() => this.render());
   },
 
-  onShow() { if (this.data.placeId) this.render(); },
+  onShow() {
+    if (this.data.placeId) this.render();
+  },
 
   render() {
     const state = core.getState();
@@ -39,7 +41,11 @@ Page({
       return;
     }
     const sourcesById = new Map(bundle.sources.map((source) => [source.source_id, source]));
-    const zoneName = (zoneId) => (zoneId ? (bundle.zones.find((zone) => zone.zone_id === zoneId) || {}).display_name || zoneId.slice(0, 8) : "全场所");
+    const zoneName = (zoneId) =>
+      zoneId
+        ? (bundle.zones.find((zone) => zone.zone_id === zoneId) || {}).display_name ||
+          zoneId.slice(0, 8)
+        : "全场所";
     this.setData({
       loading: false,
       missing: false,
@@ -62,7 +68,9 @@ Page({
           effect: labels.effectLabel(rule.effect),
           effectKey: rule.effect,
           zone: zoneName(rule.zone_id),
-          conditions: (rule.conditions || []).map((condition) => labels.conditionLabel(condition.condition_type)).join(" · "),
+          conditions: (rule.conditions || [])
+            .map((condition) => labels.conditionLabel(condition.condition_type))
+            .join(" · "),
           layer: rule.rule_layer || "层级未记录",
           valid: `${labels.shortTime(rule.effective_from)} → ${labels.shortTime(rule.effective_to)}`,
           verified: labels.shortTime(rule.last_verified_at),
@@ -77,14 +85,27 @@ Page({
         zone: zoneName(record.zone_id),
         freshness: record.freshness,
       })),
-      facilities: bundle.facilities.map((facility) => `${facility.facility_type} · ${facility.purpose} · ${zoneName(facility.zone_id)}`),
+      facilities: bundle.facilities.map(
+        (facility) =>
+          `${facility.facility_type} · ${facility.purpose} · ${zoneName(facility.zone_id)}`,
+      ),
       sources: bundle.sources.map((source) => ({
         id: source.source_id,
         title: source.title,
-        meta: [source.source_type, source.directness, source.issuer, labels.shortTime(source.retrieved_at)].filter(Boolean).join(" · "),
+        meta: [
+          source.source_type,
+          source.directness,
+          source.issuer,
+          labels.shortTime(source.retrieved_at),
+        ]
+          .filter(Boolean)
+          .join(" · "),
         url: source.url,
       })),
-      evidence: bundle.evidence.map((entry) => ({ id: entry.evidence_id, excerpt: entry.excerpt || "（未收录摘录）" })),
+      evidence: bundle.evidence.map((entry) => ({
+        id: entry.evidence_id,
+        excerpt: entry.excerpt || "（未收录摘录）",
+      })),
       answer: state.answer ? state.answer.normative_result.summary : null,
       answerStatus: state.answerStatus,
       summary: state.ruleSummary,
@@ -107,7 +128,9 @@ Page({
     });
   },
 
-  goRecords() { wx.switchTab({ url: "/pages/records/index" }); },
+  goRecords() {
+    wx.switchTab({ url: "/pages/records/index" });
+  },
 
   copyLink() {
     const url = `/pages/place/index?place_id=${this.data.placeId}&dataset_version=${this.data.version}`;

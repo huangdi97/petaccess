@@ -19,8 +19,7 @@ export interface BundledDataset {
 }
 
 /** Must be visible on every screen while the fixture bundle is shipped. */
-export const FIXTURE_BANNER =
-  "开发测试夹具数据（fictional fixture）· 不代表任何真实场所";
+export const FIXTURE_BANNER = "开发测试夹具数据（fictional fixture）· 不代表任何真实场所";
 
 export function datasetWarnings(manifest: PublicManifest): string[] {
   if (manifest.publication_status === "reviewed") return [];

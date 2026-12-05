@@ -1,21 +1,39 @@
 const core = require("../../shared/core.js");
 
 Page({
-  data: { text: "", cities: [], cityIndex: 0, places: [], reason: "", banner: null, version: null, coverage: null, ready: false, error: null },
+  data: {
+    text: "",
+    cities: [],
+    cityIndex: 0,
+    places: [],
+    reason: "",
+    banner: null,
+    version: null,
+    coverage: null,
+    ready: false,
+    error: null,
+  },
 
-  onShow() { this.refresh(); },
+  onShow() {
+    this.refresh();
+  },
 
   refresh() {
     const state = core.getState();
     const cities = state.cities.map((city) => city.display_name);
-    const cityIndex = Math.max(0, state.cities.findIndex((city) => city.city_id === state.cityId));
+    const cityIndex = Math.max(
+      0,
+      state.cities.findIndex((city) => city.city_id === state.cityId),
+    );
     this.setData({
       cities,
       cityIndex,
       places: state.places.map((place) => ({
         id: place.place_id,
         name: place.display_name,
-        meta: [place.category, place.administrative_area_name, place.location ? null : "未收录坐标"].filter(Boolean).join(" · "),
+        meta: [place.category, place.administrative_area_name, place.location ? null : "未收录坐标"]
+          .filter(Boolean)
+          .join(" · "),
       })),
       reason:
         state.searchReason === "no_match"
@@ -36,7 +54,9 @@ Page({
     core.search(event.detail.value).then(() => this.refresh());
   },
 
-  onSearch() { core.search(this.data.text).then(() => this.refresh()); },
+  onSearch() {
+    core.search(this.data.text).then(() => this.refresh());
+  },
 
   onCityChange(event) {
     const city = core.getState().cities[Number(event.detail.value)];
@@ -47,5 +67,7 @@ Page({
     wx.navigateTo({ url: `/pages/place/index?place_id=${event.currentTarget.dataset.id}` });
   },
 
-  goSpaces() { wx.switchTab({ url: "/pages/spaces/index" }); },
+  goSpaces() {
+    wx.switchTab({ url: "/pages/spaces/index" });
+  },
 });

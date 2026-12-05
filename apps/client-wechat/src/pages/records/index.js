@@ -1,6 +1,11 @@
 const core = require("../../shared/core.js");
 
-const FACT_TYPES = ["observed_animal_present", "observed_rule_change", "observed_staff_response", "observed_facility"];
+const FACT_TYPES = [
+  "observed_animal_present",
+  "observed_rule_change",
+  "observed_staff_response",
+  "observed_facility",
+];
 
 Page({
   data: {
@@ -13,7 +18,14 @@ Page({
     observations: [],
     drafts: [],
     draftKindIndex: 0,
-    draftKinds: ["animal_observation", "place_correction", "new_rule", "rule_change", "staff_response", "facility"],
+    draftKinds: [
+      "animal_observation",
+      "place_correction",
+      "new_rule",
+      "rule_change",
+      "staff_response",
+      "facility",
+    ],
     draftNote: "",
   },
 
@@ -26,7 +38,9 @@ Page({
     });
   },
 
-  onShow() { this.render(); },
+  onShow() {
+    this.render();
+  },
 
   render() {
     const state = core.getState();
@@ -39,16 +53,32 @@ Page({
         note: item.note || "",
         place: item.place_id.slice(0, 8),
       })),
-      drafts: state.drafts.map((draft) => ({ id: draft.id, text: `${draft.kind} · ${draft.state}`, place: draft.place_id.slice(0, 8) })),
+      drafts: state.drafts.map((draft) => ({
+        id: draft.id,
+        text: `${draft.kind} · ${draft.state}`,
+        place: draft.place_id.slice(0, 8),
+      })),
     });
   },
 
-  onPlaceInput(event) { this.setData({ placeId: event.detail.value }); },
-  onFactChange(event) { this.setData({ factIndex: Number(event.detail.value) }); },
-  onDateChange(event) { this.setData({ observedAt: event.detail.value }); },
-  onNoteInput(event) { this.setData({ note: event.detail.value }); },
-  onDraftKindChange(event) { this.setData({ draftKindIndex: Number(event.detail.value) }); },
-  onDraftNoteInput(event) { this.setData({ draftNote: event.detail.value }); },
+  onPlaceInput(event) {
+    this.setData({ placeId: event.detail.value });
+  },
+  onFactChange(event) {
+    this.setData({ factIndex: Number(event.detail.value) });
+  },
+  onDateChange(event) {
+    this.setData({ observedAt: event.detail.value });
+  },
+  onNoteInput(event) {
+    this.setData({ note: event.detail.value });
+  },
+  onDraftKindChange(event) {
+    this.setData({ draftKindIndex: Number(event.detail.value) });
+  },
+  onDraftNoteInput(event) {
+    this.setData({ draftNote: event.detail.value });
+  },
 
   addObservation() {
     if (!this.data.placeId) {

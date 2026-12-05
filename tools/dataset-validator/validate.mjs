@@ -36,7 +36,10 @@ for (const file of manifest.files) {
   const raw = readFileSync(target);
   const digest = createHash("sha256").update(raw).digest("hex");
   if (digest !== file.sha256) {
-    errors.push({ path: file.path, message: `sha256 mismatch (manifest ${file.sha256.slice(0, 12)}…, disk ${digest.slice(0, 12)}…)` });
+    errors.push({
+      path: file.path,
+      message: `sha256 mismatch (manifest ${file.sha256.slice(0, 12)}…, disk ${digest.slice(0, 12)}…)`,
+    });
   }
   if (raw.byteLength !== file.bytes) {
     errors.push({ path: file.path, message: "byte length mismatch" });
@@ -44,7 +47,8 @@ for (const file of manifest.files) {
 }
 
 for (const city of manifest.supported_cities) {
-  const read = (name) => JSON.parse(readFileSync(join(bundleDir, "cities", city.city_id, `${name}.json`), "utf8"));
+  const read = (name) =>
+    JSON.parse(readFileSync(join(bundleDir, "cities", city.city_id, `${name}.json`), "utf8"));
   cities[city.city_id] = {
     places: read("places"),
     zones: read("zones"),
@@ -58,7 +62,8 @@ for (const city of manifest.supported_cities) {
 }
 
 const report = validateBundle(manifest, cities, indexes);
-for (const error of [...report.errors, ...errors]) console.error(`ERROR ${error.path}: ${error.message}`);
+for (const error of [...report.errors, ...errors])
+  console.error(`ERROR ${error.path}: ${error.message}`);
 for (const warning of report.warnings) console.warn(`WARN  ${warning.path}: ${warning.message}`);
 
 const total = report.errors.length + errors.length;

@@ -23,12 +23,30 @@ function reload(): void {
     <section class="pa-block">
       <h2>当前数据包</h2>
       <dl class="pa-meta">
-        <div><dt>数据版本</dt><dd>{{ manifest?.dataset_version ?? "未知" }}</dd></div>
-        <div><dt>发布时间</dt><dd>{{ formatTimestamp(manifest?.published_at) }}</dd></div>
-        <div><dt>发布状态</dt><dd>{{ manifest?.publication_status ?? "未知" }}</dd></div>
-        <div><dt>最低客户端版本</dt><dd>{{ manifest?.minimum_client_version ?? "未标注" }}</dd></div>
-        <div><dt>上次检查更新</dt><dd>{{ formatTimestamp(state.settings.data_last_checked_at) }}</dd></div>
-        <div><dt>个人数据存储</dt><dd>{{ state.storageKind }}</dd></div>
+        <div>
+          <dt>数据版本</dt>
+          <dd>{{ manifest?.dataset_version ?? "未知" }}</dd>
+        </div>
+        <div>
+          <dt>发布时间</dt>
+          <dd>{{ formatTimestamp(manifest?.published_at) }}</dd>
+        </div>
+        <div>
+          <dt>发布状态</dt>
+          <dd>{{ manifest?.publication_status ?? "未知" }}</dd>
+        </div>
+        <div>
+          <dt>最低客户端版本</dt>
+          <dd>{{ manifest?.minimum_client_version ?? "未标注" }}</dd>
+        </div>
+        <div>
+          <dt>上次检查更新</dt>
+          <dd>{{ formatTimestamp(state.settings.data_last_checked_at) }}</dd>
+        </div>
+        <div>
+          <dt>个人数据存储</dt>
+          <dd>{{ state.storageKind }}</dd>
+        </div>
       </dl>
       <p v-if="fixture" class="pa-warn">
         这是 development fixture（虚构测试数据）。它不是真实场所，也不是已审核的公共数据，
@@ -39,15 +57,20 @@ function reload(): void {
     <section v-if="coverage" class="pa-block">
       <h2>覆盖情况</h2>
       <p class="pa-line">
-        {{ coverage.cities }} 城市 · {{ coverage.places }} 场所（{{ coverage.places_with_coordinates }} 有坐标 /
-        {{ coverage.places_without_coordinates }} 无坐标）· {{ coverage.rules }} 规则 ·
+        {{ coverage.cities }} 城市 · {{ coverage.places }} 场所（{{
+          coverage.places_with_coordinates
+        }}
+        有坐标 / {{ coverage.places_without_coordinates }} 无坐标）· {{ coverage.rules }} 规则 ·
         {{ coverage.reality_records }} 现场记录 · {{ coverage.sources }} 来源
       </p>
       <ul class="pa-list">
         <li v-for="city in manifest?.supported_cities ?? []" :key="city.city_id">
           <div class="pa-row-static">
             <span>{{ city.display_name }}</span>
-            <span class="pa-meta">{{ city.place_count }} 场所 · {{ city.rule_count }} 规则 · {{ city.reality_count }} 现场</span>
+            <span class="pa-meta"
+              >{{ city.place_count }} 场所 · {{ city.rule_count }} 规则 ·
+              {{ city.reality_count }} 现场</span
+            >
           </div>
         </li>
       </ul>
@@ -76,18 +99,79 @@ function reload(): void {
 </template>
 
 <style scoped>
-.pa-page { display: flex; flex-direction: column; gap: 18px; }
-.pa-page-head h1 { font-size: 24px; margin-bottom: 6px; }
-.pa-lede, .pa-meta, .pa-line { font-size: 13px; color: var(--pa-color-text-muted); line-height: 1.7; }
-.pa-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; }
-.pa-meta dt { font-size: 11px; color: var(--pa-color-text-muted); }
-.pa-meta dd { font-size: 13px; margin: 2px 0 0; }
-.pa-block { border-top: 1px solid var(--pa-color-border-subtle); padding-top: 14px; }
-.pa-block h2 { font-size: 14px; margin-bottom: 8px; }
-.pa-plain { font-size: 13px; line-height: 1.8; padding-left: 18px; color: var(--pa-color-text-primary); }
-.pa-list { list-style: none; margin: 8px 0 0; padding: 0; }
-.pa-row-static { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--pa-color-border-subtle); font-size: 14px; }
-.pa-warn { margin: 10px 0; color: var(--pa-color-status-conditional); background: var(--pa-color-status-conditional-bg); padding: 8px 10px; border-radius: 3px; font-size: 13px; line-height: 1.6; }
-.pa-actions { margin-top: 10px; }
-.pa-secondary { padding: 9px 14px; font-size: 13px; border: 1px solid var(--pa-color-border-subtle); background: var(--pa-color-bg-surface); border-radius: 3px; }
+.pa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pa-page-head h1 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.pa-lede,
+.pa-meta,
+.pa-line {
+  font-size: 13px;
+  color: var(--pa-color-text-muted);
+  line-height: 1.7;
+}
+.pa-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 16px;
+}
+.pa-meta dt {
+  font-size: 11px;
+  color: var(--pa-color-text-muted);
+}
+.pa-meta dd {
+  font-size: 13px;
+  margin: 2px 0 0;
+}
+.pa-block {
+  border-top: 1px solid var(--pa-color-border-subtle);
+  padding-top: 14px;
+}
+.pa-block h2 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.pa-plain {
+  font-size: 13px;
+  line-height: 1.8;
+  padding-left: 18px;
+  color: var(--pa-color-text-primary);
+}
+.pa-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.pa-row-static {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--pa-color-border-subtle);
+  font-size: 14px;
+}
+.pa-warn {
+  margin: 10px 0;
+  color: var(--pa-color-status-conditional);
+  background: var(--pa-color-status-conditional-bg);
+  padding: 8px 10px;
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.pa-actions {
+  margin-top: 10px;
+}
+.pa-secondary {
+  padding: 9px 14px;
+  font-size: 13px;
+  border: 1px solid var(--pa-color-border-subtle);
+  background: var(--pa-color-bg-surface);
+  border-radius: 3px;
+}
 </style>

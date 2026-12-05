@@ -32,11 +32,17 @@ function arg(name, fallback) {
 
 const registryPath = resolve(REPO, arg("registry", "datasets/fixtures/dev-registry.json"));
 const outDir = resolve(REPO, arg("out", "datasets/public-data"));
-const datasetVersion = arg("dataset-version", new Date().toISOString().slice(0, 10).replace(/-/g, "."));
+const datasetVersion = arg(
+  "dataset-version",
+  new Date().toISOString().slice(0, 10).replace(/-/g, "."),
+);
 const sourceCommit = arg("source-commit", null);
 
 const registry = JSON.parse(readFileSync(registryPath, "utf8"));
-const publicationStatus = arg("publication-status", registry.publication_status ?? "development_fixture");
+const publicationStatus = arg(
+  "publication-status",
+  registry.publication_status ?? "development_fixture",
+);
 if (!["reviewed", "development_fixture"].includes(publicationStatus)) {
   throw new Error(`unknown publication_status: ${publicationStatus}`);
 }
@@ -72,7 +78,10 @@ for (const candidate of registry.candidates) {
     report.rules_total += 1;
     const decision = rule.decision?.final_decision;
     if (!PUBLISHABLE_DECISIONS.has(decision)) {
-      report.rules_dropped_unsigned_or_rejected.push({ rule_id: rule.id, decision: decision ?? "MISSING" });
+      report.rules_dropped_unsigned_or_rejected.push({
+        rule_id: rule.id,
+        decision: decision ?? "MISSING",
+      });
       continue;
     }
     if (publicationStatus === "reviewed" && !rule.decision?.reviewer) {
@@ -85,7 +94,10 @@ for (const candidate of registry.candidates) {
   for (const reality of candidate.reality ?? []) {
     report.reality_total += 1;
     if (!reality.publishable || !reality.source_id) {
-      report.dropped_reality_unpublished.push({ reality_id: reality.reality_id, publishable: reality.publishable === true });
+      report.dropped_reality_unpublished.push({
+        reality_id: reality.reality_id,
+        publishable: reality.publishable === true,
+      });
       continue;
     }
     bucket.reality.push(projectReality(reality, publishedAt));
@@ -112,7 +124,9 @@ const supportedCities = [];
 const cityIndexes = {};
 const cityRecord = {};
 
-for (const [cityId, bucket] of [...cityBuckets.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+for (const [cityId, bucket] of [...cityBuckets.entries()].sort((a, b) =>
+  a[0].localeCompare(b[0]),
+)) {
   const index = buildSearchIndex(bucket.places);
   cityIndexes[cityId] = index;
   cityRecord[cityId] = bucket;
@@ -130,7 +144,12 @@ for (const [cityId, bucket] of [...cityBuckets.entries()].sort((a, b) => a[0].lo
     const path = `cities/${cityId}/${name}.json`;
     const text = serialize(payload);
     files.set(path, text);
-    manifestFiles.push({ path, city_id: cityId, bytes: Buffer.byteLength(text), sha256: sha256(text) });
+    manifestFiles.push({
+      path,
+      city_id: cityId,
+      bytes: Buffer.byteLength(text),
+      sha256: sha256(text),
+    });
   }
 
   coverage.places += bucket.places.length;
@@ -146,7 +165,10 @@ for (const [cityId, bucket] of [...cityBuckets.entries()].sort((a, b) => a[0].lo
     place_count: bucket.places.length,
     rule_count: bucket.rules.length,
     reality_count: bucket.reality.length,
-    updated_at: bucket.places.reduce((latest, place) => (place.updated_at > latest ? place.updated_at : latest), "1970-01-01T00:00:00"),
+    updated_at: bucket.places.reduce(
+      (latest, place) => (place.updated_at > latest ? place.updated_at : latest),
+      "1970-01-01T00:00:00",
+    ),
   });
 }
 
@@ -164,10 +186,19 @@ const manifest = {
   tombstones: [],
 };
 
-const cityIndexDocument = { schema_version: PUBLIC_SCHEMA_VERSION, dataset_version: datasetVersion, cities: supportedCities };
+const cityIndexDocument = {
+  schema_version: PUBLIC_SCHEMA_VERSION,
+  dataset_version: datasetVersion,
+  cities: supportedCities,
+};
 const indexText = serialize(cityIndexDocument);
 files.set("cities/index.json", indexText);
-manifestFiles.push({ path: "cities/index.json", city_id: "", bytes: Buffer.byteLength(indexText), sha256: sha256(indexText) });
+manifestFiles.push({
+  path: "cities/index.json",
+  city_id: "",
+  bytes: Buffer.byteLength(indexText),
+  sha256: sha256(indexText),
+});
 
 // Fail closed BEFORE anything is written to disk.
 const validation = assertValidBundle(manifest, cityRecord, cityIndexes);
@@ -185,7 +216,13 @@ report.coverage = coverage;
 report.manifest_files = manifestFiles.length;
 report.validation_warnings = validation.warnings;
 writeFileSync(join(outDir, "build-report.json"), serialize(report), "utf8");
-console.log(JSON.stringify({ ok: true, out: outDir, coverage, warnings: validation.warnings.length }, null, 2));
+console.log(
+  JSON.stringify(
+    { ok: true, out: outDir, coverage, warnings: validation.warnings.length },
+    null,
+    2,
+  ),
+);
 
 function newCity(cityId) {
   return {
@@ -331,4 +368,3 @@ function serialize(value) {
 function sha256(text) {
   return createHash("sha256").update(text, "utf8").digest("hex");
 }
-

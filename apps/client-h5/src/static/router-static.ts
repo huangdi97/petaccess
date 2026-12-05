@@ -9,16 +9,66 @@ import type { RouteRecordRaw } from "vue-router";
  * serves deep links, and subpath deployments keep working.
  */
 export const staticRoutes: RouteRecordRaw[] = [
-  { path: "/", name: "discovery", component: () => import("./views/StaticDiscoveryView.vue"), meta: { title: "发现" } },
-  { path: "/spaces", name: "spaces", component: () => import("./views/StaticSpacesView.vue"), meta: { title: "空间" } },
-  { path: "/place/:id", name: "place", component: () => import("./views/StaticPlaceView.vue"), meta: { title: "场所" } },
-  { path: "/records", name: "records", component: () => import("./views/StaticRecordsView.vue"), meta: { title: "记录" } },
-  { path: "/pets", name: "pets", component: () => import("./views/StaticPetsView.vue"), meta: { title: "宠物" } },
-  { path: "/mine", name: "mine", component: () => import("./views/StaticMineView.vue"), meta: { title: "我的" } },
-  { path: "/data", name: "data", component: () => import("./views/StaticDataView.vue"), meta: { title: "数据" } },
-  { path: "/privacy", name: "privacy", component: () => import("./views/StaticPrivacyView.vue"), meta: { title: "隐私" } },
-  { path: "/about", name: "about", component: () => import("./views/StaticAboutView.vue"), meta: { title: "方法说明" } },
-  { path: "/:pathMatch(.*)*", name: "not-found", component: () => import("./views/StaticNotFoundView.vue"), meta: { title: "页面不存在" } },
+  {
+    path: "/",
+    name: "discovery",
+    component: () => import("./views/StaticDiscoveryView.vue"),
+    meta: { title: "发现" },
+  },
+  {
+    path: "/spaces",
+    name: "spaces",
+    component: () => import("./views/StaticSpacesView.vue"),
+    meta: { title: "空间" },
+  },
+  {
+    path: "/place/:id",
+    name: "place",
+    component: () => import("./views/StaticPlaceView.vue"),
+    meta: { title: "场所" },
+  },
+  {
+    path: "/records",
+    name: "records",
+    component: () => import("./views/StaticRecordsView.vue"),
+    meta: { title: "记录" },
+  },
+  {
+    path: "/pets",
+    name: "pets",
+    component: () => import("./views/StaticPetsView.vue"),
+    meta: { title: "宠物" },
+  },
+  {
+    path: "/mine",
+    name: "mine",
+    component: () => import("./views/StaticMineView.vue"),
+    meta: { title: "我的" },
+  },
+  {
+    path: "/data",
+    name: "data",
+    component: () => import("./views/StaticDataView.vue"),
+    meta: { title: "数据" },
+  },
+  {
+    path: "/privacy",
+    name: "privacy",
+    component: () => import("./views/StaticPrivacyView.vue"),
+    meta: { title: "隐私" },
+  },
+  {
+    path: "/about",
+    name: "about",
+    component: () => import("./views/StaticAboutView.vue"),
+    meta: { title: "方法说明" },
+  },
+  {
+    path: "/:pathMatch(.*)*",
+    name: "not-found",
+    component: () => import("./views/StaticNotFoundView.vue"),
+    meta: { title: "页面不存在" },
+  },
 ];
 
 export const primaryTabs = [

@@ -26,7 +26,7 @@ export class MemoryStorage implements StorageAdapter {
   readonly kind = "memory" as const;
   readonly #data = new Map<string, string>();
   async get(key: string): Promise<string | null> {
-    return this.#data.has(key) ? this.#data.get(key) ?? null : null;
+    return this.#data.has(key) ? (this.#data.get(key) ?? null) : null;
   }
   async set(key: string, value: string): Promise<void> {
     this.#data.set(key, value);
@@ -62,12 +62,16 @@ export class IndexedDbStorage implements StorageAdapter {
       };
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(new StorageUnavailableError(String(request.error)));
-      request.onblocked = () => reject(new StorageUnavailableError("IndexedDB blocked by another tab"));
+      request.onblocked = () =>
+        reject(new StorageUnavailableError("IndexedDB blocked by another tab"));
     });
     return this.#db;
   }
 
-  async #tx(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest): Promise<unknown> {
+  async #tx(
+    mode: IDBTransactionMode,
+    run: (store: IDBObjectStore) => IDBRequest,
+  ): Promise<unknown> {
     const db = await this.#open();
     return new Promise((resolve, reject) => {
       const tx = db.transaction("kv", mode);
@@ -75,7 +79,8 @@ export class IndexedDbStorage implements StorageAdapter {
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => {
         const error = request.error;
-        if (error && error.name === "QuotaExceededError") reject(new StorageQuotaError("local quota exceeded"));
+        if (error && error.name === "QuotaExceededError")
+          reject(new StorageQuotaError("local quota exceeded"));
         else reject(new StorageUnavailableError(String(error)));
       };
       tx.onabort = () => reject(new StorageUnavailableError("transaction aborted"));
@@ -187,11 +192,27 @@ export interface PersonalObservation {
   created_at: string;
 }
 
-export type ContributionState = "DRAFT" | "SAVED_LOCAL" | "EXPORTED" | "DELIVERED" | "PENDING_REVIEW" | "APPROVED" | "PUBLISHED" | "REJECTED";
+export type ContributionState =
+  | "DRAFT"
+  | "SAVED_LOCAL"
+  | "EXPORTED"
+  | "DELIVERED"
+  | "PENDING_REVIEW"
+  | "APPROVED"
+  | "PUBLISHED"
+  | "REJECTED";
 
 export interface ContributionDraft {
   id: string;
-  kind: "new_place" | "place_correction" | "new_rule" | "rule_change" | "animal_observation" | "staff_response" | "facility" | "evidence";
+  kind:
+    | "new_place"
+    | "place_correction"
+    | "new_rule"
+    | "rule_change"
+    | "animal_observation"
+    | "staff_response"
+    | "facility"
+    | "evidence";
   place_id: string;
   city_id: string;
   fields: Record<string, string | number | boolean | null>;
@@ -349,9 +370,13 @@ export class LocalPersonalRepository {
   }
 
   async deletePet(id: string): Promise<void> {
-    await this.#writeJson(KEYS.pets, (await this.listPets()).filter((pet) => pet.id !== id));
+    await this.#writeJson(
+      KEYS.pets,
+      (await this.listPets()).filter((pet) => pet.id !== id),
+    );
     const settings = await this.getSettings();
-    if (settings.selected_pet_id === id) await this.saveSettings({ ...settings, selected_pet_id: null });
+    if (settings.selected_pet_id === id)
+      await this.saveSettings({ ...settings, selected_pet_id: null });
   }
 
   async getPreferences(): Promise<UserPreferences> {
@@ -367,7 +392,10 @@ export class LocalPersonalRepository {
   }
 
   async getSettings(): Promise<LocalSettings> {
-    return { ...DEFAULT_SETTINGS, ...(await this.#readJson<Partial<LocalSettings>>(KEYS.settings, {})) };
+    return {
+      ...DEFAULT_SETTINGS,
+      ...(await this.#readJson<Partial<LocalSettings>>(KEYS.settings, {})),
+    };
   }
 
   async saveSettings(value: LocalSettings): Promise<void> {
@@ -419,7 +447,10 @@ export class LocalPersonalRepository {
   }
 
   async deleteObservation(id: string): Promise<void> {
-    await this.#writeJson(KEYS.observations, (await this.listObservations()).filter((item) => item.id !== id));
+    await this.#writeJson(
+      KEYS.observations,
+      (await this.listObservations()).filter((item) => item.id !== id),
+    );
   }
 
   async listDrafts(): Promise<ContributionDraft[]> {
@@ -436,7 +467,10 @@ export class LocalPersonalRepository {
   }
 
   async deleteDraft(id: string): Promise<void> {
-    await this.#writeJson(KEYS.drafts, (await this.listDrafts()).filter((draft) => draft.id !== id));
+    await this.#writeJson(
+      KEYS.drafts,
+      (await this.listDrafts()).filter((draft) => draft.id !== id),
+    );
   }
 
   async snapshot(): Promise<PersonalSnapshot> {
@@ -455,7 +489,12 @@ export class LocalPersonalRepository {
   async exportAll(): Promise<string> {
     const snapshot = await this.snapshot();
     return JSON.stringify(
-      { schema: EXPORT_SCHEMA, exported_at: new Date().toISOString(), storage: this.storageKind, data: snapshot },
+      {
+        schema: EXPORT_SCHEMA,
+        exported_at: new Date().toISOString(),
+        storage: this.storageKind,
+        data: snapshot,
+      },
       null,
       2,
     );
@@ -477,7 +516,9 @@ export class LocalPersonalRepository {
     }
     const document = parsed as { schema?: string; data?: Partial<PersonalSnapshot> };
     if (document.schema !== EXPORT_SCHEMA) {
-      throw new Error(`unsupported import schema: ${String(document.schema)} (expected ${EXPORT_SCHEMA})`);
+      throw new Error(
+        `unsupported import schema: ${String(document.schema)} (expected ${EXPORT_SCHEMA})`,
+      );
     }
     const data = document.data;
     if (!data || typeof data !== "object") throw new Error("import file has no data section");
@@ -485,15 +526,21 @@ export class LocalPersonalRepository {
     const backup = await this.snapshot();
     try {
       if (Array.isArray(data.pets)) await this.#writeJson(KEYS.pets, data.pets.filter(isPet));
-      if (Array.isArray(data.favorites)) await this.#writeJson(KEYS.favorites, data.favorites.filter(isFavorite));
+      if (Array.isArray(data.favorites))
+        await this.#writeJson(KEYS.favorites, data.favorites.filter(isFavorite));
       if (Array.isArray(data.observations)) {
         await this.#writeJson(KEYS.observations, data.observations.filter(isObservation));
       }
-      if (Array.isArray(data.drafts)) await this.#writeJson(KEYS.drafts, data.drafts.filter(isDraft));
-      if (Array.isArray(data.history)) await this.#writeJson(KEYS.history, data.history.filter(isHistory));
+      if (Array.isArray(data.drafts))
+        await this.#writeJson(KEYS.drafts, data.drafts.filter(isDraft));
+      if (Array.isArray(data.history))
+        await this.#writeJson(KEYS.history, data.history.filter(isHistory));
       if (data.preferences) {
         await this.savePreferences({
-          coexistence: { ...DEFAULT_PREFERENCES.coexistence, ...(data.preferences.coexistence ?? {}) },
+          coexistence: {
+            ...DEFAULT_PREFERENCES.coexistence,
+            ...(data.preferences.coexistence ?? {}),
+          },
           query_role: data.preferences.query_role ?? DEFAULT_PREFERENCES.query_role,
         });
       }
@@ -528,7 +575,9 @@ export class LocalPersonalRepository {
    * preferences are never part of what the user sends anywhere, and the file says
    * out loud that it has not been delivered.
    */
-  async exportContribution(draftId: string): Promise<{ document: string; marked_as: ContributionState }> {
+  async exportContribution(
+    draftId: string,
+  ): Promise<{ document: string; marked_as: ContributionState }> {
     const draft = (await this.listDrafts()).find((candidate) => candidate.id === draftId);
     if (!draft) throw new Error(`unknown contribution draft ${draftId}`);
     const document = {
@@ -584,7 +633,11 @@ function isFavorite(value: unknown): value is FavoriteRecord {
 function isObservation(value: unknown): value is PersonalObservation {
   if (value == null || typeof value !== "object") return false;
   const observation = value as Partial<PersonalObservation>;
-  return isNonEmpty(observation.id) && isNonEmpty(observation.place_id) && isNonEmpty(observation.observed_at);
+  return (
+    isNonEmpty(observation.id) &&
+    isNonEmpty(observation.place_id) &&
+    isNonEmpty(observation.observed_at)
+  );
 }
 
 function isDraft(value: unknown): value is ContributionDraft {

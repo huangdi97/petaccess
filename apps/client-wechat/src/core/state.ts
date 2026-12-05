@@ -113,7 +113,10 @@ export function getRuntimeOrNull(): StaticRuntime | null {
   return runtime;
 }
 
-export async function boot(dataset: BundledDataset, storageOverride?: Parameters<typeof createStaticRuntime>[1]): Promise<void> {
+export async function boot(
+  dataset: BundledDataset,
+  storageOverride?: Parameters<typeof createStaticRuntime>[1],
+): Promise<void> {
   try {
     runtime = await createStaticRuntime(dataset, storageOverride);
     const snapshot = await runtime.personal.snapshot();
@@ -121,20 +124,24 @@ export async function boot(dataset: BundledDataset, storageOverride?: Parameters
     state.cities = runtime.manifest.supported_cities;
     state.warnings = runtime.warnings;
     state.fixture = runtime.manifest.publication_status !== "reviewed";
-    state.banner = runtime.manifest.publication_status === "development_fixture" ? FIXTURE_BANNER : null;
+    state.banner =
+      runtime.manifest.publication_status === "development_fixture" ? FIXTURE_BANNER : null;
     state.storageKind = runtime.storageKind;
     state.pets = snapshot.pets;
     state.preferences = snapshot.preferences;
-    state.queryRole = snapshot.preferences.query_role === "with_animal" ? "with_animal" : "browse_public_facts";
+    state.queryRole =
+      snapshot.preferences.query_role === "with_animal" ? "with_animal" : "browse_public_facts";
     state.favorites = snapshot.favorites;
     state.observations = snapshot.observations;
     state.drafts = snapshot.drafts;
     state.activePetId =
-      snapshot.settings.selected_pet_id && snapshot.pets.some((pet) => pet.id === snapshot.settings.selected_pet_id)
+      snapshot.settings.selected_pet_id &&
+      snapshot.pets.some((pet) => pet.id === snapshot.settings.selected_pet_id)
         ? snapshot.settings.selected_pet_id
         : (snapshot.pets[0]?.id ?? null);
     const preferred =
-      snapshot.settings.city_id && state.cities.some((city) => city.city_id === snapshot.settings.city_id)
+      snapshot.settings.city_id &&
+      state.cities.some((city) => city.city_id === snapshot.settings.city_id)
         ? snapshot.settings.city_id
         : (state.cities[0]?.city_id ?? null);
     state.cityId = preferred;
@@ -153,7 +160,11 @@ export async function selectCity(cityId: string): Promise<void> {
   state.bundleError = null;
   state.answer = null;
   const settings = await runtime.personal.getSettings();
-  await runtime.personal.saveSettings({ ...settings, city_id: cityId, dataset_version: runtime.manifest.dataset_version });
+  await runtime.personal.saveSettings({
+    ...settings,
+    city_id: cityId,
+    dataset_version: runtime.manifest.dataset_version,
+  });
   await search(state.searchText);
 }
 
@@ -199,11 +210,19 @@ export function recomputeAnswer(): void {
     return;
   }
   const pet = state.pets.find((candidate) => candidate.id === state.activePetId) ?? null;
-  const animal = state.queryRole === "with_animal" ? (pet ? animalFromPet(pet) : { species: "dog" as const, service_role: "none" as const, count: 1 }) : null;
+  const animal =
+    state.queryRole === "with_animal"
+      ? pet
+        ? animalFromPet(pet)
+        : { species: "dog" as const, service_role: "none" as const, count: 1 }
+      : null;
   const evaluated: EvaluatedPlace | null = evaluatePlace(
     state.bundle,
     { animal, action: state.action, zoneId: state.zoneId, declaredRole: null, dateTime: nowIso() },
-    { dataset_version: runtime.manifest.dataset_version, published_at: runtime.manifest.published_at },
+    {
+      dataset_version: runtime.manifest.dataset_version,
+      published_at: runtime.manifest.published_at,
+    },
   );
   state.answer = evaluated?.answer ?? null;
   state.answerStatus = evaluated?.result.status ?? null;
@@ -221,7 +240,10 @@ export async function setActivePet(petId: string | null): Promise<void> {
 export async function setQueryRole(role: QueryRole): Promise<void> {
   if (!runtime) return;
   state.queryRole = role;
-  const preferences: UserPreferences = { ...state.preferences, query_role: role === "with_animal" ? "with_animal" : "browse_public_facts" };
+  const preferences: UserPreferences = {
+    ...state.preferences,
+    query_role: role === "with_animal" ? "with_animal" : "browse_public_facts",
+  };
   state.preferences = preferences;
   await runtime.personal.savePreferences(preferences);
   recomputeAnswer();
@@ -237,7 +259,9 @@ export function setZone(zoneId: string | null): void {
   recomputeAnswer();
 }
 
-export async function savePet(input: Partial<PetProfile> & { name: string; species: PetProfile["species"] }): Promise<PetProfile> {
+export async function savePet(
+  input: Partial<PetProfile> & { name: string; species: PetProfile["species"] },
+): Promise<PetProfile> {
   if (!runtime) throw new Error("runtime not ready");
   const existing = state.pets.find((pet) => pet.id === input.id) ?? null;
   const now = nowIso();
@@ -364,7 +388,12 @@ export async function clearPersonalData(): Promise<void> {
   state.answer = null;
 }
 
-export function datasetInfo(): { version: string | null; publishedAt: string | null; status: string | null; coverage: PublicManifest["coverage_statistics"] | null } {
+export function datasetInfo(): {
+  version: string | null;
+  publishedAt: string | null;
+  status: string | null;
+  coverage: PublicManifest["coverage_statistics"] | null;
+} {
   return {
     version: state.manifest?.dataset_version ?? null,
     publishedAt: state.manifest?.published_at ?? null,
@@ -372,4 +401,3 @@ export function datasetInfo(): { version: string | null; publishedAt: string | n
     coverage: state.manifest?.coverage_statistics ?? null,
   };
 }
-

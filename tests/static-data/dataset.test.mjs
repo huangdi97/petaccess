@@ -9,7 +9,11 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 import { validateBundle, scanForbiddenKeys } from "../../packages/static-data/src/validate.ts";
-import { buildSearchIndex, searchPlaces, normalizeText } from "../../packages/static-data/src/search.ts";
+import {
+  buildSearchIndex,
+  searchPlaces,
+  normalizeText,
+} from "../../packages/static-data/src/search.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const bundleDir = join(here, "../../datasets/public-data");
@@ -19,7 +23,8 @@ function readBundle() {
   const cities = {};
   const indexes = {};
   for (const city of manifest.supported_cities) {
-    const read = (name) => JSON.parse(readFileSync(join(bundleDir, "cities", city.city_id, `${name}.json`), "utf8"));
+    const read = (name) =>
+      JSON.parse(readFileSync(join(bundleDir, "cities", city.city_id, `${name}.json`), "utf8"));
     cities[city.city_id] = {
       places: read("places"),
       zones: read("zones"),
@@ -55,7 +60,10 @@ test("unsigned / held / rejected candidates never reach the bundle", () => {
   for (const dropped of report.rules_dropped_unsigned_or_rejected) {
     assert.ok(["HOLD", "REJECTED", "MISSING"].includes(dropped.decision));
   }
-  assert.equal(report.rules_published + report.rules_dropped_unsigned_or_rejected.length, report.rules_total);
+  assert.equal(
+    report.rules_published + report.rules_dropped_unsigned_or_rejected.length,
+    report.rules_total,
+  );
   assert.ok(manifest.files.length > 0);
 });
 
@@ -128,7 +136,11 @@ test("search ranks exact name above alias above partial", () => {
 
 test("no match is reported as no_match, never as no restriction", () => {
   const { cities, indexes } = readBundle();
-  const result = searchPlaces({ index: indexes.demo, places: cities.demo.places, text: "完全不存在的场所名" });
+  const result = searchPlaces({
+    index: indexes.demo,
+    places: cities.demo.places,
+    text: "完全不存在的场所名",
+  });
   assert.equal(result.reason, "no_match");
   assert.equal(result.hits.length, 0);
 });
@@ -159,7 +171,8 @@ test("search index covers every place in the bundle", () => {
   const { cities, indexes } = readBundle();
   for (const [cityId, city] of Object.entries(cities)) {
     const indexed = new Set(indexes[cityId].entries.map((entry) => entry.place_id));
-    for (const place of city.places) assert.ok(indexed.has(place.place_id), `${place.place_id} not indexed`);
+    for (const place of city.places)
+      assert.ok(indexed.has(place.place_id), `${place.place_id} not indexed`);
   }
 });
 

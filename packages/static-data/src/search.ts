@@ -101,8 +101,13 @@ export function searchPlaces(input: SearchInput): PlaceSearchResult {
   const candidates = input.index.entries.filter((entry) => {
     if (filters.cityId && entry.city_id !== filters.cityId) return false;
     if (filters.category && entry.category !== filters.category) return false;
-    if (filters.administrativeAreaId && entry.administrative_area_id !== filters.administrativeAreaId) return false;
-    if (filters.hasRules && input.placeIdsWithRules && !input.placeIdsWithRules.has(entry.place_id)) return false;
+    if (
+      filters.administrativeAreaId &&
+      entry.administrative_area_id !== filters.administrativeAreaId
+    )
+      return false;
+    if (filters.hasRules && input.placeIdsWithRules && !input.placeIdsWithRules.has(entry.place_id))
+      return false;
     return true;
   });
 
@@ -112,7 +117,12 @@ export function searchPlaces(input: SearchInput): PlaceSearchResult {
     const hits = candidates
       .slice()
       .sort((a, b) => a.name.localeCompare(b.name, "zh-Hans-CN"))
-      .map((entry) => ({ place_id: entry.place_id, score: 0, matched_on: "partial" as const, distance_m: null }));
+      .map((entry) => ({
+        place_id: entry.place_id,
+        score: 0,
+        matched_on: "partial" as const,
+        distance_m: null,
+      }));
     return { hits, reason: hits.length > 0 ? "ok" : "city_not_loaded" };
   }
 
@@ -159,7 +169,11 @@ export function searchPlaces(input: SearchInput): PlaceSearchResult {
     }
 
     if (filters.cityId && place.city_id === filters.cityId) score += 20;
-    if (filters.administrativeAreaId && place.administrative_area_id === filters.administrativeAreaId) score += 10;
+    if (
+      filters.administrativeAreaId &&
+      place.administrative_area_id === filters.administrativeAreaId
+    )
+      score += 10;
 
     const distance =
       input.near && place.location ? distanceMeters(input.near, place.location) : null;

@@ -7,7 +7,15 @@
  * client will check.
  */
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -52,7 +60,11 @@ if (existsSync(pwaSource)) cpSync(pwaSource, dist, { recursive: true });
 const assets = readdirSync(join(dist, "assets"))
   .filter((name) => /\.(js|css)$/.test(name))
   .map((name) => `./assets/${name}`);
-const datasetFiles = ["./data/manifest.json", "./data/cities/index.json", ...manifest.files.map((file) => `./data/${file.path}`)];
+const datasetFiles = [
+  "./data/manifest.json",
+  "./data/cities/index.json",
+  ...manifest.files.map((file) => `./data/${file.path}`),
+];
 const precache = [
   "./",
   "./static.html",
@@ -67,13 +79,13 @@ console.log(
     {
       ok: true,
       dist,
-      dataset: { version: manifest.dataset_version, publication_status: manifest.publication_status, files_verified: checked },
+      dataset: {
+        version: manifest.dataset_version,
+        publication_status: manifest.publication_status,
+        files_verified: checked,
+      },
     },
     null,
     2,
   ),
 );
-
-
-
-

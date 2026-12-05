@@ -20,7 +20,9 @@ async function onFile(event: Event): Promise<void> {
 }
 
 async function clearAll(): Promise<void> {
-  const confirmed = window.confirm("这会删除本设备上的全部个人数据（宠物、收藏、观察、草稿、偏好），无法从服务器恢复。继续？");
+  const confirmed = window.confirm(
+    "这会删除本设备上的全部个人数据（宠物、收藏、观察、草稿、偏好），无法从服务器恢复。继续？",
+  );
   if (confirmed) await clearPersonal();
 }
 </script>
@@ -41,7 +43,9 @@ async function clearAll(): Promise<void> {
         <li>贡献草稿 {{ state.drafts.length }} 条</li>
         <li>共处偏好与本地设置</li>
       </ul>
-      <p class="pa-fine">存储介质：{{ state.storageKind }}。清除浏览器数据或微信缓存会导致这些内容丢失，且无法恢复。</p>
+      <p class="pa-fine">
+        存储介质：{{ state.storageKind }}。清除浏览器数据或微信缓存会导致这些内容丢失，且无法恢复。
+      </p>
     </section>
 
     <section class="pa-block">
@@ -56,16 +60,18 @@ async function clearAll(): Promise<void> {
 
     <section class="pa-block">
       <h2>导出 / 导入 / 清除</h2>
-      <p class="pa-fine">导出由你主动触发；文件包含上述全部个人数据，不包含任何凭据（本来就没有）。</p>
+      <p class="pa-fine">
+        导出由你主动触发；文件包含上述全部个人数据，不包含任何凭据（本来就没有）。
+      </p>
       <div class="pa-actions">
-        <button type="button" class="pa-secondary" @click="exportPersonal">导出我的数据（JSON）</button>
+        <button type="button" class="pa-secondary" @click="exportPersonal">
+          导出我的数据（JSON）
+        </button>
         <button type="button" class="pa-secondary" @click="fileInput?.click()">导入数据文件</button>
         <button type="button" class="pa-danger" @click="clearAll">清除本设备数据</button>
       </div>
       <input ref="fileInput" type="file" accept="application/json" hidden @change="onFile" />
-      <p class="pa-fine">
-        导入会先备份当前状态；校验失败会回滚，不会留下半个导入结果。
-      </p>
+      <p class="pa-fine">导入会先备份当前状态；校验失败会回滚，不会留下半个导入结果。</p>
     </section>
 
     <section class="pa-block">
@@ -79,13 +85,53 @@ async function clearAll(): Promise<void> {
 </template>
 
 <style scoped>
-.pa-page { display: flex; flex-direction: column; gap: 18px; }
-.pa-page-head h1 { font-size: 24px; margin-bottom: 6px; }
-.pa-lede, .pa-fine { font-size: 13px; color: var(--pa-color-text-muted); line-height: 1.7; }
-.pa-block { border-top: 1px solid var(--pa-color-border-subtle); padding-top: 14px; }
-.pa-block h2 { font-size: 14px; margin-bottom: 8px; }
-.pa-plain { font-size: 13px; line-height: 1.9; padding-left: 18px; }
-.pa-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.pa-secondary { padding: 9px 14px; font-size: 13px; border: 1px solid var(--pa-color-border-subtle); background: var(--pa-color-bg-surface); border-radius: 3px; }
-.pa-danger { padding: 9px 14px; font-size: 13px; border: 1px solid var(--pa-color-border-strong); background: var(--pa-color-bg-surface); color: var(--pa-color-status-restricted); border-radius: 3px; }
+.pa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pa-page-head h1 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.pa-lede,
+.pa-fine {
+  font-size: 13px;
+  color: var(--pa-color-text-muted);
+  line-height: 1.7;
+}
+.pa-block {
+  border-top: 1px solid var(--pa-color-border-subtle);
+  padding-top: 14px;
+}
+.pa-block h2 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.pa-plain {
+  font-size: 13px;
+  line-height: 1.9;
+  padding-left: 18px;
+}
+.pa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pa-secondary {
+  padding: 9px 14px;
+  font-size: 13px;
+  border: 1px solid var(--pa-color-border-subtle);
+  background: var(--pa-color-bg-surface);
+  border-radius: 3px;
+}
+.pa-danger {
+  padding: 9px 14px;
+  font-size: 13px;
+  border: 1px solid var(--pa-color-border-strong);
+  background: var(--pa-color-bg-surface);
+  color: var(--pa-color-status-restricted);
+  border-radius: 3px;
+}
 </style>

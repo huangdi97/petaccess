@@ -132,11 +132,7 @@ function parseHhMm(value: string): number | null {
 }
 
 /** Returns `[satisfied, unknownInputKey]` — the same tuple the engine returns. */
-function evalCondition(
-  cond: Condition,
-  ctx: QueryContext,
-  now: string,
-): [boolean, string | null] {
+function evalCondition(cond: Condition, ctx: QueryContext, now: string): [boolean, string | null] {
   const animal = ctx.animal;
   const type = cond.condition_type;
   if (OBLIGATION_CONDITIONS.has(type)) {
@@ -194,7 +190,9 @@ function matchExceptions(
     // dataset validator rejects it at build time, and here it is skipped rather
     // than silently widened to "matches everything".
     if (!isKnownScope(String(exc.animal_scope))) continue;
-    if (!animalScopeMatches({ animal_scope: exc.animal_scope as Rule["animal_scope"] }, ctx.animal)) {
+    if (
+      !animalScopeMatches({ animal_scope: exc.animal_scope as Rule["animal_scope"] }, ctx.animal)
+    ) {
       continue;
     }
     const prev = matched.get(base.id);
@@ -263,7 +261,9 @@ function resolveSpecificity(inScope: Rule[], ctx: QueryContext): Rule[] {
 }
 
 function sourceRefs(rules: Rule[]): string[] {
-  return [...new Set(rules.map((rule) => rule.source_id).filter((id): id is string => Boolean(id)))].sort();
+  return [
+    ...new Set(rules.map((rule) => rule.source_id).filter((id): id is string => Boolean(id))),
+  ].sort();
 }
 
 /** Evaluate one query against the rules published for one place. */
@@ -274,7 +274,8 @@ export function evaluate(
 ): ApplicabilityResult {
   const now = ctx.date_time;
   const matchedExceptions = matchExceptions(rules, ctx, now, exceptions);
-  const effectiveRules = matchedExceptions.size > 0 ? applyExceptions(rules, matchedExceptions) : rules;
+  const effectiveRules =
+    matchedExceptions.size > 0 ? applyExceptions(rules, matchedExceptions) : rules;
 
   const inScope = effectiveRules.filter((rule) => ruleInScope(rule, ctx, now));
   if (inScope.length === 0) {

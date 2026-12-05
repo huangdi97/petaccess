@@ -37,7 +37,8 @@ function loadDataset() {
   const manifest = JSON.parse(readFileSync(join(DATASET, "manifest.json"), "utf8"));
   const cities = {};
   for (const city of manifest.supported_cities) {
-    const read = (name) => JSON.parse(readFileSync(join(DATASET, "cities", city.city_id, `${name}.json`), "utf8"));
+    const read = (name) =>
+      JSON.parse(readFileSync(join(DATASET, "cities", city.city_id, `${name}.json`), "utf8"));
     cities[city.city_id] = {
       city_id: city.city_id,
       places: read("places"),
@@ -96,15 +97,28 @@ test("opening a place produces a rule summary and no verdict without an animal",
 });
 
 test("a local pet produces a deterministic ClientAccessAnswer", async () => {
-  const pet = await core.savePet({ name: "测试犬", species: "dog", weight_kg: 8, shoulder_height_cm: 32 });
+  const pet = await core.savePet({
+    name: "测试犬",
+    species: "dog",
+    weight_kg: 8,
+    shoulder_height_cm: 32,
+  });
   await core.setActivePet(pet.id);
   const state = core.getState();
   assert.ok(state.answer, "an answer is expected once an animal context exists");
-  assert.ok(["allowed", "conditional", "prohibited", "unknown"].includes(state.answer.normative_result.effect));
+  assert.ok(
+    ["allowed", "conditional", "prohibited", "unknown"].includes(
+      state.answer.normative_result.effect,
+    ),
+  );
   assert.equal(state.answer.evaluation_version, "access-answer/1-client");
   // This fixture's place-level entry rules are zone-scoped, so a whole-place query
   // is UNKNOWN rather than flattened from a zone rule — the behaviour we want.
-  assert.equal(state.answer.scope_summary.scope_level === "zone" || state.answer.normative_result.effect === "unknown", true);
+  assert.equal(
+    state.answer.scope_summary.scope_level === "zone" ||
+      state.answer.normative_result.effect === "unknown",
+    true,
+  );
   assert.ok(state.answer.explanation_items.length >= 5, "the answer must be explainable");
 });
 
@@ -130,7 +144,8 @@ test("zone-scoped rules only apply when that zone is selected", async () => {
 });
 
 test("pet profiles persist in wx storage across a new repository instance", async () => {
-  const fresh = (await import("../../packages/storage-adapters/src/index.ts")).LocalPersonalRepository;
+  const fresh = (await import("../../packages/storage-adapters/src/index.ts"))
+    .LocalPersonalRepository;
   const { WechatStorage } = await import("../../packages/storage-adapters/src/index.ts");
   const repository = new fresh(new WechatStorage(globalThis.wx));
   await repository.migrate();
@@ -140,7 +155,12 @@ test("pet profiles persist in wx storage across a new repository instance", asyn
 
 test("a private observation stays local and never enters the public bundle", async () => {
   const placeId = state_bundle_place_id();
-  await core.addObservation({ placeId, factType: "observed_animal_present", observedAt: "2026-11-02", note: "测试观察" });
+  await core.addObservation({
+    placeId,
+    factType: "observed_animal_present",
+    observedAt: "2026-11-02",
+    note: "测试观察",
+  });
   assert.ok(core.getState().observations.length >= 1);
 
   const collect = (dir) =>
@@ -167,7 +187,10 @@ test("contribution export is whitelisted, marked EXPORTED, and not delivered", a
   const parsed = JSON.parse(document);
   assert.equal(parsed.delivery_status, "EXPORTED_BY_USER");
   assert.equal(parsed.not_delivered, true);
-  assert.ok(!/测试犬|weight_kg|shoulder_height|preference/.test(document), "pet data leaked into a contribution");
+  assert.ok(
+    !/测试犬|weight_kg|shoulder_height|preference/.test(document),
+    "pet data leaked into a contribution",
+  );
   assert.equal(core.getState().drafts[0].state, "EXPORTED");
 });
 
@@ -194,9 +217,10 @@ function state_bundle_place_id() {
 }
 
 function state_place_alias() {
-  const place = dataset.cities[dataset.manifest.supported_cities[0].city_id].places.find((candidate) => (candidate.aliases || []).length > 0);
+  const place = dataset.cities[dataset.manifest.supported_cities[0].city_id].places.find(
+    (candidate) => (candidate.aliases || []).length > 0,
+  );
   return place ? place.aliases[0] : place?.display_name;
 }
 
 void store;
-

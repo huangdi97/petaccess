@@ -56,7 +56,10 @@ function go(path: string): void {
       <div v-else-if="state.fatalError" class="pa-static-boot pa-static-boot-error">
         <strong>数据包加载失败</strong>
         <p>{{ state.fatalError }}</p>
-        <p>核心功能依赖随应用一起发布的静态数据包。请检查部署是否包含 <code>data/manifest.json</code>。</p>
+        <p>
+          核心功能依赖随应用一起发布的静态数据包。请检查部署是否包含
+          <code>data/manifest.json</code>。
+        </p>
       </div>
       <router-view v-else />
     </main>
@@ -81,7 +84,9 @@ function go(path: string): void {
       <button type="button" class="pa-static-link" @click="go('/about')">方法说明</button>
     </footer>
 
-    <div v-if="state.toast" class="pa-static-toast" role="status" @click="notify(null)">{{ state.toast }}</div>
+    <div v-if="state.toast" class="pa-static-toast" role="status" @click="notify(null)">
+      {{ state.toast }}
+    </div>
   </div>
 </template>
 
@@ -106,47 +111,135 @@ function go(path: string): void {
   top: 0;
   z-index: 20;
 }
-.pa-static-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.pa-static-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
 .pa-static-brand-mark {
-  width: 30px; height: 30px; display: grid; place-items: center;
-  border: 1px solid var(--pa-color-accent); border-radius: 3px;
-  font-size: 11px; letter-spacing: 0.08em; color: var(--pa-color-accent);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pa-color-accent);
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--pa-color-accent);
 }
-.pa-static-brand-text { display: flex; flex-direction: column; line-height: 1.25; }
-.pa-static-brand-text strong { font-size: 15px; letter-spacing: 0.01em; }
-.pa-static-brand-text small { font-size: 11px; color: var(--pa-color-text-muted); }
-.pa-static-header-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 11px; color: var(--pa-color-text-muted); }
-.pa-static-dataset[data-fixture="true"] { color: var(--pa-color-status-conditional); }
+.pa-static-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.pa-static-brand-text strong {
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+.pa-static-brand-text small {
+  font-size: 11px;
+  color: var(--pa-color-text-muted);
+}
+.pa-static-header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--pa-color-text-muted);
+}
+.pa-static-dataset[data-fixture="true"] {
+  color: var(--pa-color-status-conditional);
+}
 .pa-static-fixture-banner {
-  padding: 8px 18px; font-size: 12px; line-height: 1.5;
-  background: var(--pa-color-status-conditional-bg); color: var(--pa-color-status-conditional); border-bottom: 1px solid var(--pa-color-border-warm);
+  padding: 8px 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  background: var(--pa-color-status-conditional-bg);
+  color: var(--pa-color-status-conditional);
+  border-bottom: 1px solid var(--pa-color-border-warm);
 }
-.pa-static-main { flex: 1; width: 100%; max-width: 920px; margin: 0 auto; padding: 18px 18px 96px; }
-.pa-static-boot { padding: 48px 0; text-align: center; color: var(--pa-color-text-muted); }
-.pa-static-boot-error { color: var(--pa-color-status-restricted); }
-.pa-static-boot-error p { margin-top: 8px; font-size: 13px; }
+.pa-static-main {
+  flex: 1;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 18px 96px;
+}
+.pa-static-boot {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--pa-color-text-muted);
+}
+.pa-static-boot-error {
+  color: var(--pa-color-status-restricted);
+}
+.pa-static-boot-error p {
+  margin-top: 8px;
+  font-size: 13px;
+}
 .pa-static-tabbar {
-  position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   border-top: 1px solid var(--pa-color-border-subtle);
   background: var(--pa-color-bg-app);
   backdrop-filter: blur(8px);
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 .pa-static-tab {
-  appearance: none; border: 0; background: none; padding: 12px 4px 14px;
-  font-size: 13px; color: var(--pa-color-text-muted); cursor: pointer;
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 12px 4px 14px;
+  font-size: 13px;
+  color: var(--pa-color-text-muted);
+  cursor: pointer;
 }
-.pa-static-tab.is-active { color: var(--pa-color-accent); font-weight: 600; }
-.pa-static-footer { display: flex; gap: 18px; justify-content: center; padding: 20px 18px 90px; }
-.pa-static-link { appearance: none; border: 0; background: none; font-size: 12px; color: var(--pa-color-text-muted); cursor: pointer; }
+.pa-static-tab.is-active {
+  color: var(--pa-color-accent);
+  font-weight: 600;
+}
+.pa-static-footer {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  padding: 20px 18px 90px;
+}
+.pa-static-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+  cursor: pointer;
+}
 .pa-static-toast {
-  position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%);
-  background: var(--pa-color-text-primary); color: var(--pa-color-bg-app); font-size: 13px; padding: 9px 16px; border-radius: 4px; z-index: 40;
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  background: var(--pa-color-text-primary);
+  color: var(--pa-color-bg-app);
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 4px;
+  z-index: 40;
 }
 @media (min-width: 900px) {
-  .pa-static-tabbar { display: none; }
-  .pa-static-main { padding-bottom: 40px; }
-  .pa-static-footer { padding-bottom: 40px; }
+  .pa-static-tabbar {
+    display: none;
+  }
+  .pa-static-main {
+    padding-bottom: 40px;
+  }
+  .pa-static-footer {
+    padding-bottom: 40px;
+  }
 }
 </style>

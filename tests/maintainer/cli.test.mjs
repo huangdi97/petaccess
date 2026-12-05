@@ -104,7 +104,11 @@ test("an approval without a named reviewer is refused", () => {
   const decisions = join(dir, "decisions.json");
   writeFileSync(
     decisions,
-    JSON.stringify({ reviewer: "", reviewed_at: "2026-12-03T00:00:00Z", decisions: [{ contribution_id: contributionId, final_decision: "APPROVED" }] }),
+    JSON.stringify({
+      reviewer: "",
+      reviewed_at: "2026-12-03T00:00:00Z",
+      decisions: [{ contribution_id: contributionId, final_decision: "APPROVED" }],
+    }),
     "utf8",
   );
   const result = run(["review-registry", "--registry", registry, "--decisions", decisions]);
@@ -112,7 +116,11 @@ test("an approval without a named reviewer is refused", () => {
   assert.match(result.stderr, /must name its reviewer/);
 
   const untouched = JSON.parse(readFileSync(registry, "utf8"));
-  assert.equal(untouched.contributions[0].status, "PENDING_REVIEW", "a refused review must not mutate the registry");
+  assert.equal(
+    untouched.contributions[0].status,
+    "PENDING_REVIEW",
+    "a refused review must not mutate the registry",
+  );
 });
 
 test("a signed review promotes the contribution into a decided candidate", () => {
@@ -131,7 +139,13 @@ test("a signed review promotes the contribution into a decided candidate", () =>
     JSON.stringify({
       reviewer: "huangdi97",
       reviewed_at: "2026-12-03T00:00:00Z",
-      decisions: [{ contribution_id: contributionId, final_decision: "APPROVED_WITH_NOTE", review_note: "needs a second source" }],
+      decisions: [
+        {
+          contribution_id: contributionId,
+          final_decision: "APPROVED_WITH_NOTE",
+          review_note: "needs a second source",
+        },
+      ],
     }),
     "utf8",
   );
@@ -171,13 +185,21 @@ test("validate-candidates rejects a rule with no source", () => {
 });
 
 test("validate-candidates accepts the shipped fixture registry", () => {
-  const result = run(["validate-candidates", "--registry", join(REPO, "datasets/fixtures/dev-registry.json")]);
+  const result = run([
+    "validate-candidates",
+    "--registry",
+    join(REPO, "datasets/fixtures/dev-registry.json"),
+  ]);
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /"ok": true/);
 });
 
 test("publish-dry-run builds and validates without touching the shipped bundle", () => {
-  const result = run(["publish-dry-run", "--registry", join(REPO, "datasets/fixtures/dev-registry.json")]);
+  const result = run([
+    "publish-dry-run",
+    "--registry",
+    join(REPO, "datasets/fixtures/dev-registry.json"),
+  ]);
   assert.equal(result.status, 0, result.stderr);
   const summary = JSON.parse(result.stdout.slice(result.stdout.indexOf("{")));
   assert.equal(summary.dry_run, true);
@@ -191,8 +213,10 @@ test("generate-search-index rewrites the index and repairs the manifest hash", (
   const bundle = join(dir, "bundle");
   const build = run([
     "build-public-dataset",
-    "--registry", join(REPO, "datasets/fixtures/dev-registry.json"),
-    "--out", bundle,
+    "--registry",
+    join(REPO, "datasets/fixtures/dev-registry.json"),
+    "--out",
+    bundle,
   ]);
   assert.equal(build.status, 0, build.stderr);
 

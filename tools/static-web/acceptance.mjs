@@ -28,9 +28,7 @@ mkdirSync(SHOTS, { recursive: true });
 const { chromium } = await import("playwright");
 // This machine's bundled Chromium binary is missing (sandbox AV), so fall back to
 // the installed Google Chrome channel before giving up.
-const browser = await chromium
-  .launch({ channel: "chrome" })
-  .catch(() => chromium.launch());
+const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch());
 const results = [];
 const network = [];
 
@@ -39,9 +37,12 @@ async function newPage(viewport, label) {
   const page = await context.newPage();
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.origin !== new URL(base).origin) network.push({ label, url: request.url(), cross_origin: true });
+    if (url.origin !== new URL(base).origin)
+      network.push({ label, url: request.url(), cross_origin: true });
   });
-  page.on("pageerror", (error) => results.push({ check: `${label}:pageerror`, ok: false, detail: String(error) }));
+  page.on("pageerror", (error) =>
+    results.push({ check: `${label}:pageerror`, ok: false, detail: String(error) }),
+  );
   return { context, page };
 }
 
@@ -80,8 +81,14 @@ const mobile = { width: 390, height: 844 };
     const text = await page.locator("main").innerText();
     record("A:place detail renders rules", /规则/.test(text));
     record("A:place detail shows a source with time", /来源/.test(text) && /检索|发布/.test(text));
-    record("A:header states dataset version", (await page.locator("header.pa-static-header").innerText()).includes("数据版本"));
-    record("A:fixture banner is visible for fixture data", /虚构测试数据/.test(await page.locator("body").innerText()));
+    record(
+      "A:header states dataset version",
+      (await page.locator("header.pa-static-header").innerText()).includes("数据版本"),
+    );
+    record(
+      "A:fixture banner is visible for fixture data",
+      /虚构测试数据/.test(await page.locator("body").innerText()),
+    );
   }
   await context.close();
 }
@@ -145,8 +152,15 @@ const mobile = { width: 390, height: 844 };
   await context.setOffline(true);
   await page.reload({ waitUntil: "load" }).catch(() => {});
   await page.waitForTimeout(800);
-  const offlineText = await page.locator("body").innerText().catch(() => "");
-  record("E:reload while offline still serves the shell", /PetAccess|发现|数据/.test(offlineText), offlineText.slice(0, 80));
+  const offlineText = await page
+    .locator("body")
+    .innerText()
+    .catch(() => "");
+  record(
+    "E:reload while offline still serves the shell",
+    /PetAccess|发现|数据/.test(offlineText),
+    offlineText.slice(0, 80),
+  );
   await context.setOffline(false);
   await context.close();
 }
@@ -178,9 +192,11 @@ const summary = {
   results,
 };
 writeFileSync(join(OUT, "web-acceptance.json"), JSON.stringify(summary, null, 2));
-console.log(JSON.stringify({ checks: results.length, failed: failed.length, cross_origin: crossOrigin.length }, null, 2));
+console.log(
+  JSON.stringify(
+    { checks: results.length, failed: failed.length, cross_origin: crossOrigin.length },
+    null,
+    2,
+  ),
+);
 process.exit(failed.length === 0 ? 0 : 1);
-
-
-
-

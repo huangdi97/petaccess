@@ -33,11 +33,21 @@ Page({
     });
   },
 
-  onNameInput(event) { this.setData({ name: event.detail.value }); },
-  onWeightInput(event) { this.setData({ weight: event.detail.value }); },
-  onHeightInput(event) { this.setData({ height: event.detail.value }); },
-  onSpeciesChange(event) { this.setData({ speciesIndex: Number(event.detail.value) }); },
-  onRoleChange(event) { this.setData({ roleIndex: Number(event.detail.value) }); },
+  onNameInput(event) {
+    this.setData({ name: event.detail.value });
+  },
+  onWeightInput(event) {
+    this.setData({ weight: event.detail.value });
+  },
+  onHeightInput(event) {
+    this.setData({ height: event.detail.value });
+  },
+  onSpeciesChange(event) {
+    this.setData({ speciesIndex: Number(event.detail.value) });
+  },
+  onRoleChange(event) {
+    this.setData({ roleIndex: Number(event.detail.value) });
+  },
 
   save() {
     if (!this.data.name.trim()) {

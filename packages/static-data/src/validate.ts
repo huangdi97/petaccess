@@ -98,7 +98,11 @@ export function isForbiddenKey(key: string): boolean {
 }
 
 /** Recursively reject any private identifier that must never be published. */
-export function scanForbiddenKeys(value: unknown, path = "$", found: ValidationError[] = []): ValidationError[] {
+export function scanForbiddenKeys(
+  value: unknown,
+  path = "$",
+  found: ValidationError[] = [],
+): ValidationError[] {
   if (Array.isArray(value)) {
     value.forEach((item, index) => scanForbiddenKeys(item, `${path}[${index}]`, found));
     return found;
@@ -106,7 +110,10 @@ export function scanForbiddenKeys(value: unknown, path = "$", found: ValidationE
   if (value != null && typeof value === "object") {
     for (const [key, nested] of Object.entries(value as Record<string, unknown>)) {
       if (isForbiddenKey(key)) {
-        found.push({ path: `${path}.${key}`, message: `forbidden private field "${key}" in a public bundle` });
+        found.push({
+          path: `${path}.${key}`,
+          message: `forbidden private field "${key}" in a public bundle`,
+        });
       }
       scanForbiddenKeys(nested, `${path}.${key}`, found);
     }
@@ -114,7 +121,11 @@ export function scanForbiddenKeys(value: unknown, path = "$", found: ValidationE
   return found;
 }
 
-export function validateCityDataset(cityId: string, dataset: Omit<CityDataset, "city_id" | "search_index">, report: ValidationReport): void {
+export function validateCityDataset(
+  cityId: string,
+  dataset: Omit<CityDataset, "city_id" | "search_index">,
+  report: ValidationReport,
+): void {
   const fail = (path: string, message: string) => report.errors.push({ path, message });
 
   const placeIds = new Set<string>();
@@ -124,17 +135,27 @@ export function validateCityDataset(cityId: string, dataset: Omit<CityDataset, "
     if (placeIds.has(place.place_id)) fail(at, "duplicate place_id");
     placeIds.add(place.place_id);
     if (!isNonEmptyString(place.display_name)) fail(at, "display_name is required");
-    if (place.city_id !== cityId) fail(at, `place.city_id ${place.city_id} != bundle city ${cityId}`);
-    if (!(CATEGORIES as readonly string[]).includes(place.category)) fail(at, `unknown category ${place.category}`);
+    if (place.city_id !== cityId)
+      fail(at, `place.city_id ${place.city_id} != bundle city ${cityId}`);
+    if (!(CATEGORIES as readonly string[]).includes(place.category))
+      fail(at, `unknown category ${place.category}`);
     if (!(PLACE_LIFECYCLE as readonly string[]).includes(place.lifecycle_status)) {
       fail(at, `unknown lifecycle_status ${place.lifecycle_status}`);
     }
     if (!isIso(place.updated_at)) fail(at, "updated_at must be an ISO date");
     if (place.location != null) {
-      if (typeof place.location.lat !== "number" || place.location.lat < -90 || place.location.lat > 90) {
+      if (
+        typeof place.location.lat !== "number" ||
+        place.location.lat < -90 ||
+        place.location.lat > 90
+      ) {
         fail(at, "location.lat out of range");
       }
-      if (typeof place.location.lng !== "number" || place.location.lng < -180 || place.location.lng > 180) {
+      if (
+        typeof place.location.lng !== "number" ||
+        place.location.lng < -180 ||
+        place.location.lng > 180
+      ) {
         fail(at, "location.lng out of range");
       }
       if (!isNonEmptyString(place.coordinate_source)) {
@@ -176,10 +197,14 @@ export function validateCityDataset(cityId: string, dataset: Omit<CityDataset, "
     if (ruleIds.has(rule.id)) fail(at, "duplicate rule id");
     ruleIds.add(rule.id);
     if (!placeIds.has(rule.place_id)) fail(at, `rule references unknown place ${rule.place_id}`);
-    if (rule.zone_id != null && !zoneIds.has(rule.zone_id)) fail(at, "rule references unknown zone");
-    if (!(ANIMAL_SCOPES as readonly string[]).includes(rule.animal_scope)) fail(at, `unknown animal_scope ${rule.animal_scope}`);
-    if (!(RULE_ACTIONS as readonly string[]).includes(rule.action)) fail(at, `unknown action ${rule.action}`);
-    if (!(RULE_EFFECTS as readonly string[]).includes(rule.effect)) fail(at, `unknown effect ${rule.effect}`);
+    if (rule.zone_id != null && !zoneIds.has(rule.zone_id))
+      fail(at, "rule references unknown zone");
+    if (!(ANIMAL_SCOPES as readonly string[]).includes(rule.animal_scope))
+      fail(at, `unknown animal_scope ${rule.animal_scope}`);
+    if (!(RULE_ACTIONS as readonly string[]).includes(rule.action))
+      fail(at, `unknown action ${rule.action}`);
+    if (!(RULE_EFFECTS as readonly string[]).includes(rule.effect))
+      fail(at, `unknown effect ${rule.effect}`);
     if (rule.status != null && !(RULE_STATUSES as readonly string[]).includes(rule.status)) {
       fail(at, `unknown status ${rule.status}`);
     }
@@ -187,12 +212,17 @@ export function validateCityDataset(cityId: string, dataset: Omit<CityDataset, "
       fail(at, `unknown publication_status ${rule.publication_status}`);
     }
     // High-impact rules must cite a source; this is the gate the goal calls for.
-    if (!isNonEmptyString(rule.source_id)) fail(at, "rule must cite a source_id before publication");
-    else if (!sourceIds.has(rule.source_id)) fail(at, `rule cites unknown source ${rule.source_id}`);
-    if (rule.effective_from != null && !isIso(rule.effective_from)) fail(at, "effective_from must be an ISO date");
-    if (rule.effective_to != null && !isIso(rule.effective_to)) fail(at, "effective_to must be an ISO date");
+    if (!isNonEmptyString(rule.source_id))
+      fail(at, "rule must cite a source_id before publication");
+    else if (!sourceIds.has(rule.source_id))
+      fail(at, `rule cites unknown source ${rule.source_id}`);
+    if (rule.effective_from != null && !isIso(rule.effective_from))
+      fail(at, "effective_from must be an ISO date");
+    if (rule.effective_to != null && !isIso(rule.effective_to))
+      fail(at, "effective_to must be an ISO date");
     for (const [index, condition] of (rule.conditions ?? []).entries()) {
-      if (!isNonEmptyString(condition.condition_type)) fail(at, `condition[${index}] needs condition_type`);
+      if (!isNonEmptyString(condition.condition_type))
+        fail(at, `condition[${index}] needs condition_type`);
     }
     report.stats.rules += 1;
   }
@@ -202,8 +232,10 @@ export function validateCityDataset(cityId: string, dataset: Omit<CityDataset, "
     const at = `cities/${cityId}/reality/${reality.reality_id}`;
     if (realityIds.has(reality.reality_id)) fail(at, "duplicate reality_id");
     realityIds.add(reality.reality_id);
-    if (!placeIds.has(reality.place_id)) fail(at, `reality references unknown place ${reality.place_id}`);
-    if (reality.zone_id != null && !zoneIds.has(reality.zone_id)) fail(at, "reality references unknown zone");
+    if (!placeIds.has(reality.place_id))
+      fail(at, `reality references unknown place ${reality.place_id}`);
+    if (reality.zone_id != null && !zoneIds.has(reality.zone_id))
+      fail(at, "reality references unknown zone");
     if (!isIso(reality.observed_at)) fail(at, "observed_at is required (no undated observations)");
     if (!isIso(reality.submitted_at)) fail(at, "submitted_at is required");
     if (reality.source_id != null && !sourceIds.has(reality.source_id)) {
@@ -217,14 +249,18 @@ export function validateCityDataset(cityId: string, dataset: Omit<CityDataset, "
 
   for (const facility of dataset.facilities) {
     const at = `cities/${cityId}/facilities/${facility.facility_id}`;
-    if (!placeIds.has(facility.place_id)) fail(at, `facility references unknown place ${facility.place_id}`);
-    if (facility.zone_id != null && !zoneIds.has(facility.zone_id)) fail(at, "facility references unknown zone");
+    if (!placeIds.has(facility.place_id))
+      fail(at, `facility references unknown place ${facility.place_id}`);
+    if (facility.zone_id != null && !zoneIds.has(facility.zone_id))
+      fail(at, "facility references unknown zone");
   }
 
   for (const evidence of dataset.evidence) {
     const at = `cities/${cityId}/evidence/${evidence.evidence_id}`;
-    if (!sourceIds.has(evidence.source_id)) fail(at, `evidence references unknown source ${evidence.source_id}`);
-    if (evidence.rule_id != null && !ruleIds.has(evidence.rule_id)) fail(at, "evidence references unknown rule");
+    if (!sourceIds.has(evidence.source_id))
+      fail(at, `evidence references unknown source ${evidence.source_id}`);
+    if (evidence.rule_id != null && !ruleIds.has(evidence.rule_id))
+      fail(at, "evidence references unknown rule");
     if (evidence.reality_id != null && !realityIds.has(evidence.reality_id)) {
       fail(at, "evidence references unknown reality record");
     }
@@ -255,7 +291,10 @@ export function validateBundle(
   const fail = (path: string, message: string) => report.errors.push({ path, message });
 
   if (manifest.schema_version !== PUBLIC_SCHEMA_VERSION) {
-    fail("manifest.schema_version", `expected ${PUBLIC_SCHEMA_VERSION}, got ${manifest.schema_version}`);
+    fail(
+      "manifest.schema_version",
+      `expected ${PUBLIC_SCHEMA_VERSION}, got ${manifest.schema_version}`,
+    );
   }
   if (!isNonEmptyString(manifest.dataset_version)) fail("manifest.dataset_version", "required");
   if (!isIso(manifest.published_at)) fail("manifest.published_at", "must be an ISO date");
@@ -265,7 +304,8 @@ export function validateBundle(
 
   const declared = new Set(manifest.supported_cities.map((city) => city.city_id));
   for (const cityId of Object.keys(cities)) {
-    if (!declared.has(cityId)) fail(`cities/${cityId}`, "city present in bundle but not declared in manifest");
+    if (!declared.has(cityId))
+      fail(`cities/${cityId}`, "city present in bundle but not declared in manifest");
     validateCityDataset(cityId, cities[cityId], report);
 
     const index = indexes[cityId];
@@ -274,12 +314,14 @@ export function validateBundle(
     } else {
       const indexed = new Set(index.entries.map((entry) => entry.place_id));
       for (const place of cities[cityId].places) {
-        if (!indexed.has(place.place_id)) fail(`cities/${cityId}/search-index.json`, `place ${place.place_id} is not indexed`);
+        if (!indexed.has(place.place_id))
+          fail(`cities/${cityId}/search-index.json`, `place ${place.place_id} is not indexed`);
       }
     }
   }
   for (const city of manifest.supported_cities) {
-    if (!(city.city_id in cities)) fail(`manifest.supported_cities/${city.city_id}`, "declared city has no files");
+    if (!(city.city_id in cities))
+      fail(`manifest.supported_cities/${city.city_id}`, "declared city has no files");
   }
 
   // Redirects and tombstones must point at something the bundle knows about.
@@ -288,7 +330,8 @@ export function validateBundle(
     for (const place of dataset.places) allPlaces.add(place.place_id);
   }
   for (const [from, to] of Object.entries(manifest.redirects)) {
-    if (!allPlaces.has(to)) fail(`manifest.redirects.${from}`, `redirect target ${to} is not a published place`);
+    if (!allPlaces.has(to))
+      fail(`manifest.redirects.${from}`, `redirect target ${to} is not a published place`);
   }
 
   for (const error of scanForbiddenKeys({ manifest, cities })) report.errors.push(error);
@@ -310,7 +353,9 @@ export function assertValidBundle(
   const report = validateBundle(manifest, cities, indexes);
   if (report.errors.length > 0) {
     const detail = report.errors.map((error) => `  - ${error.path}: ${error.message}`).join("\n");
-    throw new Error(`public dataset failed validation (${report.errors.length} errors):\n${detail}`);
+    throw new Error(
+      `public dataset failed validation (${report.errors.length} errors):\n${detail}`,
+    );
   }
   return report;
 }
@@ -325,5 +370,3 @@ export type {
   SourceRecord,
   ZoneRecord,
 };
-
-

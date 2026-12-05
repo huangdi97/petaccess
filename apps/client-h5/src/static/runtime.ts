@@ -207,7 +207,11 @@ export function evaluatePlace(
   }
   for (const rule of bundle.rules) {
     if (!facts[rule.id]) {
-      facts[rule.id] = { rule_id: rule.id, source_id: rule.source_id, effective_from: rule.effective_from ?? null };
+      facts[rule.id] = {
+        rule_id: rule.id,
+        source_id: rule.source_id,
+        effective_from: rule.effective_from ?? null,
+      };
     }
   }
   const answer = buildClientAnswer({
@@ -227,7 +231,9 @@ export function evaluatePlace(
   return { result, answer };
 }
 
-function toZoneFacts(zone: CityDataset["zones"][number] | null): { id: string; name: string; zone_type: string } | null {
+function toZoneFacts(
+  zone: CityDataset["zones"][number] | null,
+): { id: string; name: string; zone_type: string } | null {
   if (!zone) return null;
   return { id: zone.zone_id, name: zone.display_name, zone_type: zone.zone_type };
 }
@@ -266,12 +272,17 @@ export async function searchCity(
   const city = await runtime.publicRepository.loadCity(filters.cityId);
   const byId = new Map((city?.places ?? []).map((place) => [place.place_id, place]));
   return {
-    places: outcome.hits.map((hit) => byId.get(hit.place_id)).filter((place): place is PlaceRecord => place != null),
+    places: outcome.hits
+      .map((hit) => byId.get(hit.place_id))
+      .filter((place): place is PlaceRecord => place != null),
     reason: outcome.reason,
   };
 }
 
-export async function loadPlaceBundle(runtime: StaticRuntime, placeId: string): Promise<PlaceBundle | null> {
+export async function loadPlaceBundle(
+  runtime: StaticRuntime,
+  placeId: string,
+): Promise<PlaceBundle | null> {
   const found = await runtime.publicRepository.findPlace(placeId);
   if (!found) return null;
   const { place, city } = found;
@@ -284,11 +295,12 @@ export async function loadPlaceBundle(runtime: StaticRuntime, placeId: string): 
     reality: city.reality.filter((record) => record.place_id === placeId),
     facilities: city.facilities.filter((record) => record.place_id === placeId),
     evidence: city.evidence.filter(
-      (record) => (record.rule_id != null && ruleIds.has(record.rule_id)) || city.reality.some((r) => r.reality_id === record.reality_id && r.place_id === placeId),
+      (record) =>
+        (record.rule_id != null && ruleIds.has(record.rule_id)) ||
+        city.reality.some((r) => r.reality_id === record.reality_id && r.place_id === placeId),
     ),
     sources: city.sources,
   };
 }
 
 export type { PersonalSnapshot, PublicManifest, CityDataset };
-

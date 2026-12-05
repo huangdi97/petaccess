@@ -188,7 +188,10 @@ function evidenceEntry(ruleId: string, facts: RuleFacts | undefined): EvidenceEn
   };
 }
 
-function scopeLevel(governing: Rule[], zoneId: string | null): ClientAccessAnswer["scope_summary"]["scope_level"] {
+function scopeLevel(
+  governing: Rule[],
+  zoneId: string | null,
+): ClientAccessAnswer["scope_summary"]["scope_level"] {
   if (governing.length === 0) return "none";
   const layers = new Set(governing.map((rule) => rule.rule_layer ?? null));
   if (layers.size === 1 && layers.has("LEGAL")) return "jurisdiction";
@@ -244,7 +247,11 @@ export function buildClientAnswer(input: ClientAnswerInput): ClientAccessAnswer 
           ? "conditional"
           : "unknown";
   const complianceState =
-    result.status === "CONFLICT" ? "POTENTIAL_CONFLICT" : result.status === "UNKNOWN" ? "UNKNOWN" : "DETERMINED";
+    result.status === "CONFLICT"
+      ? "POTENTIAL_CONFLICT"
+      : result.status === "UNKNOWN"
+        ? "UNKNOWN"
+        : "DETERMINED";
 
   const evidence = governingIds.map((id) => evidenceEntry(id, facts[id]));
   const pendings = evidence.map((entry) => entry.first_party_operator_source_pending);
@@ -261,7 +268,9 @@ export function buildClientAnswer(input: ClientAnswerInput): ClientAccessAnswer 
     }
   }
 
-  const normativeEffects = [...new Set(governing.map((r) => r.normative_effect).filter((v): v is string => Boolean(v)))].sort();
+  const normativeEffects = [
+    ...new Set(governing.map((r) => r.normative_effect).filter((v): v is string => Boolean(v))),
+  ].sort();
   const obligations: string[] = [];
   for (const rule of governing) {
     for (const obligation of rule.operator_obligations ?? []) {
@@ -290,8 +299,12 @@ export function buildClientAnswer(input: ClientAnswerInput): ClientAccessAnswer 
       status: result.status,
       summary: normativeSummary(effect, place.canonical_name, zone?.name ?? null, result.status),
       governing_rule_ids: governingIds,
-      governing_layer: [...new Set(governing.map((r) => r.rule_layer).filter((v): v is string => Boolean(v)))].sort(),
-      mandatory_levels: [...new Set(governing.map((r) => r.mandatory_level).filter((v): v is string => Boolean(v)))].sort(),
+      governing_layer: [
+        ...new Set(governing.map((r) => r.rule_layer).filter((v): v is string => Boolean(v))),
+      ].sort(),
+      mandatory_levels: [
+        ...new Set(governing.map((r) => r.mandatory_level).filter((v): v is string => Boolean(v))),
+      ].sort(),
     },
     condition_evaluation: {
       conditions,
@@ -314,7 +327,8 @@ export function buildClientAnswer(input: ClientAnswerInput): ClientAccessAnswer 
       first_party_operator_source_count: pendings.filter((pending) => !pending).length,
       weakest_directness: weakest(evidence.map((entry) => entry.directness)),
       acceptance_required: evidence.some(
-        (entry) => entry.evidence_strength === "search_snippet" || entry.evidence_strength === "social_lead",
+        (entry) =>
+          entry.evidence_strength === "search_snippet" || entry.evidence_strength === "social_lead",
       ),
     },
     conflict_state: {
@@ -327,7 +341,9 @@ export function buildClientAnswer(input: ClientAnswerInput): ClientAccessAnswer 
       normative_effects: normativeEffects,
       operator_obligations: obligations,
       facilitation_required: normativeEffects.includes("facilitation_required"),
-      holder_scopes: [...new Set(governing.map((r) => r.holder_scope).filter((v): v is string => Boolean(v)))].sort(),
+      holder_scopes: [
+        ...new Set(governing.map((r) => r.holder_scope).filter((v): v is string => Boolean(v))),
+      ].sort(),
     },
     matched_rule_versions: governing.map((rule) => ({
       rule_id: rule.id,
@@ -380,7 +396,9 @@ function buildNextActions(
   if (effect === "unknown") {
     actions.push("当前没有已发布规则覆盖这次查询 —— 未知不等于允许。");
     if (!zoneRequested) {
-      actions.push("该场所的规则可能落在具体区域上。指定区域后重新求值，不要把场所整体读成任何一个结论。");
+      actions.push(
+        "该场所的规则可能落在具体区域上。指定区域后重新求值，不要把场所整体读成任何一个结论。",
+      );
     } else if (level === "none") {
       actions.push("可以现场拍摄规则牌提交核验。");
     }
@@ -398,14 +416,21 @@ function buildWhySteps(
   evidence: EvidenceEntry[],
 ): WhyStep[] {
   const animal = query.animal;
-  const animalParts = [animal.species === "dog" ? "犬" : animal.species === "cat" ? "猫" : "其他动物"];
-  if (animal.service_role === "working" || animal.service_role === "in_training") animalParts.push("服务犬身份");
+  const animalParts = [
+    animal.species === "dog" ? "犬" : animal.species === "cat" ? "猫" : "其他动物",
+  ];
+  if (animal.service_role === "working" || animal.service_role === "in_training")
+    animalParts.push("服务犬身份");
   if (animal.weight_kg != null) animalParts.push(`${animal.weight_kg}kg`);
   if (animal.shoulder_height_cm != null) animalParts.push(`肩高 ${animal.shoulder_height_cm}cm`);
   const steps: WhyStep[] = [
     { key: "animal", title: "当前动物", detail: animalParts.join(" · ") },
     { key: "action", title: "当前行为", detail: query.intended_action },
-    { key: "space", title: "当前空间", detail: zone ? `${place.canonical_name} · ${zone.name}` : place.canonical_name },
+    {
+      key: "space",
+      title: "当前空间",
+      detail: zone ? `${place.canonical_name} · ${zone.name}` : place.canonical_name,
+    },
   ];
   steps.push({
     key: "rules",
@@ -414,7 +439,10 @@ function buildWhySteps(
       governing.length === 0
         ? "没有已发布规则覆盖这次查询。"
         : governing
-            .map((rule) => `${rule.id}（${rule.effect}${rule.mandatory_level ? ` · ${rule.mandatory_level}` : ""}）`)
+            .map(
+              (rule) =>
+                `${rule.id}（${rule.effect}${rule.mandatory_level ? ` · ${rule.mandatory_level}` : ""}）`,
+            )
             .join("；"),
   });
   const unmet = result.unmet_conditions;
@@ -456,5 +484,3 @@ export function assertNoUnbackedFirstPartyClaim(answer: ClientAccessAnswer): voi
     );
   }
 }
-
-

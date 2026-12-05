@@ -11,7 +11,15 @@
  * No network is used at build time except the local filesystem.
  */
 import { createRequire } from "node:module";
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -45,7 +53,8 @@ await build({
 const manifest = JSON.parse(readFileSync(join(DATASET, "manifest.json"), "utf8"));
 const cities = {};
 for (const city of manifest.supported_cities) {
-  const read = (name) => JSON.parse(readFileSync(join(DATASET, "cities", city.city_id, `${name}.json`), "utf8"));
+  const read = (name) =>
+    JSON.parse(readFileSync(join(DATASET, "cities", city.city_id, `${name}.json`), "utf8"));
   cities[city.city_id] = {
     city_id: city.city_id,
     places: read("places"),
@@ -76,7 +85,10 @@ const sizes = files.map((file) => ({ file, bytes: statSync(file).size }));
 const totalKb = sizes.reduce((sum, entry) => sum + entry.bytes, 0) / 1024;
 const byDir = {};
 for (const entry of sizes) {
-  const key = entry.file.replace(OUT + "\\", "").replace(OUT + "/", "").split(/[\\/]/)[0];
+  const key = entry.file
+    .replace(OUT + "\\", "")
+    .replace(OUT + "/", "")
+    .split(/[\\/]/)[0];
   byDir[key] = (byDir[key] ?? 0) + entry.bytes;
 }
 console.log(
@@ -86,7 +98,9 @@ console.log(
       miniprogram: OUT,
       files: files.length,
       total_kb: Number(totalKb.toFixed(1)),
-      by_dir_kb: Object.fromEntries(Object.entries(byDir).map(([key, bytes]) => [key, Number((bytes / 1024).toFixed(1))])),
+      by_dir_kb: Object.fromEntries(
+        Object.entries(byDir).map(([key, bytes]) => [key, Number((bytes / 1024).toFixed(1))]),
+      ),
       dataset_version: manifest.dataset_version,
       publication_status: manifest.publication_status,
     },
@@ -98,5 +112,3 @@ if (totalKb > BUDGET_KB) {
   console.error(`FAIL: main package ${totalKb.toFixed(1)} KB exceeds the ${BUDGET_KB} KB budget`);
   process.exit(1);
 }
-
-
