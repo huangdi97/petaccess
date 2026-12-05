@@ -11,7 +11,7 @@
  * No network is used at build time except the local filesystem.
  */
 import { createRequire } from "node:module";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -98,4 +98,5 @@ if (totalKb > BUDGET_KB) {
   console.error(`FAIL: main package ${totalKb.toFixed(1)} KB exceeds the ${BUDGET_KB} KB budget`);
   process.exit(1);
 }
+
 

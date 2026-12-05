@@ -1,11 +1,12 @@
 {
   "artifact": "static-local-r1",
   "work_code": "v0.3-R1-STATIC-LOCAL-WEB-MINIPROGRAM",
-  "generated_at": "12/05/2026 04:22:38.ToString('s')",
-  "source_head_code": "075a13d26f8b335de5d57a80bc55b114e12cd73d",
+  "generated_at": "2026-12-05T04:30:00",
+  "source_head_code": "WORKING_TREE_ON_f90086c5",
   "base_branch": "master",
   "base_commit": "58826da21c173b26bdcdc56d336bfcb2c480885a",
   "branch": "feat/static-local-web-miniprogram-r1",
+  "pull_request": "https://github.com/huangdi97/petaccess/pull/3",
   "dataset": {
     "version": "2026.12.04",
     "publication_status": "development_fixture",
@@ -23,10 +24,14 @@
     "static_data_validation": { "pass": 18, "fail": 0 },
     "web_static_no_backend_scan": { "pass": 4, "fail": 0 },
     "wechat_core": { "pass": 14, "fail": 0 },
+    "maintainer_cli": { "pass": 9, "fail": 0 },
+    "total_static_local_tests": { "pass": 112, "fail": 0 },
+    "design_token_gate": "pass (no hard-coded colours under apps/*/src)",
+    "repo_eslint": "pass",
     "browser_acceptance": { "checks": 13, "failed": 0, "cross_origin_requests": 0 },
     "vue_tsc": "0 errors",
     "connected_build": "pass (unchanged command)",
-    "wechat_build_kb": 123.1
+    "wechat_build_kb": 123.3
   },
   "contents": {
     "web-dist": "apps/client-h5/dist-static (static.html + assets + data + pwa)",

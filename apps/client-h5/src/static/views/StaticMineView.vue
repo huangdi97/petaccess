@@ -87,18 +87,18 @@ async function setRole(role: QueryRole): Promise<void> {
 <style scoped>
 .pa-page { display: flex; flex-direction: column; gap: 18px; }
 .pa-page-head h1 { font-size: 24px; margin-bottom: 6px; }
-.pa-lede, .pa-fine, .pa-empty, .pa-row-meta { font-size: 13px; color: var(--pa-color-muted, #6b7b73); line-height: 1.7; }
-.pa-block { border-top: 1px solid var(--pa-color-divider, rgba(28,43,36,.12)); padding-top: 14px; }
+.pa-lede, .pa-fine, .pa-empty, .pa-row-meta { font-size: 13px; color: var(--pa-color-text-muted); line-height: 1.7; }
+.pa-block { border-top: 1px solid var(--pa-color-border-subtle); padding-top: 14px; }
 .pa-block h2 { font-size: 14px; margin-bottom: 8px; }
 .pa-check { display: flex; gap: 8px; align-items: center; font-size: 13px; padding: 5px 0; }
 .pa-role-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-.pa-chip { padding: 6px 10px; font-size: 13px; border: 1px solid var(--pa-color-divider, rgba(28,43,36,.18)); background: transparent; border-radius: 2px; }
-.pa-chip.is-on { border-color: var(--pa-color-forest, #23503b); color: var(--pa-color-forest, #23503b); }
+.pa-chip { padding: 6px 10px; font-size: 13px; border: 1px solid var(--pa-color-border-subtle); background: transparent; border-radius: 2px; }
+.pa-chip.is-on { border-color: var(--pa-color-accent); color: var(--pa-color-accent); }
 .pa-list { list-style: none; margin: 0; padding: 0; }
-.pa-row { width: 100%; text-align: left; background: none; border: 0; padding: 10px 2px; display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid var(--pa-color-divider, rgba(28,43,36,.08)); }
+.pa-row { width: 100%; text-align: left; background: none; border: 0; padding: 10px 2px; display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid var(--pa-color-border-subtle); }
 .pa-row-title { font-size: 14px; }
 .pa-links { display: flex; flex-direction: column; gap: 8px; }
-.pa-link { background: none; border: 0; padding: 4px 0; text-align: left; font-size: 14px; color: var(--pa-color-forest, #23503b); text-decoration: underline; }
+.pa-link { background: none; border: 0; padding: 4px 0; text-align: left; font-size: 14px; color: var(--pa-color-accent); text-decoration: underline; }
 </style>
 
 

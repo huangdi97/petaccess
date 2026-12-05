@@ -223,10 +223,10 @@ function ruleInScope(rule, ctx, now) {
   if (rule.effective_to != null && compareWallClock(now, rule.effective_to) > 0) return false;
   return true;
 }
-function timeInWindows(nowIso3, windows) {
+function timeInWindows(nowIso2, windows) {
   if (!windows) return false;
   const list = Array.isArray(windows) ? windows : [windows];
-  const now = parseWallClock(nowIso3);
+  const now = parseWallClock(nowIso2);
   for (const raw of list) {
     if (raw == null || typeof raw !== "object") continue;
     const window = raw;
@@ -731,6 +731,215 @@ function assertNoUnbackedFirstPartyClaim(answer) {
   }
 }
 
+// packages/static-data/src/types.ts
+var CATEGORIES = [
+  "restaurant",
+  "mall",
+  "park",
+  "transit",
+  "culture",
+  "grocery",
+  "hotel",
+  "other"
+];
+
+// packages/static-data/src/search.ts
+function normalizeText(value) {
+  return (value ?? "").normalize("NFKC").toLowerCase().replace(/[\s\u3000]+/g, "").replace(/[.,，。、·・:：;；!！?？'"“”‘’()（）\[\]【】{}<>《》\-_/\\|+*&^%$#@~`]/g, "");
+}
+function distanceMeters(a, b) {
+  const radius = 6371e3;
+  const toRad = (degrees) => degrees * Math.PI / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const lat1 = toRad(a.lat);
+  const lat2 = toRad(b.lat);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+  return Math.round(2 * radius * Math.asin(Math.min(1, Math.sqrt(h))));
+}
+function searchPlaces(input) {
+  const text = normalizeText(input.text ?? "");
+  const filters = input.filters ?? {};
+  const placesById = new Map(input.places.map((place) => [place.place_id, place]));
+  const candidates = input.index.entries.filter((entry) => {
+    if (filters.cityId && entry.city_id !== filters.cityId) return false;
+    if (filters.category && entry.category !== filters.category) return false;
+    if (filters.administrativeAreaId && entry.administrative_area_id !== filters.administrativeAreaId) return false;
+    if (filters.hasRules && input.placeIdsWithRules && !input.placeIdsWithRules.has(entry.place_id)) return false;
+    return true;
+  });
+  if (input.places.length === 0) return { hits: [], reason: "city_not_loaded" };
+  if (text.length === 0) {
+    const hits2 = candidates.slice().sort((a, b) => a.name.localeCompare(b.name, "zh-Hans-CN")).map((entry) => ({ place_id: entry.place_id, score: 0, matched_on: "partial", distance_m: null }));
+    return { hits: hits2, reason: hits2.length > 0 ? "ok" : "city_not_loaded" };
+  }
+  const hits = [];
+  for (const entry of candidates) {
+    const place = placesById.get(entry.place_id);
+    if (!place) continue;
+    let score = 0;
+    let matchedOn = "partial";
+    const aliasTerms = (place.aliases ?? []).map(normalizeText);
+    if (entry.name === text) {
+      score = 1e3;
+      matchedOn = "name";
+    } else if (aliasTerms.includes(text)) {
+      score = 900;
+      matchedOn = "alias";
+    } else if (entry.brand_name === text) {
+      score = 800;
+      matchedOn = "brand";
+    } else if (entry.name.startsWith(text)) {
+      score = 700;
+      matchedOn = "name";
+    } else if (entry.name.includes(text) || aliasTerms.some((alias) => alias.includes(text))) {
+      score = 600;
+      matchedOn = "alias";
+    } else if ((entry.brand_name ?? "").length > 0 && (entry.brand_name ?? "").includes(text)) {
+      score = 500;
+      matchedOn = "brand";
+    } else if (normalizeText(place.administrative_area_name ?? "").includes(text)) {
+      score = 400;
+      matchedOn = "area";
+    } else if (normalizeText(place.category).includes(text)) {
+      score = 300;
+      matchedOn = "category";
+    } else if (normalizeText(place.address ?? "").includes(text)) {
+      score = 250;
+      matchedOn = "address";
+    } else if (entry.terms.some((term) => term.includes(text))) {
+      score = 200;
+      matchedOn = "partial";
+    } else {
+      continue;
+    }
+    if (filters.cityId && place.city_id === filters.cityId) score += 20;
+    if (filters.administrativeAreaId && place.administrative_area_id === filters.administrativeAreaId) score += 10;
+    const distance = input.near && place.location ? distanceMeters(input.near, place.location) : null;
+    if (distance != null) score += Math.max(0, 5 - Math.min(5, Math.floor(distance / 1e3)));
+    hits.push({ place_id: entry.place_id, score, matched_on: matchedOn, distance_m: distance });
+  }
+  hits.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    if (a.distance_m != null && b.distance_m != null && a.distance_m !== b.distance_m) {
+      return a.distance_m - b.distance_m;
+    }
+    return a.place_id.localeCompare(b.place_id);
+  });
+  return { hits, reason: hits.length > 0 ? "ok" : "no_match" };
+}
+
+// packages/static-data/src/repository.ts
+var _source, _manifest, _cities, _StaticPublicRepository_instances, cityOf_fn, forPlace_fn;
+var StaticPublicRepository = class {
+  constructor(source) {
+    __privateAdd(this, _StaticPublicRepository_instances);
+    __privateAdd(this, _source);
+    __privateAdd(this, _manifest, null);
+    __privateAdd(this, _cities, /* @__PURE__ */ new Map());
+    __privateSet(this, _source, source);
+  }
+  async getManifest() {
+    if (!__privateGet(this, _manifest)) __privateSet(this, _manifest, await __privateGet(this, _source).readManifest());
+    return __privateGet(this, _manifest);
+  }
+  async listCities() {
+    return (await this.getManifest()).supported_cities;
+  }
+  async loadCity(cityId) {
+    const cached = __privateGet(this, _cities).get(cityId);
+    if (cached) return cached;
+    const manifest = await this.getManifest();
+    if (!manifest.supported_cities.some((city) => city.city_id === cityId)) return null;
+    const dataset = await __privateGet(this, _source).readCity(cityId);
+    if (dataset.city_id !== cityId) {
+      throw new Error(`dataset city mismatch: asked ${cityId}, got ${dataset.city_id}`);
+    }
+    __privateGet(this, _cities).set(cityId, dataset);
+    return dataset;
+  }
+  async listPlaces(cityId) {
+    return __privateMethod(this, _StaticPublicRepository_instances, cityOf_fn).call(this, cityId, (city) => city.places);
+  }
+  async search(query) {
+    const cityId = query.cityId ?? null;
+    if (!cityId) {
+      return { hits: [], reason: "city_not_loaded" };
+    }
+    const city = await this.loadCity(cityId);
+    if (!city) return { hits: [], reason: "city_not_loaded" };
+    const filters = {
+      cityId,
+      category: query.category ?? null,
+      administrativeAreaId: query.administrativeAreaId ?? null,
+      hasRules: query.hasRules ?? null
+    };
+    return searchPlaces({
+      index: city.search_index,
+      places: city.places,
+      text: query.text,
+      filters,
+      near: query.near ?? null,
+      placeIdsWithRules: new Set(city.rules.map((rule) => rule.place_id))
+    });
+  }
+  /** Undefined city for a place id: the caller passes the city it browsed. */
+  async findPlace(placeId) {
+    const manifest = await this.getManifest();
+    for (const summary of manifest.supported_cities) {
+      const city = await this.loadCity(summary.city_id);
+      const place = city?.places.find((candidate) => candidate.place_id === placeId);
+      if (place && city) return { place, city };
+    }
+    return null;
+  }
+  async getPlace(id) {
+    const found = await this.findPlace(id);
+    return found?.place ?? null;
+  }
+  async getZones(placeId) {
+    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.zones.filter((zone) => zone.place_id === placeId));
+  }
+  async getRules(placeId) {
+    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.rules.filter((rule) => rule.place_id === placeId));
+  }
+  async getReality(placeId) {
+    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.reality.filter((record) => record.place_id === placeId));
+  }
+  async getFacilities(placeId) {
+    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.facilities.filter((record) => record.place_id === placeId));
+  }
+  async getEvidence(placeId) {
+    const rules = await this.getRules(placeId);
+    const ruleIds = new Set(rules.map((rule) => rule.id));
+    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.evidence.filter((record) => record.rule_id ? ruleIds.has(record.rule_id) : false));
+  }
+};
+_source = new WeakMap();
+_manifest = new WeakMap();
+_cities = new WeakMap();
+_StaticPublicRepository_instances = new WeakSet();
+cityOf_fn = function(cityId, pick) {
+  if (!cityId) return Promise.resolve([]);
+  return this.loadCity(cityId).then((city) => city ? pick(city) : []);
+};
+forPlace_fn = async function(placeId, pick) {
+  const found = await this.findPlace(placeId);
+  return found ? pick(found.city) : [];
+};
+function bundledDatasetSource(bundle) {
+  return {
+    async readManifest() {
+      return bundle.manifest;
+    },
+    async readCity(cityId) {
+      const city = bundle.cities[cityId];
+      if (!city) throw new Error(`city ${cityId} is not in this bundle`);
+      return city;
+    }
+  };
+}
+
 // packages/storage-adapters/src/index.ts
 var PERSONAL_SCHEMA_VERSION = 1;
 var EXPORT_SCHEMA = "petaccess-personal/1";
@@ -1076,215 +1285,6 @@ function isHistory(value) {
   return isNonEmpty(entry.place_id) && isNonEmpty(entry.visited_at);
 }
 
-// packages/static-data/src/types.ts
-var CATEGORIES = [
-  "restaurant",
-  "mall",
-  "park",
-  "transit",
-  "culture",
-  "grocery",
-  "hotel",
-  "other"
-];
-
-// packages/static-data/src/search.ts
-function normalizeText(value) {
-  return (value ?? "").normalize("NFKC").toLowerCase().replace(/[\s\u3000]+/g, "").replace(/[.,，。、·・:：;；!！?？'"“”‘’()（）\[\]【】{}<>《》\-_/\\|+*&^%$#@~`]/g, "");
-}
-function distanceMeters(a, b) {
-  const radius = 6371e3;
-  const toRad = (degrees) => degrees * Math.PI / 180;
-  const dLat = toRad(b.lat - a.lat);
-  const dLng = toRad(b.lng - a.lng);
-  const lat1 = toRad(a.lat);
-  const lat2 = toRad(b.lat);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
-  return Math.round(2 * radius * Math.asin(Math.min(1, Math.sqrt(h))));
-}
-function searchPlaces(input) {
-  const text = normalizeText(input.text ?? "");
-  const filters = input.filters ?? {};
-  const placesById = new Map(input.places.map((place) => [place.place_id, place]));
-  const candidates = input.index.entries.filter((entry) => {
-    if (filters.cityId && entry.city_id !== filters.cityId) return false;
-    if (filters.category && entry.category !== filters.category) return false;
-    if (filters.administrativeAreaId && entry.administrative_area_id !== filters.administrativeAreaId) return false;
-    if (filters.hasRules && input.placeIdsWithRules && !input.placeIdsWithRules.has(entry.place_id)) return false;
-    return true;
-  });
-  if (input.places.length === 0) return { hits: [], reason: "city_not_loaded" };
-  if (text.length === 0) {
-    const hits2 = candidates.slice().sort((a, b) => a.name.localeCompare(b.name, "zh-Hans-CN")).map((entry) => ({ place_id: entry.place_id, score: 0, matched_on: "partial", distance_m: null }));
-    return { hits: hits2, reason: hits2.length > 0 ? "ok" : "city_not_loaded" };
-  }
-  const hits = [];
-  for (const entry of candidates) {
-    const place = placesById.get(entry.place_id);
-    if (!place) continue;
-    let score = 0;
-    let matchedOn = "partial";
-    const aliasTerms = (place.aliases ?? []).map(normalizeText);
-    if (entry.name === text) {
-      score = 1e3;
-      matchedOn = "name";
-    } else if (aliasTerms.includes(text)) {
-      score = 900;
-      matchedOn = "alias";
-    } else if (entry.brand_name === text) {
-      score = 800;
-      matchedOn = "brand";
-    } else if (entry.name.startsWith(text)) {
-      score = 700;
-      matchedOn = "name";
-    } else if (entry.name.includes(text) || aliasTerms.some((alias) => alias.includes(text))) {
-      score = 600;
-      matchedOn = "alias";
-    } else if ((entry.brand_name ?? "").length > 0 && (entry.brand_name ?? "").includes(text)) {
-      score = 500;
-      matchedOn = "brand";
-    } else if (normalizeText(place.administrative_area_name ?? "").includes(text)) {
-      score = 400;
-      matchedOn = "area";
-    } else if (normalizeText(place.category).includes(text)) {
-      score = 300;
-      matchedOn = "category";
-    } else if (normalizeText(place.address ?? "").includes(text)) {
-      score = 250;
-      matchedOn = "address";
-    } else if (entry.terms.some((term) => term.includes(text))) {
-      score = 200;
-      matchedOn = "partial";
-    } else {
-      continue;
-    }
-    if (filters.cityId && place.city_id === filters.cityId) score += 20;
-    if (filters.administrativeAreaId && place.administrative_area_id === filters.administrativeAreaId) score += 10;
-    const distance = input.near && place.location ? distanceMeters(input.near, place.location) : null;
-    if (distance != null) score += Math.max(0, 5 - Math.min(5, Math.floor(distance / 1e3)));
-    hits.push({ place_id: entry.place_id, score, matched_on: matchedOn, distance_m: distance });
-  }
-  hits.sort((a, b) => {
-    if (b.score !== a.score) return b.score - a.score;
-    if (a.distance_m != null && b.distance_m != null && a.distance_m !== b.distance_m) {
-      return a.distance_m - b.distance_m;
-    }
-    return a.place_id.localeCompare(b.place_id);
-  });
-  return { hits, reason: hits.length > 0 ? "ok" : "no_match" };
-}
-
-// packages/static-data/src/repository.ts
-var _source, _manifest, _cities, _StaticPublicRepository_instances, cityOf_fn, forPlace_fn;
-var StaticPublicRepository = class {
-  constructor(source) {
-    __privateAdd(this, _StaticPublicRepository_instances);
-    __privateAdd(this, _source);
-    __privateAdd(this, _manifest, null);
-    __privateAdd(this, _cities, /* @__PURE__ */ new Map());
-    __privateSet(this, _source, source);
-  }
-  async getManifest() {
-    if (!__privateGet(this, _manifest)) __privateSet(this, _manifest, await __privateGet(this, _source).readManifest());
-    return __privateGet(this, _manifest);
-  }
-  async listCities() {
-    return (await this.getManifest()).supported_cities;
-  }
-  async loadCity(cityId) {
-    const cached = __privateGet(this, _cities).get(cityId);
-    if (cached) return cached;
-    const manifest = await this.getManifest();
-    if (!manifest.supported_cities.some((city) => city.city_id === cityId)) return null;
-    const dataset = await __privateGet(this, _source).readCity(cityId);
-    if (dataset.city_id !== cityId) {
-      throw new Error(`dataset city mismatch: asked ${cityId}, got ${dataset.city_id}`);
-    }
-    __privateGet(this, _cities).set(cityId, dataset);
-    return dataset;
-  }
-  async listPlaces(cityId) {
-    return __privateMethod(this, _StaticPublicRepository_instances, cityOf_fn).call(this, cityId, (city) => city.places);
-  }
-  async search(query) {
-    const cityId = query.cityId ?? null;
-    if (!cityId) {
-      return { hits: [], reason: "city_not_loaded" };
-    }
-    const city = await this.loadCity(cityId);
-    if (!city) return { hits: [], reason: "city_not_loaded" };
-    const filters = {
-      cityId,
-      category: query.category ?? null,
-      administrativeAreaId: query.administrativeAreaId ?? null,
-      hasRules: query.hasRules ?? null
-    };
-    return searchPlaces({
-      index: city.search_index,
-      places: city.places,
-      text: query.text,
-      filters,
-      near: query.near ?? null,
-      placeIdsWithRules: new Set(city.rules.map((rule) => rule.place_id))
-    });
-  }
-  /** Undefined city for a place id: the caller passes the city it browsed. */
-  async findPlace(placeId) {
-    const manifest = await this.getManifest();
-    for (const summary of manifest.supported_cities) {
-      const city = await this.loadCity(summary.city_id);
-      const place = city?.places.find((candidate) => candidate.place_id === placeId);
-      if (place && city) return { place, city };
-    }
-    return null;
-  }
-  async getPlace(id) {
-    const found = await this.findPlace(id);
-    return found?.place ?? null;
-  }
-  async getZones(placeId) {
-    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.zones.filter((zone) => zone.place_id === placeId));
-  }
-  async getRules(placeId) {
-    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.rules.filter((rule) => rule.place_id === placeId));
-  }
-  async getReality(placeId) {
-    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.reality.filter((record) => record.place_id === placeId));
-  }
-  async getFacilities(placeId) {
-    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.facilities.filter((record) => record.place_id === placeId));
-  }
-  async getEvidence(placeId) {
-    const rules = await this.getRules(placeId);
-    const ruleIds = new Set(rules.map((rule) => rule.id));
-    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.evidence.filter((record) => record.rule_id ? ruleIds.has(record.rule_id) : false));
-  }
-};
-_source = new WeakMap();
-_manifest = new WeakMap();
-_cities = new WeakMap();
-_StaticPublicRepository_instances = new WeakSet();
-cityOf_fn = function(cityId, pick) {
-  if (!cityId) return Promise.resolve([]);
-  return this.loadCity(cityId).then((city) => city ? pick(city) : []);
-};
-forPlace_fn = async function(placeId, pick) {
-  const found = await this.findPlace(placeId);
-  return found ? pick(found.city) : [];
-};
-function bundledDatasetSource(bundle) {
-  return {
-    async readManifest() {
-      return bundle.manifest;
-    },
-    async readCity(cityId) {
-      const city = bundle.cities[cityId];
-      if (!city) throw new Error(`city ${cityId} is not in this bundle`);
-      return city;
-    }
-  };
-}
-
 // apps/client-wechat/src/core/dataset.ts
 var FIXTURE_BANNER = "\u5F00\u53D1\u6D4B\u8BD5\u5939\u5177\u6570\u636E\uFF08fictional fixture\uFF09\xB7 \u4E0D\u4EE3\u8868\u4EFB\u4F55\u771F\u5B9E\u573A\u6240";
 function datasetWarnings(manifest) {
@@ -1614,7 +1614,7 @@ function optionIndex(list, value) {
   const index = list.findIndex((item) => item.value === value);
   return index === -1 ? 0 : index;
 }
-function searchReasonText(reason, searchText) {
+function searchReasonText(reason, _searchText) {
   if (reason === "no_match") return "\u6CA1\u6709\u5339\u914D\u7684\u573A\u6240\uFF0C\u6362\u4E2A\u5173\u952E\u8BCD\u6216\u6E05\u9664\u7B5B\u9009\u8BD5\u8BD5\u3002";
   if (reason === "city_not_loaded") return "\u5F53\u524D\u57CE\u5E02\u6570\u636E\u672A\u968F\u5C0F\u7A0B\u5E8F\u5185\u7F6E\u3002";
   return "";

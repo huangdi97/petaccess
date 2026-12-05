@@ -21,7 +21,6 @@ import { PUBLIC_SCHEMA_VERSION } from "../../packages/static-data/src/types.ts";
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 const PUBLISHABLE_DECISIONS = new Set(["APPROVED", "APPROVED_WITH_NOTE"]);
-const DECISION_REQUIRED = "APPROVED";
 const FRESH_DAYS = 180;
 const AGING_DAYS = 365;
 
@@ -332,3 +331,4 @@ function serialize(value) {
 function sha256(text) {
   return createHash("sha256").update(text, "utf8").digest("hex");
 }
+

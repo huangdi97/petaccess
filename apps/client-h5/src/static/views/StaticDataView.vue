@@ -78,16 +78,16 @@ function reload(): void {
 <style scoped>
 .pa-page { display: flex; flex-direction: column; gap: 18px; }
 .pa-page-head h1 { font-size: 24px; margin-bottom: 6px; }
-.pa-lede, .pa-meta, .pa-line { font-size: 13px; color: var(--pa-color-muted, #6b7b73); line-height: 1.7; }
+.pa-lede, .pa-meta, .pa-line { font-size: 13px; color: var(--pa-color-text-muted); line-height: 1.7; }
 .pa-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; }
-.pa-meta dt { font-size: 11px; color: var(--pa-color-muted, #6b7b73); }
+.pa-meta dt { font-size: 11px; color: var(--pa-color-text-muted); }
 .pa-meta dd { font-size: 13px; margin: 2px 0 0; }
-.pa-block { border-top: 1px solid var(--pa-color-divider, rgba(28,43,36,.12)); padding-top: 14px; }
+.pa-block { border-top: 1px solid var(--pa-color-border-subtle); padding-top: 14px; }
 .pa-block h2 { font-size: 14px; margin-bottom: 8px; }
-.pa-plain { font-size: 13px; line-height: 1.8; padding-left: 18px; color: var(--pa-color-ink, #1c2b24); }
+.pa-plain { font-size: 13px; line-height: 1.8; padding-left: 18px; color: var(--pa-color-text-primary); }
 .pa-list { list-style: none; margin: 8px 0 0; padding: 0; }
-.pa-row-static { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--pa-color-divider, rgba(28,43,36,.08)); font-size: 14px; }
-.pa-warn { margin: 10px 0; color: #7a4b12; background: #fbf3e4; padding: 8px 10px; border-radius: 3px; font-size: 13px; line-height: 1.6; }
+.pa-row-static { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--pa-color-border-subtle); font-size: 14px; }
+.pa-warn { margin: 10px 0; color: var(--pa-color-status-conditional); background: var(--pa-color-status-conditional-bg); padding: 8px 10px; border-radius: 3px; font-size: 13px; line-height: 1.6; }
 .pa-actions { margin-top: 10px; }
-.pa-secondary { padding: 9px 14px; font-size: 13px; border: 1px solid var(--pa-color-divider, rgba(28,43,36,.2)); background: #fff; border-radius: 3px; }
+.pa-secondary { padding: 9px 14px; font-size: 13px; border: 1px solid var(--pa-color-border-subtle); background: var(--pa-color-bg-surface); border-radius: 3px; }
 </style>

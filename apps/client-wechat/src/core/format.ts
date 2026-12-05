@@ -224,7 +224,7 @@ export const QUERY_ROLE_LIST: OptionItem[] = [
    return index === -1 ? 0 : index;
  }
  
- export function searchReasonText(reason: string | null, searchText: string): string {
+ export function searchReasonText(reason: string | null, _searchText: string): string {
    if (reason === "no_match") return "没有匹配的场所，换个关键词或清除筛选试试。";
    if (reason === "city_not_loaded") return "当前城市数据未随小程序内置。";
    return "";
@@ -247,3 +247,4 @@ export const QUERY_ROLE_LIST: OptionItem[] = [
    if (uuid) return uuid;
    return "pa-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
  }
+

@@ -66,11 +66,11 @@
 .pa-page { display: flex; flex-direction: column; gap: 18px; }
 .pa-page-head h1 { font-size: 24px; margin-bottom: 6px; }
 .pa-lede { font-size: 14px; line-height: 1.8; }
-.pa-block { border-top: 1px solid var(--pa-color-divider, rgba(28,43,36,.12)); padding-top: 14px; }
+.pa-block { border-top: 1px solid var(--pa-color-border-subtle); padding-top: 14px; }
 .pa-block h2 { font-size: 14px; margin-bottom: 8px; }
 .pa-plain { font-size: 13px; line-height: 1.9; padding-left: 18px; }
-.pa-fine { font-size: 12px; color: var(--pa-color-muted, #6b7b73); line-height: 1.7; margin-top: 8px; }
+.pa-fine { font-size: 12px; color: var(--pa-color-text-muted); line-height: 1.7; margin-top: 8px; }
 .pa-glossary { display: grid; gap: 8px; }
 .pa-glossary dt { font-size: 13px; font-weight: 600; }
-.pa-glossary dd { font-size: 13px; color: var(--pa-color-muted, #6b7b73); margin: 2px 0 0; }
+.pa-glossary dd { font-size: 13px; color: var(--pa-color-text-muted); margin: 2px 0 0; }
 </style>

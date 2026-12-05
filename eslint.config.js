@@ -22,6 +22,16 @@ export default defineConfigWithVueTs(
       // app source; belongs to no app tsconfig and predates the project-service
       // allowlist (baseline lint already refused it).
       "scripts/android_acceptance/*.cjs",
+      // Generated build outputs of the static channel and the Mini Program:
+      // machine-written, never hand-edited, and outside every app tsconfig.
+      "apps/client-h5/dist-static/**",
+      "apps/client-wechat/miniprogram/**",
+      // Mini Program page shells are plain WXML-adjacent JS with no tsconfig of
+      // their own; their behaviour is covered by tests/wechat/core.test.mjs.
+      "apps/client-wechat/src/app/*.js",
+      "apps/client-wechat/src/pages/**/*.js",
+      "artifacts/**",
+      "datasets/public-data/**",
     ],
   },
   pluginVue.configs["flat/essential"],
@@ -48,9 +58,22 @@ export default defineConfigWithVueTs(
             "scripts/*.mjs",
             "scripts/windows_acceptance/*.cjs",
             "scripts/release/*.cjs",
+            "apps/client-h5/vite.static.config.ts",
+            "apps/client-h5/public-static/*.js",
+            "tools/dataset-builder/*.mjs",
+            "tools/dataset-validator/*.mjs",
+            "tools/static-web/*.mjs",
+            "tools/wechat/*.mjs",
+            "tools/maintainer/*.mjs",
+            "tests/domain-parity/*.mjs",
+            "tests/local-first/*.mjs",
+            "tests/static-data/*.mjs",
+            "tests/web-static/*.mjs",
+            "tests/wechat/*.mjs",
+            "tests/maintainer/*.mjs",
             "eslint.config.js",
           ],
-          maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING: 24,
+          maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING: 60,
         },
       },
     },
@@ -76,3 +99,7 @@ export default defineConfigWithVueTs(
     },
   },
 );
+
+
+
+

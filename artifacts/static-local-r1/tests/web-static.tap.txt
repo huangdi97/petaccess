@@ -2,25 +2,25 @@ TAP version 13
 # Subtest: no static-mode source reaches for the network API layer
 ok 1 - no static-mode source reaches for the network API layer
   ---
-  duration_ms: 10.4228
+  duration_ms: 9.6095
   type: 'test'
   ...
 # Subtest: the only network use in static mode is the relative dataset fetch
 ok 2 - the only network use in static mode is the relative dataset fetch
   ---
-  duration_ms: 3.177
+  duration_ms: 5.7516
   type: 'test'
   ...
 # Subtest: the static dataset base is relative, so any sub-path deployment works
 ok 3 - the static dataset base is relative, so any sub-path deployment works
   ---
-  duration_ms: 0.6531
+  duration_ms: 0.6792
   type: 'test'
   ...
 # Subtest: built bundle (when present) contains no API base and no map key
 ok 4 - built bundle (when present) contains no API base and no map key
   ---
-  duration_ms: 4.4217
+  duration_ms: 4.008
   type: 'test'
   ...
 1..4
@@ -31,5 +31,5 @@ ok 4 - built bundle (when present) contains no API base and no map key
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 154.9591
+# duration_ms 179.6959
 

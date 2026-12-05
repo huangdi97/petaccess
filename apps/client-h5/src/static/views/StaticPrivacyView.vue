@@ -81,11 +81,11 @@ async function clearAll(): Promise<void> {
 <style scoped>
 .pa-page { display: flex; flex-direction: column; gap: 18px; }
 .pa-page-head h1 { font-size: 24px; margin-bottom: 6px; }
-.pa-lede, .pa-fine { font-size: 13px; color: var(--pa-color-muted, #6b7b73); line-height: 1.7; }
-.pa-block { border-top: 1px solid var(--pa-color-divider, rgba(28,43,36,.12)); padding-top: 14px; }
+.pa-lede, .pa-fine { font-size: 13px; color: var(--pa-color-text-muted); line-height: 1.7; }
+.pa-block { border-top: 1px solid var(--pa-color-border-subtle); padding-top: 14px; }
 .pa-block h2 { font-size: 14px; margin-bottom: 8px; }
 .pa-plain { font-size: 13px; line-height: 1.9; padding-left: 18px; }
 .pa-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.pa-secondary { padding: 9px 14px; font-size: 13px; border: 1px solid var(--pa-color-divider, rgba(28,43,36,.2)); background: #fff; border-radius: 3px; }
-.pa-danger { padding: 9px 14px; font-size: 13px; border: 1px solid #d8b3aa; background: #fff; color: #8a2b1c; border-radius: 3px; }
+.pa-secondary { padding: 9px 14px; font-size: 13px; border: 1px solid var(--pa-color-border-subtle); background: var(--pa-color-bg-surface); border-radius: 3px; }
+.pa-danger { padding: 9px 14px; font-size: 13px; border: 1px solid var(--pa-color-border-strong); background: var(--pa-color-bg-surface); color: var(--pa-color-status-restricted); border-radius: 3px; }
 </style>

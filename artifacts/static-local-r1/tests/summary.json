@@ -1,37 +1,44 @@
 [
   {
-    "recorded_at": "2026-12-05T04:13:38",
-    "suite": "domain-parity",
     "pass": 51,
+    "recorded_at": "2026-12-05T13:29:15",
     "fail": 0,
+    "suite": "domain-parity",
     "file": "tests/domain-parity/evaluator-parity.test.mjs"
   },
   {
-    "recorded_at": "2026-12-05T04:13:38",
-    "suite": "local-first",
     "pass": 16,
+    "recorded_at": "2026-12-05T13:29:15",
     "fail": 0,
+    "suite": "local-first",
     "file": "tests/local-first/storage.test.mjs"
   },
   {
-    "recorded_at": "2026-12-05T04:13:39",
-    "suite": "static-data",
     "pass": 18,
+    "recorded_at": "2026-12-05T13:29:16",
     "fail": 0,
+    "suite": "static-data",
     "file": "tests/static-data/dataset.test.mjs"
   },
   {
-    "recorded_at": "2026-12-05T04:13:39",
-    "suite": "web-static",
     "pass": 4,
+    "recorded_at": "2026-12-05T13:29:16",
     "fail": 0,
+    "suite": "web-static",
     "file": "tests/web-static/no-backend.test.mjs"
   },
   {
-    "recorded_at": "2026-12-05T04:13:40",
-    "suite": "wechat",
     "pass": 14,
+    "recorded_at": "2026-12-05T13:29:17",
     "fail": 0,
+    "suite": "wechat",
     "file": "tests/wechat/core.test.mjs"
+  },
+  {
+    "pass": 9,
+    "recorded_at": "2026-12-05T13:29:21",
+    "fail": 0,
+    "suite": "maintainer",
+    "file": "tests/maintainer/cli.test.mjs"
   }
 ]
