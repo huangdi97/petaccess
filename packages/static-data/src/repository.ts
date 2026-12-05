@@ -10,6 +10,7 @@ import type {
   CityDataset,
   EvidenceRecord,
   FacilityRecord,
+  PlaceMediaRecord,
   PlaceRecord,
   PublicManifest,
   RealityRecord,
@@ -38,6 +39,7 @@ export interface PublicPlaceRepository {
   getReality(placeId: string): Promise<RealityRecord[]>;
   getFacilities(placeId: string): Promise<FacilityRecord[]>;
   getEvidence(placeId: string): Promise<EvidenceRecord[]>;
+  getMedia(placeId: string): Promise<PlaceMediaRecord[]>;
   listPlaces(cityId: string): Promise<PlaceRecord[]>;
 }
 
@@ -153,6 +155,12 @@ export class StaticPublicRepository implements PublicPlaceRepository {
   async getFacilities(placeId: string): Promise<FacilityRecord[]> {
     return this.#forPlace(placeId, (city) =>
       city.facilities.filter((record) => record.place_id === placeId),
+    );
+  }
+
+  async getMedia(placeId: string): Promise<PlaceMediaRecord[]> {
+    return this.#forPlace(placeId, (city) =>
+      (city.media ?? []).filter((item) => item.place_id === placeId),
     );
   }
 

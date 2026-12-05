@@ -9,6 +9,7 @@ import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
 import PlaceAnswerSection from "../components/PlaceAnswerSection.vue";
 import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
 import SpatialSketch from "../components/SpatialSketch.vue";
+import { datasetFileUrl } from "../runtime.ts";
 import PlaceDetailsSections from "../components/PlaceDetailsSections.vue";
 import {
   isFavorite,
@@ -77,15 +78,28 @@ watch(
           {{ categoryLabel(bundle.place.category) }}
         </p>
         <h1>{{ bundle.place.display_name }}</h1>
-        <SpatialSketch
-          :location="bundle.place.location"
-          :label="bundle.place.administrative_area_name ?? bundle.place.display_name"
-          variant="place"
-          :height="150"
-        />
-        <p class="pa-sketch-note">
-          简化位置示意，非真实地图。不提供路线、导航与比例尺；只有坐标可信时才显示直线距离。
-        </p>
+        <figure v-if="bundle.media.length > 0" class="pa-media">
+          <img
+            :src="datasetFileUrl(bundle.media[0].url)"
+            :alt="bundle.media[0].caption"
+            loading="lazy"
+          />
+          <figcaption>
+            {{ bundle.media[0].caption }}
+            <span class="pa-media-rights">已审核 · {{ bundle.media[0].rights }}</span>
+          </figcaption>
+        </figure>
+        <template v-else>
+          <SpatialSketch
+            :location="bundle.place.location"
+            :label="bundle.place.administrative_area_name ?? bundle.place.display_name"
+            variant="place"
+            :height="150"
+          />
+          <p class="pa-sketch-note">
+            简化位置示意，非真实地图。不提供路线、导航与比例尺；只有坐标可信时才显示直线距离。
+          </p>
+        </template>
         <p v-if="bundle.place.aliases.length" class="pa-alias">
           别名：{{ bundle.place.aliases.join(" · ") }}
         </p>

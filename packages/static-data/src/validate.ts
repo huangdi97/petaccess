@@ -12,6 +12,7 @@ import {
   CATEGORIES,
   PLACE_LIFECYCLE,
   PUBLIC_SCHEMA_VERSION,
+  MEDIA_RIGHTS,
   PUBLICATION_STATUSES,
 } from "./types.ts";
 import type {
@@ -281,6 +282,33 @@ export function validateCityDataset(
       fail(at, `facility references unknown place ${facility.place_id}`);
     if (facility.zone_id != null && !zoneIds.has(facility.zone_id))
       fail(at, "facility references unknown zone");
+  }
+
+  for (const media of dataset.media ?? []) {
+    const at = `cities/${cityId}/media/${media.media_id}`;
+    if (!isNonEmptyString(media.media_id)) fail(at, "media_id is required");
+    if (!placeIds.has(media.place_id)) fail(at, `media references unknown place ${media.place_id}`);
+    if (media.media_type !== "image" && media.media_type !== "video")
+      fail(at, "media_type must be image or video");
+    // The whole point of this field: no rights grant, no publication.
+    if (!(MEDIA_RIGHTS as readonly string[]).includes(media.rights)) {
+      fail(at, `media rights must be one of ${MEDIA_RIGHTS.join(", ")}`);
+    }
+    if (!isNonEmptyString(media.reviewer) || !isIso(media.reviewed_at)) {
+      fail(at, "a media item must name its reviewer and reviewed_at before publication");
+    }
+    if (!isNonEmptyString(media.source_id) || !sourceIds.has(media.source_id)) {
+      fail(at, "media must cite a known source_id");
+    }
+    if (!isNonEmptyString(media.caption))
+      fail(at, "media caption is required (no anonymous imagery)");
+    const external = media.url.startsWith("http://") || media.url.startsWith("https://");
+    if (!external && !/^media\/[A-Za-z0-9._-]+$/.test(media.url)) {
+      fail(at, "media url must be https or a bundled media/<file> path");
+    }
+    if (/dianping|meituan|xiaohongshu|weibo/.test(media.url)) {
+      fail(at, "third-party platform imagery must not be republished; link to the source instead");
+    }
   }
 
   for (const evidence of dataset.evidence) {

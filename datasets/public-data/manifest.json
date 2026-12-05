@@ -1,7 +1,7 @@
 {
   "schema_version": "petaccess-public/1",
   "dataset_version": "2026.12.05",
-  "published_at": "2026-12-05T09:58:35Z",
+  "published_at": "2026-12-05T10:24:21Z",
   "minimum_client_version": "0.3.0",
   "publication_status": "development_fixture",
   "source_commit": null,
@@ -68,10 +68,22 @@
       "sha256": "657b259947e92f92f28afc9d5537a061e579717c324589afdac612a7ebd27607"
     },
     {
+      "path": "cities/demo/media.json",
+      "city_id": "demo",
+      "bytes": 481,
+      "sha256": "258ac2afdfb123498fa78afa094887b9d974f4d84b7d67c20bdadf36f1ef9ac0"
+    },
+    {
       "path": "cities/demo/search-index.json",
       "city_id": "demo",
       "bytes": 2396,
       "sha256": "e53d41063958ca33de6aa7f3b221960aa81d61595cda16c6ac6aa6412964de8e"
+    },
+    {
+      "path": "media/demo-park-sketch.svg",
+      "city_id": "demo",
+      "bytes": 1819,
+      "sha256": "82f2a312a1f71728a6f6118ff48252ede96e0abcb26752e0d9bcf0edb5f73ec9"
     },
     {
       "path": "cities/index.json",

@@ -10,7 +10,7 @@
  * referential + schema validation -> search index -> integrity hashes -> manifest.
  */
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -107,6 +107,7 @@ for (const candidate of registry.candidates) {
 
   bucket.facilities.push(...(candidate.facilities ?? []).map(projectFacility));
   bucket.evidence.push(...(candidate.evidence ?? []).map(projectEvidence));
+  bucket.media.push(...(candidate.media ?? []).map(projectMedia));
 }
 
 const files = new Map();
@@ -140,6 +141,7 @@ for (const [cityId, bucket] of [...cityBuckets.entries()].sort((a, b) =>
     ["facilities", bucket.facilities],
     ["sources", bucket.sources],
     ["evidence", bucket.evidence],
+    ["media", bucket.media],
     ["search-index", index],
   ]) {
     const path = `cities/${cityId}/${name}.json`;
@@ -186,6 +188,25 @@ const manifest = {
   redirects: {},
   tombstones: [],
 };
+
+// Bundled media (url starts with "media/") is copied in and hashed like data.
+const mediaSourceRoot = resolve(REPO, "datasets/fixtures");
+for (const [cityId, bucket] of cityBuckets.entries()) {
+  for (const media of bucket.media) {
+    if (!media.url.startsWith("media/")) continue;
+    const from = join(mediaSourceRoot, media.url);
+    if (!existsSync(from))
+      throw new Error(`bundled media file missing: ${media.url} (referenced by ${media.media_id})`);
+    const raw = readFileSync(from);
+    files.set(media.url, raw.toString("utf8"));
+    manifestFiles.push({
+      path: media.url,
+      city_id: cityId,
+      bytes: raw.byteLength,
+      sha256: createHash("sha256").update(raw).digest("hex"),
+    });
+  }
+}
 
 const cityIndexDocument = {
   schema_version: PUBLIC_SCHEMA_VERSION,
@@ -236,6 +257,7 @@ function newCity(cityId) {
     facilities: [],
     sources: [],
     evidence: [],
+    media: [],
   };
 }
 
@@ -348,6 +370,21 @@ function projectSource(source) {
     rights: source.rights ?? null,
     issuer_verification: source.issuer_verification ?? null,
     evidence_strength: source.evidence_strength ?? null,
+  };
+}
+
+/** Publication whitelist for imagery: rights + source + a named review, or nothing. */
+function projectMedia(media) {
+  return {
+    media_id: media.media_id,
+    place_id: media.place_id,
+    url: media.url,
+    media_type: media.media_type ?? "image",
+    rights: media.rights,
+    caption: media.caption,
+    source_id: media.source_id,
+    reviewer: media.reviewer,
+    reviewed_at: media.reviewed_at,
   };
 }
 

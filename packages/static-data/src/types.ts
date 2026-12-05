@@ -162,6 +162,36 @@ export interface EvidenceRecord {
   captured_at: string;
 }
 
+/**
+ * A published media item. Nothing here is decorative: an image may only appear
+ * when it carries an explicit rights grant, a source and a named review, because
+ * the alternative is republishing somebody else's photograph of somebody else's
+ * business.
+ */
+export const MEDIA_RIGHTS = [
+  "operator_grant",
+  "contributor_grant",
+  "public_domain",
+  "development_fixture",
+] as const;
+export type MediaRights = (typeof MEDIA_RIGHTS)[number];
+
+export interface PlaceMediaRecord {
+  media_id: string;
+  /** Which place this media belongs to; media never floats freely. */
+  place_id: string;
+  /** https URL, or a path relative to the bundle (media/<file>). */
+  url: string;
+  media_type: "image" | "video";
+  /** Why we are allowed to publish it. No rights grant => no publish. */
+  rights: MediaRights;
+  /** Human-readable caption; must not claim a quality judgement. */
+  caption: string;
+  source_id: string;
+  reviewer: string;
+  reviewed_at: string;
+}
+
 export interface CityDataset {
   city_id: string;
   places: PlaceRecord[];
@@ -171,6 +201,7 @@ export interface CityDataset {
   facilities: FacilityRecord[];
   sources: SourceRecord[];
   evidence: EvidenceRecord[];
+  media: PlaceMediaRecord[];
   search_index: SearchIndex;
 }
 

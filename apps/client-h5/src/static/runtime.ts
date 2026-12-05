@@ -25,6 +25,8 @@ import {
 
 export interface PlaceBundle {
   place: PlaceRecord;
+  /** Published imagery only; empty is a normal state, not a missing render. */
+  media: CityDataset["media"];
   city: CityDataset;
   zones: CityDataset["zones"];
   rules: CityDataset["rules"];
@@ -32,6 +34,15 @@ export interface PlaceBundle {
   facilities: CityDataset["facilities"];
   evidence: CityDataset["evidence"];
   sources: CityDataset["sources"];
+}
+
+/**
+ * Resolve a bundle-relative path (e.g. "media/x.svg") against the same base the
+ * dataset is loaded from, so a sub-path deployment keeps working.
+ */
+export function datasetFileUrl(path: string): string {
+  const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/data/`;
+  return new URL(path, new URL(base, window.location.href)).href;
 }
 
 export interface StaticRuntime {
@@ -68,6 +79,7 @@ export function createHttpDatasetSource(base: string): DatasetSource {
         facilities: await read<CityDataset["facilities"]>("facilities"),
         sources: await read<CityDataset["sources"]>("sources"),
         evidence: await read<CityDataset["evidence"]>("evidence"),
+        media: await read<CityDataset["media"]>("media"),
         search_index: await read<SearchIndex>("search-index"),
       } satisfies CityDataset;
       return city;
@@ -179,6 +191,7 @@ export async function loadPlaceBundle(
     rules: city.rules.filter((rule) => rule.place_id === placeId),
     reality: city.reality.filter((record) => record.place_id === placeId),
     facilities: city.facilities.filter((record) => record.place_id === placeId),
+    media: city.media.filter((item) => item.place_id === placeId),
     evidence: city.evidence.filter(
       (record) =>
         (record.rule_id != null && ruleIds.has(record.rule_id)) ||

@@ -938,6 +938,9 @@ var StaticPublicRepository = class {
   async getFacilities(placeId) {
     return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => city.facilities.filter((record) => record.place_id === placeId));
   }
+  async getMedia(placeId) {
+    return __privateMethod(this, _StaticPublicRepository_instances, forPlace_fn).call(this, placeId, (city) => (city.media ?? []).filter((item) => item.place_id === placeId));
+  }
   async getEvidence(placeId) {
     const rules = await this.getRules(placeId);
     const ruleIds = new Set(rules.map((rule) => rule.id));

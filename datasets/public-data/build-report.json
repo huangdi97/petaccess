@@ -27,7 +27,7 @@
     "places_with_coordinates": 4,
     "places_without_coordinates": 1
   },
-  "manifest_files": 9,
+  "manifest_files": 11,
   "validation_warnings": [
     {
       "path": "manifest.publication_status",

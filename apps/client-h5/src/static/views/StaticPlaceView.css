@@ -135,3 +135,35 @@
   vertical-align: -3px;
   margin-right: 4px;
 }
+
+/* Published media: shown only when the dataset carries a rights grant + review. */
+.pa-media {
+  margin: 0;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--pa-color-surface-warm);
+}
+.pa-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pa-media figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--pa-color-text-muted);
+  padding: 6px 10px;
+  border-top: 1px solid var(--pa-color-border-subtle);
+}
+.pa-media-rights {
+  font-size: 11px;
+  color: var(--pa-color-accent);
+  background: var(--pa-color-accent-weak);
+  border-radius: 2px;
+  padding: 1px 6px;
+}

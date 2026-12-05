@@ -33,6 +33,7 @@ function readBundle() {
       facilities: read("facilities"),
       sources: read("sources"),
       evidence: read("evidence"),
+      media: read("media"),
     };
     indexes[city.city_id] = read("search-index");
   }
@@ -101,6 +102,30 @@ test("an `allowed` rule that carries obligations is rejected", () => {
   rule.effect = "allowed";
   const report = validateBundle(manifest, tampered, indexes);
   assert.ok(report.errors.some((e) => /carries obligation conditions/.test(e.message)));
+});
+
+test("media without a rights grant is rejected", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  tampered.demo.media[0].rights = "borrowed_from_somewhere";
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /media rights must be one of/.test(e.message)));
+});
+
+test("third-party platform imagery is refused outright", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  tampered.demo.media[0].url = "https://img.meituan.net/example.jpg";
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /third-party platform imagery/.test(e.message)));
+});
+
+test("media must name its reviewer", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  tampered.demo.media[0].reviewer = "";
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /must name its reviewer/.test(e.message)));
 });
 
 test("duplicate place ids are rejected", () => {
