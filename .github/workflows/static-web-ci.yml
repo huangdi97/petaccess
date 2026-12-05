@@ -43,14 +43,10 @@ jobs:
       - name: Domain parity (Python-recorded expectations, TypeScript evaluator)
         run: node --experimental-strip-types --test tests/domain-parity/evaluator-parity.test.mjs
 
-      - name: Local-first storage
-        run: node --experimental-strip-types --test tests/local-first/storage.test.mjs
-
-      - name: Public dataset validation + search
-        run: node --experimental-strip-types --test tests/static-data/dataset.test.mjs
-
-      - name: Static mode network-independence scan
-        run: node --experimental-strip-types --test tests/web-static/no-backend.test.mjs
+      - name: Local-first, dataset, network-independence, mini program and maintainer tests
+        # One command that lists every suite explicitly: `node --test <dir>` treats
+        # a directory as a module on Node 22 and silently reports one failure.
+        run: pnpm test:static-local
 
       - name: Build public dataset bundle
         run: pnpm data:build
@@ -70,7 +66,7 @@ jobs:
       - name: Mini program build + core tests
         run: |
           node tools/wechat/build.mjs
-          node --experimental-strip-types --test tests/wechat/
+          pnpm test:wechat
 
       - name: Upload static site + dataset
         uses: actions/upload-artifact@v4
@@ -127,3 +123,4 @@ jobs:
 
       - name: Connected consumer build (unchanged command)
         run: pnpm --filter @petaccess/client-h5 build
+
