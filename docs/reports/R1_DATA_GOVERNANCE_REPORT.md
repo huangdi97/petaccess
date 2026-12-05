@@ -43,6 +43,25 @@ pnpm build:web:static        # 重新装配 Web（哈希再校验）
 node tools/wechat/build.mjs  # 重新打包小程序
 ```
 
+## 4.1 维护者命令行闭环（MAINTAINER_LOCAL，无需 Postgres/FastAPI）
+
+```bash
+pnpm maintainer import-contributions --in <导出目录> --registry datasets/registry/contributions.json
+pnpm maintainer validate-candidates --registry datasets/registry/contributions.json
+pnpm maintainer review-registry --registry datasets/registry/contributions.json --decisions <决策文件.json>
+pnpm maintainer publish-dry-run --registry datasets/registry/contributions.json
+pnpm maintainer build-public-dataset --registry <reviewed.json> --out datasets/public-data --publication-status reviewed
+pnpm maintainer validate-public-dataset --bundle datasets/public-data
+pnpm maintainer generate-search-index --bundle datasets/public-data
+```
+
+代码级不变量（`tests/maintainer/cli.test.mjs`，9 用例全 PASS）：
+- 用户导出的贡献一律落为 `PENDING_REVIEW`，**且结构上不存在 `decision` 字段**；导入不产生候选。
+- `review-registry` 在 `reviewer` 为空时**退出码 1 且不修改 registry**（Agent 无法代签）。
+- 只有具名 + 带 `reviewed_at` 的决定才把贡献提升为候选并写入 `decision`。
+- `publish-dry-run` 只写 `artifacts/maintainer-dry-run/`，输出单份 JSON（含 builder 摘要、错误、警告），
+  并显式声明「不对外、不提交为公共数据」。
+
 ## 5. 与既有治理的关系
 
 - 现有 FastAPI/Admin/Postgres 审核体系**未被替换**；它仍是候选管理与争议处理的地方。
@@ -56,3 +75,4 @@ node tools/wechat/build.mjs  # 重新打包小程序
 - 真实数据的静态发布（上文原因）。
 - 远程数据包分发与撤回传播（tombstones 字段已在 manifest 预留，未实现分发）。
 - 候选去重与冲突裁决的自动化（仍为人工流程）。
+

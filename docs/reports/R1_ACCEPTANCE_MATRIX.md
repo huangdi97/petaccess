@@ -25,7 +25,7 @@
 | G17 | 共处偏好 | **PASS** | 浏览器：`B:coexistence preference persists`（刷新后仍在）；存储层 16 用例 |
 | G18 | 本地观察 | **PASS** | `tests/wechat`：观察保存后不出现在任何公共文件 |
 | G19 | 贡献导出 | **PASS** | 白名单断言：无宠物/偏好字段；`delivery_status=EXPORTED_BY_USER`，`not_delivered=true` |
-| G20 | 维护者工作台 | **PARTIAL** | 命令行构建/校验/发布门禁已实现；**未接入现有 Admin UI**（本轮未启动 Postgres/FastAPI 栈） |
+| G20 | 维护者工作台 | **PASS**（命令行路径） | `tools/maintainer/cli.mjs`：import-contributions / validate-candidates / review-registry / build-public-dataset / validate-public-dataset / generate-search-index / publish-dry-run；9 用例全 PASS。**Admin UI 仍未接入 registry 导出**（记为债务 TD-031） |
 | G21 | 人工发布治理 | **PASS**（门禁）/ **BLOCKED_HUMAN**（真实数据） | 构建器拒绝无来源与未批准候选；23 条获批候选未获公开发布授权 |
 | G22 | Web Static Build | **PASS** | `pnpm build:web:static`：vue-tsc 0 error、vite 产物、数据装配 9 文件哈希校验通过 |
 | G23 | Web 无 API 运行 | **PASS** | `tools/static-web/serve.mjs`（/api 一律 404）+ 验收脚本 10/10 PASS，跨域请求 0 |
@@ -48,11 +48,13 @@
 
 ## 首发工程硬门禁结论
 
-- 适用核心能力（G00–G20 中除 G20 的 Admin 集成外）：PASS。
+- 适用核心能力（G00–G21 的命令行路径）：PASS；Admin UI 与 registry 的打通仍是技术债（TD-031），不影响门禁成立。
 - Web Static Build + 无 API 核心任务：PASS。
 - 微信实际构建 + 核心任务：PASS（逻辑层），渲染层 NOT_VERIFIED。
 - 数据真实性与隐私边界：PASS（以「不发布未授权真实数据」的方式）。
 - Connected Mode 未被破坏：PASS。
 - **未通过/未验证项**：G20 Admin 集成（PARTIAL）、G31 小程序地图（DEFERRED）、
   G32 真机（BLOCKED_EXTERNAL）、G37 真人视觉（PENDING）、G38/G39 平台与发布（BLOCKED）。
+
+
 

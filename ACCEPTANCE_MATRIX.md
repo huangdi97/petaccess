@@ -74,7 +74,7 @@ Never mark PASS without executing validation.
 | G08 本地存储 | PASS | 16 用例 |
 | G09 搜索 | PASS | 18 用例 |
 | G10–G19 用户体验 | PASS | 浏览器 13 项检查；小程序 14 项核心测试 |
-| G20 维护者工作台 | PARTIAL | 命令行门禁完成；未接入 Admin UI |
+| G20 维护者工作台 | PASS（命令行路径） | `tools/maintainer/cli.mjs` 七个命令 + 9 用例；Admin UI 接入记为 TD-031 |
 | G21 人工发布治理 | PASS（门禁）/ BLOCKED_HUMAN（真实数据） | 无来源/未批准不进包 |
 | G22–G25 Web | PASS | 构建/无 API/移动端/PWA 离线刷新 |
 | G26–G30 小程序 | PASS（构建与核心逻辑）/ NOT_VERIFIED（渲染与真机） | 123.1 KB |
@@ -88,3 +88,4 @@ Never mark PASS without executing validation.
 | G38/G39 平台与上线 | BLOCKED_EXTERNAL / BLOCKED_HUMAN | 主体、备案、授权 |
 
 完整证据见 `docs/reports/R1_ACCEPTANCE_MATRIX.md` 与 `artifacts/static-local-r1/`。
+

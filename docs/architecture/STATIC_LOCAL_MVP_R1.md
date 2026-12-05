@@ -86,6 +86,8 @@ datasets/
   public-data/                    # 构建产物（bundle + manifest + hashes）
 tools/
   dataset-builder/build.mjs       # registry → 公共投影 → 索引 → manifest → 哈希
+  maintainer/cli.mjs              # 维护者闭环：导入贡献 / 校验候选 / 应用具名真人决定 /
+                                  # 构建 / 校验 / 重建索引 / 发布 dry-run
   dataset-validator/validate.mjs  # 独立校验（重算 SHA-256，失败即非零退出）
   static-web/assemble.mjs         # dist + dataset 组装（装配前再次校验哈希）
   static-web/serve.mjs            # 零依赖静态服务器，/api 一律 404
@@ -224,3 +226,4 @@ public-data/
 
 以上每一项都在 `docs/reports/R1_ACCEPTANCE_MATRIX.md` 中以 `NOT_RUN / DEFERRED /
 BLOCKED_EXTERNAL` 标注，不写成 PASS。
+

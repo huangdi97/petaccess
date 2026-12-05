@@ -262,6 +262,14 @@ Connected 发布流程（本节以上）保持不变，仍要求 `PETACCESS_PUBL
 | 数据集 | `pnpm data:build` + `pnpm data:validate` | `datasets/public-data/` | 无 |
 | 小程序 | `node tools/wechat/build.mjs` | `apps/client-wechat/miniprogram/` | 无 |
 
+## 维护者闭环（无需数据库栈）
+
+```bash
+pnpm maintainer import-contributions --in <dir> --registry datasets/registry/contributions.json
+pnpm maintainer review-registry --registry datasets/registry/contributions.json --decisions <decisions.json>
+pnpm maintainer publish-dry-run --registry datasets/registry/contributions.json
+```
+
 ## 发布前必须成立
 
 1. `pnpm test:static-local` 全绿（domain-parity / local-first / static-data / web-static / wechat）。
@@ -275,3 +283,4 @@ Connected 发布流程（本节以上）保持不变，仍要求 `PETACCESS_PUBL
 - 未实现在线远程数据更新/回滚与 manifest 签名。
 - 未验证微信内置浏览器、iOS Safari、Android Chrome 的实机行为。
 - 未做正式托管、域名、备案与小程序审核（需授权，见 `BLOCKERS.md` B-33…B-35）。
+
