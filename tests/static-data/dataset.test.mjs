@@ -166,6 +166,26 @@ test("a cover may not name a rule as its target", () => {
   assert.ok(report.errors.some((e) => /cover belongs to the place itself/.test(e.message)));
 });
 
+test("an openly licensed photo must publish its credit and licence", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  const cover = tampered.demo.media.find((item) => item.role === "cover");
+  cover.rights = "open_license";
+  cover.attribution = null;
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /attribution the licence requires/.test(e.message)));
+});
+
+test("an openly licensed photo must link its licence terms", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  const cover = tampered.demo.media.find((item) => item.role === "cover");
+  cover.rights = "open_license";
+  cover.license = "CC BY 4.0";
+  cover.license_url = null;
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /link the licence terms/.test(e.message)));
+});
 test("media without a rights grant is rejected", () => {
   const { manifest, cities, indexes } = readBundle();
   const tampered = structuredClone(cities);

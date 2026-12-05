@@ -1,7 +1,7 @@
 {
   "schema_version": "petaccess-public/1",
   "dataset_version": "2026.12.05",
-  "published_at": "2026-12-05T15:05:47Z",
+  "published_at": "2026-12-05T15:52:56Z",
   "minimum_client_version": "0.3.0",
   "publication_status": "development_fixture",
   "source_commit": null,
@@ -20,7 +20,7 @@
     "places": 5,
     "rules": 11,
     "reality_records": 1,
-    "sources": 7,
+    "sources": 10,
     "places_with_coordinates": 4,
     "places_without_coordinates": 1
   },
@@ -58,8 +58,8 @@
     {
       "path": "cities/demo/sources.json",
       "city_id": "demo",
-      "bytes": 3826,
-      "sha256": "71c7059b1ec03c95a289056d9ff925926d1671e950f5ba51dace029e2bd1c41c"
+      "bytes": 5308,
+      "sha256": "92b49370c290ffd8324fa91bd04e768380176da95f4a7efc4a47535ff6cf7c96"
     },
     {
       "path": "cities/demo/evidence.json",
@@ -70,8 +70,8 @@
     {
       "path": "cities/demo/media.json",
       "city_id": "demo",
-      "bytes": 1911,
-      "sha256": "4822efd4975266fcac0b601314138a8cbadb72f7446c4828b806f0d6a2dc60c8"
+      "bytes": 2414,
+      "sha256": "a0e1941e9d57751b00050c48d7634ab23e2ae08336c4956379be51f62d6faa0b"
     },
     {
       "path": "cities/demo/search-index.json",
@@ -80,22 +80,22 @@
       "sha256": "e53d41063958ca33de6aa7f3b221960aa81d61595cda16c6ac6aa6412964de8e"
     },
     {
-      "path": "media/demo-park-cover.png",
+      "path": "media/demo-park-cover.jpg",
       "city_id": "demo",
-      "bytes": 19890,
-      "sha256": "c24976ed4b993dca1259f1d0012f5940623b49a86e8dcaa4efa4a862deb6d03c"
+      "bytes": 81595,
+      "sha256": "8603c0902c9cdc821cd41405106f5a73c789e953fb5ab0b514b1a1e0f39fcc64"
     },
     {
-      "path": "media/demo-signboard.png",
+      "path": "media/demo-signboard.jpg",
       "city_id": "demo",
-      "bytes": 38707,
-      "sha256": "265a69f91155e4079a5dbd1639f4bb67be6b4dc20d2bf3c651cba46299a63dbd"
+      "bytes": 72380,
+      "sha256": "4548726d5f8ee7f052a9b5dba515ee583ed970b990ea0fa75b70157f0ca261b1"
     },
     {
-      "path": "media/demo-path-evidence.png",
+      "path": "media/demo-path-evidence.jpg",
       "city_id": "demo",
-      "bytes": 5086,
-      "sha256": "50de42791150debcbcf8e6c73e04347041ce6c15b5627656fd77476a00781530"
+      "bytes": 67104,
+      "sha256": "27b7f7224095bc5c18cdbc9a454d0a3647224e102b51d83c6c30caa3067ff943"
     },
     {
       "path": "cities/index.json",

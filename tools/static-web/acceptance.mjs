@@ -146,9 +146,14 @@ const mobile = { width: 390, height: 844 };
       .evaluate((img) => img.complete && img.naturalWidth);
     record("A:evidence image renders", evidenceWidth > 0, `${evidenceWidth}px wide`);
     record(
-      "A:evidence cards carry caption, rights and capture time",
+      "A:photo credit and licence are published",
+      /CC\s?(BY|0)/.test(await page.locator("figure.pa-media").innerText()) &&
+        (await page.locator("figure.pa-media a[href*='creativecommons.org']").count()) >= 1,
+    );
+    record(
+      "A:evidence cards carry caption, rights and provenance",
       (await evidenceCards.first().innerText()).includes("证据 · 已审核") &&
-        /拍摄于/.test(await evidenceCards.first().innerText()),
+        /拍摄于|CC\s?(BY|0)/.test(await evidenceCards.first().innerText()),
     );
     const evidenceOnObservation = await page
       .locator("article.pa-reality li.pa-evidence-item")

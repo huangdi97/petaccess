@@ -43,6 +43,15 @@ function sourceOf(sourceId: string) {
         {{ item.caption }}
         <span class="pa-media-rights">证据 · 已审核 · {{ item.rights }}</span>
       </p>
+      <p v-if="item.attribution" class="pa-evidence-meta">
+        图片：{{ item.attribution }}
+        <template v-if="item.license_url">
+          ·
+          <a :href="item.license_url" target="_blank" rel="noopener noreferrer">{{
+            item.license
+          }}</a>
+        </template>
+      </p>
       <p class="pa-evidence-meta">
         <template v-if="item.captured_at"
           >拍摄于 {{ formatTimestamp(item.captured_at) }} ·

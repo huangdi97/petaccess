@@ -172,6 +172,7 @@ export const MEDIA_RIGHTS = [
   "operator_grant",
   "contributor_grant",
   "public_domain",
+  "open_license",
   "development_fixture",
 ] as const;
 export type MediaRights = (typeof MEDIA_RIGHTS)[number];
@@ -205,6 +206,12 @@ export interface PlaceMediaRecord {
   captured_at: string | null;
   /** Why we are allowed to publish it. No rights grant => no publish. */
   rights: MediaRights;
+  /** CC licence id when rights is open_license (e.g. "CC BY 2.0", "CC0 1.0"). */
+  license: string | null;
+  /** Where the licence terms live; attribution is a link, not a promise. */
+  license_url: string | null;
+  /** The credit line the licence obliges us to show, in the rights holder's words. */
+  attribution: string | null;
   /** Human-readable caption; must not claim a quality judgement. */
   caption: string;
   source_id: string;

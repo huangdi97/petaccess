@@ -62,6 +62,12 @@ Page({
             caption: item.caption,
             captured: item.captured_at ? labels.shortTime(item.captured_at) : null,
             rights: item.rights,
+
+            credit: item.attribution,
+
+            license: item.license,
+
+            licenseUrl: item.license_url,
             sourceTitle: source ? source.title : "来源未收录",
             sourceUrl: source ? source.url : null,
           };
@@ -146,6 +152,12 @@ Page({
               formatNote: show ? null : "该图片格式在小程序内不显示，请在网页端查看。",
               caption: item.caption,
               rights: item.rights,
+
+              credit: item.attribution,
+
+              license: item.license,
+
+              licenseUrl: item.license_url,
               sourceTitle: source ? source.title : "来源未收录",
               sourceUrl: source ? source.url : null,
             };

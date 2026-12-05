@@ -20,6 +20,8 @@
       <image wx:if="{{cover.hasImage}}" class="pa-media-img" src="{{cover.src}}" mode="widthFix"></image>
       <view wx:if="{{cover.formatNote}}" class="pa-fine">{{cover.formatNote}}</view>
       <view class="pa-meta">{{cover.caption}}</view>
+      <view wx:if="{{cover.credit}}" class="pa-fine">图片：{{cover.credit}}</view>
+      <view wx:if="{{cover.licenseUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{cover.licenseUrl}}" bindtap="openSource">复制许可条款链接（{{cover.license}}）</view>
       <view class="pa-meta">头图 · 已审核 · {{cover.rights}} · 来源：{{cover.sourceTitle}}</view>
       <view wx:if="{{cover.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{cover.sourceUrl}}" bindtap="openSource">复制图片来源链接</view>
     </view>
@@ -44,6 +46,8 @@
           <image wx:elif="{{evidence.poster}}" class="pa-evidence-img" src="{{evidence.poster}}" mode="widthFix"></image>
           <view wx:if="{{evidence.video}}" class="pa-fine">视频证据 · 小程序内不播放，请在网页端查看。</view>
           <view class="pa-meta">{{evidence.caption}} · 证据 · 已审核 · {{evidence.rights}}</view>
+          <view wx:if="{{evidence.credit}}" class="pa-fine">图片：{{evidence.credit}}</view>
+          <view wx:if="{{evidence.licenseUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.licenseUrl}}" bindtap="openSource">复制许可条款链接（{{evidence.license}}）</view>
           <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
           <view wx:if="{{evidence.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.sourceUrl}}" bindtap="openSource">复制证据来源链接</view>
         </view>

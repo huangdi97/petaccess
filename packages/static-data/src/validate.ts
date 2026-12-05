@@ -312,6 +312,16 @@ export function validateCityDataset(
     if (!(MEDIA_RIGHTS as readonly string[]).includes(media.rights)) {
       fail(at, `media rights must be one of ${MEDIA_RIGHTS.join(", ")}`);
     }
+    // An open licence is a promise to the author, not a way to skip permission: the
+    // credit and the licence link are published or the image is not published.
+    if (media.rights === "open_license") {
+      if (!isNonEmptyString(media.license)) fail(at, "open_license media must name the licence");
+      const licenceUrl = media.license_url ?? "";
+      if (!isNonEmptyString(licenceUrl) || !/^https?:\/\//.test(licenceUrl))
+        fail(at, "open_license media must link the licence terms");
+      if (!isNonEmptyString(media.attribution))
+        fail(at, "open_license media must carry the attribution the licence requires");
+    }
     if (!isNonEmptyString(media.reviewer) || !isIso(media.reviewed_at)) {
       fail(at, "a media item must name its reviewer and reviewed_at before publication");
     }

@@ -42,6 +42,48 @@
     "evidence_strength": "onsite_capture"
   },
   {
+    "source_id": "44444444-4444-4444-8444-444444444455",
+    "source_type": "open_license_media",
+    "title": "Open gate in a memorial park（StockyPics，CC0 1.0）",
+    "url": "https://www.flickr.com/photos/135371437@N04/23789917489",
+    "issuer": "StockyPics",
+    "directness": null,
+    "scope": null,
+    "issued_at": null,
+    "retrieved_at": "2026-12-06T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "verified_by_reviewer",
+    "evidence_strength": null
+  },
+  {
+    "source_id": "44444444-4444-4444-8444-444444444456",
+    "source_type": "open_license_media",
+    "title": "Edgbaston Reservoir - notice board（ell brown，CC BY 2.0）",
+    "url": "https://www.flickr.com/photos/39415781@N06/5684458159",
+    "issuer": "ell brown",
+    "directness": null,
+    "scope": null,
+    "issued_at": null,
+    "retrieved_at": "2026-12-06T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "verified_by_reviewer",
+    "evidence_strength": null
+  },
+  {
+    "source_id": "44444444-4444-4444-8444-444444444457",
+    "source_type": "open_license_media",
+    "title": "Walkin' the Dog（Anne Worner，CC BY 2.0）",
+    "url": "https://www.flickr.com/photos/28652129@N06/15600587994",
+    "issuer": "Anne Worner",
+    "directness": null,
+    "scope": null,
+    "issued_at": null,
+    "retrieved_at": "2026-12-06T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "verified_by_reviewer",
+    "evidence_strength": null
+  },
+  {
     "source_id": "44444444-4444-4444-8444-444444444451",
     "source_type": "official_operator_policy",
     "title": "示例城市广场宠物管理说明（虚构）",
