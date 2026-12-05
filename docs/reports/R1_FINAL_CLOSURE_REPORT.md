@@ -52,3 +52,21 @@
 并且不会伪造公共事实**的 Web 静态产品，加上一个经过构建与核心逻辑测试、
 可被开发者工具导入的微信小程序工程；服务器、地图 Key、AI Key、登录都已从首发路径上移除，
 同时 Connected 通道与既有治理体系保持完好。
+
+## 5. CI 结果（本会话实测，2026-12-05）
+
+| 工作流 | 结果 | 说明 |
+|---|---|---|
+| `Static Local CI`（本轮新增） | **success**（push 与 pull_request 均为 success） | 静态数据构建/校验、静态构建、无 API 断言、小程序构建与核心测试、Python 重录一致性、Connected typecheck+build |
+| `PR CI`（既有，未改） | **success** 4/4 job | Engineering quality gate (M1) / Frontend typecheck+build / Backend mypy+tests / Playwright subset |
+
+`Static Local CI` 首次跑红的原因与修复（全部为真实缺陷，非噪声）：
+1. `node --test <dir>` 在 Node 22 把目录当模块 → 改用显式文件脚本（`pnpm test:static-local`）。
+2. 静态视图使用 `var(--token, #hex)` 回退色 → 触发仓库既有「禁止硬编码颜色」门禁 →
+   改为纯 token（11 个 SFC），并用 `tests/unit/test_design_tokens.py` 的同一判定自查通过。
+3. 新工具/测试文件不在任何 tsconfig → eslint project service 解析失败 → 加入 allowlist；生成产物改为 ignore。
+4. `ts>300` / `vue>200` 超限（store.ts 435、StaticPlaceView 319 等）→ 拆分模块与组件、样式抽到 `.css`，
+   M1 门禁现在 **PASS（0 FAIL）**。
+5. Ruff format check 失败 → 格式化 parity 录制脚本，并重跑录制确认期望值未变。
+
+PR：**https://github.com/huangdi97/petaccess/pull/3**（Draft，未合并）

@@ -10,7 +10,8 @@
 - **数据**：真实公共数据发布 **0 条**。pilot 33 条候选的人工决定为 APPROVED 23 / HOLD 9 / REJECTED 5，
   获批条目尚未补齐一手来源与公开发布授权，因此随包数据是显式标注的虚构夹具
   （`publication_status=development_fixture`）。详见 `docs/reports/R1_DATA_GOVERNANCE_REPORT.md`。
-- **维护者闭环**：`pnpm maintainer <command>` 七个命令（导入贡献 / 校验候选 / 应用具名真人决定 / 构建 / 校验 / 重建索引 / 发布 dry-run），9 用例全 PASS；Agent 无法代签（无 reviewer 即退出码 1 且不改动 registry）。\r\n- **阻塞**：小程序 DevTools/真机（BLOCKED_EXTERNAL）、正式托管/域名/备案（BLOCKED_HUMAN/EXTERNAL）、
+- **维护者闭环**：`pnpm maintainer <command>` 七个命令（导入贡献 / 校验候选 / 应用具名真人决定 / 构建 / 校验 / 重建索引 / 发布 dry-run），9 用例全 PASS；Agent 无法代签（无 reviewer 即退出码 1 且不改动 registry）。\r\n- **CI 与 PR**：分支已推送，Draft PR **#3**；`Static Local CI`（新增）与既有 `PR CI`（Engineering gate / Frontend / Backend / Playwright）**全绿**。`git push` 通过 dulwich 完成（本机 Git 缺 HTTPS helper）。
+- **阻塞**：小程序 DevTools/真机（BLOCKED_EXTERNAL）、正式托管/域名/备案（BLOCKED_HUMAN/EXTERNAL）、
   真人视觉验收（PENDING_REVIEW）、`v05_resolver` 语义移植（DEFERRED）。
 - **本机工具链缺陷**：Git 2.55 缺 `git-remote-https`，`git fetch/push` 不可用；
   本轮用 `gh api` + dulwich 取回真实远端对象，**因此无法推送分支或创建 PR**（BLOCKED_EXTERNAL）。
@@ -963,5 +964,6 @@ direct-v8 在若干页面达到了机器契约，但出现了「结构正确、�
 
 ## Truth rule
 Never infer PASS。
+
 
 

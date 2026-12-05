@@ -84,8 +84,10 @@ Never mark PASS without executing validation.
 | G34 安全隐私 | PASS（本地范围） | 详见专项报告 |
 | G35 Connected 回归 | PASS | 原构建命令通过，源码未改 |
 | G36 Agent 视觉 | PASS | 8 张截图 |
+| CI | PASS | `Static Local CI`（新增）+ `PR CI` 全绿：engineering gate / frontend build / backend tests / playwright subset |
 | G37 真人视觉 | PENDING_REVIEW | 见 human-review |
 | G38/G39 平台与上线 | BLOCKED_EXTERNAL / BLOCKED_HUMAN | 主体、备案、授权 |
 
 完整证据见 `docs/reports/R1_ACCEPTANCE_MATRIX.md` 与 `artifacts/static-local-r1/`。
+
 
