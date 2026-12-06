@@ -104,6 +104,15 @@ Page({
           layer: rule.rule_layer || "层级未记录",
           valid: `${labels.shortTime(rule.effective_from)} → ${labels.shortTime(rule.effective_to)}`,
           verified: labels.shortTime(rule.last_verified_at),
+          dispute:
+            (bundle.disputes ?? [])
+              .filter((item) => item.subject_type === "rule" && item.subject_id === rule.id)
+              .map(
+                (item) =>
+                  `${item.status === "upheld" ? "异议成立" : "存在争议"}：${item.statement}${
+                    item.resolution_note ? `（${item.resolution_note}）` : ""
+                  }`,
+              )[0] ?? null,
           sourceTitle: source ? source.title : "来源未记录",
           sourceUrl: source ? source.url : null,
           evidence: evidenceFor("rule", rule.id),

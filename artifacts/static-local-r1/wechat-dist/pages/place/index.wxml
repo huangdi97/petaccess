@@ -51,6 +51,7 @@
           <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
           <view wx:if="{{evidence.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.sourceUrl}}" bindtap="openSource">复制证据来源链接</view>
         </view>
+        <view wx:if="{{item.dispute}}" class="pa-warn">{{item.dispute}}</view>
         <view class="pa-meta">来源：{{item.sourceTitle}}</view>
         <view wx:if="{{item.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{item.sourceUrl}}" bindtap="openSource">复制来源链接</view>
       </view>

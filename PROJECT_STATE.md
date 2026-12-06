@@ -1,3 +1,18 @@
+## Current phase（2026-12-07 — R1 静态通道：产品层回填，规则/证据/异议/协议成型）
+
+- **导航与壳层**：底栏 4 项（发现 / 空间 / 记录 / 我的），宠物档案移入「我的」；≥1024px 改为左侧 264px 常驻侧栏，内容区 720px 居中；页脚不再重复导航。
+- **设计系统（可测量）**：字号 **12 / 14 / 16 / 18 / 20 / 24**（6 档）、行高 1.55/1.35、间距 4/8/12/16/24、控件圆角 8 / 卡片 12、断点 640/1024；次要文字对比 5.40:1、按钮 ≥44px、列表缩略图 96px；头图为 16:9 hero，标题压在图上的 72% 遮罩内（AA）。
+- **坐标已从产品面移除**：不再有坐标行、"未收录坐标"、示意图/散点、覆盖率中的坐标统计；`SpatialSketch`/`SpatialOverview` 删除。数据层仍保留 `location`/`coordinate_source`（未渲染）。
+- **媒体模型**：`role: cover | evidence`，证据必须绑定 `target_type/target_id`；开放许可需署名+条款链接；第三方平台图与视频缺封面均在构建时拒绝；头图只作装饰，永不作证据。
+- **审核留痕**：`datasets/fixtures/review-log.json` 记录决策（reviewer、时间、内容哈希、五项清单）；构建器**用决策覆盖**媒体上的 reviewer/时间，换图即需重审。
+- **提交**：场所级贡献包（`petaccess-contribution/1`，**不含坐标**，含协议版本）；图片走单独通道，包内只放 `filename/sha256/bytes`。
+- **异议与认领**：`petaccess-dispute/1`（五种固定理由，状态 open/upheld/withdrawn，页面原文展示"存在争议/异议成立/已撤回"）、`petaccess-claim/1`（≥20 字证明）；CLI `import-disputes` / `import-claims` / `decide-dispute`（决定需 reviewer+时间+摘要）；**异议 ≠ 下架**。
+- **规则替换**：`supersedes_rule_id`；旧规则标 superseded 并显示"现行规则"，评估器不采用被取代规则；校验器拒绝指向不存在/自身的替换。
+- **协议**：`docs/TERMS.md` 草案（含三处待律师审阅的条款）；`/terms` 页面；提交前必须同意，同意带版本+时间戳并写入包。
+- **实测**：`test:static-local` **154 pass / 0 fail**；浏览器验收 **64 checks / 0 failed**；`files_verified: 18`；ESLint 0；Prettier 全过；Engineering gate PASS；微信包 **610.5 KB**。
+- **已知缺口**：微信端仅有缩略图与来源，尚未提供异议/认领入口；异议包的 `decide-dispute` 结果需人工录入 fixture 才会改变页面（builder 只应用决定日志，不自动导入）；协议仍为草案（BLOCKED_HUMAN：需执业律师）。
+- **工具链**：本机 `git push` 需经 dulwich（`git-remote-https` 缺失）；本轮推送曾多次被网络重置，重试后成功。
+
 ## Current phase（2026-12-04 — v0.3-R1 STATIC-LOCAL：Web + 微信小程序首发通道打通）
 
 - **发行路径正式调整**（ADR-032…036）：首发 = `STATIC_LOCAL_WEB` + `STATIC_LOCAL_WECHAT`，
