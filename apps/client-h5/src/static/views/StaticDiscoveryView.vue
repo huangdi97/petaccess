@@ -8,7 +8,6 @@ import { state, runSearch, setAction, setCity, setQueryRole } from "../store";
 import { ROLE_LABELS, actionLabel } from "../labels";
 import { CATEGORY_LABELS, categoryLabel, formatTimestamp } from "../labels";
 import { datasetFileUrl } from "../runtime";
-import SpatialSketch from "../components/SpatialSketch.vue";
 
 const router = useRouter();
 
@@ -42,7 +41,6 @@ onMounted(() => {
       <p class="pa-lede">
         这里收录城市公共空间的动物准入规则、现场事实与来源。不需要登录，也不要求你开定位。
       </p>
-      <SpatialSketch variant="city" :height="112" />
     </header>
 
     <div class="pa-city-row">
@@ -128,7 +126,6 @@ onMounted(() => {
             <template v-if="place.administrative_area_name">
               · {{ place.administrative_area_name }}</template
             >
-            <template v-if="!place.location"> · 未收录坐标</template>
           </span>
         </button>
       </li>

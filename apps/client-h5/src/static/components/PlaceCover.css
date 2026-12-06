@@ -44,3 +44,21 @@
   color: var(--pa-color-accent);
   text-decoration: underline;
 }
+
+.pa-cover-empty {
+  padding: 20px 16px;
+  border: 1px dashed var(--pa-color-border);
+  border-radius: 6px;
+  background: var(--pa-color-surface-warm);
+}
+.pa-cover-empty-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.pa-cover-empty-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pa-color-text-muted);
+}

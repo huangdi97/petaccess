@@ -86,7 +86,6 @@ Page({
         category: bundle.place.category,
         area: bundle.place.administrative_area_name || "未收录区域",
         address: bundle.place.address || "未收录地址",
-        coordinate: bundle.place.location ? "已收录坐标" : "未收录坐标",
         updated: labels.shortTime(bundle.place.updated_at),
         aliases: (bundle.place.aliases || []).join(" · "),
       },

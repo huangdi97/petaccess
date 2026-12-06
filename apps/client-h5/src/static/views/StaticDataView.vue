@@ -57,10 +57,7 @@ function reload(): void {
     <section v-if="coverage" class="pa-block">
       <h2>覆盖情况</h2>
       <p class="pa-line">
-        {{ coverage.cities }} 城市 · {{ coverage.places }} 场所（{{
-          coverage.places_with_coordinates
-        }}
-        有坐标 / {{ coverage.places_without_coordinates }} 无坐标）· {{ coverage.rules }} 规则 ·
+        {{ coverage.cities }} 城市 · {{ coverage.places }} 场所 · {{ coverage.rules }} 规则 ·
         {{ coverage.reality_records }} 现场记录 · {{ coverage.sources }} 来源
       </p>
       <ul class="pa-list">

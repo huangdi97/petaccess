@@ -106,16 +106,6 @@ watch(
             <dd>{{ bundle.place.address ?? "未收录" }}</dd>
           </div>
           <div>
-            <dt>坐标</dt>
-            <dd>
-              {{
-                bundle.place.location
-                  ? `${bundle.place.location.lat}, ${bundle.place.location.lng}（来源：${bundle.place.coordinate_source}）`
-                  : "未收录坐标"
-              }}
-            </dd>
-          </div>
-          <div>
             <dt>场所状态</dt>
             <dd>{{ bundle.place.lifecycle_status }}</dd>
           </div>

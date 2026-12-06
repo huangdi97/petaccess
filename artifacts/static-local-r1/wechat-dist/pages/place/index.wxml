@@ -13,7 +13,7 @@
   <block wx:else>
     <view class="pa-title">{{name}}</view>
     <view class="pa-meta">{{meta.category}} · {{meta.area}} · {{meta.address}}</view>
-    <view class="pa-meta">{{meta.coordinate}} · 更新于 {{meta.updated}}</view>
+    <view class="pa-meta">更新于 {{meta.updated}}</view>
     <view wx:if="{{meta.aliases}}" class="pa-meta">别名：{{meta.aliases}}</view>
 
     <view wx:if="{{cover}}" class="pa-cover">

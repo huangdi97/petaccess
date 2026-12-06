@@ -15,9 +15,7 @@ Page({
       places: state.places.map((place) => ({
         id: place.place_id,
         name: place.display_name,
-        meta: [place.category, place.administrative_area_name, place.location ? null : "未收录坐标"]
-          .filter(Boolean)
-          .join(" · "),
+        meta: [place.category, place.administrative_area_name].filter(Boolean).join(" · "),
         cover: covers[place.place_id] ?? null,
       })),
     });

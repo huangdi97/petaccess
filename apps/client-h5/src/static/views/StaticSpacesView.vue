@@ -7,14 +7,11 @@ import { datasetFileUrl, summarizeRules, type RuleSummary } from "../runtime";
 import { CATEGORY_LABELS, actionLabel, categoryLabel, formatTimestamp } from "../labels";
 import type { CityDataset } from "@petaccess/static-data";
 import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
-import SpatialOverview from "../components/SpatialOverview.vue";
-import PaIcon from "../../components/ui/PaIcon.vue";
 
 const router = useRouter();
 const city = ref<CityDataset | null>(null);
 const loading = ref(false);
 /** Default is the list: the schematic view is optional context, not a gate. */
-const view = ref<"list" | "sketch">("list");
 
 const categories = Object.entries(CATEGORY_LABELS);
 const summaries = computed(() => {
@@ -98,22 +95,6 @@ onMounted(loadCity);
       </select>
     </div>
 
-    <div class="pa-view-toggle" role="group" aria-label="视图">
-      <button type="button" :class="{ 'is-on': view === 'list' }" @click="view = 'list'">
-        <PaIcon name="list" size="sm" />列表
-      </button>
-      <button type="button" :class="{ 'is-on': view === 'sketch' }" @click="view = 'sketch'">
-        <PaIcon name="map" size="sm" />示意
-      </button>
-    </div>
-
-    <SpatialOverview
-      v-if="view === 'sketch'"
-      :places="state.searchResults"
-      :height="220"
-      @select="(id: string) => router.push(`/place/${id}`)"
-    />
-
     <p v-if="loading" class="pa-note">正在读取本城市数据…</p>
 
     <ul v-else class="pa-list">
@@ -135,13 +116,6 @@ onMounted(loadCity);
           <span class="pa-row-title">
             <PlaceTypeGlyph :place-type="place.category" size="sm" />
             {{ place.display_name }}
-            <span v-if="view === 'sketch' && place.location" class="pa-row-index">
-              {{
-                state.searchResults
-                  .filter((item) => item.location)
-                  .findIndex((item) => item.place_id === place.place_id) + 1
-              }}
-            </span>
           </span>
           <span class="pa-row-meta">
             <span class="pa-chip" :data-category="place.category">{{
@@ -160,7 +134,6 @@ onMounted(loadCity);
             <template v-if="place.administrative_area_name">
               · {{ place.administrative_area_name }}</template
             >
-            <template v-if="!place.location"> · 未收录坐标</template>
             <template v-if="summaries.get(place.place_id)?.current">
               · {{ summaries.get(place.place_id)?.current }} 条规则</template
             >
