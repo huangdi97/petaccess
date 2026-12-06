@@ -1,6 +1,27 @@
 /* The judgement as a lead sentence, then one scope line, then a disclosure. */
 .pa-answer {
   margin-top: 4px;
+  padding: 16px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-left-width: 4px;
+  border-radius: 6px;
+  background: var(--pa-color-bg-surface);
+}
+.pa-answer[data-effect="allowed"] {
+  background: var(--pa-color-status-allowed-bg);
+  border-left-color: var(--pa-color-accent);
+}
+.pa-answer[data-effect="conditional"],
+.pa-answer[data-effect="unknown"] {
+  background: var(--pa-color-status-conditional-bg);
+  border-left-color: var(--pa-color-status-conditional);
+}
+.pa-answer[data-effect="prohibited"] {
+  background: var(--pa-color-status-restricted-bg);
+  border-left-color: var(--pa-color-status-restricted);
+}
+.pa-answer[data-effect="neutral"] {
+  border-left-color: var(--pa-color-border);
 }
 .pa-lead {
   display: flex;

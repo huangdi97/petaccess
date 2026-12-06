@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 
 import { buildSearchIndex } from "../../packages/static-data/src/search.ts";
 import { assertValidBundle } from "../../packages/static-data/src/validate.ts";
+import { approvalFor, loadLog, validateLog as validateReviewLog } from "../maintainer/review.mjs";
 import { PUBLIC_SCHEMA_VERSION } from "../../packages/static-data/src/types.ts";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -108,6 +109,34 @@ for (const candidate of registry.candidates) {
   bucket.facilities.push(...(candidate.facilities ?? []).map(projectFacility));
   bucket.evidence.push(...(candidate.evidence ?? []).map(projectEvidence));
   bucket.media.push(...(candidate.media ?? []).map(projectMedia));
+}
+
+// A published item carries the reviewer and the date of a recorded decision, never
+// a typed string: without an approval covering these exact bytes it never publishes.
+const fixturesRoot = resolve(REPO, "datasets/fixtures");
+const reviewLogPath = join(fixturesRoot, "review-log.json");
+const reviewLog = loadLog(existsSync(reviewLogPath) ? readFileSync(reviewLogPath, "utf8") : null);
+const reviewLogErrors = validateReviewLog(reviewLog);
+if (reviewLogErrors.length > 0) {
+  throw new Error(`review log is inconsistent: ${reviewLogErrors.join("; ")}`);
+}
+for (const bucket of cityBuckets.values()) {
+  for (const media of bucket.media) {
+    const sha256 = media.url.startsWith("media/")
+      ? createHash("sha256")
+          .update(readFileSync(join(fixturesRoot, media.url)))
+          .digest("hex")
+      : null;
+    const approval = approvalFor(reviewLog, "media", media.media_id, sha256);
+    if (!approval) {
+      throw new Error(
+        `media ${media.media_id} has no recorded approval for its current bytes. ` +
+          "Run: node --experimental-strip-types tools/maintainer/cli.mjs review-queue",
+      );
+    }
+    media.reviewer = approval.reviewer;
+    media.reviewed_at = approval.reviewed_at;
+  }
 }
 
 const files = new Map();

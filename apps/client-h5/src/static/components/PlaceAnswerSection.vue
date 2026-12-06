@@ -26,7 +26,7 @@ const statusIcon = computed<IconName>(() => {
 </script>
 
 <template>
-  <section class="pa-answer">
+  <section class="pa-answer" :data-effect="state.answer?.normative_result.effect ?? 'neutral'">
     <!-- The lead always exists: with no animal context it says so, rather than
          silently rendering nothing where the answer would be. -->
     <p class="pa-lead" :data-effect="state.answer?.normative_result.effect ?? 'neutral'">

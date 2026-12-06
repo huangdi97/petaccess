@@ -1,0 +1,124 @@
+{
+  "schema_version": "petaccess-review-log/1",
+  "entries": [
+    {
+      "entry_id": "media:88888888-8888-4888-8888-888888888881:2026-12-07T00:00:00",
+      "subject_type": "media",
+      "subject_id": "88888888-8888-4888-8888-888888888881",
+      "decision": "APPROVED",
+      "reviewer": "development-fixture",
+      "reviewed_at": "2026-12-07T00:00:00",
+      "note": "fixture review：演示数据，权利/署名/对象/说明已逐项核对，非真实场所实拍。",
+      "content_sha256": "8603c0902c9cdc821cd41405106f5a73c789e953fb5ab0b514b1a1e0f39fcc64",
+      "checks": {
+        "rights": true,
+        "target": true,
+        "caption": true,
+        "people": true,
+        "source_host": true
+      }
+    },
+    {
+      "entry_id": "media:88888888-8888-4888-8888-888888888882:2026-12-07T00:00:00",
+      "subject_type": "media",
+      "subject_id": "88888888-8888-4888-8888-888888888882",
+      "decision": "APPROVED",
+      "reviewer": "development-fixture",
+      "reviewed_at": "2026-12-07T00:00:00",
+      "note": "fixture review：演示数据，权利/署名/对象/说明已逐项核对，非真实场所实拍。",
+      "content_sha256": "4548726d5f8ee7f052a9b5dba515ee583ed970b990ea0fa75b70157f0ca261b1",
+      "checks": {
+        "rights": true,
+        "target": true,
+        "caption": true,
+        "people": true,
+        "source_host": true
+      }
+    },
+    {
+      "entry_id": "media:88888888-8888-4888-8888-888888888883:2026-12-07T00:00:00",
+      "subject_type": "media",
+      "subject_id": "88888888-8888-4888-8888-888888888883",
+      "decision": "APPROVED",
+      "reviewer": "development-fixture",
+      "reviewed_at": "2026-12-07T00:00:00",
+      "note": "fixture review：演示数据，权利/署名/对象/说明已逐项核对，非真实场所实拍。",
+      "content_sha256": "27b7f7224095bc5c18cdbc9a454d0a3647224e102b51d83c6c30caa3067ff943",
+      "checks": {
+        "rights": true,
+        "target": true,
+        "caption": true,
+        "people": true,
+        "source_host": true
+      }
+    },
+    {
+      "entry_id": "media:88888888-8888-4888-8888-888888888884:2026-12-07T00:00:00",
+      "subject_type": "media",
+      "subject_id": "88888888-8888-4888-8888-888888888884",
+      "decision": "APPROVED",
+      "reviewer": "development-fixture",
+      "reviewed_at": "2026-12-07T00:00:00",
+      "note": "fixture review：演示数据，权利/署名/对象/说明已逐项核对，非真实场所实拍。",
+      "content_sha256": "8200edd9c40cd1a1eebfed7dca79d193fc18332021fc6a36f676d9f1b9e77d67",
+      "checks": {
+        "rights": true,
+        "target": true,
+        "caption": true,
+        "people": true,
+        "source_host": true
+      }
+    },
+    {
+      "entry_id": "media:88888888-8888-4888-8888-888888888885:2026-12-07T00:00:00",
+      "subject_type": "media",
+      "subject_id": "88888888-8888-4888-8888-888888888885",
+      "decision": "APPROVED",
+      "reviewer": "development-fixture",
+      "reviewed_at": "2026-12-07T00:00:00",
+      "note": "fixture review：演示数据，权利/署名/对象/说明已逐项核对，非真实场所实拍。",
+      "content_sha256": "b825d8fe1c8f535bccadecf7fee01093ffa2e188cf19b1a83c5ea4e420dcc58b",
+      "checks": {
+        "rights": true,
+        "target": true,
+        "caption": true,
+        "people": true,
+        "source_host": true
+      }
+    },
+    {
+      "entry_id": "media:88888888-8888-4888-8888-888888888886:2026-12-07T00:00:00",
+      "subject_type": "media",
+      "subject_id": "88888888-8888-4888-8888-888888888886",
+      "decision": "APPROVED",
+      "reviewer": "development-fixture",
+      "reviewed_at": "2026-12-07T00:00:00",
+      "note": "fixture review：演示数据，权利/署名/对象/说明已逐项核对，非真实场所实拍。",
+      "content_sha256": "83b75f171d8d735a43d1d5963d87aef44ea8ea208424b4e7c4001c0aedce3184",
+      "checks": {
+        "rights": true,
+        "target": true,
+        "caption": true,
+        "people": true,
+        "source_host": true
+      }
+    },
+    {
+      "entry_id": "media:88888888-8888-4888-8888-888888888887:2026-12-07T00:00:00",
+      "subject_type": "media",
+      "subject_id": "88888888-8888-4888-8888-888888888887",
+      "decision": "APPROVED",
+      "reviewer": "development-fixture",
+      "reviewed_at": "2026-12-07T00:00:00",
+      "note": "fixture review：演示数据，权利/署名/对象/说明已逐项核对，非真实场所实拍。",
+      "content_sha256": "d6506f394b80a38a17c6b7e4dca2ce866cbda87c20620cac0c83b646ed54ef63",
+      "checks": {
+        "rights": true,
+        "target": true,
+        "caption": true,
+        "people": true,
+        "source_host": true
+      }
+    }
+  ]
+}

@@ -31,8 +31,8 @@
     "test:wechat": "node --experimental-strip-types --test tests/wechat/core.test.mjs",
     "accept:web:static": "node tools/static-web/acceptance.mjs",
     "maintainer": "node --experimental-strip-types tools/maintainer/cli.mjs",
-    "test:maintainer": "node --experimental-strip-types --test tests/maintainer/cli.test.mjs",
-    "test:static-local": "node --experimental-strip-types --test tests/domain-parity/evaluator-parity.test.mjs tests/local-first/storage.test.mjs tests/static-data/dataset.test.mjs tests/web-static/no-backend.test.mjs tests/wechat/core.test.mjs tests/maintainer/cli.test.mjs"
+    "test:maintainer": "node --experimental-strip-types --test tests/maintainer/cli.test.mjs tests/maintainer/review.test.mjs",
+    "test:static-local": "node --experimental-strip-types --test tests/domain-parity/evaluator-parity.test.mjs tests/local-first/storage.test.mjs tests/static-data/dataset.test.mjs tests/web-static/no-backend.test.mjs tests/wechat/core.test.mjs tests/maintainer/cli.test.mjs tests/maintainer/review.test.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

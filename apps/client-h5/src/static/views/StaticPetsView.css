@@ -88,13 +88,7 @@
   border: 0;
   border-radius: 3px;
 }
-.pa-secondary {
-  padding: 10px 14px;
-  font-size: 13px;
-  border: 1px solid var(--pa-color-border-subtle);
-  background: var(--pa-color-bg-surface);
-  border-radius: 3px;
-}
+
 .pa-link {
   background: none;
   border: 0;

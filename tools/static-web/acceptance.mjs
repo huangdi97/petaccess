@@ -133,6 +133,87 @@ const mobile = { width: 390, height: 844 };
       judged !== null && judged.top < (await page.locator(".pa-block").first().boundingBox()).y,
       "top",
     );
+    const design = await page.evaluate(() => {
+      const main = document.querySelector(".pa-static-main");
+      const box = main.getBoundingClientRect();
+      const scope = document.querySelector(".pa-scope");
+      const card = document.querySelector(".pa-answer");
+      const parse = (value) => {
+        const parts = String(value)
+          .split(/[^0-9.]+/)
+          .filter(Boolean);
+        return parts.length >= 3 ? parts.slice(0, 3).map(Number) : [0, 0, 0];
+      };
+      const lum = ([r, g, b]) => {
+        const f = (c) => {
+          const v = c / 255;
+          return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const contrast = (fg, bg) => {
+        const a1 = lum(fg) + 0.05;
+        const b1 = lum(bg) + 0.05;
+        return a1 > b1 ? a1 / b1 : b1 / a1;
+      };
+      const styles = getComputedStyle(document.querySelector(".pa-static-shell") ?? document.body);
+      return {
+        width: box.width,
+        leftGap: box.left,
+        rightGap: window.innerWidth - box.right,
+        mutedContrast: scope
+          ? contrast(parse(getComputedStyle(scope).color), parse(styles.backgroundColor))
+          : 0,
+        cardBackground: card ? getComputedStyle(card).backgroundColor : null,
+        cardBorder: card ? getComputedStyle(card).borderLeftWidth : null,
+        pageBackground: styles.backgroundColor,
+        buttonHeights: [...document.querySelectorAll(".pa-secondary")].map(
+          (el) => el.getBoundingClientRect().height,
+        ),
+      };
+    });
+    record(
+      "A:reading measure stays under 720px",
+      design.width <= 720,
+      `${Math.round(design.width)}px`,
+    );
+    record(
+      "A:content column is centred",
+      Math.abs(design.leftGap - design.rightGap) <= 2,
+      `${Math.round(design.leftGap)}/${Math.round(design.rightGap)}`,
+    );
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.waitForTimeout(300);
+    const desktop = await page.evaluate(() => {
+      const box = document.querySelector(".pa-static-main").getBoundingClientRect();
+      return { width: box.width, left: box.left, right: window.innerWidth - box.right };
+    });
+    record(
+      "A:desktop measure stays under 720px",
+      desktop.width <= 720,
+      `${Math.round(desktop.width)}px`,
+    );
+    record(
+      "A:desktop column is centred",
+      Math.abs(desktop.left - desktop.right) <= 2,
+      `${Math.round(desktop.left)}/${Math.round(desktop.right)}`,
+    );
+    await page.setViewportSize({ width: 390, height: 844 });
+    record(
+      "A:muted copy clears WCAG AA",
+      design.mutedContrast >= 4.5,
+      design.mutedContrast.toFixed(2),
+    );
+    record(
+      "A:judgement is a distinct card",
+      design.cardBackground !== design.pageBackground && parseFloat(design.cardBorder) >= 3,
+      design.cardBackground,
+    );
+    record(
+      "A:buttons clear 44px touch height",
+      design.buttonHeights.every((height) => height >= 44),
+      design.buttonHeights.map(Math.round).join(","),
+    );
     const sourceRows = page.locator(".pa-source");
     const sourceTexts = await sourceRows.allInnerTexts();
     record(

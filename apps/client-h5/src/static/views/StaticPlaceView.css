@@ -42,13 +42,7 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.pa-secondary {
-  padding: 8px 12px;
-  font-size: 13px;
-  border: 1px solid var(--pa-color-border);
-  background: var(--pa-color-bg-surface);
-  border-radius: 3px;
-}
+
 .pa-block {
   border-top: 1px solid var(--pa-color-border-subtle);
   padding-top: 14px;

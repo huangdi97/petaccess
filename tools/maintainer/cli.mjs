@@ -22,6 +22,7 @@ import { fileURLToPath } from "node:url";
 
 import { buildSearchIndex } from "../../packages/static-data/src/search.ts";
 import { validateBundle } from "../../packages/static-data/src/validate.ts";
+import { reviewDecide, reviewQueue } from "./media-review.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const CONTRIBUTION_SCHEMA = "petaccess-contribution/1";
@@ -462,6 +463,26 @@ const COMMANDS = {
   validate_candidates: validateCandidates,
   "review-registry": reviewRegistry,
   review_registry: reviewRegistry,
+  "review-queue": () => reviewQueue(),
+  review_queue: () => reviewQueue(),
+  "review-decide": () =>
+    reviewDecide({
+      subject: flag("subject"),
+      decision: flag("decision"),
+      reviewer: flag("reviewer"),
+      at: flag("at"),
+      note: flag("note"),
+      checks: flag("checks", ""),
+    }),
+  review_decide: () =>
+    reviewDecide({
+      subject: flag("subject"),
+      decision: flag("decision"),
+      reviewer: flag("reviewer"),
+      at: flag("at"),
+      note: flag("note"),
+      checks: flag("checks", ""),
+    }),
   "build-public-dataset": buildPublicDataset,
   build_public_dataset: buildPublicDataset,
   "validate-public-dataset": validatePublicDataset,

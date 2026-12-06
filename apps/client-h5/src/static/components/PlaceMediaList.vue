@@ -53,6 +53,9 @@ function sourceOf(sourceId: string) {
         </template>
       </p>
       <p class="pa-evidence-meta">
+        审核：{{ item.reviewer }} · {{ formatTimestamp(item.reviewed_at) }}
+      </p>
+      <p class="pa-evidence-meta">
         <template v-if="item.captured_at"
           >拍摄于 {{ formatTimestamp(item.captured_at) }} ·
         </template>

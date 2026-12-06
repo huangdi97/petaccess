@@ -36,13 +36,7 @@
   gap: 8px;
   margin-top: 8px;
 }
-.pa-secondary {
-  padding: 9px 14px;
-  font-size: 13px;
-  border: 1px solid var(--pa-color-border-subtle);
-  background: var(--pa-color-bg-surface);
-  border-radius: 3px;
-}
+
 .pa-danger {
   padding: 9px 14px;
   font-size: 13px;

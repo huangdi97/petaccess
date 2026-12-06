@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-05T17:57:58.987Z",
-  "base": "http://127.0.0.1:4209",
+  "generated_at": "2026-12-05T19:17:11.223Z",
+  "base": "http://127.0.0.1:4217",
   "dataset_version": null,
-  "checks": 37,
+  "checks": 44,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -50,6 +50,41 @@
       "check": "A:judgement sits above the sections",
       "ok": true,
       "detail": "top"
+    },
+    {
+      "check": "A:reading measure stays under 720px",
+      "ok": true,
+      "detail": "390px"
+    },
+    {
+      "check": "A:content column is centred",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "check": "A:desktop measure stays under 720px",
+      "ok": true,
+      "detail": "720px"
+    },
+    {
+      "check": "A:desktop column is centred",
+      "ok": true,
+      "detail": "280/280"
+    },
+    {
+      "check": "A:muted copy clears WCAG AA",
+      "ok": true,
+      "detail": "5.43"
+    },
+    {
+      "check": "A:judgement is a distinct card",
+      "ok": true,
+      "detail": "rgb(247, 233, 216)"
+    },
+    {
+      "check": "A:buttons clear 44px touch height",
+      "ok": true,
+      "detail": "44,44,44"
     },
     {
       "check": "A:place aggregates every cited source",
