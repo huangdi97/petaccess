@@ -31,6 +31,36 @@ function go(path: string): void {
 
 <template>
   <div class="pa-static-shell">
+    <aside class="pa-static-side" aria-label="侧栏">
+      <div class="pa-static-brand" @click="go('/')">
+        <span class="pa-static-brand-mark" aria-hidden="true">PA</span>
+        <span class="pa-static-brand-text">
+          <strong>PetAccess</strong>
+          <small>城市动物准入与共处信息</small>
+        </span>
+      </div>
+      <nav class="pa-static-side-nav" aria-label="主导航（桌面）">
+        <button
+          v-for="tab in primaryTabs"
+          :key="tab.name"
+          type="button"
+          class="pa-static-side-link"
+          :class="{ 'is-active': route.path === tab.path || route.path.startsWith(`${tab.path}/`) }"
+          :aria-current="route.path === tab.path ? 'page' : undefined"
+          @click="go(tab.path)"
+        >
+          <PaIcon :name="tab.icon" size="sm" />
+          {{ tab.label }}
+        </button>
+      </nav>
+      <div class="pa-static-side-meta">
+        <span>{{ cityName }}</span>
+        <span :data-fixture="isFixture"
+          >{{ datasetLabel }}<template v-if="isFixture"> · 测试数据</template></span
+        >
+      </div>
+    </aside>
+
     <header class="pa-static-header">
       <div class="pa-static-brand" @click="go('/')">
         <span class="pa-static-brand-mark" aria-hidden="true">PA</span>
@@ -46,23 +76,6 @@ function go(path: string): void {
         </span>
       </div>
     </header>
-
-    <nav class="pa-static-rail" aria-label="主导航（桌面）">
-      <button
-        v-for="tab in primaryTabs"
-        :key="tab.name"
-        type="button"
-        class="pa-static-rail-link"
-        :class="{ 'is-active': route.path === tab.path }"
-        :aria-current="route.path === tab.path ? 'page' : undefined"
-        @click="go(tab.path)"
-      >
-        <PaIcon :name="tab.icon" size="sm" />
-        {{ tab.label }}
-      </button>
-      <span class="pa-static-rail-spacer" />
-      <button type="button" class="pa-static-rail-link" @click="go('/mine')">数据与说明</button>
-    </nav>
 
     <div v-if="isFixture" class="pa-static-fixture-banner" role="status">
       当前展示的是虚构测试数据（development fixture），不代表任何真实场所。真实公共数据尚未发布。

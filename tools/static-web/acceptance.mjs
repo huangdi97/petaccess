@@ -211,9 +211,40 @@ const mobile = { width: 390, height: 844 };
       `${Math.round(desktop.width)}px`,
     );
     record(
-      "A:desktop column is centred",
-      Math.abs(desktop.left - desktop.right) <= 2,
+      "A:desktop content sits in the body column",
+      desktop.left >= 200 && desktop.right >= 0,
       `${Math.round(desktop.left)}/${Math.round(desktop.right)}`,
+    );
+    const shell = await page.evaluate(() => {
+      const side = document.querySelector(".pa-static-side");
+      const tabbar = document.querySelector(".pa-static-tabbar");
+      const style = (el) => (el ? getComputedStyle(el) : null);
+      return {
+        sideWidth: side ? Math.round(side.getBoundingClientRect().width) : 0,
+        sideShown: style(side)?.display !== "none",
+        tabbarShown: style(tabbar)?.display !== "none",
+      };
+    });
+    record(
+      "A:desktop navigation is a left sidebar",
+      shell.sideShown && shell.sideWidth >= 200 && !shell.tabbarShown,
+      `${shell.sideWidth}px side, tab bar ${shell.tabbarShown ? "on" : "off"}`,
+    );
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(300);
+    const mobileShell = await page.evaluate(() => {
+      const side = document.querySelector(".pa-static-side");
+      const tabbar = document.querySelector(".pa-static-tabbar");
+      const style = (el) => (el ? getComputedStyle(el) : null);
+      return {
+        sideShown: style(side)?.display !== "none",
+        tabbarShown: style(tabbar)?.display !== "none",
+      };
+    });
+    record(
+      "A:mobile navigation is the bottom bar",
+      mobileShell.tabbarShown && !mobileShell.sideShown,
+      "tab bar on, sidebar off",
     );
     await page.setViewportSize({ width: 390, height: 844 });
     record(

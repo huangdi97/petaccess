@@ -207,3 +207,85 @@
 .pa-static-tab.is-active .pa-icon {
   color: var(--pa-color-accent);
 }
+
+/* Desktop: a real left sidebar, not a row of links above the content. */
+.pa-static-side {
+  display: none;
+}
+.pa-static-side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+}
+.pa-static-side-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 16px;
+  color: var(--pa-color-text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease-out,
+    color 140ms ease-out;
+}
+.pa-static-side-link:hover {
+  background: var(--pa-color-accent-weak);
+  color: var(--pa-color-text-primary);
+}
+.pa-static-side-link.is-active {
+  background: var(--pa-color-accent-weak);
+  color: var(--pa-color-accent);
+  font-weight: 600;
+}
+.pa-static-side-meta {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .pa-static-shell {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    grid-template-areas: "side body";
+    align-items: stretch;
+  }
+  .pa-static-side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    padding: 20px 16px 24px;
+    border-right: 1px solid var(--pa-color-border-subtle);
+    background: var(--pa-color-bg-surface);
+  }
+  .pa-static-header {
+    display: none;
+  }
+  .pa-static-tabbar {
+    display: none;
+  }
+  .pa-static-fixture-banner,
+  .pa-static-main,
+  .pa-static-footer {
+    grid-column: 2;
+  }
+  .pa-static-main {
+    max-width: 720px;
+    padding: 32px 32px 96px;
+    margin: 0 auto;
+  }
+}

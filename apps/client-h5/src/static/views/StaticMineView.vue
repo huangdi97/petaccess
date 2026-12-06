@@ -91,7 +91,9 @@ async function setRole(role: QueryRole): Promise<void> {
       <ul class="pa-list">
         <li v-for="favorite in state.favorites" :key="favorite.place_id">
           <button type="button" class="pa-row" @click="router.push(`/place/${favorite.place_id}`)">
-            <span class="pa-row-title">{{ favorite.place_id.slice(0, 8) }}…</span>
+            <span class="pa-row-title">
+              {{ state.placeNames[favorite.place_id] ?? "该场所未包含在当前数据包中" }}
+            </span>
             <span class="pa-row-meta"
               >{{ favorite.city_id }} · {{ formatTimestamp(favorite.added_at) }}</span
             >

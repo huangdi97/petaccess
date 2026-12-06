@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T09:10:36.102Z",
-  "base": "http://127.0.0.1:4236",
+  "generated_at": "2026-12-06T10:31:10.096Z",
+  "base": "http://127.0.0.1:4241",
   "dataset_version": null,
-  "checks": 56,
+  "checks": 58,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -82,9 +82,19 @@
       "detail": "720px"
     },
     {
-      "check": "A:desktop column is centred",
+      "check": "A:desktop content sits in the body column",
       "ok": true,
-      "detail": "280/280"
+      "detail": "412/148"
+    },
+    {
+      "check": "A:desktop navigation is a left sidebar",
+      "ok": true,
+      "detail": "264px side, tab bar off"
+    },
+    {
+      "check": "A:mobile navigation is the bottom bar",
+      "ok": true,
+      "detail": "tab bar on, sidebar off"
     },
     {
       "check": "A:muted copy clears WCAG AA",
