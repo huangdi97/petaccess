@@ -1,0 +1,18 @@
+/* 发现页复用 app.wxss 排版 */
+
+.pa-row-with-thumb {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+.pa-thumb {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  margin-right: 10px;
+  border-radius: 6px;
+}
+.pa-row-body {
+  flex: 1;
+  min-width: 0;
+}

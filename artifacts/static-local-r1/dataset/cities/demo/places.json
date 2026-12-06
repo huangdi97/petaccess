@@ -1,0 +1,121 @@
+[
+  {
+    "place_id": "11111111-1111-4111-8111-111111111111",
+    "display_name": "示例滨江公园（虚构）",
+    "aliases": [
+      "演示公园",
+      "Demo Riverside Park"
+    ],
+    "pinyin": [
+      "shilibinjiangongyuan"
+    ],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "demo",
+    "administrative_area_id": "demo-area-a",
+    "administrative_area_name": "演示甲区",
+    "category": "park",
+    "address": "演示甲区示例路 1 号（虚构地址）",
+    "location": {
+      "lat": 31.2304,
+      "lng": 121.4737
+    },
+    "coordinate_source": "development_fixture",
+    "lifecycle_status": "open",
+    "updated_at": "2026-11-01T00:00:00"
+  },
+  {
+    "place_id": "11111111-1111-4111-8111-111111111112",
+    "display_name": "示例城市广场（虚构）",
+    "aliases": [
+      "演示商场"
+    ],
+    "pinyin": [
+      "shilichengshiguangchang"
+    ],
+    "brand_id": "brand-demo-01",
+    "brand_name": "示例品牌（虚构）",
+    "city_id": "demo",
+    "administrative_area_id": "demo-area-b",
+    "administrative_area_name": "演示乙区",
+    "category": "mall",
+    "address": "演示乙区示例大道 88 号（虚构地址）",
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-11-02T00:00:00"
+  },
+  {
+    "place_id": "11111111-1111-4111-8111-111111111113",
+    "display_name": "示例社区咖啡馆（虚构）",
+    "aliases": [
+      "演示咖啡馆",
+      "Demo Cafe"
+    ],
+    "pinyin": [
+      "shilishequkafeiguan"
+    ],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "demo",
+    "administrative_area_id": "demo-area-a",
+    "administrative_area_name": "演示甲区",
+    "category": "restaurant",
+    "address": "演示甲区示例路 27 号（虚构地址）",
+    "location": {
+      "lat": 31.2355,
+      "lng": 121.4792
+    },
+    "coordinate_source": "development_fixture",
+    "lifecycle_status": "open",
+    "updated_at": "2026-11-20T00:00:00"
+  },
+  {
+    "place_id": "11111111-1111-4111-8111-111111111114",
+    "display_name": "示例城市广场·滨江店（虚构）",
+    "aliases": [
+      "演示商场滨江店"
+    ],
+    "pinyin": [
+      "shilichengshiguangchangbinjiang"
+    ],
+    "brand_id": "brand-demo-01",
+    "brand_name": "示例品牌（虚构）",
+    "city_id": "demo",
+    "administrative_area_id": "demo-area-c",
+    "administrative_area_name": "演示丙区",
+    "category": "mall",
+    "address": "演示丙区滨江路 5 号（虚构地址）",
+    "location": {
+      "lat": 31.2262,
+      "lng": 121.4661
+    },
+    "coordinate_source": "development_fixture",
+    "lifecycle_status": "open",
+    "updated_at": "2026-11-20T00:00:00"
+  },
+  {
+    "place_id": "11111111-1111-4111-8111-111111111115",
+    "display_name": "示例地铁站（虚构）",
+    "aliases": [
+      "演示地铁站"
+    ],
+    "pinyin": [
+      "shiliditiezhan"
+    ],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "demo",
+    "administrative_area_id": "demo-area-b",
+    "administrative_area_name": "演示乙区",
+    "category": "transit",
+    "address": "演示乙区示例大道与示例路口（虚构）",
+    "location": {
+      "lat": 31.2402,
+      "lng": 121.4705
+    },
+    "coordinate_source": "development_fixture",
+    "lifecycle_status": "open",
+    "updated_at": "2026-11-20T00:00:00"
+  }
+]

@@ -58,3 +58,36 @@ Never mark PASS without executing validation.
 - G17: playwright test 5 passed
 - G22: README / docs/ARCHITECTURE.md / docs/PLATFORMS.md / BLOCKERS.md / 本矩阵
 - G23: FINAL_RELEASE_REPORT.md
+
+---
+
+# R1 — Static-Local 渠道（v0.3-R1, 2026-12-04）
+
+| Gate | 状态 | 说明 |
+|---|---|---|
+| G00 仓库接管 | PASS | 真实远端 master `58826da`，本地用独立 worktree 隔离用户未提交改动 |
+| G01 ADR | PASS | ADR-032…036，历史 ADR 未改 |
+| G02 Profile 分离 | PASS | 独立入口与构建；源码+产物扫描 |
+| G03 Repository | PASS | static-data + storage-adapters |
+| G04/G05/G06 数据 | PASS | 契约/构建器/校验器（fail-closed，SHA-256） |
+| G07 规则一致性 | PASS | 49 Python 用例 → TS 逐字段一致（51/51） |
+| G08 本地存储 | PASS | 16 用例 |
+| G09 搜索 | PASS | 18 用例 |
+| G10–G19 用户体验 | PASS | 浏览器 13 项检查；小程序 14 项核心测试 |
+| G20 维护者工作台 | PASS（命令行路径） | `tools/maintainer/cli.mjs` 七个命令 + 9 用例；Admin UI 接入记为 TD-031 |
+| G21 人工发布治理 | PASS（门禁）/ BLOCKED_HUMAN（真实数据） | 无来源/未批准不进包 |
+| G22–G25 Web | PASS | 构建/无 API/移动端/PWA 离线刷新 |
+| G26–G30 小程序 | PASS（构建与核心逻辑）/ NOT_VERIFIED（渲染与真机） | 123.1 KB |
+| G31 小程序地图 | DEFERRED | L0 无地图 |
+| G32 真机 | BLOCKED_EXTERNAL | 无 AppID/DevTools |
+| G33 部署产物 | PASS（本地） | `artifacts/static-local-r1/` |
+| G34 安全隐私 | PASS（本地范围） | 详见专项报告 |
+| G35 Connected 回归 | PASS | 原构建命令通过，源码未改 |
+| G36 Agent 视觉 | PASS | 8 张截图 |
+| CI | PASS | `Static Local CI`（新增）+ `PR CI` 全绿：engineering gate / frontend build / backend tests / playwright subset |
+| G37 真人视觉 | PENDING_REVIEW | 见 human-review |
+| G38/G39 平台与上线 | BLOCKED_EXTERNAL / BLOCKED_HUMAN | 主体、备案、授权 |
+
+完整证据见 `docs/reports/R1_ACCEPTANCE_MATRIX.md` 与 `artifacts/static-local-r1/`。
+
+

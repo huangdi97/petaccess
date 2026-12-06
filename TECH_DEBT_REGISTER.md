@@ -125,3 +125,4 @@
 |---|---|---|---|---|
 | R-01 | Reality migration `2c7ea6ca8e30` 的 `fk_staff_response_observation_evidence_bundle_id_evidence_bundle` 名超 63 字符，PostgreSQL 截断为 `..._eviden_d504`（语义 SET NULL 不受影响，但 alembic autogenerate 可见名称漂移） | 中 | **OPEN** | 真实 DB 核验发现（`docs/reality/REALITY_DB_MIGRATION_VERIFICATION.md` 附言 A.4）；处置：新增幂等修复迁移 rename constraint（ADR-026，不修改已应用迁移），待 Docker 稳定后落库 + 回归 |
 | R-02 | AC4 downgrade→re-upgrade drill 未完成：Docker daemon 在本会话窗口内两次崩溃（恢复约 17 分钟后再次消失），persistence drill 的 candidate RESTRICT / zone SET NULL 两项与 downgrade drill 被中断 | 中 | **OPEN（BLOCKED_EXTERNAL）** | 脚本 `scripts/reality_db_persistence_drill.py` 已改 savepoint 版可重跑；列入 `REALITY_DB_MIGRATION_VERIFICATION.md` 附言 A.5 清单 |
+

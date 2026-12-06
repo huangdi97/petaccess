@@ -523,3 +523,130 @@ a.pill.active {
     scroll-behavior: auto !important;
   }
 }
+
+/* Shared static-client UI: these classes are used across view components, so they
+   live in the global sheet rather than in a scoped component style. */
+/* Category chip: identity, not a rating. Colour comes from the category alone. */
+.pa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--pa-color-category-other);
+  background: var(--pa-color-category-other-bg);
+}
+.pa-chip[data-category="park"] {
+  color: var(--pa-color-category-park);
+  background: var(--pa-color-category-park-bg);
+}
+.pa-chip[data-category="mall"] {
+  color: var(--pa-color-category-mall);
+  background: var(--pa-color-category-mall-bg);
+}
+.pa-chip[data-category="restaurant"] {
+  color: var(--pa-color-category-restaurant);
+  background: var(--pa-color-category-restaurant-bg);
+}
+.pa-chip[data-category="transit"] {
+  color: var(--pa-color-category-transit);
+  background: var(--pa-color-category-transit-bg);
+}
+.pa-chip[data-category="culture"] {
+  color: var(--pa-color-category-culture);
+  background: var(--pa-color-category-culture-bg);
+}
+.pa-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--pa-color-text-primary);
+  border: 1px solid var(--pa-color-border);
+  border-radius: 8px;
+  background: var(--pa-color-bg-surface);
+  cursor: pointer;
+}
+
+/* One notch stronger: a category band behind the place header, and a ring on
+   listing thumbnails. Colour still means category, never access. */
+.pa-category-band {
+  background: linear-gradient(180deg, var(--pa-color-surface-warm) 0%, transparent 100%);
+}
+.pa-category-band[data-category="park"] {
+  background: linear-gradient(180deg, var(--pa-color-category-park-band) 0%, transparent 100%);
+}
+.pa-category-band[data-category="mall"] {
+  background: linear-gradient(180deg, var(--pa-color-category-mall-band) 0%, transparent 100%);
+}
+.pa-category-band[data-category="restaurant"] {
+  background: linear-gradient(
+    180deg,
+    var(--pa-color-category-restaurant-band) 0%,
+    transparent 100%
+  );
+}
+.pa-category-band[data-category="transit"] {
+  background: linear-gradient(180deg, var(--pa-color-category-transit-band) 0%, transparent 100%);
+}
+.pa-category-band[data-category="culture"] {
+  background: linear-gradient(180deg, var(--pa-color-category-culture-band) 0%, transparent 100%);
+}
+.pa-row-thumb {
+  border: 3px solid var(--pa-color-category-other-bg);
+  border-radius: 10px;
+}
+.pa-thumb--park {
+  border-color: var(--pa-color-category-park);
+}
+.pa-thumb--mall {
+  border-color: var(--pa-color-category-mall);
+}
+.pa-thumb--restaurant {
+  border-color: var(--pa-color-category-restaurant);
+}
+.pa-thumb--transit {
+  border-color: var(--pa-color-category-transit);
+}
+.pa-thumb--culture {
+  border-color: var(--pa-color-category-culture);
+}
+
+/* Context bar: states the role and action the whole client judges by. */
+.pa-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-left: 4px solid var(--pa-color-accent);
+  border-radius: 8px;
+  background: var(--pa-color-accent-weak);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.pa-context-label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--pa-color-text-muted);
+}
+.pa-context select {
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 14px;
+  border: 1px solid var(--pa-color-border);
+  border-radius: 8px;
+  background: var(--pa-color-bg-surface);
+}
+.pa-context-note {
+  flex: 1 1 12rem;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}

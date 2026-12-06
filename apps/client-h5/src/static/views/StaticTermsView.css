@@ -1,0 +1,38 @@
+.pa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pa-page-head h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.pa-lede,
+.pa-line,
+.pa-fine {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--pa-color-text-primary);
+}
+.pa-fine {
+  font-size: 14px;
+  color: var(--pa-color-text-muted);
+}
+.pa-block {
+  padding: 16px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 12px;
+  background: var(--pa-color-bg-surface);
+}
+.pa-block h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.pa-line {
+  margin: 0;
+}
+ol.pa-line {
+  padding-left: 20px;
+}

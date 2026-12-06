@@ -1,0 +1,19 @@
+/* Style for StaticNotFoundView.vue — kept out of the SFC so the file stays inside
+   the engineering gate's vue budget. Tokens only: no raw colour literals. */
+.pa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 32px;
+}
+h1 {
+  font-size: 22px;
+}
+.pa-lede {
+  font-size: 14px;
+  color: var(--pa-color-text-muted);
+}
+.pa-actions {
+  display: flex;
+  gap: 8px;
+}

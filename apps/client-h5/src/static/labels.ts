@@ -1,0 +1,138 @@
+/**
+ * Wording for static-mode surfaces. A label is not a conclusion: the conclusion
+ * comes from the domain core, this file only names it in Chinese.
+ */
+export const CONDITION_LABELS: Record<string, string> = {
+  leash_required: "需牵引绳",
+  muzzle_required: "需嘴套",
+  carrier_required: "需宠物包",
+  stroller_required: "需推车",
+  no_ground: "不可落地",
+  registration_required: "需犬证",
+  vaccination_required: "需免疫证明",
+  reservation_required: "需预约",
+  advance_notice_required: "需提前告知",
+  designated_entrance: "指定入口",
+  designated_elevator: "指定电梯",
+  designated_route: "指定路线",
+  max_weight_kg: "体重上限",
+  min_weight_kg: "体重下限",
+  max_shoulder_height_cm: "肩高上限",
+  max_count: "数量限制",
+  time_windows: "时段限制",
+  date_windows: "日期限制",
+  season: "季节限制",
+  fee: "收费",
+  room_restriction: "房型限制",
+  other_structured_note: "其他条件",
+};
+
+export const EFFECT_LABELS: Record<string, string> = {
+  allowed: "允许",
+  prohibited: "禁止",
+  conditional: "有条件允许",
+  unknown: "信息不足",
+};
+
+export const ACTION_LABELS: Record<string, string> = {
+  enter: "进入",
+  pass_through: "穿行",
+  stay: "停留",
+  walk: "散步",
+  off_leash: "解开牵引",
+  ground_contact: "落地活动",
+  ride_elevator: "乘电梯",
+  ride_transport: "乘公共交通",
+  use_facility: "使用设施",
+  dine: "就餐",
+  stay_overnight: "过夜",
+};
+
+export const SCOPE_LABELS: Record<string, string> = {
+  dog: "犬",
+  cat: "猫",
+  ordinary_pet: "普通宠物",
+  service_dog: "服务犬",
+  other: "其他动物",
+};
+
+export const CATEGORY_LABELS: Record<string, string> = {
+  restaurant: "餐饮",
+  mall: "商场",
+  park: "公园",
+  transit: "公共交通",
+  culture: "公共文化空间",
+  grocery: "超市",
+  hotel: "酒店",
+  other: "其他",
+};
+
+export const FRESHNESS_LABELS: Record<string, string> = {
+  fresh: "近期",
+  aging: "需要留意时效",
+  stale: "已过时效",
+};
+
+export const SOURCE_TYPE_LABELS: Record<string, string> = {
+  statute_or_regulation: "法规",
+  government_service: "政府服务",
+  official_operator_policy: "管理方发布",
+  onsite_signage: "现场标识",
+  certified_verifier: "认证核验方",
+  ordinary_user: "普通用户贡献",
+  external_web_reference: "外部网页",
+  imported_dataset: "导入数据",
+};
+
+export const DIRECTNESS_LABELS: Record<string, string> = {
+  direct: "直接依据",
+  secondary: "间接依据",
+  tertiary: "参考线索",
+};
+
+export const ROLE_LABELS: Record<string, string> = {
+  browse_public_facts: "浏览公共事实",
+  with_animal: "带动物查询",
+  personal_coexistence_preference: "按我的共处偏好",
+};
+
+export function conditionLabel(type: string): string {
+  return CONDITION_LABELS[type] ?? type;
+}
+
+export function effectLabel(effect: string): string {
+  return EFFECT_LABELS[effect] ?? effect;
+}
+
+export function actionLabel(action: string): string {
+  return ACTION_LABELS[action] ?? action;
+}
+
+export function scopeLabel(scope: string): string {
+  return SCOPE_LABELS[scope] ?? scope;
+}
+
+export function categoryLabel(category: string): string {
+  return CATEGORY_LABELS[category] ?? category;
+}
+
+export function freshnessLabel(value: string): string {
+  return FRESHNESS_LABELS[value] ?? value;
+}
+
+export function sourceTypeLabel(value: string | null | undefined): string {
+  return value ? (SOURCE_TYPE_LABELS[value] ?? value) : "来源类型未记录";
+}
+
+export function directnessLabel(value: string | null | undefined): string {
+  return value ? (DIRECTNESS_LABELS[value] ?? value) : "未标注直接性";
+}
+
+/** Day-precision display; time-of-day is kept when the data actually has it. */
+export function formatTimestamp(value: string | null | undefined): string {
+  if (!value) return "未记录";
+  return value
+    .replace("T", " ")
+    .replace(/:00(\.000)?(Z)?$/, "")
+    .replace(/Z$/, "");
+}

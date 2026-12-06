@@ -1,0 +1,37 @@
+{
+  "registry": "datasets\\fixtures\\dev-registry.json",
+  "publication_status": "development_fixture",
+  "dataset_version": "2026.12.06",
+  "candidates_total": 5,
+  "rules_total": 13,
+  "rules_published": 11,
+  "rules_dropped_unsigned_or_rejected": [
+    {
+      "rule_id": "33333333-3333-4333-8333-333333333343",
+      "decision": "HOLD"
+    },
+    {
+      "rule_id": "33333333-3333-4333-8333-333333333344",
+      "decision": "REJECTED"
+    }
+  ],
+  "reality_total": 2,
+  "reality_published": 2,
+  "dropped_reality_unpublished": [],
+  "coverage": {
+    "cities": 1,
+    "places": 5,
+    "rules": 11,
+    "reality_records": 2,
+    "sources": 14,
+    "places_with_coordinates": 4,
+    "places_without_coordinates": 1
+  },
+  "manifest_files": 18,
+  "validation_warnings": [
+    {
+      "path": "manifest.publication_status",
+      "message": "DEVELOPMENT FIXTURE — must never be presented as real public data"
+    }
+  ]
+}

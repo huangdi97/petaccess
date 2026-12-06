@@ -1,0 +1,291 @@
+/* Style for StaticShell.vue — kept out of the SFC so the file stays inside
+   the engineering gate's vue budget. Tokens only: no raw colour literals. */
+.pa-static-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--pa-color-bg-app);
+  color: var(--pa-color-text-primary);
+}
+.pa-static-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px;
+  border-bottom: 1px solid var(--pa-color-border-subtle);
+  background: var(--pa-color-bg-app);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.pa-static-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.pa-static-brand-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pa-color-accent);
+  border-radius: 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--pa-color-accent);
+}
+.pa-static-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.pa-static-brand-text strong {
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+.pa-static-brand-text small {
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-static-header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-static-dataset[data-fixture="true"] {
+  color: var(--pa-color-status-conditional);
+}
+.pa-static-fixture-banner {
+  padding: 8px 16px;
+  font-size: 12px;
+  line-height: 1.55;
+  background: var(--pa-color-status-conditional-bg);
+  color: var(--pa-color-status-conditional);
+  border-bottom: 1px solid var(--pa-color-border-warm);
+}
+/* One secondary button for the whole static client: same metrics everywhere,
+   and a touch target that clears 44px. */
+.pa-static-main {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px 96px;
+}
+.pa-static-boot {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--pa-color-text-muted);
+}
+.pa-static-boot-error {
+  color: var(--pa-color-status-restricted);
+}
+.pa-static-boot-error p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.pa-static-tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--pa-color-border-subtle);
+  background: var(--pa-color-bg-app);
+  backdrop-filter: blur(8px);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.pa-static-tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 12px 4px 16px;
+  font-size: 14px;
+  color: var(--pa-color-text-muted);
+  cursor: pointer;
+}
+.pa-static-tab.is-active {
+  color: var(--pa-color-accent);
+  font-weight: 600;
+}
+.pa-static-footer {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 24px 16px 90px;
+}
+.pa-static-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+  cursor: pointer;
+}
+.pa-static-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  background: var(--pa-color-text-primary);
+  color: var(--pa-color-bg-app);
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  z-index: 40;
+}
+@media (min-width: 900px) {
+  .pa-static-tabbar {
+    display: none;
+  }
+  .pa-static-main {
+    padding-bottom: 40px;
+  }
+  .pa-static-footer {
+    padding-bottom: 40px;
+  }
+}
+
+/* Desktop navigation: the bottom tabbar is hidden above 900px, so the same five
+   destinations must exist as a horizontal rail — otherwise a wide window can
+   only reach 发现 from the footer links. */
+.pa-static-rail {
+  display: none;
+}
+@media (min-width: 900px) {
+  .pa-static-rail {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--pa-color-border-subtle);
+    background: var(--pa-color-bg-surface);
+    position: sticky;
+    top: 58px;
+    z-index: 19;
+  }
+  .pa-static-rail-link {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 2px 0;
+    font-size: 14px;
+    color: var(--pa-color-text-muted);
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+  }
+  .pa-static-rail-link.is-active {
+    color: var(--pa-color-accent);
+    border-bottom-color: var(--pa-color-accent);
+  }
+  .pa-static-rail-spacer {
+    flex: 1;
+  }
+}
+
+/* Navigation icons sit above the label on the mobile tabbar, inline on the rail. */
+.pa-static-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.pa-static-rail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pa-static-rail-link.is-active .pa-icon,
+.pa-static-tab.is-active .pa-icon {
+  color: var(--pa-color-accent);
+}
+
+/* Desktop: a real left sidebar, not a row of links above the content. */
+.pa-static-side {
+  display: none;
+}
+.pa-static-side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+}
+.pa-static-side-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 16px;
+  color: var(--pa-color-text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease-out,
+    color 140ms ease-out;
+}
+.pa-static-side-link:hover {
+  background: var(--pa-color-accent-weak);
+  color: var(--pa-color-text-primary);
+}
+.pa-static-side-link.is-active {
+  background: var(--pa-color-accent-weak);
+  color: var(--pa-color-accent);
+  font-weight: 600;
+}
+.pa-static-side-meta {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .pa-static-shell {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    grid-template-areas: "side body";
+    align-items: stretch;
+  }
+  .pa-static-side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    padding: 20px 16px 24px;
+    border-right: 1px solid var(--pa-color-border-subtle);
+    background: var(--pa-color-bg-surface);
+  }
+  .pa-static-header {
+    display: none;
+  }
+  .pa-static-tabbar {
+    display: none;
+  }
+  .pa-static-fixture-banner,
+  .pa-static-main,
+  .pa-static-footer {
+    grid-column: 2;
+  }
+  .pa-static-main {
+    max-width: 720px;
+    padding: 32px 32px 96px;
+    margin: 0 auto;
+  }
+}

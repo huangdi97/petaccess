@@ -322,3 +322,114 @@
   home-fixture / search-fixture 基于该通道渲染。
 - Migration impact: 无（纯代码 + 环境变量开关）。
 - Status: accepted.
+
+---
+
+## ADR-032 — R1 发行路径：Web + 微信小程序首发，Local-First 为默认运行模式
+
+- Context: 历史发行链（ADR-007 客户端、ADR-009 后端、Release fail-closed 门禁）把
+  「可访问的自建 FastAPI + PostgreSQL + Redis + Celery + 地图/AI Key + 登录」当作
+  用户使用核心功能的前提。结果是产品没有任何不依赖服务器的入口，而核心价值
+  （城市公共空间动物准入事实与依据）并不需要服务器。母版 R1 正式调整发行路径。
+- Decision:
+  (1) 首发渠道 = Web（`STATIC_LOCAL_WEB`）+ 微信小程序（`STATIC_LOCAL_WECHAT`）。
+  (2) 首发默认运行模式 = Local-First；核心任务在无后端、无网络、无登录、无地图 Key 时完成。
+  (3) 运行 profile 成为显式参数：`STATIC_LOCAL_*` / `CONNECTED_*` / `MAINTAINER_LOCAL`。
+      构建与入口分离（`build:web:static` vs `build`；`src/static/main-static.ts` vs `src/main.ts`）。
+  (4) 原有 Connected 发行门禁**不删除**：它继续对 `CONNECTED_*` 生效；
+      零服务器目标通过分离 profile 实现，而不是通过弱化门禁实现。
+  (5) 禁止「后端失败 → 静默切换到 mock」；Connected 的失败必须真实呈现。
+- Coverage: 对 ADR-007（首发客户端形态）与 ADR-009（后端为必需运行前提）在**发行通道**含义上的覆盖；
+  两者作为 Connected Mode 架构继续有效。
+- Alternatives: 只做 PWA 单端（拒绝：微信渠道是首发要求）；保留 Android/Windows 首发（拒绝：
+  它把移动端体验绑在服务器与构建链上，无法先验证需求）。
+- Evidence: `docs/architecture/STATIC_LOCAL_MVP_R1.md` §2/§3；
+  `tests/web-static/no-backend.test.mjs`（源码 + 产物双重扫描）；静态构建与无 API 运行报告。
+- Migration impact: 无（新增 profile 与入口，既有构建命令与 CI 不变）。
+- Status: accepted.
+
+## ADR-033 — Static-First 公共数据：版本化数据包 + 具名真人审核 + 白名单投影
+
+- Context: 客户端要离线判定，就必须携带「可发布的事实」，而不是携带一个 API 客户端。
+  同时平台不允许把未审核候选、私人数据或未授权媒体发布出去。
+- Decision:
+  (1) 公共数据以**版本化静态包**分发：`manifest.json`（schema/dataset version、coverage、
+      每文件 bytes+sha256）+ 按城市分文件；客户端按城市加载，不解析全国数据。
+  (2) 数据包是既有领域模型（Place/Zone/Rule/Reality/Source/Evidence）的**可发布投影**，
+      字段名与 `rulespec/model.py` 一致，不引入第二套语义。
+  (3) 发布门禁 fail-closed：规则必须有来源，必须有**具名真人**决定（APPROVED/APPROVED_WITH_NOTE）；
+      HOLD/REJECTED/无决定不进包；未发布现实记录不进包；白名单投影 + 私有字段递归拒绝。
+  (4) 无真实坐标即 `location: null`；有坐标必须声明 `coordinate_source`。
+  (5) SHA-256 仅用于内容完整性，不声称证明发布者身份；可信发布链/签名是后续工作。
+  (6) 用户贡献与公共发布分离：本地草稿 → 用户导出 → 人工送达 → 人工审核 → 发布。
+      「导出」不等于「送达」，更不等于「已发布」。
+- Alternatives: 客户端直接调 API（拒绝：破坏离线）；打包数据库导出（拒绝：私有字段与审核状态不可控）；
+  哈希即信任（拒绝：与包内容一起被篡改时无法自证）。
+- Evidence: `packages/static-data/src/validate.ts`、`tools/dataset-builder/build.mjs`、
+  `tools/dataset-validator/validate.mjs`、`tests/static-data/dataset.test.mjs`（18 用例，
+  含 11 类篡改拒绝）；`datasets/public-data/build-report.json`（8 条规则中 2 条 HOLD/REJECTED 被拒发）。
+- Migration impact: 无（新增包格式与工具；既有 DB/Admin 不变）。
+- Status: accepted.
+
+## ADR-034 — 客户端确定性规则求值（对设计 §10 的精确覆盖）
+
+- Context: 设计 §10 规定「禁止页面自行算 Rule」，历史实现因此把 Rule 判定完全放在服务器
+  （`packages/client-core/src/modes/query.ts` 明确删掉了客户端 `evaluatePlace` 合成器）。
+  R1 要求离线可用，本地必须能给出个体结论。
+- Decision:
+  (1) 规则计算发生在**与服务器共享的确定性领域模块**（`packages/domain-core`），
+      不是发生在页面里。页面继续只消费统一 `ClientAccessAnswer` 模型。
+  (2) 移植对象是 `rulespec/evaluator.py`，语义逐条一致（含 service dog 分离、zone 覆盖 place、
+      义务/阈值/时段条件、例外须有来源、冲突、未知输入、来源引用）。
+  (3) 一致性由 `tests/domain-parity/` 强制：49 个语义用例，期望值由真实 Python 引擎录制，
+      TS 必须逐字段复现；CI 中 Python 重新录制后 `git diff --exit-code`。
+  (4) 未移植的 `v05_resolver.py`（规则层级/法条/guide-dog safety 等）继续服务 Connected Mode；
+      本地引擎在复杂叠加场景下**只可能更保守（更多 UNKNOWN）**，不会更宽松。范围差异必须公示。
+  (5) UNKNOWN 永不渲染为 allowed/prohibited；CONFLICT 不产出裁定，只报冲突。
+- Coverage: 覆盖 ADR-005 关于「判定只能在服务端发生」的实现路径含义；ADR-005 的核心
+  「确定性求值、LLM 不裁决」保持不变并因本地执行而更严格。
+- Alternatives: 只移植 allowed/prohibited（拒绝：丢失条件、例外、冲突语义）；
+  Python WASM（拒绝：小程序环境不可验证的重型依赖）。
+- Evidence: `packages/domain-core/src/evaluator.ts`、`tests/domain-parity/`（51 tests 全 PASS）、
+  `docs/reports/R1_DOMAIN_PARITY.md`。
+- Migration impact: 无（服务器引擎保留，作为参考实现与 Connected 通路）。
+- Status: accepted.
+
+## ADR-035 — 首发身份模型：无账号、无登录、个人数据在本设备
+
+- Context: 既有 Consumer 的宠物/收藏/贡献全部依赖 JWT（`pa_token`）与远程 CRUD，
+  因此「不注册就能用」在原架构下不可能。
+- Decision:
+  (1) 首发不要求注册/登录；不请求手机号、微信登录、OpenID/UnionID、头像授权、后台定位。
+  (2) 个人数据（宠物、偏好、收藏、历史、私人观察、贡献草稿）保存在本设备：
+      Web 用 IndexedDB，小程序用 `wx.*Storage`；命名空间 `pa:v1:*`，带 schema 版本与迁移。
+  (3) 不把本地存储描述成云备份，不承诺跨设备同步；清除浏览器/微信缓存可能丢失数据，必须明确提示。
+  (4) 导出由用户主动触发；导出前说明数据类别；贡献导出使用白名单字段，绝不包含宠物/偏好/历史。
+  (5) Connected Mode 继续使用 JWT 与远程账户；两条通道不共享凭据，也不互相降级。
+- Alternatives: 匿名账户 + 云同步（拒绝：需要服务器与隐私合规面）；「先用后登录」再迁移
+  （拒绝：本轮无跨设备需求，迁移会引入未验证的数据合并语义）。
+- Evidence: `packages/storage-adapters/src/index.ts`、`tests/local-first/storage.test.mjs`（16 用例）、
+  静态 Web 与小程序均无登录入口（源码扫描）。
+- Migration impact: 无（Connected 的 session 逻辑未改动）。
+- Status: accepted.
+
+## ADR-036 — 静态渠道 IA 与小程序平台授权（独立适配，不复用旧 uni-app x）
+
+- Context: Connected Consumer 的冻结 IA 是「首页 / 地图 / 贡献 / 我的」（ADR-027）。
+  R1 母版为静态渠道建议「发现 / 空间 / 记录 / 宠物 / 我的」，并要求明确 ADR 与路由追踪。
+  同时历史 uni-app x 工程曾被当作 canonical client，需要重新授权边界。
+- Decision:
+  (1) 静态渠道采用「发现 / 空间 / 记录 / 宠物 / 我的」（`src/static/router-static.ts`）。
+      Connected 渠道**保持**其冻结 IA，两者并存、互不冒充；统一为一个视图层是后续工作（记为债务 TD）。
+  (2) IA 差异的理由：地图不再是入口（L0 城市目录），而「记录/宠物」是本地一等公民；
+      用户不再需要「贡献」作为第二个入口（贡献从场所页与记录页发起）。
+  (3) 微信小程序为**重新授权的独立平台适配**：原生小程序 + TypeScript，共享 domain-core /
+      static-data / storage-adapters；不恢复旧 uni-app x 组件，不使用 web-view 包装整站。
+  (4) 小程序不请求自建 API；数据随包（或后续合法静态域名）；分享只带 `place_id`
+      与可选 `dataset_version`，不带任何私人数据。
+- Alternatives: 复用 Connected IA（拒绝：地图/贡献入口在无地图、无账号下无意义）；
+  合并双 UI（拒绝：本轮无法验证统一后的回归面）；Taro（拒绝：包体/首屏无法在本轮环境验证）。
+- Evidence: `apps/client-h5/src/static/router-static.ts`、`apps/client-wechat/`、
+  路由追踪矩阵见 `docs/reports/R1_WEB_RUNTIME_REPORT.md` §2 与 `R1_WECHAT_RUNTIME_REPORT.md` §2。
+- Migration impact: 无（Connected 路由未改动；新增 TD 记录双 UI 统一债务）。
+- Status: accepted.

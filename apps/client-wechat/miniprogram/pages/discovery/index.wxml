@@ -1,0 +1,32 @@
+<view class="pa-page">
+  <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view wx:if="{{error}}" class="pa-banner">数据加载失败：{{error}}</view>
+  <view class="pa-title">先查清楚，再走进去。</view>
+  <view class="pa-lede">城市公共空间里的动物准入规则、现场事实与来源。无需登录，也不要求定位。</view>
+
+  <picker mode="selector" range="{{cities}}" value="{{cityIndex}}" bindchange="onCityChange">
+    <view class="pa-input">城市：{{cities[cityIndex] || '未选择'}}</view>
+  </picker>
+
+  <input class="pa-input" style="margin-top:10px" placeholder="场所名、品牌或别名" value="{{text}}" bindinput="onInput" bindconfirm="onSearch" />
+  <view class="pa-button" bindtap="onSearch">搜索</view>
+
+  <view wx:if="{{reason}}" class="pa-empty">{{reason}}</view>
+  <view wx:else>
+    <view class="pa-row pa-row-with-thumb" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
+      <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
+      <view class="pa-row-body">
+        <view class="pa-row-main">{{item.name}}</view>
+        <view class="pa-meta">{{item.meta}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="pa-section" wx:if="{{coverage}}">
+    <view class="pa-section-title">当前数据覆盖</view>
+    <view class="pa-meta">{{coverage.places}} 个场所 · {{coverage.rules}} 条规则 · {{coverage.reality_records}} 条现场记录 · {{coverage.sources}} 个来源</view>
+    <view class="pa-fine">数据版本 {{version}}。静态快照，不代表城市实时状态。</view>
+  </view>
+
+  <view class="pa-button-plain" style="margin-top:14px" bindtap="goSpaces">按城市浏览全部空间</view>
+</view>

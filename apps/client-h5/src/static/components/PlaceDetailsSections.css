@@ -1,0 +1,95 @@
+/* Sections: section headings, observation rows. Rules and sources own their own
+   scoped CSS, because a parent's scoped styles never reach a child's elements. */
+.place-sections {
+  display: contents;
+}
+.pa-block {
+  border-top: 1px solid var(--pa-color-border-subtle);
+  padding-top: 16px;
+  margin-top: 24px;
+}
+.pa-block > h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+.pa-block > h2 :deep(.pa-icon) {
+  color: var(--pa-color-accent);
+}
+.pa-zone-group {
+  margin-top: 16px;
+}
+.pa-zone-group h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 4px;
+  color: var(--pa-color-text-muted);
+}
+.pa-reality {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--pa-color-border-subtle);
+}
+.pa-verdict {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.pa-verdict-effect {
+  font-weight: 600;
+}
+.pa-scope {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--pa-color-text-muted);
+}
+.pa-scope a {
+  color: var(--pa-color-accent);
+  text-decoration: underline;
+}
+.pa-more {
+  margin-top: 8px;
+}
+.pa-more > summary {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--pa-color-accent);
+  cursor: pointer;
+}
+.pa-empty {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--pa-color-text-muted);
+}
+
+.pa-contradiction {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--pa-color-status-restricted);
+  border-radius: 8px;
+  background: var(--pa-color-status-restricted-bg);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Secondary material folds away: the page opens with rules and observations only. */
+.pa-fold {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pa-color-border-subtle);
+}
+.pa-fold > summary {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--pa-color-accent);
+  cursor: pointer;
+}
+.pa-fold .pa-block:first-of-type {
+  border-top: 0;
+}

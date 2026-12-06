@@ -30,3 +30,11 @@ artifacts
 # machine-generated, never hand-edited; formatting them is meaningless churn.
 apps/client-h5/src-tauri/target
 apps/client-h5/src-tauri/gen
+# Static channel generated outputs — machine-written, and the dataset's bytes are
+# covered by the manifest SHA-256, so reformatting them would break integrity.
+datasets/public-data
+apps/client-wechat/miniprogram
+
+# Golden expectations recorded from the real Python engine: the CI job re-records
+# and compares bytes, so Prettier must not rewrite them.
+tests/domain-parity/expected

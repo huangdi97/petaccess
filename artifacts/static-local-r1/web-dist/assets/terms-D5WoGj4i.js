@@ -1,0 +1,1 @@
+const c="2026-12-07",r="petaccess.terms.accepted";function n(){try{const t=localStorage.getItem(r);if(!t)return null;const e=JSON.parse(t);return e.version!==c?null:e}catch{return null}}function a(){const t={version:c,accepted_at:new Date().toISOString()};try{localStorage.setItem(r,JSON.stringify(t))}catch{}return t}export{c as T,a,n as r};

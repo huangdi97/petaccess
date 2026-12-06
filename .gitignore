@@ -73,3 +73,5 @@ coverage.json
 
 # Generated only for one-off HTTPS Android Phone Preview builds.
 apps/client-h5/src-tauri/tauri.phone-preview.generated.json
+!artifacts/static-local-r1/
+apps/client-h5/dist-static/

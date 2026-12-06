@@ -1,0 +1,950 @@
+{
+  "registry_version": "petaccess-registry/1",
+  "publication_status": "development_fixture",
+  "note": "FICTIONAL venues for engineering verification only (AGENTS.md: Demo 默认虚构场所). These are NOT real places and this registry must never be published under publication_status=reviewed.",
+  "candidates": [
+    {
+      "candidate_id": "dev-place-park-01",
+      "place": {
+        "place_id": "11111111-1111-4111-8111-111111111111",
+        "display_name": "示例滨江公园（虚构）",
+        "aliases": ["演示公园", "Demo Riverside Park"],
+        "pinyin": ["shilibinjiangongyuan"],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "demo",
+        "administrative_area_id": "demo-area-a",
+        "administrative_area_name": "演示甲区",
+        "category": "park",
+        "address": "演示甲区示例路 1 号（虚构地址）",
+        "location": {
+          "lat": 31.2304,
+          "lng": 121.4737
+        },
+        "coordinate_source": "development_fixture",
+        "lifecycle_status": "open",
+        "updated_at": "2026-11-01T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "22222222-2222-4222-8222-222222222222",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "display_name": "全园",
+          "zone_type": "area",
+          "notes": null
+        },
+        {
+          "zone_id": "22222222-2222-4222-8222-222222222223",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "display_name": "儿童活动区",
+          "zone_type": "area",
+          "notes": "虚构分区，用于验证 Zone 覆盖 Place"
+        }
+      ],
+      "rules": [
+        {
+          "id": "33333333-3333-4333-8333-333333333331",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "conditional",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "zone_id": "22222222-2222-4222-8222-222222222222",
+          "conditions": [
+            {
+              "condition_type": "leash_required",
+              "value_flag": true
+            }
+          ],
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": "permission_required",
+          "source_id": "44444444-4444-4444-8444-444444444441",
+          "last_verified_at": "2026-10-15T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-10-16T00:00:00"
+          }
+        },
+        {
+          "id": "33333333-3333-4333-8333-333333333332",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "zone_id": "22222222-2222-4222-8222-222222222223",
+          "conditions": [],
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "source_id": "44444444-4444-4444-8444-444444444441",
+          "last_verified_at": "2026-10-15T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-10-16T00:00:00"
+          }
+        },
+        {
+          "id": "33333333-3333-4333-8333-333333333333",
+          "animal_scope": "service_dog",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "zone_id": null,
+          "conditions": [],
+          "rule_layer": "LEGAL",
+          "mandatory_level": "MANDATORY",
+          "source_id": "44444444-4444-4444-8444-444444444442",
+          "last_verified_at": "2026-10-15T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-10-16T00:00:00"
+          }
+        },
+        {
+          "id": "33333333-3333-4333-8333-333333333334",
+          "animal_scope": "dog",
+          "action": "off_leash",
+          "effect": "conditional",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "zone_id": null,
+          "conditions": [
+            {
+              "condition_type": "time_windows",
+              "value_json": [
+                {
+                  "days": [0, 1, 2, 3, 4, 5, 6],
+                  "start": "06:00",
+                  "end": "09:00"
+                }
+              ]
+            },
+            {
+              "condition_type": "max_weight_kg",
+              "value_numeric": 15
+            }
+          ],
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "RECOMMENDED",
+          "source_id": "44444444-4444-4444-8444-444444444441",
+          "last_verified_at": "2026-10-15T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED_WITH_NOTE",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-10-16T00:00:00",
+            "review_note": "fixture"
+          }
+        }
+      ],
+      "reality": [
+        {
+          "reality_id": "55555555-5555-4555-8555-555555555551",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "zone_id": "22222222-2222-4222-8222-222222222222",
+          "fact_type": "observed_animal_present",
+          "observed_at": "2026-10-20T08:30:00",
+          "submitted_at": "2026-10-20T09:00:00",
+          "verified_at": "2026-10-21T00:00:00",
+          "source_id": "44444444-4444-4444-8444-444444444443",
+          "publishable": true,
+          "summary": "虚构示例：早晨有牵引犬在步道行走。"
+        },
+        {
+          "reality_id": "55555555-5555-4555-8555-555555555552",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "zone_id": "22222222-2222-4222-8222-222222222223",
+          "fact_type": "observed_animal_present",
+          "observed_at": "2026-11-02T07:40:00",
+          "submitted_at": "2026-11-02T08:00:00",
+          "verified_at": "2026-11-03T00:00:00",
+          "source_id": "44444444-4444-4444-8444-444444444443",
+          "publishable": true,
+          "summary": "该区域立有禁止入内的标识，但仍有犬只被带入。",
+          "contradicts_rule_id": "33333333-3333-4333-8333-333333333332"
+        }
+      ],
+      "facilities": [
+        {
+          "facility_id": "66666666-6666-4666-8666-666666666661",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "zone_id": "22222222-2222-4222-8222-222222222222",
+          "facility_type": "waste_bin",
+          "purpose": "animal_waste",
+          "notes": "虚构示例"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "44444444-4444-4444-8444-444444444441",
+          "source_type": "official_operator_policy",
+          "title": "示例公园入园须知（虚构）",
+          "url": "https://example.invalid/demo-park/notice",
+          "issuer": "示例公园管理处（虚构）",
+          "directness": "direct",
+          "scope": "示例滨江公园",
+          "issued_at": "2026-10-01T00:00:00",
+          "retrieved_at": "2026-10-15T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "unverified_fixture",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "44444444-4444-4444-8444-444444444442",
+          "source_type": "statute_or_regulation",
+          "title": "无障碍环境建设相关规范（虚构摘录）",
+          "url": null,
+          "issuer": "演示立法机关（虚构）",
+          "directness": "direct",
+          "scope": "全国",
+          "issued_at": "2023-09-01T00:00:00",
+          "retrieved_at": "2026-10-15T00:00:00",
+          "rights": "public_law",
+          "issuer_verification": "unverified_fixture",
+          "evidence_strength": "primary_law"
+        },
+        {
+          "source_id": "44444444-4444-4444-8444-444444444443",
+          "source_type": "onsite_signage",
+          "title": "现场标识照片说明（虚构）",
+          "url": null,
+          "issuer": "演示贡献者（虚构）",
+          "directness": "direct",
+          "scope": "示例滨江公园·全园",
+          "issued_at": "2026-10-20T08:30:00",
+          "retrieved_at": "2026-10-21T00:00:00",
+          "rights": "contributor_grant",
+          "issuer_verification": "verified_by_reviewer",
+          "evidence_strength": "onsite_capture"
+        },
+        {
+          "source_id": "44444444-4444-4444-8444-444444444455",
+          "source_type": "open_license_media",
+          "title": "Open gate in a memorial park（StockyPics，CC0 1.0）",
+          "url": "https://www.flickr.com/photos/135371437@N04/23789917489",
+          "issuer": "StockyPics",
+          "directness": null,
+          "scope": null,
+          "issued_at": null,
+          "retrieved_at": "2026-12-06T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "verified_by_reviewer",
+          "evidence_strength": null
+        },
+        {
+          "source_id": "44444444-4444-4444-8444-444444444456",
+          "source_type": "open_license_media",
+          "title": "Edgbaston Reservoir - notice board（ell brown，CC BY 2.0）",
+          "url": "https://www.flickr.com/photos/39415781@N06/5684458159",
+          "issuer": "ell brown",
+          "directness": null,
+          "scope": null,
+          "issued_at": null,
+          "retrieved_at": "2026-12-06T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "verified_by_reviewer",
+          "evidence_strength": null
+        },
+        {
+          "source_id": "44444444-4444-4444-8444-444444444457",
+          "source_type": "open_license_media",
+          "title": "Walkin' the Dog（Anne Worner，CC BY 2.0）",
+          "url": "https://www.flickr.com/photos/28652129@N06/15600587994",
+          "issuer": "Anne Worner",
+          "directness": null,
+          "scope": null,
+          "issued_at": null,
+          "retrieved_at": "2026-12-06T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "verified_by_reviewer",
+          "evidence_strength": null
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "77777777-7777-4777-8777-777777777771",
+          "source_id": "44444444-4444-4444-8444-444444444441",
+          "rule_id": "33333333-3333-4333-8333-333333333331",
+          "reality_id": null,
+          "excerpt": "携宠入园须使用牵引绳（虚构摘录）",
+          "captured_at": "2026-10-15T00:00:00"
+        },
+        {
+          "evidence_id": "77777777-7777-4777-8777-777777777772",
+          "source_id": "44444444-4444-4444-8444-444444444441",
+          "rule_id": "33333333-3333-4333-8333-333333333332",
+          "reality_id": null,
+          "excerpt": "儿童活动区禁止携宠进入（虚构摘录）",
+          "captured_at": "2026-10-15T00:00:00"
+        },
+        {
+          "evidence_id": "77777777-7777-4777-8777-777777777773",
+          "source_id": "44444444-4444-4444-8444-444444444442",
+          "rule_id": "33333333-3333-4333-8333-333333333333",
+          "reality_id": null,
+          "excerpt": "服务犬可进入公共场所（虚构摘录）",
+          "captured_at": "2026-10-15T00:00:00"
+        },
+        {
+          "evidence_id": "77777777-7777-4777-8777-777777777774",
+          "source_id": "44444444-4444-4444-8444-444444444443",
+          "rule_id": null,
+          "reality_id": "55555555-5555-4555-8555-555555555551",
+          "excerpt": "现场观察记录（虚构）",
+          "captured_at": "2026-10-21T00:00:00"
+        }
+      ],
+      "media": [
+        {
+          "media_id": "88888888-8888-4888-8888-888888888881",
+          "role": "cover",
+          "target_type": "place",
+          "source_id": "44444444-4444-4444-8444-444444444455",
+          "url": "media/demo-park-cover.jpg",
+          "rights": "open_license",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "attribution": "\"Open gate in a memorial park\" by StockyPics (CC0 1.0)",
+          "caption": "演示用头图：公园入口（公共领域照片，非该虚构场所实拍）。",
+          "target_id": "11111111-1111-4111-8111-111111111111",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "media_type": "image",
+          "poster_url": null,
+          "captured_at": null,
+          "reviewer": "development-fixture",
+          "reviewed_at": "2026-12-06T00:00:00"
+        },
+        {
+          "media_id": "88888888-8888-4888-8888-888888888882",
+          "role": "evidence",
+          "target_type": "rule",
+          "source_id": "44444444-4444-4444-8444-444444444456",
+          "url": "media/demo-signboard.jpg",
+          "rights": "open_license",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "attribution": "\"Edgbaston Reservoir - notice board\" by ell brown (CC BY 2.0)",
+          "caption": "告示牌照片（演示）：现场标识构成规则来源，这条规则正是这样被读出来的。",
+          "target_id": "33333333-3333-4333-8333-333333333331",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "media_type": "image",
+          "poster_url": null,
+          "captured_at": null,
+          "reviewer": "development-fixture",
+          "reviewed_at": "2026-12-06T00:00:00"
+        },
+        {
+          "media_id": "88888888-8888-4888-8888-888888888883",
+          "role": "evidence",
+          "target_type": "observation",
+          "source_id": "44444444-4444-4444-8444-444444444457",
+          "url": "media/demo-path-evidence.jpg",
+          "rights": "open_license",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "attribution": "\"Walkin' the Dog\" by Anne Worner (CC BY 2.0)",
+          "caption": "牵引犬的现场记录（演示）：这是某地点的一次观察，不是一条全园规则。",
+          "target_id": "55555555-5555-4555-8555-555555555551",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "media_type": "image",
+          "poster_url": null,
+          "captured_at": null,
+          "reviewer": "development-fixture",
+          "reviewed_at": "2026-12-06T00:00:00"
+        }
+      ],
+      "disputes": [
+        {
+          "dispute_id": "99999999-9999-4999-8999-999999999901",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "subject_type": "rule",
+          "subject_id": "33333333-3333-4333-8333-333333333332",
+          "reason_code": "out_of_date",
+          "statement": "该区域的禁入标识已于上月起撤除，现行管理方允许携犬通过。",
+          "filed_by": "场地管理方（演示）",
+          "filed_at": "2026-11-05T09:00:00",
+          "status": "open",
+          "resolution_note": null
+        },
+        {
+          "dispute_id": "99999999-9999-4999-8999-999999999902",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "subject_type": "rule",
+          "subject_id": "33333333-3333-4333-8333-333333333331",
+          "reason_code": "factually_wrong",
+          "statement": "该规则只适用于主园路，支路并未要求牵引。",
+          "filed_by": "场地管理方（演示）",
+          "filed_at": "2026-11-06T10:00:00",
+          "status": "upheld",
+          "resolution_note": "已更正：规则说明中补充了适用范围为主园路。"
+        }
+      ]
+    },
+    {
+      "candidate_id": "dev-place-mall-01",
+      "place": {
+        "place_id": "11111111-1111-4111-8111-111111111112",
+        "display_name": "示例城市广场（虚构）",
+        "aliases": ["演示商场"],
+        "pinyin": ["shilichengshiguangchang"],
+        "brand_id": "brand-demo-01",
+        "brand_name": "示例品牌（虚构）",
+        "city_id": "demo",
+        "administrative_area_id": "demo-area-b",
+        "administrative_area_name": "演示乙区",
+        "category": "mall",
+        "address": "演示乙区示例大道 88 号（虚构地址）",
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-11-02T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "22222222-2222-4222-8222-222222222231",
+          "place_id": "11111111-1111-4111-8111-111111111112",
+          "display_name": "室内营业区",
+          "zone_type": "area",
+          "notes": null
+        },
+        {
+          "zone_id": "22222222-2222-4222-8222-222222222232",
+          "place_id": "11111111-1111-4111-8111-111111111112",
+          "display_name": "户外连廊",
+          "zone_type": "area",
+          "notes": null
+        }
+      ],
+      "rules": [
+        {
+          "id": "33333333-3333-4333-8333-333333333341",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "conditional",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111112",
+          "zone_id": "22222222-2222-4222-8222-222222222232",
+          "conditions": [
+            {
+              "condition_type": "carrier_required",
+              "value_flag": true
+            },
+            {
+              "condition_type": "max_shoulder_height_cm",
+              "value_numeric": 40
+            }
+          ],
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "source_id": "44444444-4444-4444-8444-444444444451",
+          "last_verified_at": "2026-10-25T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-10-26T00:00:00"
+          }
+        },
+        {
+          "id": "33333333-3333-4333-8333-333333333342",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111112",
+          "zone_id": "22222222-2222-4222-8222-222222222231",
+          "conditions": [],
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "source_id": "44444444-4444-4444-8444-444444444451",
+          "last_verified_at": "2026-10-25T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-10-26T00:00:00"
+          }
+        },
+        {
+          "id": "33333333-3333-4333-8333-333333333343",
+          "animal_scope": "ordinary_pet",
+          "action": "stay",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111112",
+          "zone_id": null,
+          "conditions": [],
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "OPTIONAL",
+          "source_id": "44444444-4444-4444-8444-444444444451",
+          "last_verified_at": "2026-10-25T00:00:00",
+          "decision": {
+            "final_decision": "HOLD",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-10-26T00:00:00"
+          }
+        },
+        {
+          "id": "33333333-3333-4333-8333-333333333344",
+          "animal_scope": "cat",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111112",
+          "zone_id": null,
+          "conditions": [],
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "OPTIONAL",
+          "source_id": "44444444-4444-4444-8444-444444444451",
+          "last_verified_at": "2026-10-25T00:00:00",
+          "decision": {
+            "final_decision": "REJECTED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-10-26T00:00:00"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "44444444-4444-4444-8444-444444444451",
+          "source_type": "official_operator_policy",
+          "title": "示例城市广场宠物管理说明（虚构）",
+          "url": "https://example.invalid/demo-mall/pet-policy",
+          "issuer": "示例城市广场管理处（虚构）",
+          "directness": "direct",
+          "scope": "示例城市广场",
+          "issued_at": "2026-10-20T00:00:00",
+          "retrieved_at": "2026-10-25T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "unverified_fixture",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "44444444-4444-4444-8444-444444444458",
+          "source_type": "open_license_media",
+          "title": "Shopping Mall interior（shankar s.，CC BY 2.0）",
+          "url": "https://www.flickr.com/photos/77742560@N06/8348779376",
+          "issuer": "shankar s.",
+          "directness": null,
+          "scope": null,
+          "issued_at": null,
+          "retrieved_at": "2026-12-06T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "verified_by_reviewer",
+          "evidence_strength": null
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "77777777-7777-4777-8777-777777777781",
+          "source_id": "44444444-4444-4444-8444-444444444451",
+          "rule_id": "33333333-3333-4333-8333-333333333341",
+          "reality_id": null,
+          "excerpt": "户外连廊可携宠，须使用宠物包（虚构摘录）",
+          "captured_at": "2026-10-25T00:00:00"
+        },
+        {
+          "evidence_id": "77777777-7777-4777-8777-777777777782",
+          "source_id": "44444444-4444-4444-8444-444444444451",
+          "rule_id": "33333333-3333-4333-8333-333333333342",
+          "reality_id": null,
+          "excerpt": "室内营业区禁止携宠进入（虚构摘录）",
+          "captured_at": "2026-10-25T00:00:00"
+        }
+      ],
+      "media": [
+        {
+          "media_id": "88888888-8888-4888-8888-888888888884",
+          "place_id": "11111111-1111-4111-8111-111111111112",
+          "role": "cover",
+          "target_type": "place",
+          "target_id": "11111111-1111-4111-8111-111111111112",
+          "url": "media/demo-mall-cover.jpg",
+          "media_type": "image",
+          "poster_url": null,
+          "captured_at": null,
+          "rights": "open_license",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "attribution": "\"Shopping Mall interior\" by shankar s. (CC BY 2.0)",
+          "caption": "演示用头图：购物中心中庭（公开授权照片，非该虚构场所实拍）。",
+          "source_id": "44444444-4444-4444-8444-444444444458",
+          "reviewer": "development-fixture",
+          "reviewed_at": "2026-12-06T00:00:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "dev-place-cafe-01",
+      "place": {
+        "place_id": "11111111-1111-4111-8111-111111111113",
+        "display_name": "示例社区咖啡馆（虚构）",
+        "aliases": ["演示咖啡馆", "Demo Cafe"],
+        "pinyin": ["shilishequkafeiguan"],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "demo",
+        "administrative_area_id": "demo-area-a",
+        "administrative_area_name": "演示甲区",
+        "category": "restaurant",
+        "address": "演示甲区示例路 27 号（虚构地址）",
+        "location": {
+          "lat": 31.2355,
+          "lng": 121.4792
+        },
+        "coordinate_source": "development_fixture",
+        "lifecycle_status": "open",
+        "updated_at": "2026-11-20T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "22222222-2222-4222-8222-222222222251",
+          "place_id": "11111111-1111-4111-8111-111111111113",
+          "display_name": "户外座位区",
+          "zone_type": "area",
+          "notes": null
+        },
+        {
+          "zone_id": "22222222-2222-4222-8222-222222222252",
+          "place_id": "11111111-1111-4111-8111-111111111113",
+          "display_name": "室内",
+          "zone_type": "area",
+          "notes": null
+        }
+      ],
+      "rules": [
+        {
+          "id": "33333333-3333-4333-8333-333333333351",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "conditional",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111113",
+          "zone_id": "22222222-2222-4222-8222-222222222251",
+          "conditions": [
+            {
+              "condition_type": "leash_required",
+              "value_flag": true
+            }
+          ],
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "source_id": "44444444-4444-4444-8444-444444444452",
+          "last_verified_at": "2026-11-20T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-11-21T00:00:00"
+          }
+        },
+        {
+          "id": "33333333-3333-4333-8333-333333333352",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111113",
+          "zone_id": "22222222-2222-4222-8222-222222222252",
+          "conditions": [],
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "source_id": "44444444-4444-4444-8444-444444444452",
+          "last_verified_at": "2026-11-20T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-11-21T00:00:00"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "44444444-4444-4444-8444-444444444452",
+          "source_type": "official_operator_policy",
+          "title": "示例咖啡馆携宠规则说明（虚构）",
+          "url": "https://example.invalid/demo-cafe/pet-policy",
+          "issuer": "演示管理方（虚构）",
+          "directness": "direct",
+          "scope": "示例社区咖啡馆",
+          "issued_at": "2026-10-01T00:00:00",
+          "retrieved_at": "2026-11-20T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "unverified_fixture",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "44444444-4444-4444-8444-444444444459",
+          "source_type": "open_license_media",
+          "title": "17 Bell Street, Shaftesbury - Brasserie Cafe Shop Patisserie（ell brown，CC BY 2.0）",
+          "url": "https://www.flickr.com/photos/39415781@N06/7241552864",
+          "issuer": "ell brown",
+          "directness": null,
+          "scope": null,
+          "issued_at": null,
+          "retrieved_at": "2026-12-06T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "verified_by_reviewer",
+          "evidence_strength": null
+        }
+      ],
+      "evidence": [],
+      "media": [
+        {
+          "media_id": "88888888-8888-4888-8888-888888888885",
+          "place_id": "11111111-1111-4111-8111-111111111113",
+          "role": "cover",
+          "target_type": "place",
+          "target_id": "11111111-1111-4111-8111-111111111113",
+          "url": "media/demo-cafe-cover.jpg",
+          "media_type": "image",
+          "poster_url": null,
+          "captured_at": null,
+          "rights": "open_license",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "attribution": "\"17 Bell Street, Shaftesbury - Brasserie Cafe Shop Patisserie\" by ell brown (CC BY 2.0)",
+          "caption": "演示用头图：街角咖啡馆门面（公开授权照片，非该虚构场所实拍）。",
+          "source_id": "44444444-4444-4444-8444-444444444459",
+          "reviewer": "development-fixture",
+          "reviewed_at": "2026-12-06T00:00:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "dev-place-mall-02",
+      "place": {
+        "place_id": "11111111-1111-4111-8111-111111111114",
+        "display_name": "示例城市广场·滨江店（虚构）",
+        "aliases": ["演示商场滨江店"],
+        "pinyin": ["shilichengshiguangchangbinjiang"],
+        "brand_id": "brand-demo-01",
+        "brand_name": "示例品牌（虚构）",
+        "city_id": "demo",
+        "administrative_area_id": "demo-area-c",
+        "administrative_area_name": "演示丙区",
+        "category": "mall",
+        "address": "演示丙区滨江路 5 号（虚构地址）",
+        "location": {
+          "lat": 31.2262,
+          "lng": 121.4661
+        },
+        "coordinate_source": "development_fixture",
+        "lifecycle_status": "open",
+        "updated_at": "2026-11-20T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "22222222-2222-4222-8222-222222222261",
+          "place_id": "11111111-1111-4111-8111-111111111114",
+          "display_name": "户外平台",
+          "zone_type": "area",
+          "notes": null
+        }
+      ],
+      "rules": [
+        {
+          "id": "33333333-3333-4333-8333-333333333361",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "conditional",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111114",
+          "zone_id": "22222222-2222-4222-8222-222222222261",
+          "conditions": [
+            {
+              "condition_type": "carrier_required",
+              "value_flag": true
+            }
+          ],
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "source_id": "44444444-4444-4444-8444-444444444453",
+          "last_verified_at": "2026-11-20T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-11-21T00:00:00"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "44444444-4444-4444-8444-444444444453",
+          "source_type": "official_operator_policy",
+          "title": "示例城市广场滨江店宠物管理说明（虚构）",
+          "url": "https://example.invalid/demo-mall-branch/pet-policy",
+          "issuer": "演示管理方（虚构）",
+          "directness": "direct",
+          "scope": "示例城市广场·滨江店",
+          "issued_at": "2026-10-01T00:00:00",
+          "retrieved_at": "2026-11-20T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "unverified_fixture",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "44444444-4444-4444-8444-444444444460",
+          "source_type": "open_license_media",
+          "title": "Shopping Mall interior（shankar s.，CC BY 2.0）",
+          "url": "https://www.flickr.com/photos/77742560@N06/8348781630",
+          "issuer": "shankar s.",
+          "directness": null,
+          "scope": null,
+          "issued_at": null,
+          "retrieved_at": "2026-12-06T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "verified_by_reviewer",
+          "evidence_strength": null
+        }
+      ],
+      "evidence": [],
+      "media": [
+        {
+          "media_id": "88888888-8888-4888-8888-888888888886",
+          "place_id": "11111111-1111-4111-8111-111111111114",
+          "role": "cover",
+          "target_type": "place",
+          "target_id": "11111111-1111-4111-8111-111111111114",
+          "url": "media/demo-mall-branch-cover.jpg",
+          "media_type": "image",
+          "poster_url": null,
+          "captured_at": null,
+          "rights": "open_license",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "attribution": "\"Shopping Mall interior\" by shankar s. (CC BY 2.0)",
+          "caption": "演示用头图：购物中心内街（公开授权照片，非该虚构分店实拍）。",
+          "source_id": "44444444-4444-4444-8444-444444444460",
+          "reviewer": "development-fixture",
+          "reviewed_at": "2026-12-06T00:00:00"
+        }
+      ]
+    },
+    {
+      "candidate_id": "dev-place-transit-01",
+      "place": {
+        "place_id": "11111111-1111-4111-8111-111111111115",
+        "display_name": "示例地铁站（虚构）",
+        "aliases": ["演示地铁站"],
+        "pinyin": ["shiliditiezhan"],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "demo",
+        "administrative_area_id": "demo-area-b",
+        "administrative_area_name": "演示乙区",
+        "category": "transit",
+        "address": "演示乙区示例大道与示例路口（虚构）",
+        "location": {
+          "lat": 31.2402,
+          "lng": 121.4705
+        },
+        "coordinate_source": "development_fixture",
+        "lifecycle_status": "open",
+        "updated_at": "2026-11-20T00:00:00"
+      },
+      "zones": [],
+      "rules": [
+        {
+          "id": "33333333-3333-4333-8333-333333333371",
+          "animal_scope": "service_dog",
+          "action": "ride_transport",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111115",
+          "zone_id": null,
+          "conditions": [],
+          "rule_layer": "LEGAL",
+          "mandatory_level": "MANDATORY",
+          "source_id": "44444444-4444-4444-8444-444444444454",
+          "last_verified_at": "2026-11-20T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-11-21T00:00:00"
+          }
+        },
+        {
+          "id": "33333333-3333-4333-8333-333333333372",
+          "animal_scope": "ordinary_pet",
+          "action": "ride_transport",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "11111111-1111-4111-8111-111111111115",
+          "zone_id": null,
+          "conditions": [],
+          "rule_layer": "LEGAL",
+          "mandatory_level": "MANDATORY",
+          "source_id": "44444444-4444-4444-8444-444444444454",
+          "last_verified_at": "2026-11-20T00:00:00",
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-11-21T00:00:00"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "44444444-4444-4444-8444-444444444454",
+          "source_type": "official_operator_policy",
+          "title": "示例城市轨道交通动物携带规定（虚构）",
+          "url": "https://example.invalid/demo-metro/animal-policy",
+          "issuer": "演示管理方（虚构）",
+          "directness": "direct",
+          "scope": "演示城市轨道交通",
+          "issued_at": "2026-10-01T00:00:00",
+          "retrieved_at": "2026-11-20T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "unverified_fixture",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "44444444-4444-4444-8444-444444444461",
+          "source_type": "open_license_media",
+          "title": "Metrô do Rio de Janeiro（Rodrigo_Soldon，CC BY 2.0）",
+          "url": "https://www.flickr.com/photos/8865243@N02/4011930278",
+          "issuer": "Rodrigo_Soldon",
+          "directness": null,
+          "scope": null,
+          "issued_at": null,
+          "retrieved_at": "2026-12-06T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "verified_by_reviewer",
+          "evidence_strength": null
+        }
+      ],
+      "evidence": [],
+      "media": [
+        {
+          "media_id": "88888888-8888-4888-8888-888888888887",
+          "place_id": "11111111-1111-4111-8111-111111111115",
+          "role": "cover",
+          "target_type": "place",
+          "target_id": "11111111-1111-4111-8111-111111111115",
+          "url": "media/demo-metro-cover.jpg",
+          "media_type": "image",
+          "poster_url": null,
+          "captured_at": null,
+          "rights": "open_license",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "attribution": "\"Metrô do Rio de Janeiro\" by Rodrigo_Soldon (CC BY 2.0)",
+          "caption": "演示用头图：轨道交通站台（公开授权照片，非该虚构线路实拍）。",
+          "source_id": "44444444-4444-4444-8444-444444444461",
+          "reviewer": "development-fixture",
+          "reviewed_at": "2026-12-06T00:00:00"
+        }
+      ]
+    }
+  ]
+}

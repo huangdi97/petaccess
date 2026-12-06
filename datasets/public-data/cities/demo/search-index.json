@@ -1,0 +1,84 @@
+{
+  "index_version": "petaccess-search/1",
+  "entries": [
+    {
+      "place_id": "11111111-1111-4111-8111-111111111111",
+      "city_id": "demo",
+      "category": "park",
+      "administrative_area_id": "demo-area-a",
+      "terms": [
+        "示例滨江公园虚构",
+        "演示公园",
+        "demoriversidepark",
+        "shilibinjiangongyuan",
+        "演示甲区示例路1号虚构地址",
+        "演示甲区"
+      ],
+      "name": "示例滨江公园虚构",
+      "brand_name": null
+    },
+    {
+      "place_id": "11111111-1111-4111-8111-111111111112",
+      "city_id": "demo",
+      "category": "mall",
+      "administrative_area_id": "demo-area-b",
+      "terms": [
+        "示例城市广场虚构",
+        "演示商场",
+        "shilichengshiguangchang",
+        "示例品牌虚构",
+        "演示乙区示例大道88号虚构地址",
+        "演示乙区"
+      ],
+      "name": "示例城市广场虚构",
+      "brand_name": "示例品牌虚构"
+    },
+    {
+      "place_id": "11111111-1111-4111-8111-111111111113",
+      "city_id": "demo",
+      "category": "restaurant",
+      "administrative_area_id": "demo-area-a",
+      "terms": [
+        "示例社区咖啡馆虚构",
+        "演示咖啡馆",
+        "democafe",
+        "shilishequkafeiguan",
+        "演示甲区示例路27号虚构地址",
+        "演示甲区"
+      ],
+      "name": "示例社区咖啡馆虚构",
+      "brand_name": null
+    },
+    {
+      "place_id": "11111111-1111-4111-8111-111111111114",
+      "city_id": "demo",
+      "category": "mall",
+      "administrative_area_id": "demo-area-c",
+      "terms": [
+        "示例城市广场滨江店虚构",
+        "演示商场滨江店",
+        "shilichengshiguangchangbinjiang",
+        "示例品牌虚构",
+        "演示丙区滨江路5号虚构地址",
+        "演示丙区"
+      ],
+      "name": "示例城市广场滨江店虚构",
+      "brand_name": "示例品牌虚构"
+    },
+    {
+      "place_id": "11111111-1111-4111-8111-111111111115",
+      "city_id": "demo",
+      "category": "transit",
+      "administrative_area_id": "demo-area-b",
+      "terms": [
+        "示例地铁站虚构",
+        "演示地铁站",
+        "shiliditiezhan",
+        "演示乙区示例大道与示例路口虚构",
+        "演示乙区"
+      ],
+      "name": "示例地铁站虚构",
+      "brand_name": null
+    }
+  ]
+}

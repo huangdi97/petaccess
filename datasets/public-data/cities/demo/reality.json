@@ -1,0 +1,30 @@
+[
+  {
+    "reality_id": "55555555-5555-4555-8555-555555555551",
+    "place_id": "11111111-1111-4111-8111-111111111111",
+    "zone_id": "22222222-2222-4222-8222-222222222222",
+    "fact_type": "observed_animal_present",
+    "observed_at": "2026-10-20T08:30:00",
+    "submitted_at": "2026-10-20T09:00:00",
+    "verified_at": "2026-10-21T00:00:00",
+    "source_id": "44444444-4444-4444-8444-444444444443",
+    "contradicts_rule_id": null,
+    "publishable": true,
+    "freshness": "fresh",
+    "summary": "虚构示例：早晨有牵引犬在步道行走。"
+  },
+  {
+    "reality_id": "55555555-5555-4555-8555-555555555552",
+    "place_id": "11111111-1111-4111-8111-111111111111",
+    "zone_id": "22222222-2222-4222-8222-222222222223",
+    "fact_type": "observed_animal_present",
+    "observed_at": "2026-11-02T07:40:00",
+    "submitted_at": "2026-11-02T08:00:00",
+    "verified_at": "2026-11-03T00:00:00",
+    "source_id": "44444444-4444-4444-8444-444444444443",
+    "contradicts_rule_id": "33333333-3333-4333-8333-333333333332",
+    "publishable": true,
+    "freshness": "fresh",
+    "summary": "该区域立有禁止入内的标识，但仍有犬只被带入。"
+  }
+]

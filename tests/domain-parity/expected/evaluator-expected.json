@@ -1,0 +1,698 @@
+{
+  "schema": "domain-parity/1",
+  "source": "services/api/app/rulespec/evaluator.py",
+  "case_count": 49,
+  "results": {
+    "no_rules_unknown": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "rule_other_place_out_of_scope": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "bare_rule_without_spatial_owner_out_of_scope": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "explicitly_allowed_match": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-allow"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicitly_allowed"
+      ],
+      "source_refs": [
+        "source-b"
+      ]
+    },
+    "explicit_prohibition_restricted": {
+      "status": "RESTRICTED",
+      "matched_rules": [
+        "r-deny"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicit_prohibition"
+      ],
+      "source_refs": [
+        "source-a"
+      ]
+    },
+    "conditional_obligation_unmet": {
+      "status": "CONDITIONAL",
+      "matched_rules": [
+        "r-cond"
+      ],
+      "unmet_conditions": [
+        {
+          "rule_id": "r-cond",
+          "condition_type": "leash_required",
+          "kind": "obligation"
+        }
+      ],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditions_unmet"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "conditional_obligation_flag_false_satisfied": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-cond"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditional_conditions_met"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "conditional_rule_without_conditions_match": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-cond-empty"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditional_conditions_met"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "max_weight_missing_input_unknown": {
+      "status": "UNKNOWN",
+      "matched_rules": [
+        "r-weight"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [
+        {
+          "input": "weight_kg",
+          "reason": "rule r-weight requires weight_kg"
+        }
+      ],
+      "reason_codes": [
+        "missing_query_input"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "max_weight_within_limit_match": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-weight"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditional_conditions_met"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "max_weight_exceeded_conditional": {
+      "status": "CONDITIONAL",
+      "matched_rules": [
+        "r-weight"
+      ],
+      "unmet_conditions": [
+        {
+          "rule_id": "r-weight",
+          "condition_type": "max_weight_kg",
+          "kind": "obligation"
+        }
+      ],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditions_unmet"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "min_weight_missing_input_unknown": {
+      "status": "UNKNOWN",
+      "matched_rules": [
+        "r-min"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [
+        {
+          "input": "weight_kg",
+          "reason": "rule r-min requires weight_kg"
+        }
+      ],
+      "reason_codes": [
+        "missing_query_input"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "shoulder_height_missing_input_unknown": {
+      "status": "UNKNOWN",
+      "matched_rules": [
+        "r-height"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [
+        {
+          "input": "shoulder_height_cm",
+          "reason": "rule r-height requires shoulder_height_cm"
+        }
+      ],
+      "reason_codes": [
+        "missing_query_input"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "shoulder_height_within_limit_match": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-height"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditional_conditions_met"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "max_count_missing_input_unknown": {
+      "status": "UNKNOWN",
+      "matched_rules": [
+        "r-count"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [
+        {
+          "input": "count",
+          "reason": "rule r-count requires count"
+        }
+      ],
+      "reason_codes": [
+        "missing_query_input"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "malformed_threshold_no_numeric_does_not_block": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-bad"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditional_conditions_met"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "time_window_inside_match": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-window"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditional_conditions_met"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "time_window_outside_conditional": {
+      "status": "CONDITIONAL",
+      "matched_rules": [
+        "r-window"
+      ],
+      "unmet_conditions": [
+        {
+          "rule_id": "r-window",
+          "condition_type": "time_windows",
+          "kind": "obligation"
+        }
+      ],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditions_unmet"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "time_window_wrong_weekday_conditional": {
+      "status": "CONDITIONAL",
+      "matched_rules": [
+        "r-window"
+      ],
+      "unmet_conditions": [
+        {
+          "rule_id": "r-window",
+          "condition_type": "time_windows",
+          "kind": "obligation"
+        }
+      ],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditions_unmet"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "time_window_overnight_wraparound_match": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-window"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditional_conditions_met"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "date_window_inside_match": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-date"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conditional_conditions_met"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "zone_rule_shadows_place_rule": {
+      "status": "RESTRICTED",
+      "matched_rules": [
+        "r-zone-deny"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicit_prohibition"
+      ],
+      "source_refs": [
+        "source-a"
+      ]
+    },
+    "zone_query_without_zone_rule_uses_place_rule": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-place-allow"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicitly_allowed"
+      ],
+      "source_refs": [
+        "source-b"
+      ]
+    },
+    "zone_rule_ignored_when_no_zone_requested": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "conflict_allowed_vs_prohibited": {
+      "status": "CONFLICT",
+      "matched_rules": [
+        "r-deny",
+        "r-allow"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "conflicting_rules_allowed_vs_prohibited"
+      ],
+      "source_refs": [
+        "source-a",
+        "source-b"
+      ]
+    },
+    "superseded_rule_excluded": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "withdrawn_rule_excluded": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "archived_rule_excluded": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "pending_review_status_still_governs": {
+      "status": "RESTRICTED",
+      "matched_rules": [
+        "r-pending"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicit_prohibition"
+      ],
+      "source_refs": [
+        "source-a"
+      ]
+    },
+    "disputed_status_still_governs": {
+      "status": "RESTRICTED",
+      "matched_rules": [
+        "r-disputed"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicit_prohibition"
+      ],
+      "source_refs": [
+        "source-a"
+      ]
+    },
+    "effective_from_future_out_of_scope": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "effective_to_past_out_of_scope": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "effective_window_in_scope": {
+      "status": "RESTRICTED",
+      "matched_rules": [
+        "r-live"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicit_prohibition"
+      ],
+      "source_refs": [
+        "source-a"
+      ]
+    },
+    "ordinary_pet_rule_does_not_govern_service_dog": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "service_dog_rule_governs_working_dog": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-service-allow"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicitly_allowed"
+      ],
+      "source_refs": [
+        "source-b"
+      ]
+    },
+    "service_dog_rule_does_not_govern_ordinary_dog": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "service_dog_rule_governs_unknown_role": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-service-allow"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicitly_allowed"
+      ],
+      "source_refs": [
+        "source-b"
+      ]
+    },
+    "ordinary_pet_rule_governs_plain_dog": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-pet-allow"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicitly_allowed"
+      ],
+      "source_refs": [
+        "source-b"
+      ]
+    },
+    "cat_rule_does_not_govern_dog": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "other_scope_governs_any_species": {
+      "status": "RESTRICTED",
+      "matched_rules": [
+        "r-other"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicit_prohibition"
+      ],
+      "source_refs": [
+        "source-a"
+      ]
+    },
+    "action_mismatch_out_of_scope": {
+      "status": "UNKNOWN",
+      "matched_rules": [],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "no_rule_in_scope"
+      ],
+      "source_refs": []
+    },
+    "exception_with_source_exempts_prohibition": {
+      "status": "MATCH",
+      "matched_rules": [
+        "exc:e1"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicitly_allowed"
+      ],
+      "source_refs": [
+        "source-law"
+      ]
+    },
+    "exception_without_source_never_applies": {
+      "status": "RESTRICTED",
+      "matched_rules": [
+        "r-base"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicit_prohibition"
+      ],
+      "source_refs": [
+        "source-a"
+      ]
+    },
+    "exception_withdrawn_status_ignored": {
+      "status": "RESTRICTED",
+      "matched_rules": [
+        "r-base"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicit_prohibition"
+      ],
+      "source_refs": [
+        "source-a"
+      ]
+    },
+    "exception_expired_ignored": {
+      "status": "RESTRICTED",
+      "matched_rules": [
+        "r-base"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicit_prohibition"
+      ],
+      "source_refs": [
+        "source-a"
+      ]
+    },
+    "conflicting_exceptions_keep_base_rule": {
+      "status": "MATCH",
+      "matched_rules": [
+        "exc:e1"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicitly_allowed"
+      ],
+      "source_refs": [
+        "source-law"
+      ]
+    },
+    "unknown_input_with_unmet_condition_is_unknown": {
+      "status": "UNKNOWN",
+      "matched_rules": [
+        "r-mixed"
+      ],
+      "unmet_conditions": [
+        {
+          "rule_id": "r-mixed",
+          "condition_type": "leash_required",
+          "kind": "obligation"
+        }
+      ],
+      "unknown_inputs": [
+        {
+          "input": "weight_kg",
+          "reason": "rule r-mixed requires weight_kg"
+        }
+      ],
+      "reason_codes": [
+        "missing_query_input"
+      ],
+      "source_refs": [
+        "source-c"
+      ]
+    },
+    "multiple_rules_same_effect_sorted_source_refs": {
+      "status": "RESTRICTED",
+      "matched_rules": [
+        "r-b",
+        "r-a"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicit_prohibition"
+      ],
+      "source_refs": [
+        "source-a",
+        "source-z"
+      ]
+    },
+    "rule_without_source_reports_empty_source_refs": {
+      "status": "MATCH",
+      "matched_rules": [
+        "r-nosource"
+      ],
+      "unmet_conditions": [],
+      "unknown_inputs": [],
+      "reason_codes": [
+        "explicitly_allowed"
+      ],
+      "source_refs": []
+    }
+  }
+}

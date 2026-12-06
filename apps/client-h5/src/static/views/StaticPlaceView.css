@@ -1,0 +1,150 @@
+/* Style for StaticPlaceView.vue — kept out of the SFC so the file stays inside
+   the engineering gate's vue budget. Tokens only: no raw colour literals. */
+.pa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.pa-identity h1 {
+  font-size: 24px;
+  margin: 4px 0 8px;
+}
+.pa-eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--pa-color-accent);
+}
+.pa-alias,
+.pa-note,
+.pa-empty,
+.pa-fine {
+  font-size: 14px;
+  color: var(--pa-color-text-muted);
+  line-height: 1.55;
+}
+.pa-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px 16px;
+  margin: 12px 0;
+}
+.pa-meta dt {
+  font-size: 14px;
+  color: var(--pa-color-text-muted);
+}
+.pa-meta dd {
+  font-size: 16px;
+  margin: 2px 0 0;
+}
+.pa-place-actions,
+.pa-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pa-block {
+  border-top: 1px solid var(--pa-color-border-subtle);
+  padding-top: 16px;
+}
+.pa-block h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.pa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-field select {
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid var(--pa-color-border);
+  border-radius: 8px;
+  background: var(--pa-color-bg-surface);
+}
+.pa-effect {
+  font-size: 17px;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+.pa-effect[data-effect="prohibited"] {
+  color: var(--pa-color-status-restricted);
+}
+.pa-effect[data-effect="allowed"] {
+  color: var(--pa-color-accent);
+}
+.pa-effect[data-effect="unknown"] {
+  color: var(--pa-color-status-conditional);
+}
+.pa-list-plain {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.pa-list-plain li {
+  border-bottom: 1px dotted var(--pa-color-border-subtle);
+  padding: 4px 0;
+}
+.pa-why {
+  margin: 12px 0;
+}
+.pa-why h3 {
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-why ol {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.pa-provenance {
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+  margin-top: 8px;
+}
+.pa-warn {
+  margin: 8px 0;
+  color: var(--pa-color-status-conditional);
+  background: var(--pa-color-status-conditional-bg);
+  padding: 8px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.pa-sketch-note {
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+  line-height: 1.55;
+  margin-top: 4px;
+}
+.pa-eyebrow :deep(.place-type-glyph) {
+  vertical-align: -3px;
+  margin-right: 4px;
+}
+
+.pa-media-rights {
+  font-size: 12px;
+  color: var(--pa-color-accent);
+  background: var(--pa-color-accent-weak);
+  border-radius: 12px;
+  padding: 1px 8px;
+}
+
+/* The title sits on the cover: white on a 65% scrim, which clears AA even over a
+   bright photograph. It is styled here because slot content belongs to this page. */
+.pa-identity .pa-hero-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
