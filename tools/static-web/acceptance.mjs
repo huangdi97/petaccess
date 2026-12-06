@@ -272,6 +272,27 @@ const mobile = { width: 390, height: 844 };
       "A:cover is labelled as a header, not evidence",
       /头图/.test(await page.locator("figure.pa-media figcaption").innerText()),
     );
+    const hero = await page.evaluate(() => {
+      const figure = document.querySelector(".pa-hero");
+      const scrim = document.querySelector(".pa-hero-scrim");
+      const title = document.querySelector(".pa-hero-title");
+      return {
+        present: Boolean(figure && scrim && title),
+        headings: document.querySelectorAll("h1").length,
+        gradient: scrim ? getComputedStyle(scrim).backgroundImage.includes("gradient") : false,
+        color: title ? getComputedStyle(title).color : null,
+      };
+    });
+    record(
+      "A:place title sits on the cover, once",
+      hero.present && hero.headings === 1,
+      `${hero.headings} h1`,
+    );
+    record(
+      "A:hero scrim is a gradient under white text",
+      hero.gradient && hero.color === "rgb(255, 255, 255)",
+      `${hero.color}`,
+    );
     const typography = await page.evaluate(() => {
       const rule = document.querySelector(".pa-rule");
       const verdict = rule
@@ -413,6 +434,22 @@ const mobile = { width: 390, height: 844 };
     : 0;
   record("A:listing thumbnail renders", thumbWidth > 0, `${thumbWidth}px wide`);
   await shot(page, "web-mobile-08-spaces-covers");
+
+  const density = await page.evaluate(() => {
+    const thumb = document.querySelector(".pa-row-thumb");
+    const row = document.querySelector("li .pa-row");
+    if (!thumb || !row) return null;
+    const rowStyle = getComputedStyle(row);
+    return {
+      thumb: Math.round(thumb.getBoundingClientRect().height),
+      transition: rowStyle.transitionDuration,
+    };
+  });
+  record(
+    "A:listing covers are card-sized",
+    density !== null && density.thumb >= 96,
+    density ? `${density.thumb}px` : "none",
+  );
   const places = await (await fetch(`${base}/data/cities/demo/places.json`)).json();
   const missing = [];
   for (const place of places) {
@@ -428,6 +465,11 @@ const mobile = { width: 390, height: 844 };
     "A:every listed place shows its published cover",
     missing.length === 0,
     missing.join(", ") || `${places.length} places`,
+  );
+  record(
+    "A:rows acknowledge a press in under 200ms",
+    density !== null && /^0\.1\d?s/.test(density.transition),
+    density ? density.transition : "none",
   );
   await context.close();
 }

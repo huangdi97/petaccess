@@ -89,8 +89,12 @@ watch(
             {{ categoryLabel(bundle.place.category) }}
           </span>
         </p>
-        <h1>{{ bundle.place.display_name }}</h1>
-        <PlaceCover :cover="cover" :source="coverSource" :place="bundle.place" />
+        <h1 v-if="!cover">{{ bundle.place.display_name }}</h1>
+        <PlaceCover :cover="cover" :source="coverSource" :place="bundle.place">
+          <template #title>
+            <h1 class="pa-hero-title">{{ bundle.place.display_name }}</h1>
+          </template>
+        </PlaceCover>
         <p v-if="bundle.place.aliases.length" class="pa-alias">
           别名：{{ bundle.place.aliases.join(" · ") }}
         </p>

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T07:46:25.030Z",
-  "base": "http://127.0.0.1:4233",
+  "generated_at": "2026-12-06T09:10:36.102Z",
+  "base": "http://127.0.0.1:4236",
   "dataset_version": null,
-  "checks": 52,
+  "checks": 56,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -146,6 +146,16 @@
       "ok": true
     },
     {
+      "check": "A:place title sits on the cover, once",
+      "ok": true,
+      "detail": "1 h1"
+    },
+    {
+      "check": "A:hero scrim is a gradient under white text",
+      "ok": true,
+      "detail": "rgb(255, 255, 255)"
+    },
+    {
       "check": "A:rule verdict leads at body size",
       "ok": true,
       "detail": "16px"
@@ -224,9 +234,19 @@
       "detail": "600px wide"
     },
     {
+      "check": "A:listing covers are card-sized",
+      "ok": true,
+      "detail": "96px"
+    },
+    {
       "check": "A:every listed place shows its published cover",
       "ok": true,
       "detail": "5 places"
+    },
+    {
+      "check": "A:rows acknowledge a press in under 200ms",
+      "ok": true,
+      "detail": "0.12s, 0.12s, 0.12s"
     },
     {
       "check": "B:pets page is reachable without login",

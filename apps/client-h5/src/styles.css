@@ -600,6 +600,7 @@ a.pill.active {
 }
 .pa-row-thumb {
   border: 3px solid var(--pa-color-category-other-bg);
+  border-radius: 10px;
 }
 .pa-thumb--park {
   border-color: var(--pa-color-category-park);

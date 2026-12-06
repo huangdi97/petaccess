@@ -14,8 +14,11 @@ defineProps<{
 </script>
 
 <template>
-  <figure v-if="cover" class="pa-media">
+  <figure v-if="cover" class="pa-media pa-hero">
     <img :src="datasetFileUrl(cover.url)" :alt="cover.caption" loading="lazy" />
+    <div class="pa-hero-scrim">
+      <slot name="title" />
+    </div>
     <figcaption>
       {{ cover.caption }}
       <span class="pa-media-rights">头图 · 已审核 · {{ cover.rights }}</span>
