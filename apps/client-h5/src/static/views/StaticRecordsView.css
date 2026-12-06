@@ -3,32 +3,32 @@
 .pa-page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 .pa-page-head h1 {
   font-size: 24px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .pa-lede,
 .pa-fine,
 .pa-empty,
 .pa-meta {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--pa-color-text-muted);
-  line-height: 1.7;
+  line-height: 1.55;
 }
 .pa-block {
   border-top: 1px solid var(--pa-color-border-subtle);
-  padding-top: 14px;
+  padding-top: 16px;
 }
 .pa-block h2 {
   font-size: 16px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   margin-bottom: 8px;
 }
 .pa-item {
-  padding: 10px 0;
+  padding: 8px 0;
   border-bottom: 1px solid var(--pa-color-border-subtle);
 }
 .pa-item-head {
@@ -39,10 +39,10 @@
   margin-bottom: 3px;
 }
 .pa-badge {
-  font-size: 11px;
-  padding: 2px 6px;
+  font-size: 12px;
+  padding: 2px 8px;
   border: 1px solid var(--pa-color-border-subtle);
-  border-radius: 2px;
+  border-radius: 8px;
   color: var(--pa-color-text-muted);
 }
 .pa-badge-public {
@@ -52,30 +52,30 @@
 .pa-form {
   display: grid;
   gap: 8px;
-  margin: 10px 0 14px;
+  margin: 8px 0 16px;
 }
 .pa-field {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--pa-color-text-muted);
 }
 .pa-field input,
 .pa-field select {
   padding: 8px;
-  font-size: 13px;
+  font-size: 14px;
   border: 1px solid var(--pa-color-border-subtle);
-  border-radius: 3px;
+  border-radius: 8px;
   background: var(--pa-color-bg-surface);
 }
 .pa-primary {
-  padding: 10px;
+  padding: 8px;
   font-size: 14px;
   background: var(--pa-color-accent);
   color: var(--pa-color-bg-surface);
   border: 0;
-  border-radius: 3px;
+  border-radius: 8px;
 }
 .pa-link,
 .pa-row-actions button {
@@ -88,7 +88,7 @@
 }
 .pa-row-actions {
   display: flex;
-  gap: 14px;
+  gap: 16px;
 }
 .pa-list {
   list-style: none;

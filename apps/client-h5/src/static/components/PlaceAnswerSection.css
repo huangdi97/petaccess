@@ -4,8 +4,8 @@
   padding: 16px;
   border: 1px solid var(--pa-color-border-subtle);
   border-left-width: 6px;
-  border-radius: 8px;
-  padding: 18px;
+  border-radius: 12px;
+  padding: 16px;
   background: var(--pa-color-bg-surface);
 }
 .pa-answer[data-effect="allowed"] {
@@ -30,11 +30,11 @@
 .pa-lead {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   font-size: 20px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 .pa-lead :deep(.pa-icon) {
   flex: none;
@@ -56,9 +56,9 @@
   color: var(--pa-color-status-conditional);
 }
 .pa-scope {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
 }
 .pa-more {
@@ -66,7 +66,7 @@
 }
 .pa-more > summary {
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--pa-color-accent);
   cursor: pointer;
 }
@@ -75,42 +75,42 @@
   padding: 0;
   margin: 8px 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 .pa-list-plain li {
   border-bottom: 1px solid var(--pa-color-border-subtle);
-  padding: 6px 0;
+  padding: 8px 0;
 }
 .pa-why {
-  margin: 10px 0;
+  margin: 8px 0;
 }
 .pa-why h3 {
   font-size: 14px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
   margin: 0 0 4px;
 }
 .pa-why ol {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 16px;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 .pa-provenance {
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
-  margin: 6px 0 0;
+  margin: 8px 0 0;
 }
 .pa-warn {
   margin: 8px 0 0;
   color: var(--pa-color-status-conditional);
   background: var(--pa-color-status-conditional-bg);
-  padding: 8px 10px;
-  border-radius: 3px;
+  padding: 8px 8px;
+  border-radius: 8px;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 .pa-note {
   margin: 0;

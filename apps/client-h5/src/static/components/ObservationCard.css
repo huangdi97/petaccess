@@ -8,27 +8,27 @@
   gap: 8px;
   align-items: center;
   margin: 0 0 3px;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.55;
 }
 .pa-badge {
-  padding: 2px 6px;
+  padding: 2px 8px;
   border: 1px solid var(--pa-color-border-subtle);
-  border-radius: 2px;
+  border-radius: 8px;
   font-size: 12px;
   color: var(--pa-color-text-muted);
 }
 .pa-meta {
   margin: 0 0 2px;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
 }
 .pa-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 6px;
+  gap: 16px;
+  margin-top: 8px;
 }
 .pa-link {
   background: none;

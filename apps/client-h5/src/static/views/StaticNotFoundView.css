@@ -3,7 +3,7 @@
 .pa-page {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   padding-top: 32px;
 }
 h1 {

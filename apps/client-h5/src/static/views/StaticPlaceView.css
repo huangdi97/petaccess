@@ -3,14 +3,14 @@
 .pa-page {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 .pa-identity h1 {
   font-size: 24px;
-  margin: 4px 0 6px;
+  margin: 4px 0 8px;
 }
 .pa-eyebrow {
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.1em;
   color: var(--pa-color-accent);
 }
@@ -20,20 +20,20 @@
 .pa-fine {
   font-size: 14px;
   color: var(--pa-color-text-muted);
-  line-height: 1.6;
+  line-height: 1.55;
 }
 .pa-meta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 10px 16px;
+  gap: 8px 16px;
   margin: 12px 0;
 }
 .pa-meta dt {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--pa-color-text-muted);
 }
 .pa-meta dd {
-  font-size: 15px;
+  font-size: 16px;
   margin: 2px 0 0;
 }
 .pa-place-actions,
@@ -45,12 +45,12 @@
 
 .pa-block {
   border-top: 1px solid var(--pa-color-border-subtle);
-  padding-top: 14px;
+  padding-top: 16px;
 }
 .pa-block h2 {
   font-size: 16px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   margin-bottom: 8px;
 }
 .pa-field {
@@ -62,15 +62,15 @@
 }
 .pa-field select {
   padding: 8px;
-  font-size: 15px;
+  font-size: 16px;
   border: 1px solid var(--pa-color-border);
-  border-radius: 3px;
+  border-radius: 8px;
   background: var(--pa-color-bg-surface);
 }
 .pa-effect {
   font-size: 17px;
   line-height: 1.55;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .pa-effect[data-effect="prohibited"] {
   color: var(--pa-color-status-restricted);
@@ -85,8 +85,8 @@
   list-style: none;
   padding: 0;
   margin: 8px 0;
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 14px;
+  line-height: 1.55;
 }
 .pa-list-plain li {
   border-bottom: 1px dotted var(--pa-color-border-subtle);
@@ -100,29 +100,29 @@
   color: var(--pa-color-text-muted);
 }
 .pa-why ol {
-  margin: 6px 0 0;
-  padding-left: 18px;
-  font-size: 13px;
-  line-height: 1.8;
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.55;
 }
 .pa-provenance {
   font-size: 12px;
   color: var(--pa-color-text-muted);
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .pa-warn {
   margin: 8px 0;
   color: var(--pa-color-status-conditional);
   background: var(--pa-color-status-conditional-bg);
-  padding: 8px 10px;
-  border-radius: 3px;
-  font-size: 13px;
+  padding: 8px 8px;
+  border-radius: 8px;
+  font-size: 14px;
 }
 
 .pa-sketch-note {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--pa-color-text-muted);
-  line-height: 1.6;
+  line-height: 1.55;
   margin-top: 4px;
 }
 .pa-eyebrow :deep(.place-type-glyph) {
@@ -134,6 +134,6 @@
   font-size: 12px;
   color: var(--pa-color-accent);
   background: var(--pa-color-accent-weak);
-  border-radius: 2px;
-  padding: 1px 6px;
+  border-radius: 12px;
+  padding: 1px 8px;
 }

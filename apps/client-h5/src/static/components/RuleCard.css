@@ -1,12 +1,12 @@
 /* Rule card: verdict → scope → disclosure. No raw colours; tokens only. */
 .pa-rule {
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--pa-color-border-subtle);
 }
 .pa-verdict {
   margin: 0;
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.55;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -31,28 +31,28 @@
 .pa-scope {
   margin: 4px 0 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
 }
 .pa-more {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .pa-more > summary {
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--pa-color-accent);
   cursor: pointer;
 }
 .pa-pairs {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   padding: 0;
 }
 .pa-pairs > div {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   padding: 3px 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 .pa-pairs dt {
   flex: 0 0 5.5em;

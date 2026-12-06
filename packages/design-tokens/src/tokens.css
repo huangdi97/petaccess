@@ -166,10 +166,10 @@
   /* --- typography -------------------------------------------------------- */
   --pa-font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
   --pa-font-family-numeric: "Segoe UI", "SF Pro Text", system-ui, sans-serif;
-  --pa-font-size-xs: 11px;
+  --pa-font-size-xs: 12px;
   --pa-font-size-sm: 12px;
-  --pa-font-size-md: 13px;
-  --pa-font-size-base: 15px;
+  --pa-font-size-md: 14px;
+  --pa-font-size-base: 16px;
   --pa-font-size-lg: 16px;
   --pa-font-size-xl: 18px;
   --pa-font-size-2xl: 20px;

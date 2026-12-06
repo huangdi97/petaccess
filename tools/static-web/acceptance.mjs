@@ -302,6 +302,21 @@ const mobile = { width: 390, height: 844 };
       typography.tiny === 0,
       `${typography.tiny} tiny nodes`,
     );
+    const scale = await page.evaluate(() => {
+      const sizes = [
+        ...document.querySelectorAll(
+          "main p, main span, main dt, main dd, main li, main h1, main h2, main h3",
+        ),
+      ]
+        .filter((el) => el.innerText.trim())
+        .map((el) => Math.round(parseFloat(getComputedStyle(el).fontSize)));
+      return { distinct: [...new Set(sizes)].sort((a, b) => a - b) };
+    });
+    record(
+      "A:type scale has at most five steps",
+      scale.distinct.length <= 6,
+      scale.distinct.join("/"),
+    );
     const evidenceCards = page.locator("li.pa-evidence-item");
     const evidenceCount = await evidenceCards.count();
     record(

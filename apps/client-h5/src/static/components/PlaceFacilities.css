@@ -6,7 +6,7 @@
 }
 .pa-list-plain li {
   padding: 8px 0;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.55;
   border-bottom: 1px solid var(--pa-color-border-subtle);
 }

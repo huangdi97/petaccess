@@ -3,35 +3,35 @@
 .pa-page {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 .pa-page-head h1 {
   font-size: 24px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .pa-lede {
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.55;
 }
 .pa-block {
   border-top: 1px solid var(--pa-color-border-subtle);
-  padding-top: 14px;
+  padding-top: 16px;
 }
 .pa-block h2 {
   font-size: 16px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   margin-bottom: 8px;
 }
 .pa-plain {
-  font-size: 13px;
-  line-height: 1.9;
-  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  padding-left: 16px;
 }
 .pa-fine {
   font-size: 12px;
   color: var(--pa-color-text-muted);
-  line-height: 1.7;
+  line-height: 1.55;
   margin-top: 8px;
 }
 .pa-glossary {
@@ -39,11 +39,11 @@
   gap: 8px;
 }
 .pa-glossary dt {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .pa-glossary dd {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--pa-color-text-muted);
   margin: 2px 0 0;
 }

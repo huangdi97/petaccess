@@ -7,11 +7,11 @@
 }
 .pa-page-head h1 {
   font-size: 24px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .pa-lede {
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
 }
 .pa-filters {
@@ -21,9 +21,9 @@
 }
 .pa-filters select {
   padding: 9px 8px;
-  font-size: 13px;
+  font-size: 14px;
   border: 1px solid var(--pa-color-border-subtle);
-  border-radius: 3px;
+  border-radius: 8px;
   background: var(--pa-color-bg-surface);
   min-width: 0;
 }
@@ -43,7 +43,7 @@
   padding: 12px 2px;
   display: grid;
   grid-template-columns: auto 1fr;
-  column-gap: 10px;
+  column-gap: 8px;
   row-gap: 3px;
   align-items: start;
   cursor: pointer;
@@ -53,35 +53,35 @@
   width: 64px;
   height: 64px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--pa-color-surface-warm);
 }
 
 .pa-row-title {
   font-size: 16px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.55;
 }
 .pa-row-meta {
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
 }
 
 .pa-note,
 .pa-empty {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--pa-color-text-muted);
-  padding: 14px 0;
+  padding: 16px 0;
 }
 .pa-fine {
   font-size: 12px;
   color: var(--pa-color-text-muted);
-  line-height: 1.7;
+  line-height: 1.55;
   border-top: 1px solid var(--pa-color-border-subtle);
-  padding-top: 10px;
+  padding-top: 8px;
 }
-@media (max-width: 420px) {
+@media (max-width: 640px) {
   .pa-filters {
     grid-template-columns: 1fr;
   }
@@ -89,6 +89,6 @@
 
 .pa-row-title :deep(.place-type-glyph) {
   vertical-align: -3px;
-  margin-right: 6px;
+  margin-right: 8px;
   color: var(--pa-color-accent);
 }

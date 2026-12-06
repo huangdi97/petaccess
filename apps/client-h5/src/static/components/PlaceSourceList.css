@@ -1,12 +1,12 @@
 /* One source per block: title, then label/value pairs, then the way out. */
 .pa-source {
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--pa-color-border-subtle);
 }
 .pa-source-title {
   margin: 0 0 2px;
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.55;
 }
 .pa-pairs {
   margin: 2px 0 0;
@@ -14,10 +14,10 @@
 }
 .pa-pairs > div {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   padding: 2px 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 .pa-pairs dt {
   flex: 0 0 5.5em;
@@ -30,13 +30,13 @@
 .pa-source-note {
   margin: 4px 0 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
 }
 .pa-source-link {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 .pa-source-link a {
   color: var(--pa-color-accent);
@@ -44,6 +44,6 @@
 }
 .pa-quote {
   margin: 2px 0 0;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.55;
 }

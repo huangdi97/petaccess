@@ -534,7 +534,7 @@ a.pill.active {
   padding: 2px 8px;
   border-radius: 999px;
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--pa-color-category-other);
   background: var(--pa-color-category-other-bg);
 }
@@ -562,14 +562,14 @@ a.pill.active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
-  padding: 10px 14px;
+  padding: 8px 16px;
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.35;
   color: var(--pa-color-text-primary);
   border: 1px solid var(--pa-color-border);
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--pa-color-bg-surface);
   cursor: pointer;
 }
@@ -623,13 +623,13 @@ a.pill.active {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border: 1px solid var(--pa-color-border-subtle);
   border-left: 4px solid var(--pa-color-accent);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--pa-color-accent-weak);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 .pa-context-label {
   font-size: 12px;
@@ -641,7 +641,7 @@ a.pill.active {
   padding: 4px 8px;
   font-size: 14px;
   border: 1px solid var(--pa-color-border);
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--pa-color-bg-surface);
 }
 .pa-context-note {

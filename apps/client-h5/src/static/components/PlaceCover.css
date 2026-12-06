@@ -2,7 +2,7 @@
 .pa-media {
   margin: 0;
   border: 1px solid var(--pa-color-border-subtle);
-  border-radius: 4px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--pa-color-surface-warm);
 }
@@ -14,19 +14,19 @@
 .pa-media figcaption {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   align-items: baseline;
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
-  padding: 8px 10px;
+  padding: 8px 8px;
   border-top: 1px solid var(--pa-color-border-subtle);
 }
 .pa-media-credit {
   margin: 0;
-  padding: 0 10px 6px;
-  font-size: 13px;
-  line-height: 1.6;
+  padding: 0 8px 8px;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
 }
 .pa-media-credit a {
@@ -35,9 +35,9 @@
 }
 .pa-media-source {
   margin: 0;
-  padding: 0 10px 10px;
-  font-size: 13px;
-  line-height: 1.6;
+  padding: 0 8px 8px;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
 }
 .pa-media-source a {
@@ -46,9 +46,9 @@
 }
 
 .pa-cover-empty {
-  padding: 20px 16px;
+  padding: 24px 16px;
   border: 1px dashed var(--pa-color-border);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--pa-color-surface-warm);
 }
 .pa-cover-empty-title {
@@ -59,6 +59,6 @@
 .pa-cover-empty-note {
   margin: 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--pa-color-text-muted);
 }
