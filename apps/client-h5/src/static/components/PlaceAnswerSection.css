@@ -3,21 +3,25 @@
   margin-top: 4px;
   padding: 16px;
   border: 1px solid var(--pa-color-border-subtle);
-  border-left-width: 4px;
-  border-radius: 6px;
+  border-left-width: 6px;
+  border-radius: 8px;
+  padding: 18px;
   background: var(--pa-color-bg-surface);
 }
 .pa-answer[data-effect="allowed"] {
   background: var(--pa-color-status-allowed-bg);
+  background-image: linear-gradient(135deg, rgba(47, 109, 71, 0.12) 0%, transparent 72%);
   border-left-color: var(--pa-color-accent);
 }
 .pa-answer[data-effect="conditional"],
 .pa-answer[data-effect="unknown"] {
   background: var(--pa-color-status-conditional-bg);
+  background-image: linear-gradient(135deg, rgba(160, 61, 44, 0.1) 0%, transparent 72%);
   border-left-color: var(--pa-color-status-conditional);
 }
 .pa-answer[data-effect="prohibited"] {
   background: var(--pa-color-status-restricted-bg);
+  background-image: linear-gradient(135deg, rgba(160, 61, 44, 0.18) 0%, transparent 72%);
   border-left-color: var(--pa-color-status-restricted);
 }
 .pa-answer[data-effect="neutral"] {

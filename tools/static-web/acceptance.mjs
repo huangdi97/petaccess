@@ -214,6 +214,17 @@ const mobile = { width: 390, height: 844 };
       design.buttonHeights.every((height) => height >= 44),
       design.buttonHeights.map(Math.round).join(","),
     );
+    const depth = await page.evaluate(() => {
+      const band = document.querySelector(".pa-identity.pa-category-band");
+      const card = document.querySelector(".pa-answer");
+      const style = (el) => (el ? getComputedStyle(el) : null);
+      return {
+        band: style(band)?.backgroundImage.includes("gradient") ?? false,
+        card: style(card)?.backgroundImage.includes("gradient") ?? false,
+      };
+    });
+    record("A:place header carries a category band", depth.band, "gradient");
+    record("A:judgement card carries a colour wash", depth.card, "gradient");
     const sourceRows = page.locator(".pa-source");
     const sourceTexts = await sourceRows.allInnerTexts();
     record(

@@ -118,10 +118,16 @@ onMounted(loadCity);
 
     <ul v-else class="pa-list">
       <li v-for="place in state.searchResults" :key="place.place_id">
-        <button type="button" class="pa-row" @click="router.push(`/place/${place.place_id}`)">
+        <button
+          type="button"
+          class="pa-row"
+          :data-category="place.category"
+          @click="router.push(`/place/${place.place_id}`)"
+        >
           <img
             v-if="state.covers[place.place_id]"
             class="pa-row-thumb"
+            :class="`pa-thumb--${place.category}`"
             :src="datasetFileUrl(state.covers[place.place_id])"
             alt=""
             loading="lazy"

@@ -82,7 +82,7 @@ watch(
     </div>
 
     <template v-else-if="bundle">
-      <header class="pa-identity">
+      <header class="pa-identity pa-category-band" :data-category="bundle.place.category">
         <p class="pa-eyebrow">
           <span class="pa-chip" :data-category="bundle.place.category">
             <PlaceTypeGlyph :place-type="bundle.place.category" size="sm" />

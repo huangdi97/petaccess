@@ -51,15 +51,20 @@
   --pa-color-accent: #34618e;
   /* One hue per place category: the list stays scannable without decorating facts */
   --pa-color-category-park: #2f6d47;
-  --pa-color-category-park-bg: #e6f0e7;
+  --pa-color-category-park-bg: #d7e9da;
+  --pa-color-category-park-band: #eef6ee;
   --pa-color-category-mall: #8a5321;
-  --pa-color-category-mall-bg: #f7ecdd;
+  --pa-color-category-mall-bg: #f6e3c8;
+  --pa-color-category-mall-band: #fbf0dd;
   --pa-color-category-restaurant: #a03d2c;
-  --pa-color-category-restaurant-bg: #f8e7e2;
+  --pa-color-category-restaurant-bg: #f7dcd4;
+  --pa-color-category-restaurant-band: #fbe9e3;
   --pa-color-category-transit: #2f5a86;
-  --pa-color-category-transit-bg: #e5edf6;
+  --pa-color-category-transit-bg: #d8e6f5;
+  --pa-color-category-transit-band: #e9f1fa;
   --pa-color-category-culture: #6b4f86;
-  --pa-color-category-culture-bg: #eee8f5;
+  --pa-color-category-culture-bg: #e4dbf2;
+  --pa-color-category-culture-band: #f0eaf8;
   --pa-color-category-other: #5c6772;
   --pa-color-category-other-bg: #edf0f2;
   --pa-color-accent-hover: #2b5379;

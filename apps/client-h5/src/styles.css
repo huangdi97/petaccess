@@ -573,3 +573,46 @@ a.pill.active {
   background: var(--pa-color-bg-surface);
   cursor: pointer;
 }
+
+/* One notch stronger: a category band behind the place header, and a ring on
+   listing thumbnails. Colour still means category, never access. */
+.pa-category-band {
+  background: linear-gradient(180deg, var(--pa-color-surface-warm) 0%, transparent 100%);
+}
+.pa-category-band[data-category="park"] {
+  background: linear-gradient(180deg, var(--pa-color-category-park-band) 0%, transparent 100%);
+}
+.pa-category-band[data-category="mall"] {
+  background: linear-gradient(180deg, var(--pa-color-category-mall-band) 0%, transparent 100%);
+}
+.pa-category-band[data-category="restaurant"] {
+  background: linear-gradient(
+    180deg,
+    var(--pa-color-category-restaurant-band) 0%,
+    transparent 100%
+  );
+}
+.pa-category-band[data-category="transit"] {
+  background: linear-gradient(180deg, var(--pa-color-category-transit-band) 0%, transparent 100%);
+}
+.pa-category-band[data-category="culture"] {
+  background: linear-gradient(180deg, var(--pa-color-category-culture-band) 0%, transparent 100%);
+}
+.pa-row-thumb {
+  border: 3px solid var(--pa-color-category-other-bg);
+}
+.pa-thumb--park {
+  border-color: var(--pa-color-category-park);
+}
+.pa-thumb--mall {
+  border-color: var(--pa-color-category-mall);
+}
+.pa-thumb--restaurant {
+  border-color: var(--pa-color-category-restaurant);
+}
+.pa-thumb--transit {
+  border-color: var(--pa-color-category-transit);
+}
+.pa-thumb--culture {
+  border-color: var(--pa-color-category-culture);
+}
