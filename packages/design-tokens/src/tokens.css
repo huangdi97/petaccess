@@ -15,7 +15,7 @@
   /* v0.2.4 Productization (§9/§45): 去黄收口 —— app 背景回退中性暖白/浅灰,
    * sunken/supporting 用极浅中性灰；warm tint 只保留给真正 conditional 语义区,
    * 不作为通用页面背景。中性 surface 占 >=90%。 */
-  --pa-color-bg-app: #f8f8f7;
+  --pa-color-bg-app: #faf7f2;
   --pa-color-bg-surface: #ffffff;
   --pa-color-bg-sunken: #f2f4f6;
   --pa-color-bg-overlay: rgba(20, 28, 36, 0.44);
@@ -49,6 +49,19 @@
 
   /* --- colour: brand / action -------------------------------------------- */
   --pa-color-accent: #34618e;
+  /* One hue per place category: the list stays scannable without decorating facts */
+  --pa-color-category-park: #2f6d47;
+  --pa-color-category-park-bg: #e6f0e7;
+  --pa-color-category-mall: #8a5321;
+  --pa-color-category-mall-bg: #f7ecdd;
+  --pa-color-category-restaurant: #a03d2c;
+  --pa-color-category-restaurant-bg: #f8e7e2;
+  --pa-color-category-transit: #2f5a86;
+  --pa-color-category-transit-bg: #e5edf6;
+  --pa-color-category-culture: #6b4f86;
+  --pa-color-category-culture-bg: #eee8f5;
+  --pa-color-category-other: #5c6772;
+  --pa-color-category-other-bg: #edf0f2;
   --pa-color-accent-hover: #2b5379;
   --pa-color-accent-active: #244763;
   --pa-color-accent-weak: #e7eef5;

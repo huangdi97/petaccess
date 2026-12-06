@@ -523,3 +523,53 @@ a.pill.active {
     scroll-behavior: auto !important;
   }
 }
+
+/* Shared static-client UI: these classes are used across view components, so they
+   live in the global sheet rather than in a scoped component style. */
+/* Category chip: identity, not a rating. Colour comes from the category alone. */
+.pa-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--pa-color-category-other);
+  background: var(--pa-color-category-other-bg);
+}
+.pa-chip[data-category="park"] {
+  color: var(--pa-color-category-park);
+  background: var(--pa-color-category-park-bg);
+}
+.pa-chip[data-category="mall"] {
+  color: var(--pa-color-category-mall);
+  background: var(--pa-color-category-mall-bg);
+}
+.pa-chip[data-category="restaurant"] {
+  color: var(--pa-color-category-restaurant);
+  background: var(--pa-color-category-restaurant-bg);
+}
+.pa-chip[data-category="transit"] {
+  color: var(--pa-color-category-transit);
+  background: var(--pa-color-category-transit-bg);
+}
+.pa-chip[data-category="culture"] {
+  color: var(--pa-color-category-culture);
+  background: var(--pa-color-category-culture-bg);
+}
+.pa-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--pa-color-text-primary);
+  border: 1px solid var(--pa-color-border);
+  border-radius: 4px;
+  background: var(--pa-color-bg-surface);
+  cursor: pointer;
+}

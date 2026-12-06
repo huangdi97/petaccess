@@ -40,6 +40,21 @@ export async function runSearch(text: string, options: { keepText?: boolean } = 
     state.searchResults = outcome.places;
     state.searchReason = outcome.reason;
     const city = await getRuntime().publicRepository.loadCity(state.cityId);
+    const scope = state.queryRole === "browse_public_facts" ? null : "ordinary_pet";
+    state.contextSummary = {};
+    if (city && scope) {
+      for (const rule of city.rules) {
+        if (rule.animal_scope !== scope || rule.action !== state.action) continue;
+        const entry = (state.contextSummary[rule.place_id] ??= {
+          applicable: 0,
+          conditional: 0,
+          prohibited: 0,
+        });
+        entry.applicable += 1;
+        if (rule.effect === "conditional") entry.conditional += 1;
+        if (rule.effect === "prohibited") entry.prohibited += 1;
+      }
+    }
     state.covers = Object.fromEntries(
       (city?.media ?? [])
         .filter((item) => item.role === "cover")

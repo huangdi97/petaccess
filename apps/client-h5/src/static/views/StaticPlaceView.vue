@@ -84,8 +84,10 @@ watch(
     <template v-else-if="bundle">
       <header class="pa-identity">
         <p class="pa-eyebrow">
-          <PlaceTypeGlyph :place-type="bundle.place.category" size="sm" />
-          {{ categoryLabel(bundle.place.category) }}
+          <span class="pa-chip" :data-category="bundle.place.category">
+            <PlaceTypeGlyph :place-type="bundle.place.category" size="sm" />
+            {{ categoryLabel(bundle.place.category) }}
+          </span>
         </p>
         <h1>{{ bundle.place.display_name }}</h1>
         <PlaceCover :cover="cover" :source="coverSource" :place="bundle.place" />

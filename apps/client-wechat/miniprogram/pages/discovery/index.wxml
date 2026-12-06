@@ -13,9 +13,12 @@
 
   <view wx:if="{{reason}}" class="pa-empty">{{reason}}</view>
   <view wx:else>
-    <view class="pa-row" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
-      <view class="pa-row-main">{{item.name}}</view>
-      <view class="pa-meta">{{item.meta}}</view>
+    <view class="pa-row pa-row-with-thumb" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
+      <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
+      <view class="pa-row-body">
+        <view class="pa-row-main">{{item.name}}</view>
+        <view class="pa-meta">{{item.meta}}</view>
+      </view>
     </view>
   </view>
 

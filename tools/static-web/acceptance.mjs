@@ -335,6 +335,35 @@ const mobile = { width: 390, height: 844 };
     rowLines.metas === rowLines.rows && rowLines.leftovers === 0,
     `${rowLines.metas}/${rowLines.rows} rows`,
   );
+
+  const palette = await page.evaluate(() => {
+    const chips = [...document.querySelectorAll(".pa-row .pa-chip")];
+    const backgrounds = chips.map((chip) => getComputedStyle(chip).backgroundColor);
+    return { chips: chips.length, hues: new Set(backgrounds).size };
+  });
+  record(
+    "A:category chips are coloured, not uniform",
+    palette.hues >= 3,
+    `${palette.hues} hues / ${palette.chips} chips`,
+  );
+
+  // the same list, read with an animal context carried over from a place page
+  await page.goto(`${base}/static.html#/place/11111111-1111-4111-8111-111111111111`, {
+    waitUntil: "networkidle",
+  });
+  await page.waitForTimeout(600);
+  await page.locator("select").first().selectOption("with_animal");
+  await page.waitForTimeout(600);
+  await page.goto(`${base}/static.html#/spaces`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  const contextLines = await page.evaluate(() =>
+    [...document.querySelectorAll("li .pa-row-meta")].map((el) => el.innerText.trim()),
+  );
+  record(
+    "A:rows state the rule count for the current context",
+    contextLines.some((line) => /条适用/.test(line)),
+    contextLines[0] ?? "none",
+  );
   record("A:listing rows carry cover thumbnails", thumbCount >= 4, `${thumbCount} thumbnails`);
   const thumbWidth = thumbCount
     ? await thumbs.first().evaluate((img) => img.complete && img.naturalWidth)

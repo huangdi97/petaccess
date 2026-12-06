@@ -4,7 +4,7 @@ import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { getRuntime, runSearch, setCity, state } from "../store";
 import { datasetFileUrl, summarizeRules, type RuleSummary } from "../runtime";
-import { CATEGORY_LABELS, categoryLabel, formatTimestamp } from "../labels";
+import { CATEGORY_LABELS, actionLabel, categoryLabel, formatTimestamp } from "../labels";
 import type { CityDataset } from "@petaccess/static-data";
 import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
 import SpatialOverview from "../components/SpatialOverview.vue";
@@ -138,7 +138,19 @@ onMounted(loadCity);
             </span>
           </span>
           <span class="pa-row-meta">
-            {{ categoryLabel(place.category) }}
+            <span class="pa-chip" :data-category="place.category">{{
+              categoryLabel(place.category)
+            }}</span>
+            <template v-if="state.contextSummary[place.place_id]">
+              · {{ actionLabel(state.action) }}
+              {{ state.contextSummary[place.place_id].applicable }} 条适用<template
+                v-if="state.contextSummary[place.place_id].conditional"
+              >
+                （{{ state.contextSummary[place.place_id].conditional }} 条条件）</template
+              ><template v-if="state.contextSummary[place.place_id].prohibited">
+                （{{ state.contextSummary[place.place_id].prohibited }} 条禁止）</template
+              >
+            </template>
             <template v-if="place.administrative_area_name">
               · {{ place.administrative_area_name }}</template
             >

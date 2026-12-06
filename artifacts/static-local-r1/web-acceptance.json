@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-05T19:17:11.223Z",
-  "base": "http://127.0.0.1:4217",
+  "generated_at": "2026-12-06T02:28:05.135Z",
+  "base": "http://127.0.0.1:4220",
   "dataset_version": null,
-  "checks": 44,
+  "checks": 46,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -74,7 +74,7 @@
     {
       "check": "A:muted copy clears WCAG AA",
       "ok": true,
-      "detail": "5.43"
+      "detail": "5.40"
     },
     {
       "check": "A:judgement is a distinct card",
@@ -172,6 +172,16 @@
       "check": "A:listing rows keep one secondary line",
       "ok": true,
       "detail": "5/5 rows"
+    },
+    {
+      "check": "A:category chips are coloured, not uniform",
+      "ok": true,
+      "detail": "4 hues / 5 chips"
+    },
+    {
+      "check": "A:rows state the rule count for the current context",
+      "ok": true,
+      "detail": "公园 · 进入 2 条适用 （1 条条件） （1 条禁止） · 演示甲区 · 4 条规则 · 来源 2"
     },
     {
       "check": "A:listing rows carry cover thumbnails",

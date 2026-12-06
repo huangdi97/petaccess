@@ -18,8 +18,9 @@ Page({
     this.refresh();
   },
 
-  refresh() {
+  async refresh() {
     const state = core.getState();
+    const covers = await core.cityCovers(state.cityId);
     const cities = state.cities.map((city) => city.display_name);
     const cityIndex = Math.max(
       0,
@@ -34,6 +35,7 @@ Page({
         meta: [place.category, place.administrative_area_name, place.location ? null : "未收录坐标"]
           .filter(Boolean)
           .join(" · "),
+        cover: covers[place.place_id] ?? null,
       })),
       reason:
         state.searchReason === "no_match"

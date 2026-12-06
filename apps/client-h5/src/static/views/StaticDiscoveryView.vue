@@ -91,7 +91,9 @@ onMounted(() => {
           />
           <span class="pa-row-title">{{ place.display_name }}</span>
           <span class="pa-row-meta">
-            {{ categoryLabel(place.category) }}
+            <span class="pa-chip" :data-category="place.category">{{
+              categoryLabel(place.category)
+            }}</span>
             <template v-if="place.administrative_area_name">
               · {{ place.administrative_area_name }}</template
             >
