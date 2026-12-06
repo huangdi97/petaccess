@@ -9,6 +9,7 @@ import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
 import PlaceAnswerSection from "../components/PlaceAnswerSection.vue";
 import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
 import PlaceCover from "../components/PlaceCover.vue";
+import ClaimRequest from "../components/ClaimRequest.vue";
 import PlaceDetailsSections from "../components/PlaceDetailsSections.vue";
 import {
   isFavorite,
@@ -173,6 +174,8 @@ watch(
           「整个场所」不会把区域级规则读成场所结论；区域级规则只在指定该区域时生效。
         </p>
       </section>
+
+      <ClaimRequest :place-id="bundle.place.place_id" />
 
       <PlaceDetailsSections :bundle="bundle" />
     </template>

@@ -121,6 +121,22 @@ const reviewLogErrors = validateReviewLog(reviewLog);
 if (reviewLogErrors.length > 0) {
   throw new Error(`review log is inconsistent: ${reviewLogErrors.join("; ")}`);
 }
+// A decision overrides the dispute's own status; a rejected challenge is dropped.
+const decisionsPath = join(REPO, "datasets/registry/dispute-decisions.json");
+const disputeDecisions = existsSync(decisionsPath)
+  ? (JSON.parse(readFileSync(decisionsPath, "utf8")).decisions ?? [])
+  : [];
+for (const bucket of cityBuckets.values()) {
+  bucket.disputes = bucket.disputes.filter((dispute) => {
+    const decision = disputeDecisions.find((entry) => entry.applied_to === dispute.dispute_id);
+    if (!decision) return true;
+    if (decision.decision === "rejected") return false;
+    dispute.status = decision.decision;
+    dispute.resolution_note = decision.note ?? dispute.resolution_note ?? null;
+    return true;
+  });
+}
+
 for (const bucket of cityBuckets.values()) {
   for (const media of bucket.media) {
     const sha256 = media.url.startsWith("media/")

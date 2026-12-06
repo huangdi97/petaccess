@@ -311,7 +311,7 @@ const mobile = { width: 390, height: 844 };
       (contradiction ?? "none").replace(/\s+/g, " ").slice(0, 40),
     );
     const dispute = await page.evaluate(() => {
-      const notice = document.querySelector(".pa-dispute");
+      const notice = document.querySelector('.pa-dispute[data-status="open"]');
       const form = document.querySelector(".pa-dispute-form");
       return {
         stated: notice ? /存在争议/.test(notice.innerText) : false,
@@ -322,6 +322,21 @@ const mobile = { width: 390, height: 844 };
       "A:a disputed rule says so, and can be challenged",
       dispute.stated && dispute.form,
       `${dispute.stated ? "notice" : "none"} + ${dispute.form ? "form" : "no form"}`,
+    );
+    const resolved = await page.evaluate(() => {
+      const upheld = document.querySelector('.pa-dispute[data-status="upheld"]');
+      const claim = document.querySelector(".pa-claim form");
+      return {
+        upheld: upheld
+          ? /异议成立/.test(upheld.innerText) && /已更正/.test(upheld.innerText)
+          : false,
+        claim: Boolean(claim && claim.querySelector("textarea")),
+      };
+    });
+    record(
+      "A:an upheld dispute shows its correction, and the venue can claim",
+      resolved.upheld && resolved.claim,
+      `${resolved.upheld ? "upheld" : "none"} + ${resolved.claim ? "claim form" : "no claim"}`,
     );
     record(
       "A:place aggregates every cited source",

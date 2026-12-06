@@ -23,6 +23,7 @@ import { fileURLToPath } from "node:url";
 import { buildSearchIndex } from "../../packages/static-data/src/search.ts";
 import { validateBundle } from "../../packages/static-data/src/validate.ts";
 import { reviewDecide, reviewQueue } from "./media-review.mjs";
+import { decideDispute, importClaims, importDisputes } from "./dispute-intake.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const CONTRIBUTION_SCHEMA = "petaccess-contribution/1";
@@ -463,6 +464,49 @@ const COMMANDS = {
   validate_candidates: validateCandidates,
   "review-registry": reviewRegistry,
   review_registry: reviewRegistry,
+  "import-disputes": () =>
+    console.log(
+      JSON.stringify(
+        importDisputes(
+          resolve(REPO, flag("in") ?? fail("--in <file|dir> is required")),
+          resolve(REPO, flag("registry", "datasets/registry/disputes.json")),
+        ),
+        null,
+        2,
+      ),
+    ),
+  import_disputes: () =>
+    console.log(
+      JSON.stringify(
+        importDisputes(
+          resolve(REPO, flag("in") ?? fail("--in <file|dir> is required")),
+          resolve(REPO, flag("registry", "datasets/registry/disputes.json")),
+        ),
+        null,
+        2,
+      ),
+    ),
+  "import-claims": () =>
+    console.log(
+      JSON.stringify(
+        importClaims(
+          resolve(REPO, flag("in") ?? fail("--in <file|dir> is required")),
+          resolve(REPO, flag("registry", "datasets/registry/claims.json")),
+        ),
+        null,
+        2,
+      ),
+    ),
+  "decide-dispute": () =>
+    console.log(
+      decideDispute(resolve(REPO, "datasets/registry/dispute-decisions.json"), {
+        disputeKey: flag("dispute") ?? fail("--dispute <dispute_id> is required"),
+        decision: flag("decision") ?? fail("--decision upheld|withdrawn|rejected is required"),
+        reviewer: flag("reviewer") ?? fail("--reviewer <name> is required"),
+        at: flag("at") ?? fail("--at <ISO> is required"),
+        note: flag("note"),
+      }),
+    ),
   "review-queue": () => reviewQueue(),
   review_queue: () => reviewQueue(),
   "review-decide": () =>

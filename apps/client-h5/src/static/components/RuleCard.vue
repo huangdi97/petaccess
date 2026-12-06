@@ -22,6 +22,10 @@ const props = defineProps<{
 }>();
 
 const reasons = DISPUTE_REASONS;
+
+function reasonLabel(code: string | undefined): string {
+  return reasons.find((item) => item.code === code)?.label ?? "理由未记录";
+}
 const reason = ref(reasons[0].code as string);
 const statement = ref("");
 const filedBy = ref("");
@@ -71,9 +75,18 @@ const conditions = computed(() =>
       >
     </p>
 
-    <p v-if="disputes.length" class="pa-dispute">
-      存在争议（{{ disputes[0]?.reason_code }}）：{{ disputes[0]?.statement }}
+    <p v-if="disputes.length" class="pa-dispute" :data-status="disputes[0]?.status">
+      {{
+        disputes[0]?.status === "upheld"
+          ? "异议成立"
+          : disputes[0]?.status === "withdrawn"
+            ? "异议已撤回"
+            : "存在争议"
+      }}（{{ reasonLabel(disputes[0]?.reason_code) }}）：{{ disputes[0]?.statement }}
       <span class="pa-dispute-by">— {{ disputes[0]?.filed_by }}</span>
+      <span v-if="disputes[0]?.resolution_note" class="pa-dispute-note">
+        {{ disputes[0]?.resolution_note }}
+      </span>
     </p>
 
     <p v-if="contradictions.length" class="pa-contradiction">
