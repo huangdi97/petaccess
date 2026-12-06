@@ -196,6 +196,16 @@ export async function cityCovers(cityId: string): Promise<Record<string, string>
   );
 }
 
+/**
+ * The contribution package for one device observation. Place-level only: the JSON
+ * names the place, never a coordinate, and images are not embedded.
+ */
+export async function exportObservationPackage(observationId: string): Promise<string> {
+  if (!runtime) throw new Error("runtime not ready");
+  const { document } = await runtime.personal.exportObservation(observationId, []);
+  return document;
+}
+
 export async function openPlace(placeId: string): Promise<void> {
   if (!runtime) return;
   state.bundleError = null;

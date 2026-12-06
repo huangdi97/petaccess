@@ -134,6 +134,15 @@ export async function exportPersonal(): Promise<void> {
   notify("已导出本设备个人数据");
 }
 
+export async function exportObservationPackage(
+  observationId: string,
+  attachments: { filename: string; sha256: string; bytes: number; caption: string | null }[] = [],
+): Promise<void> {
+  const { document } = await getRuntime().personal.exportObservation(observationId, attachments);
+  downloadText(`petaccess-contribution-${observationId.slice(0, 8)}.json`, document);
+  notify("已生成提交包（尚未送达维护者）");
+}
+
 export async function exportContribution(draftId: string): Promise<void> {
   const { document } = await getRuntime().personal.exportContribution(draftId);
   downloadText(`petaccess-contribution-${draftId.slice(0, 8)}.json`, document);

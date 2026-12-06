@@ -17,6 +17,7 @@
     <view class="pa-row" wx:for="{{observations}}" wx:key="id">
       <view class="pa-row-main">{{item.text}}</view>
       <view class="pa-meta">{{item.place}} · {{item.note}}</view>
+      <view class="pa-button-plain" style="margin-top:6px" data-id="{{item.id}}" bindtap="exportPackage">生成提交包</view>
       <view class="pa-button-plain" style="margin-top:6px" data-id="{{item.id}}" bindtap="removeObservation">删除</view>
     </view>
     <view wx:if="{{observations.length === 0}}" class="pa-empty">还没有本地观察。</view>

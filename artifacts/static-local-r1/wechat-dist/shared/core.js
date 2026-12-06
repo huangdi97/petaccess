@@ -68,6 +68,7 @@ __export(index_exports, {
   effectLabel: () => effectLabel,
   evaluatePlace: () => evaluatePlace,
   exportContributionDocument: () => exportContributionDocument,
+  exportObservationPackage: () => exportObservationPackage,
   exportPersonalDocument: () => exportPersonalDocument,
   factTypeLabel: () => factTypeLabel,
   formatCondition: () => formatCondition,
@@ -1262,6 +1263,38 @@ var LocalPersonalRepository = class {
    * preferences are never part of what the user sends anywhere, and the file says
    * out loud that it has not been delivered.
    */
+  /**
+   * An observation becomes a contribution package. Place-level only: the package
+   * names a place (and optionally a zone) and carries no coordinate, no pet and no
+   * history. Whatever is not on this whitelist does not leave the device.
+   */
+  async exportObservation(observationId, attachments = []) {
+    const observation = (await this.listObservations()).find(
+      (candidate) => candidate.id === observationId
+    );
+    if (!observation) throw new Error(`unknown observation ${observationId}`);
+    const contribution = {
+      kind: "observation",
+      place_id: observation.place_id,
+      city_id: observation.city_id,
+      zone_id: observation.zone_id,
+      fact_type: observation.fact_type,
+      observed_at: observation.observed_at,
+      summary: observation.note,
+      source_type: "contributor_observation",
+      // Images are never embedded: the package names them, hashes them, and the
+      // files travel beside it so a reviewer can look at the picture itself.
+      attachments: attachments.length > 0 ? attachments : void 0
+    };
+    const document = {
+      schema: "petaccess-contribution/1",
+      exported_at: (/* @__PURE__ */ new Date()).toISOString(),
+      contribution,
+      delivery_status: "EXPORTED_BY_USER",
+      not_delivered: true
+    };
+    return { document: JSON.stringify(document, null, 2), contribution };
+  }
   async exportContribution(draftId) {
     const draft = (await this.listDrafts()).find((candidate) => candidate.id === draftId);
     if (!draft) throw new Error(`unknown contribution draft ${draftId}`);
@@ -1795,6 +1828,11 @@ async function cityCovers(cityId) {
   return Object.fromEntries(
     (city?.media ?? []).filter((item) => item.role === "cover").map((item) => [item.place_id, `/${item.url}`])
   );
+}
+async function exportObservationPackage(observationId) {
+  if (!runtime) throw new Error("runtime not ready");
+  const { document } = await runtime.personal.exportObservation(observationId, []);
+  return document;
 }
 async function openPlace(placeId) {
   if (!runtime) return;

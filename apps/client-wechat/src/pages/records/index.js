@@ -42,6 +42,19 @@ Page({
     this.render();
   },
 
+  async exportPackage(event) {
+    const observationId = event.currentTarget.dataset.id;
+    try {
+      const document = await core.exportObservationPackage(observationId);
+      wx.setClipboardData({
+        data: document,
+        success: () => wx.showToast({ title: "提交包已复制，请交给维护者", icon: "none" }),
+      });
+    } catch (error) {
+      wx.showToast({ title: `导出失败：${error.message ?? error}`, icon: "none" });
+    }
+  },
+
   render() {
     const state = core.getState();
     this.setData({

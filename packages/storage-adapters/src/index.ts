@@ -575,6 +575,42 @@ export class LocalPersonalRepository {
    * preferences are never part of what the user sends anywhere, and the file says
    * out loud that it has not been delivered.
    */
+  /**
+   * An observation becomes a contribution package. Place-level only: the package
+   * names a place (and optionally a zone) and carries no coordinate, no pet and no
+   * history. Whatever is not on this whitelist does not leave the device.
+   */
+  async exportObservation(
+    observationId: string,
+    attachments: { filename: string; sha256: string; bytes: number; caption: string | null }[] = [],
+  ): Promise<{ document: string; contribution: Record<string, unknown> }> {
+    const observation = (await this.listObservations()).find(
+      (candidate) => candidate.id === observationId,
+    );
+    if (!observation) throw new Error(`unknown observation ${observationId}`);
+    const contribution = {
+      kind: "observation",
+      place_id: observation.place_id,
+      city_id: observation.city_id,
+      zone_id: observation.zone_id,
+      fact_type: observation.fact_type,
+      observed_at: observation.observed_at,
+      summary: observation.note,
+      source_type: "contributor_observation",
+      // Images are never embedded: the package names them, hashes them, and the
+      // files travel beside it so a reviewer can look at the picture itself.
+      attachments: attachments.length > 0 ? attachments : undefined,
+    };
+    const document = {
+      schema: "petaccess-contribution/1",
+      exported_at: new Date().toISOString(),
+      contribution,
+      delivery_status: "EXPORTED_BY_USER",
+      not_delivered: true,
+    };
+    return { document: JSON.stringify(document, null, 2), contribution };
+  }
+
   async exportContribution(
     draftId: string,
   ): Promise<{ document: string; marked_as: ContributionState }> {

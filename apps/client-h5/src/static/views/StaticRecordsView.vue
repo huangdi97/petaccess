@@ -11,6 +11,7 @@ import {
   state,
 } from "../store";
 import { formatTimestamp, sourceTypeLabel } from "../labels";
+import ObservationCard from "../components/ObservationCard.vue";
 
 const factType = ref("observed_animal_present");
 const observedAt = ref(new Date().toISOString().slice(0, 16));
@@ -115,15 +116,11 @@ async function saveDraft(): Promise<void> {
 
       <ul class="pa-list">
         <li v-for="item in state.observations" :key="item.id">
-          <div class="pa-item">
-            <p class="pa-item-head">
-              <span class="pa-badge">仅本设备</span>
-              {{ item.fact_type }} · {{ formatTimestamp(item.observed_at) }}
-            </p>
-            <p v-if="item.note" class="pa-meta">{{ item.note }}</p>
-            <p class="pa-meta">{{ item.place_id.slice(0, 8) }}</p>
-            <button type="button" class="pa-link" @click="deleteObservation(item.id)">删除</button>
-          </div>
+          <ObservationCard
+            :item="item"
+            :place-name="state.placeNames[item.place_id] ?? null"
+            @delete="deleteObservation"
+          />
         </li>
       </ul>
     </section>
