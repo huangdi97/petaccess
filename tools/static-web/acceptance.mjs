@@ -310,6 +310,19 @@ const mobile = { width: 390, height: 844 };
       contradiction !== null && /不符/.test(contradiction),
       (contradiction ?? "none").replace(/\s+/g, " ").slice(0, 40),
     );
+    const dispute = await page.evaluate(() => {
+      const notice = document.querySelector(".pa-dispute");
+      const form = document.querySelector(".pa-dispute-form");
+      return {
+        stated: notice ? /存在争议/.test(notice.innerText) : false,
+        form: Boolean(form && form.querySelector("select") && form.querySelector("textarea")),
+      };
+    });
+    record(
+      "A:a disputed rule says so, and can be challenged",
+      dispute.stated && dispute.form,
+      `${dispute.stated ? "notice" : "none"} + ${dispute.form ? "form" : "no form"}`,
+    );
     record(
       "A:place aggregates every cited source",
       sourceTexts.length >= 3,

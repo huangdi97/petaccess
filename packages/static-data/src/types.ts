@@ -225,6 +225,33 @@ export interface PlaceMediaRecord {
   reviewed_at: string;
 }
 
+/** A challenge to one published record, filed by anyone (including the venue). */
+export const DISPUTE_STATUSES = ["open", "upheld", "withdrawn"] as const;
+export type DisputeStatus = (typeof DISPUTE_STATUSES)[number];
+
+export const DISPUTE_REASONS = [
+  "factually_wrong",
+  "out_of_date",
+  "not_this_venue",
+  "unfair_characterisation",
+  "rights_issue",
+] as const;
+export type DisputeReason = (typeof DISPUTE_REASONS)[number];
+
+export interface DisputeRecord {
+  dispute_id: string;
+  place_id: string;
+  subject_type: "rule" | "observation" | "media" | "place";
+  subject_id: string;
+  reason_code: DisputeReason;
+  /** The complainant's own words, shown verbatim: we do not summarise a complaint. */
+  statement: string;
+  filed_by: string;
+  filed_at: string;
+  status: DisputeStatus;
+  resolution_note: string | null;
+}
+
 export interface CityDataset {
   city_id: string;
   places: PlaceRecord[];
@@ -235,6 +262,7 @@ export interface CityDataset {
   sources: SourceRecord[];
   evidence: EvidenceRecord[];
   media: PlaceMediaRecord[];
+  disputes: DisputeRecord[];
   search_index: SearchIndex;
 }
 

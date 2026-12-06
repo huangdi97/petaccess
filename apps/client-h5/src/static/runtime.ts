@@ -34,6 +34,7 @@ export interface PlaceBundle {
   facilities: CityDataset["facilities"];
   evidence: CityDataset["evidence"];
   sources: CityDataset["sources"];
+  disputes: CityDataset["disputes"];
 }
 
 /**
@@ -80,6 +81,7 @@ export function createHttpDatasetSource(base: string): DatasetSource {
         sources: await read<CityDataset["sources"]>("sources"),
         evidence: await read<CityDataset["evidence"]>("evidence"),
         media: await read<CityDataset["media"]>("media"),
+        disputes: await read<CityDataset["disputes"]>("disputes"),
         search_index: await read<SearchIndex>("search-index"),
       } satisfies CityDataset;
       return city;
@@ -192,6 +194,7 @@ export async function loadPlaceBundle(
     reality: city.reality.filter((record) => record.place_id === placeId),
     facilities: city.facilities.filter((record) => record.place_id === placeId),
     media: city.media.filter((item) => item.place_id === placeId),
+    disputes: (city.disputes ?? []).filter((dispute) => dispute.place_id === placeId),
     evidence: city.evidence.filter(
       (record) =>
         (record.rule_id != null && ruleIds.has(record.rule_id)) ||

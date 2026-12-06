@@ -109,6 +109,7 @@ for (const candidate of registry.candidates) {
   bucket.facilities.push(...(candidate.facilities ?? []).map(projectFacility));
   bucket.evidence.push(...(candidate.evidence ?? []).map(projectEvidence));
   bucket.media.push(...(candidate.media ?? []).map(projectMedia));
+  bucket.disputes.push(...(candidate.disputes ?? []).map(projectDispute));
 }
 
 // A published item carries the reviewer and the date of a recorded decision, never
@@ -171,6 +172,7 @@ for (const [cityId, bucket] of [...cityBuckets.entries()].sort((a, b) =>
     ["sources", bucket.sources],
     ["evidence", bucket.evidence],
     ["media", bucket.media],
+    ["disputes", bucket.disputes],
     ["search-index", index],
   ]) {
     const path = `cities/${cityId}/${name}.json`;
@@ -289,6 +291,7 @@ function newCity(cityId) {
     sources: [],
     evidence: [],
     media: [],
+    disputes: [],
   };
 }
 
@@ -406,6 +409,21 @@ function projectSource(source) {
 }
 
 /** Publication whitelist for imagery: rights + source + a named review, or nothing. */
+function projectDispute(dispute) {
+  return {
+    dispute_id: dispute.dispute_id,
+    place_id: dispute.place_id,
+    subject_type: dispute.subject_type,
+    subject_id: dispute.subject_id,
+    reason_code: dispute.reason_code,
+    statement: dispute.statement,
+    filed_by: dispute.filed_by,
+    filed_at: dispute.filed_at,
+    status: dispute.status,
+    resolution_note: dispute.resolution_note ?? null,
+  };
+}
+
 function projectMedia(media) {
   return {
     media_id: media.media_id,

@@ -10,6 +10,8 @@ import {
 } from "../../domain-core/src/types.ts";
 import {
   CATEGORIES,
+  DISPUTE_REASONS,
+  DISPUTE_STATUSES,
   PLACE_LIFECYCLE,
   PUBLIC_SCHEMA_VERSION,
   MEDIA_RIGHTS,
@@ -367,6 +369,29 @@ export function validateCityDataset(
       );
     }
     coverByPlace.set(media.place_id, media.media_id);
+  }
+
+  const mediaIds = new Set((dataset.media ?? []).map((item) => item.media_id));
+  for (const dispute of dataset.disputes ?? []) {
+    const at = `cities/${cityId}/disputes/${dispute.dispute_id}`;
+    if (!placeIds.has(dispute.place_id))
+      fail(at, `dispute references unknown place ${dispute.place_id}`);
+    if (!(DISPUTE_STATUSES as readonly string[]).includes(dispute.status))
+      fail(at, `dispute status must be one of ${DISPUTE_STATUSES.join(", ")}`);
+    if (!(DISPUTE_REASONS as readonly string[]).includes(dispute.reason_code))
+      fail(at, `dispute reason must be one of ${DISPUTE_REASONS.join(", ")}`);
+    if (!isNonEmptyString(dispute.statement)) fail(at, "a dispute must state its grounds");
+    if (dispute.status !== "withdrawn" && !isNonEmptyString(dispute.filed_by))
+      fail(at, "a live dispute must name who filed it");
+    const known =
+      dispute.subject_type === "rule"
+        ? ruleIds.has(dispute.subject_id)
+        : dispute.subject_type === "observation"
+          ? realityIds.has(dispute.subject_id)
+          : dispute.subject_type === "media"
+            ? mediaIds.has(dispute.subject_id)
+            : placeIds.has(dispute.subject_id);
+    if (!known) fail(at, `dispute targets unknown ${dispute.subject_type} ${dispute.subject_id}`);
   }
 
   for (const evidence of dataset.evidence) {

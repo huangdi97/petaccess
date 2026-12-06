@@ -77,3 +77,32 @@
   font-size: 14px;
   line-height: 1.55;
 }
+
+.pa-dispute {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--pa-color-status-unknown-bg);
+  border-radius: 8px;
+  background: var(--pa-color-surface-warm);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.pa-dispute-by {
+  color: var(--pa-color-text-muted);
+}
+.pa-dispute-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pa-dispute-form select,
+.pa-dispute-form textarea,
+.pa-dispute-form input {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid var(--pa-color-border);
+  border-radius: 8px;
+  background: var(--pa-color-bg-surface);
+}

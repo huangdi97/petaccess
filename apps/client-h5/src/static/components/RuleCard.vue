@@ -5,7 +5,8 @@
  * GOV.UK/ NHS convention that small copy is used sparingly and detail that only some
  * readers need is hidden behind one reveal, not stacked in five lines of dots.
  */
-import { computed } from "vue";
+import { computed, ref } from "vue";
+import { DISPUTE_REASONS, buildDisputePackage } from "../dispute";
 import type { PlaceBundle } from "../runtime";
 import PlaceMediaList from "./PlaceMediaList.vue";
 import { actionLabel, conditionLabel, effectLabel, formatTimestamp, scopeLabel } from "../labels";
@@ -17,7 +18,38 @@ const props = defineProps<{
   sources: PlaceBundle["sources"];
   media: PlaceBundle["media"];
   contradictions: PlaceBundle["reality"];
+  disputes: PlaceBundle["disputes"];
 }>();
+
+const reasons = DISPUTE_REASONS;
+const reason = ref(reasons[0].code as string);
+const statement = ref("");
+const filedBy = ref("");
+const filed = ref<string | null>(null);
+
+/** Filing is a download, not a write: nothing here reaches a server. */
+function fileDispute(): void {
+  try {
+    const document = buildDisputePackage({
+      placeId: props.rule.place_id,
+      subjectType: "rule",
+      subjectId: props.rule.id,
+      reasonCode: reason.value,
+      statement: statement.value,
+      filedBy: filedBy.value,
+    });
+    const blob = new Blob([document], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = window.document.createElement("a");
+    link.href = url;
+    link.download = `petaccess-dispute-${props.rule.id.slice(0, 8)}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    filed.value = "已生成异议包，请交给维护者";
+  } catch (error) {
+    filed.value = error instanceof Error ? error.message : String(error);
+  }
+}
 
 const conditions = computed(() =>
   (props.rule.conditions ?? []).map((condition) => conditionLabel(condition.condition_type)),
@@ -39,11 +71,35 @@ const conditions = computed(() =>
       >
     </p>
 
+    <p v-if="disputes.length" class="pa-dispute">
+      存在争议（{{ disputes[0]?.reason_code }}）：{{ disputes[0]?.statement }}
+      <span class="pa-dispute-by">— {{ disputes[0]?.filed_by }}</span>
+    </p>
+
     <p v-if="contradictions.length" class="pa-contradiction">
       现场记录与之不符：{{ contradictions[0]?.summary }}
     </p>
 
     <PlaceMediaList v-if="media.length" :items="media" :sources="sources" />
+
+    <details class="pa-more">
+      <summary>对这条提出异议</summary>
+      <form class="pa-dispute-form" @submit.prevent="fileDispute">
+        <select v-model="reason" aria-label="异议理由">
+          <option v-for="item in reasons" :key="item.code" :value="item.code">
+            {{ item.label }}
+          </option>
+        </select>
+        <textarea
+          v-model="statement"
+          rows="3"
+          placeholder="写清理由：你看到了什么、依据是什么（至少 10 个字）"
+        ></textarea>
+        <input v-model="filedBy" type="text" placeholder="署名（可选，例如：管理方 / 店长）" />
+        <button type="submit" class="pa-secondary">生成异议包</button>
+        <p v-if="filed" class="pa-scope">{{ filed }}</p>
+      </form>
+    </details>
 
     <details class="pa-more">
       <summary>来源与核验细节</summary>
