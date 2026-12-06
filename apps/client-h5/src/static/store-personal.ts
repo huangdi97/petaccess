@@ -9,6 +9,7 @@ import type {
   PetProfile,
   UserPreferences,
 } from "@petaccess/storage-adapters";
+import { readTermsAcceptance } from "./terms";
 import {
   applySnapshot,
   getRuntime,
@@ -138,7 +139,16 @@ export async function exportObservationPackage(
   observationId: string,
   attachments: { filename: string; sha256: string; bytes: number; caption: string | null }[] = [],
 ): Promise<void> {
-  const { document } = await getRuntime().personal.exportObservation(observationId, attachments);
+  const acceptance = readTermsAcceptance();
+  if (!acceptance) {
+    notify("提交前需要先阅读并同意用户协议");
+    throw new Error("terms not accepted");
+  }
+  const { document } = await getRuntime().personal.exportObservation(
+    observationId,
+    attachments,
+    acceptance,
+  );
   downloadText(`petaccess-contribution-${observationId.slice(0, 8)}.json`, document);
   notify("已生成提交包（尚未送达维护者）");
 }

@@ -53,6 +53,12 @@ export const staticRoutes: RouteRecordRaw[] = [
     meta: { title: "数据" },
   },
   {
+    path: "/terms",
+    name: "terms",
+    component: () => import("./views/StaticTermsView.vue"),
+    meta: { title: "用户协议" },
+  },
+  {
     path: "/privacy",
     name: "privacy",
     component: () => import("./views/StaticPrivacyView.vue"),

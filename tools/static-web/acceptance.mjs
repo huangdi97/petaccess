@@ -106,6 +106,29 @@ const mobile = { width: 390, height: 844 };
       "A:fixture banner is visible for fixture data",
       /虚构测试数据/.test(await page.locator("body").innerText()),
     );
+    await page.goto(`${base}/static.html#/terms`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(400);
+    const terms = await page.evaluate(() => ({
+      title: document.querySelector("h1")?.innerText.trim() ?? "",
+      draft: /草案/.test(document.body.innerText),
+      sections: document.querySelectorAll(".pa-block").length,
+    }));
+    record(
+      "A:terms page states it is a draft",
+      terms.title.includes("用户协议") && terms.draft && terms.sections >= 5,
+      `${terms.title} · ${terms.sections} sections`,
+    );
+    await page.goto(`${base}/static.html#/records`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(500);
+    const consent = await page.evaluate(() => ({
+      checkbox: document.querySelectorAll('input[type="checkbox"]').length,
+      link: Boolean(document.querySelector('a[href="#/terms"]')),
+    }));
+    record(
+      "A:submission asks for consent first",
+      consent.checkbox >= 1 && consent.link,
+      `${consent.checkbox} checkbox(es)`,
+    );
   }
   await context.close();
 }

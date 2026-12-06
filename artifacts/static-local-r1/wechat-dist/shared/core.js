@@ -1268,7 +1268,10 @@ var LocalPersonalRepository = class {
    * names a place (and optionally a zone) and carries no coordinate, no pet and no
    * history. Whatever is not on this whitelist does not leave the device.
    */
-  async exportObservation(observationId, attachments = []) {
+  async exportObservation(observationId, attachments = [], terms) {
+    if (!terms?.version || !terms?.accepted_at) {
+      throw new Error("a contribution package must carry the terms the submitter accepted");
+    }
     const observation = (await this.listObservations()).find(
       (candidate) => candidate.id === observationId
     );
@@ -1291,7 +1294,8 @@ var LocalPersonalRepository = class {
       exported_at: (/* @__PURE__ */ new Date()).toISOString(),
       contribution,
       delivery_status: "EXPORTED_BY_USER",
-      not_delivered: true
+      not_delivered: true,
+      terms: { version: terms.version, accepted_at: terms.accepted_at }
     };
     return { document: JSON.stringify(document, null, 2), contribution };
   }

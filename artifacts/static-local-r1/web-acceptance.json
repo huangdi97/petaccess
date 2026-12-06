@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T11:56:53.824Z",
-  "base": "http://127.0.0.1:4243",
+  "generated_at": "2026-12-06T13:57:55.742Z",
+  "base": "http://127.0.0.1:4245",
   "dataset_version": null,
-  "checks": 59,
+  "checks": 61,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -50,6 +50,16 @@
     {
       "check": "A:fixture banner is visible for fixture data",
       "ok": true
+    },
+    {
+      "check": "A:terms page states it is a draft",
+      "ok": true,
+      "detail": "用户协议 · 7 sections"
+    },
+    {
+      "check": "A:submission asks for consent first",
+      "ok": true,
+      "detail": "1 checkbox(es)"
     },
     {
       "check": "A:judgement is a lead even without a context",

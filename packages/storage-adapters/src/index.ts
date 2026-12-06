@@ -583,7 +583,11 @@ export class LocalPersonalRepository {
   async exportObservation(
     observationId: string,
     attachments: { filename: string; sha256: string; bytes: number; caption: string | null }[] = [],
+    terms?: { version: string; accepted_at: string },
   ): Promise<{ document: string; contribution: Record<string, unknown> }> {
+    if (!terms?.version || !terms?.accepted_at) {
+      throw new Error("a contribution package must carry the terms the submitter accepted");
+    }
     const observation = (await this.listObservations()).find(
       (candidate) => candidate.id === observationId,
     );
@@ -607,6 +611,7 @@ export class LocalPersonalRepository {
       contribution,
       delivery_status: "EXPORTED_BY_USER",
       not_delivered: true,
+      terms: { version: terms.version, accepted_at: terms.accepted_at },
     };
     return { document: JSON.stringify(document, null, 2), contribution };
   }

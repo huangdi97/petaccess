@@ -13,10 +13,13 @@ import {
 import { formatTimestamp, sourceTypeLabel } from "../labels";
 import ObservationCard from "../components/ObservationCard.vue";
 import { polishSummary } from "../polish";
+import { readTermsAcceptance } from "../terms";
+import ConsentGate from "../components/ConsentGate.vue";
 
 const factType = ref("observed_animal_present");
 const observedAt = ref(new Date().toISOString().slice(0, 16));
 const note = ref("");
+const termsAccepted = ref(readTermsAcceptance() !== null);
 const placeId = ref("");
 const draftKind = ref("animal_observation");
 const draftNote = ref("");
@@ -123,6 +126,7 @@ async function saveDraft(): Promise<void> {
         <label class="pa-field"
           ><span>备注</span><input v-model="note" type="text" placeholder="只写你实际看到的事实"
         /></label>
+        <ConsentGate :accepted="termsAccepted" @accept="termsAccepted = true" />
         <button type="button" class="pa-secondary" @click="polishNote">
           润色说明（只整理标点，不添加内容）
         </button>

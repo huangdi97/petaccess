@@ -54,6 +54,7 @@ function go(path: string): void {
         </button>
       </nav>
       <div class="pa-static-side-meta">
+        <button type="button" class="pa-link" @click="go('/terms')">用户协议</button>
         <span>{{ cityName }}</span>
         <span :data-fixture="isFixture"
           >{{ datasetLabel }}<template v-if="isFixture"> · 测试数据</template></span
