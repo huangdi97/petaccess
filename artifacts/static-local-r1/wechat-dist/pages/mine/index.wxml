@@ -10,6 +10,12 @@
   </view>
 
   <view class="pa-section">
+    <view class="pa-section-title">我的宠物（{{pets}}）</view>
+    <view class="pa-meta">{{pets ? "档案只在本机，用于区域级规则的判断。" : "还没有档案。填写体重与肩高后，区域级规则会给出更具体的判断。"}}</view>
+    <view class="pa-button-plain" style="margin-top:8px" bindtap="openPets">{{pets ? "管理档案" : "新建档案"}}</view>
+  </view>
+
+  <view class="pa-section">
     <view class="pa-section-title">收藏（{{favorites.length}}）</view>
     <view wx:if="{{favorites.length === 0}}" class="pa-empty">还没有收藏。</view>
     <view class="pa-row" wx:for="{{favorites}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">

@@ -41,6 +41,22 @@ async function setRole(role: QueryRole): Promise<void> {
     </header>
 
     <section class="pa-block">
+      <h2>我的宠物</h2>
+      <p v-if="state.pets.length === 0" class="pa-empty">
+        还没有档案。填写体重、肩高后，区域级规则会给出更具体的判断；不填也能查公共事实。
+      </p>
+      <ul v-else class="pa-list-plain">
+        <li v-for="pet in state.pets" :key="pet.id">
+          {{ pet.name }} · {{ pet.weight_kg }} kg
+          <template v-if="pet.shoulder_height_cm"> · 肩高 {{ pet.shoulder_height_cm }} cm</template>
+        </li>
+      </ul>
+      <button type="button" class="pa-secondary" @click="router.push('/pets')">
+        {{ state.pets.length ? "管理档案" : "新建档案" }}
+      </button>
+    </section>
+
+    <section class="pa-block">
       <h2>我的共处偏好</h2>
       <label class="pa-check" v-for="flag in flagDefs" :key="flag.key">
         <input
@@ -85,7 +101,7 @@ async function setRole(role: QueryRole): Promise<void> {
     </section>
 
     <section class="pa-block">
-      <h2>更多</h2>
+      <h2>资料与说明</h2>
       <div class="pa-links">
         <button type="button" class="pa-link" @click="router.push('/data')">
           已下载数据与更新

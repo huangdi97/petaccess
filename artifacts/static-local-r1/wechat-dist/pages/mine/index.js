@@ -28,6 +28,10 @@ Page({
     });
   },
 
+  openPets() {
+    wx.navigateTo({ url: "/pages/pets/index" });
+  },
+
   toggleRole() {
     core
       .setQueryRole(this.data.role === "with_animal" ? "browse_public_facts" : "with_animal")

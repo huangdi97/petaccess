@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T03:33:40.629Z",
-  "base": "http://127.0.0.1:4226",
+  "generated_at": "2026-12-06T04:12:39.941Z",
+  "base": "http://127.0.0.1:4227",
   "dataset_version": null,
-  "checks": 48,
+  "checks": 51,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -31,6 +31,21 @@
     {
       "check": "A:header states dataset version",
       "ok": true
+    },
+    {
+      "check": "A:bottom bar carries four tabs",
+      "ok": true,
+      "detail": "4 tabs"
+    },
+    {
+      "check": "A:footer is not a second navigation",
+      "ok": true,
+      "detail": "0 buttons"
+    },
+    {
+      "check": "A:pet profile stays reachable outside the bar",
+      "ok": true,
+      "detail": "deep link"
     },
     {
       "check": "A:fixture banner is visible for fixture data",

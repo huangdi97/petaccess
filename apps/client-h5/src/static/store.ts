@@ -41,6 +41,9 @@ export async function runSearch(text: string, options: { keepText?: boolean } = 
     state.searchReason = outcome.reason;
     const city = await getRuntime().publicRepository.loadCity(state.cityId);
     const scope = state.queryRole === "browse_public_facts" ? null : "ordinary_pet";
+    state.placeNames = Object.fromEntries(
+      (city?.places ?? []).map((place) => [place.place_id, place.display_name]),
+    );
     state.contextSummary = {};
     if (city && scope) {
       for (const rule of city.rules) {

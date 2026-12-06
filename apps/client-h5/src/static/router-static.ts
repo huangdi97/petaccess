@@ -72,10 +72,14 @@ export const staticRoutes: RouteRecordRaw[] = [
   },
 ];
 
+/**
+ * Four tabs, not five: the bar answers "where can I go", not "what can I set up".
+ * A pet profile is a thing you configure once, so it lives inside 我的; recording
+ * on site is a thing you do at the door, so it keeps its own tab.
+ */
 export const primaryTabs = [
   { name: "discovery", path: "/", label: "发现", icon: "search" },
   { name: "spaces", path: "/spaces", label: "空间", icon: "map" },
   { name: "records", path: "/records", label: "记录", icon: "document" },
-  { name: "pets", path: "/pets", label: "宠物", icon: "user" },
   { name: "mine", path: "/mine", label: "我的", icon: "settings" },
 ] as const satisfies readonly { name: string; path: string; label: string; icon: IconName }[];

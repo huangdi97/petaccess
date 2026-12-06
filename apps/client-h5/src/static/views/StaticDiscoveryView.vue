@@ -2,7 +2,10 @@
 /** 发现：先让用户完成一次查询，不要先要账号、宠物或定位。 */
 import { computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import { state, runSearch, setCity } from "../store";
+import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
+import type { QueryRole } from "../store";
+import { state, runSearch, setAction, setCity, setQueryRole } from "../store";
+import { ROLE_LABELS, actionLabel } from "../labels";
 import { CATEGORY_LABELS, categoryLabel, formatTimestamp } from "../labels";
 import { datasetFileUrl } from "../runtime";
 import SpatialSketch from "../components/SpatialSketch.vue";
@@ -10,6 +13,8 @@ import SpatialSketch from "../components/SpatialSketch.vue";
 const router = useRouter();
 
 const categories = Object.entries(CATEGORY_LABELS);
+const roles = ["browse_public_facts", "with_animal", "personal_coexistence_preference"] as const;
+const actions = RULE_ACTIONS.map((value) => ({ value, label: actionLabel(value) }));
 const coverage = computed(() => state.manifest?.coverage_statistics ?? null);
 const emptyCopy = computed(() => {
   if (state.searching) return "";
@@ -54,6 +59,26 @@ onMounted(() => {
       </label>
     </div>
 
+    <section class="pa-context" aria-label="当前语境">
+      <span class="pa-context-label">当前语境</span>
+      <select
+        :value="state.queryRole"
+        aria-label="我的角色"
+        @change="setQueryRole(($event.target as HTMLSelectElement).value as QueryRole)"
+      >
+        <option v-for="role in roles" :key="role" :value="role">{{ ROLE_LABELS[role] }}</option>
+      </select>
+      <select
+        :value="state.action"
+        aria-label="打算做什么"
+        @change="setAction(($event.target as HTMLSelectElement).value as RuleAction)"
+      >
+        <option v-for="entry in actions" :key="entry.value" :value="entry.value">
+          {{ entry.label }}
+        </option>
+      </select>
+      <span class="pa-context-note">影响所有场所的结论，不改变已发布的规则。</span>
+    </section>
     <form class="pa-search" @submit.prevent="runSearch(state.searchText)">
       <input
         v-model="state.searchText"
@@ -80,7 +105,7 @@ onMounted(() => {
     <p v-if="emptyCopy" class="pa-empty">{{ emptyCopy }}</p>
 
     <ul v-else class="pa-list">
-      <li v-for="place in state.searchResults.slice(0, 8)" :key="place.place_id">
+      <li v-for="place in state.searchResults.slice(0, 3)" :key="place.place_id">
         <button
           type="button"
           class="pa-row"
@@ -120,7 +145,9 @@ onMounted(() => {
       <ul class="pa-list">
         <li v-for="entry in state.history.slice(0, 3)" :key="entry.place_id">
           <button type="button" class="pa-row" @click="router.push(`/place/${entry.place_id}`)">
-            <span class="pa-row-title">{{ entry.place_id.slice(0, 8) }}</span>
+            <span class="pa-row-title">
+              {{ state.placeNames[entry.place_id] ?? "该场所未包含在当前数据包中" }}
+            </span>
             <span class="pa-row-meta">{{ formatTimestamp(entry.visited_at) }}</span>
           </button>
         </li>

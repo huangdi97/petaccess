@@ -61,9 +61,7 @@ function go(path: string): void {
         {{ tab.label }}
       </button>
       <span class="pa-static-rail-spacer" />
-      <button type="button" class="pa-static-rail-link" @click="go('/data')">数据</button>
-      <button type="button" class="pa-static-rail-link" @click="go('/privacy')">隐私</button>
-      <button type="button" class="pa-static-rail-link" @click="go('/about')">方法说明</button>
+      <button type="button" class="pa-static-rail-link" @click="go('/mine')">数据与说明</button>
     </nav>
 
     <div v-if="isFixture" class="pa-static-fixture-banner" role="status">
@@ -99,9 +97,8 @@ function go(path: string): void {
     </nav>
 
     <footer class="pa-static-footer">
-      <button type="button" class="pa-static-link" @click="go('/data')">数据与更新</button>
-      <button type="button" class="pa-static-link" @click="go('/privacy')">隐私</button>
-      <button type="button" class="pa-static-link" @click="go('/about')">方法说明</button>
+      <span class="pa-static-version">{{ datasetLabel }} · {{ cityName }}</span>
+      <span class="pa-static-version">规则与来源随数据包更新，不发变更推送。</span>
     </footer>
 
     <div v-if="state.toast" class="pa-static-toast" role="status" @click="notify(null)">

@@ -85,6 +85,23 @@ const mobile = { width: 390, height: 844 };
       "A:header states dataset version",
       (await page.locator("header.pa-static-header").innerText()).includes("数据版本"),
     );
+    const nav = await page.evaluate(() => ({
+      tabs: document.querySelectorAll(".pa-static-tab").length,
+      footerButtons: document.querySelectorAll(".pa-static-footer button").length,
+      railLinks: document.querySelectorAll(".pa-static-rail-link").length,
+    }));
+    record("A:bottom bar carries four tabs", nav.tabs === 4, `${nav.tabs} tabs`);
+    record(
+      "A:footer is not a second navigation",
+      nav.footerButtons === 0,
+      `${nav.footerButtons} buttons`,
+    );
+    await page.goto(`${base}/static.html#/pets`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(500);
+    const petsText = await page.locator("main").innerText();
+    record("A:pet profile stays reachable outside the bar", /档案/.test(petsText), "deep link");
+    await page.goto(`${base}/static.html`, { waitUntil: "networkidle" });
+    await page.waitForTimeout(400);
     record(
       "A:fixture banner is visible for fixture data",
       /虚构测试数据/.test(await page.locator("body").innerText()),

@@ -57,6 +57,8 @@ export interface StaticState {
   searchReason: SearchReason | null;
   /** Cover image path per place, as published in the dataset (media/<file>). */
   covers: Record<string, string>;
+  /** Public names per place, so local history can render without storing names. */
+  placeNames: Record<string, string>;
   /** How many published rules match the current role/action, per place. */
   contextSummary: Record<string, { applicable: number; conditional: number; prohibited: number }>;
   searching: boolean;
@@ -100,6 +102,7 @@ export const state = reactive<StaticState>({
   searchResults: [],
   searchReason: null,
   covers: {},
+  placeNames: {},
   contextSummary: {},
   searching: false,
   bundle: null,
