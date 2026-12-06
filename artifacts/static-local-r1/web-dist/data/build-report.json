@@ -3,8 +3,8 @@
   "publication_status": "development_fixture",
   "dataset_version": "2026.12.06",
   "candidates_total": 5,
-  "rules_total": 13,
-  "rules_published": 11,
+  "rules_total": 14,
+  "rules_published": 12,
   "rules_dropped_unsigned_or_rejected": [
     {
       "rule_id": "33333333-3333-4333-8333-333333333343",
@@ -21,7 +21,7 @@
   "coverage": {
     "cities": 1,
     "places": 5,
-    "rules": 11,
+    "rules": 12,
     "reality_records": 2,
     "sources": 14,
     "places_with_coordinates": 4,

@@ -1,7 +1,7 @@
 {
   "schema_version": "petaccess-public/1",
   "dataset_version": "2026.12.06",
-  "published_at": "2026-12-06T16:30:40Z",
+  "published_at": "2026-12-06T17:04:49Z",
   "minimum_client_version": "0.3.0",
   "publication_status": "development_fixture",
   "source_commit": null,
@@ -10,7 +10,7 @@
       "city_id": "demo",
       "display_name": "演示城市（虚构）",
       "place_count": 5,
-      "rule_count": 11,
+      "rule_count": 12,
       "reality_count": 2,
       "updated_at": "2026-11-20T00:00:00"
     }
@@ -18,7 +18,7 @@
   "coverage_statistics": {
     "cities": 1,
     "places": 5,
-    "rules": 11,
+    "rules": 12,
     "reality_records": 2,
     "sources": 14,
     "places_with_coordinates": 4,
@@ -40,8 +40,8 @@
     {
       "path": "cities/demo/rules.json",
       "city_id": "demo",
-      "bytes": 9577,
-      "sha256": "32b49309b7719beecc8d493e9191d8dded37cdd82f85881c7cddb72a0b83ba21"
+      "bytes": 10411,
+      "sha256": "5b9971ae7f9392878944fcaea8897a30371d0067790f1962727df31a34a13f2f"
     },
     {
       "path": "cities/demo/reality.json",
@@ -131,7 +131,7 @@
       "path": "cities/index.json",
       "city_id": "",
       "bytes": 302,
-      "sha256": "2628ea03fe8e58aefd54cf34fdd82bec747390c4acacf4a7dc78e869504b0a91"
+      "sha256": "82dc0736eb1362159d2fbb84497d5e0351dddf97e23da34881db749602ee4479"
     }
   ],
   "redirects": {},

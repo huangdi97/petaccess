@@ -323,6 +323,15 @@ const mobile = { width: 390, height: 844 };
       dispute.stated && dispute.form,
       `${dispute.stated ? "notice" : "none"} + ${dispute.form ? "form" : "no form"}`,
     );
+    const superseded = await page.evaluate(() => {
+      const el = document.querySelector(".pa-superseded");
+      return el ? el.innerText.replace(/\s+/g, " ").trim() : null;
+    });
+    record(
+      "A:a superseded rule shows the rule that replaced it",
+      superseded !== null && /已被新规则取代/.test(superseded) && /现行规则/.test(superseded),
+      (superseded ?? "none").slice(0, 40),
+    );
     const resolved = await page.evaluate(() => {
       const upheld = document.querySelector('.pa-dispute[data-status="upheld"]');
       const claim = document.querySelector(".pa-claim form");

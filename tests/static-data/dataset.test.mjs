@@ -312,3 +312,12 @@ test("the search index is a deterministic function of the places", () => {
     JSON.stringify(buildSearchIndex(structuredClone(cities.demo.places))),
   );
 });
+
+test("a replacement rule must point at a rule that exists", () => {
+  const { manifest, cities, indexes } = readBundle();
+  const tampered = structuredClone(cities);
+  const rule = tampered.demo.rules.find((entry) => entry.supersedes_rule_id);
+  rule.supersedes_rule_id = "99999999-9999-4999-8999-999999999999";
+  const report = validateBundle(manifest, tampered, indexes);
+  assert.ok(report.errors.some((e) => /supersedes unknown rule/.test(e.message)));
+});

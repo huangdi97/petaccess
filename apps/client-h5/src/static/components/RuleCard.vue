@@ -19,6 +19,7 @@ const props = defineProps<{
   media: PlaceBundle["media"];
   contradictions: PlaceBundle["reality"];
   disputes: PlaceBundle["disputes"];
+  replacement: PlaceBundle["rules"][number] | null;
 }>();
 
 const reasons = DISPUTE_REASONS;
@@ -68,6 +69,19 @@ const conditions = computed(() =>
       >
       <span class="pa-verdict-effect">{{ effectLabel(rule.effect) }}</span>
     </p>
+    <p v-if="rule.status !== 'current'" class="pa-superseded">
+      该规则状态：{{ rule.status === "superseded" ? "已被新规则取代" : rule.status }}
+      <template v-if="replacement">
+        · 现行规则：{{ effectLabel(replacement.effect) }}
+        <template v-if="(replacement.conditions ?? []).length">
+          （{{
+            (replacement.conditions ?? []).map((c) => conditionLabel(c.condition_type)).join(" · ")
+          }}）
+        </template>
+      </template>
+    </p>
+    <p v-else-if="rule.supersedes_rule_id" class="pa-superseded">该规则取代了此前的一条规则。</p>
+
     <p class="pa-scope">
       {{ zoneName }}<template v-if="conditions.length"> · {{ conditions.join(" · ") }}</template>
       <template v-if="rule.last_verified_at">

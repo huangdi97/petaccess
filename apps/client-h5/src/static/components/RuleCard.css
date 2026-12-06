@@ -106,3 +106,14 @@
   border-radius: 8px;
   background: var(--pa-color-bg-surface);
 }
+
+/* A superseded rule stays visible, with the rule that replaced it. */
+.pa-superseded {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--pa-color-surface-warm);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--pa-color-text-muted);
+}

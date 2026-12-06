@@ -233,6 +233,11 @@ export function validateCityDataset(
       fail(at, `unknown publication_status ${rule.publication_status}`);
     }
     // High-impact rules must cite a source; this is the gate the goal calls for.
+    if (rule.supersedes_rule_id != null) {
+      if (rule.supersedes_rule_id === rule.id) fail(at, "a rule cannot supersede itself");
+      else if (!ruleIds.has(rule.supersedes_rule_id))
+        fail(at, `rule supersedes unknown rule ${rule.supersedes_rule_id}`);
+    }
     if (!isNonEmptyString(rule.source_id))
       fail(at, "rule must cite a source_id before publication");
     else if (!sourceIds.has(rule.source_id))

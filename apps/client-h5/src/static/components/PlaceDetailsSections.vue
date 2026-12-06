@@ -61,6 +61,10 @@ function mediaFor(targetType: "rule" | "observation", targetId: string) {
   );
 }
 
+function replacementFor(ruleId: string) {
+  return props.bundle.rules.find((rule) => rule.supersedes_rule_id === ruleId) ?? null;
+}
+
 function disputesFor(ruleId: string) {
   return props.bundle.disputes.filter((dispute) => dispute.subject_id === ruleId);
 }
@@ -94,6 +98,7 @@ function zoneName(zoneId: string | null): string {
         :media="mediaFor('rule', rule.id)"
         :contradictions="contradictionsFor(rule.id)"
         :disputes="disputesFor(rule.id)"
+        :replacement="replacementFor(rule.id)"
       />
 
       <div v-for="group in zoneGroups" :key="group.zoneId" class="pa-zone-group">
@@ -108,6 +113,7 @@ function zoneName(zoneId: string | null): string {
           :media="mediaFor('rule', rule.id)"
           :contradictions="contradictionsFor(rule.id)"
           :disputes="disputesFor(rule.id)"
+          :replacement="replacementFor(rule.id)"
         />
       </div>
     </section>
