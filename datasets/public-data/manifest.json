@@ -1,7 +1,7 @@
 {
   "schema_version": "petaccess-public/1",
-  "dataset_version": "2026.12.05",
-  "published_at": "2026-12-05T18:42:47Z",
+  "dataset_version": "2026.12.06",
+  "published_at": "2026-12-06T12:24:26Z",
   "minimum_client_version": "0.3.0",
   "publication_status": "development_fixture",
   "source_commit": null,
@@ -11,7 +11,7 @@
       "display_name": "演示城市（虚构）",
       "place_count": 5,
       "rule_count": 11,
-      "reality_count": 1,
+      "reality_count": 2,
       "updated_at": "2026-11-20T00:00:00"
     }
   ],
@@ -19,7 +19,7 @@
     "cities": 1,
     "places": 5,
     "rules": 11,
-    "reality_records": 1,
+    "reality_records": 2,
     "sources": 14,
     "places_with_coordinates": 4,
     "places_without_coordinates": 1
@@ -46,8 +46,8 @@
     {
       "path": "cities/demo/reality.json",
       "city_id": "demo",
-      "bytes": 529,
-      "sha256": "c615ed011f03b5eaa492261b815a885c6ff26243095b20bc8da97ec4176c600d"
+      "bytes": 1170,
+      "sha256": "cefb61c337bf1d5d50daff96f2b09ce5d4a8aaf894cc1694319fad8986f589ef"
     },
     {
       "path": "cities/demo/facilities.json",
@@ -125,7 +125,7 @@
       "path": "cities/index.json",
       "city_id": "",
       "bytes": 302,
-      "sha256": "c085fb50a8bcf339452895ef94d81b61aceaa97a3ba3d5fef5e702d61a7ed4db"
+      "sha256": "2628ea03fe8e58aefd54cf34fdd82bec747390c4acacf4a7dc78e869504b0a91"
     }
   ],
   "redirects": {},

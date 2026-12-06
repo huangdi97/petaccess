@@ -61,6 +61,10 @@ function mediaFor(targetType: "rule" | "observation", targetId: string) {
   );
 }
 
+function contradictionsFor(ruleId: string) {
+  return props.bundle.reality.filter((record) => record.contradicts_rule_id === ruleId);
+}
+
 function zoneName(zoneId: string | null): string {
   if (!zoneId) return "全场所";
   return (
@@ -84,6 +88,7 @@ function zoneName(zoneId: string | null): string {
         :source="sourceOf(rule.source_id)"
         :sources="bundle.sources"
         :media="mediaFor('rule', rule.id)"
+        :contradictions="contradictionsFor(rule.id)"
       />
 
       <div v-for="group in zoneGroups" :key="group.zoneId" class="pa-zone-group">
@@ -96,6 +101,7 @@ function zoneName(zoneId: string | null): string {
           :source="sourceOf(rule.source_id)"
           :sources="bundle.sources"
           :media="mediaFor('rule', rule.id)"
+          :contradictions="contradictionsFor(rule.id)"
         />
       </div>
     </section>
@@ -108,6 +114,9 @@ function zoneName(zoneId: string | null): string {
       <article v-for="record in bundle.reality" :key="record.reality_id" class="pa-reality">
         <p class="pa-verdict">
           <span class="pa-verdict-effect">{{ record.summary || record.fact_type }}</span>
+        </p>
+        <p v-if="record.contradicts_rule_id" class="pa-contradiction">
+          与规则不符：该场所的某条规则写着相反的情况。这是现场发现，不是规则本身。
         </p>
         <p class="pa-scope">
           {{ freshnessLabel(record.freshness) }} · {{ zoneName(record.zone_id) }} · 观察于
@@ -136,15 +145,20 @@ function zoneName(zoneId: string | null): string {
       </article>
     </section>
 
-    <section v-if="(bundle?.facilities ?? []).length" class="pa-block">
-      <h2><PaIcon :name="'check-circle'" size="sm" />设施</h2>
-      <PlaceFacilities :items="bundle.facilities" :zone-name="zoneName" />
-    </section>
+    <details class="pa-fold">
+      <summary>
+        设施与来源（{{ bundle.facilities.length }} 项设施 · {{ citedSources.length }} 个来源）
+      </summary>
+      <section v-if="(bundle?.facilities ?? []).length" class="pa-block">
+        <h2><PaIcon :name="'check-circle'" size="sm" />设施</h2>
+        <PlaceFacilities :items="bundle.facilities" :zone-name="zoneName" />
+      </section>
 
-    <section class="pa-block">
-      <h2><PaIcon :name="'document'" size="sm" />来源与证据</h2>
-      <PlaceSourceList :entries="citedSources" :evidence="bundle.evidence" />
-    </section>
+      <section class="pa-block">
+        <h2><PaIcon :name="'document'" size="sm" />来源与证据</h2>
+        <PlaceSourceList :entries="citedSources" :evidence="bundle.evidence" />
+      </section>
+    </details>
   </div>
 </template>
 

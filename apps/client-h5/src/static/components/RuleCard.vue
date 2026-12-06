@@ -16,6 +16,7 @@ const props = defineProps<{
   source: PlaceBundle["sources"][number] | null;
   sources: PlaceBundle["sources"];
   media: PlaceBundle["media"];
+  contradictions: PlaceBundle["reality"];
 }>();
 
 const conditions = computed(() =>
@@ -36,6 +37,10 @@ const conditions = computed(() =>
       <template v-if="rule.last_verified_at">
         · 核验于 {{ formatTimestamp(rule.last_verified_at) }}</template
       >
+    </p>
+
+    <p v-if="contradictions.length" class="pa-contradiction">
+      现场记录与之不符：{{ contradictions[0]?.summary }}
     </p>
 
     <PlaceMediaList v-if="media.length" :items="media" :sources="sources" />

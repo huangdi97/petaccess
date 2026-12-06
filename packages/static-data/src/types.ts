@@ -126,6 +126,12 @@ export interface RealityRecord {
   publishable: boolean;
   /** Derived, but published so two clients cannot disagree about staleness. */
   freshness: "fresh" | "aging" | "stale";
+  /**
+   * Set when this observation contradicts a published rule - the sign says one
+   * thing, the ground says another. A contradiction is a finding, not an error:
+   * it is the only way the product can admit that a rule and reality disagree.
+   */
+  contradicts_rule_id: string | null;
   summary: string;
 }
 

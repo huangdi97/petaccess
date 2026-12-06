@@ -12,6 +12,7 @@ import {
 } from "../store";
 import { formatTimestamp, sourceTypeLabel } from "../labels";
 import ObservationCard from "../components/ObservationCard.vue";
+import { polishSummary } from "../polish";
 
 const factType = ref("observed_animal_present");
 const observedAt = ref(new Date().toISOString().slice(0, 16));
@@ -27,6 +28,17 @@ const publicReality = computed(() => bundle.value?.reality ?? []);
 onMounted(() => {
   if (bundle.value) placeId.value = bundle.value.place.place_id;
 });
+
+/** Polish is rewriting, not inventing: the guard refuses added content. */
+function polishNote(): void {
+  const result = polishSummary(note.value);
+  if (result.addedTokens.length > 0) {
+    notify("润色被拒绝：结果包含原文没有的内容");
+    return;
+  }
+  note.value = result.text;
+  notify(result.changed ? "已整理标点与空格，未添加任何内容" : "无需改动");
+}
 
 async function saveObservation(): Promise<void> {
   try {
@@ -111,6 +123,9 @@ async function saveDraft(): Promise<void> {
         <label class="pa-field"
           ><span>备注</span><input v-model="note" type="text" placeholder="只写你实际看到的事实"
         /></label>
+        <button type="button" class="pa-secondary" @click="polishNote">
+          润色说明（只整理标点，不添加内容）
+        </button>
         <button type="button" class="pa-primary" @click="saveObservation">保存本地观察</button>
       </div>
 

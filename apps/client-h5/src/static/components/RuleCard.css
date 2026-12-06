@@ -66,3 +66,14 @@
   color: var(--pa-color-accent);
   text-decoration: underline;
 }
+
+/* A contradiction is a finding: it sits right under the rule it challenges. */
+.pa-contradiction {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--pa-color-status-restricted);
+  border-radius: 8px;
+  background: var(--pa-color-status-restricted-bg);
+  font-size: 14px;
+  line-height: 1.55;
+}

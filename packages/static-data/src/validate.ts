@@ -272,6 +272,9 @@ export function validateCityDataset(
     if (reality.source_id != null && !sourceIds.has(reality.source_id)) {
       fail(at, `reality cites unknown source ${reality.source_id}`);
     }
+    if (reality.contradicts_rule_id != null && !ruleIds.has(reality.contradicts_rule_id)) {
+      fail(at, `observation contradicts unknown rule ${reality.contradicts_rule_id}`);
+    }
     if (reality.publishable && reality.source_id == null) {
       fail(at, "a publishable reality record must cite a source");
     }

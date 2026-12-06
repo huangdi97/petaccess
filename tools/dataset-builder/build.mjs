@@ -370,6 +370,7 @@ function projectReality(reality, publishedAtIso) {
     submitted_at: reality.submitted_at,
     verified_at: reality.verified_at ?? null,
     source_id: reality.source_id ?? null,
+    contradicts_rule_id: reality.contradicts_rule_id ?? null,
     publishable: true,
     freshness,
     summary: reality.summary ?? "",

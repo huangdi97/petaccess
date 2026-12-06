@@ -273,8 +273,20 @@ const mobile = { width: 390, height: 844 };
     });
     record("A:place header carries a category band", depth.band, "gradient");
     record("A:judgement card carries a colour wash", depth.card, "gradient");
+    // the source list is folded by default; open it the way a reader would
+    await page.locator("details.pa-fold > summary").click();
+    await page.waitForTimeout(200);
     const sourceRows = page.locator(".pa-source");
     const sourceTexts = await sourceRows.allInnerTexts();
+    const contradiction = await page.evaluate(() => {
+      const el = document.querySelector(".pa-contradiction");
+      return el ? el.innerText.trim() : null;
+    });
+    record(
+      "A:a contradicting observation is stated, not hidden",
+      contradiction !== null && /不符/.test(contradiction),
+      (contradiction ?? "none").replace(/\s+/g, " ").slice(0, 40),
+    );
     record(
       "A:place aggregates every cited source",
       sourceTexts.length >= 3,
