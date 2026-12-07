@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T14:00:38.232Z",
-  "base": "http://127.0.0.1:4272",
+  "generated_at": "2026-12-07T14:44:35.102Z",
+  "base": "http://127.0.0.1:4276",
   "dataset_version": null,
   "checks": 70,
   "failed": 0,
@@ -25,7 +25,7 @@
       "ok": true
     },
     {
-      "check": "A:place detail shows a source with time",
+      "check": "A:place detail shows a source with its retrieval time",
       "ok": true
     },
     {

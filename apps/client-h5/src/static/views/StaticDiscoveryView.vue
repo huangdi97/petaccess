@@ -42,9 +42,7 @@ onMounted(() => {
     <header class="pa-page-head">
       <p class="pa-eyebrow">城市动物准入与共处信息</p>
       <h1>先查清楚，再走进去。</h1>
-      <p class="pa-lede">
-        这里收录城市公共空间的动物准入规则、现场事实与来源。不需要登录，也不要求你开定位。
-      </p>
+      <p class="pa-lede">城市公共空间的动物准入规则、现场事实与来源。无需登录，不要求定位。</p>
     </header>
 
     <div class="pa-city-row">
@@ -79,7 +77,7 @@ onMounted(() => {
           {{ entry.label }}
         </option>
       </select>
-      <span class="pa-context-note">影响所有场所的结论，不改变已发布的规则。</span>
+      <span class="pa-context-note">只影响结论，不改规则。</span>
     </section>
     <form class="pa-search" @submit.prevent="runSearch(state.searchText)">
       <input
@@ -106,9 +104,7 @@ onMounted(() => {
 
     <p v-if="emptyCopy" class="pa-empty">{{ emptyCopy }}</p>
 
-    <p v-else-if="!hasQuery" class="pa-fine">
-      还没有查询。输入名称，或直接去「场所」按城市和类别浏览。
-    </p>
+    <p v-else-if="!hasQuery" class="pa-fine">输入名称查询，或去「场所」浏览。</p>
 
     <ul v-else class="pa-list">
       <li v-for="place in state.searchResults.slice(0, 3)" :key="place.place_id">
@@ -166,10 +162,7 @@ onMounted(() => {
         {{ coverage.rules }} 条已发布规则 · {{ coverage.reality_records }} 条现场记录 ·
         {{ coverage.sources }} 个来源。
       </p>
-      <p class="pa-fine">
-        数据版本 {{ state.manifest?.dataset_version }}，发布于
-        {{ formatTimestamp(state.manifest?.published_at) }}。 数据是静态快照，不代表城市实时状态。
-      </p>
+      <p class="pa-fine">版本 {{ state.manifest?.dataset_version }} · 静态快照，不代表实时状态。</p>
       <p v-if="state.manifest?.publication_status === 'development_fixture'" class="pa-warn">
         当前为虚构测试数据（development fixture），不是真实场所，也不是真实公共数据。
       </p>

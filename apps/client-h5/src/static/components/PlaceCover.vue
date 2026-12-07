@@ -21,7 +21,7 @@ defineProps<{
     </div>
     <figcaption>
       {{ cover.caption }}
-      <span class="pa-media-rights">头图 · 已审核 · {{ cover.rights }}</span>
+      <span class="pa-media-rights">头图 · 已审核</span>
     </figcaption>
     <p v-if="cover.attribution" class="pa-media-credit">
       图片：{{ cover.attribution }}

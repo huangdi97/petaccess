@@ -39,9 +39,7 @@ const statusIcon = computed<IconName>(() => {
         判定状态 {{ state.answer.normative_result.status }} · 生效范围
         {{ state.answer.scope_summary.scope_level }}
       </template>
-      <template v-else>
-        以下是该场所已发布的规则本身 —— 规则不等于现场事实，没有规则也不等于允许。
-      </template>
+      <template v-else> 未指定动物语境；以下为规则本身。 </template>
     </p>
     <template v-if="state.answer">
       <p v-if="state.answer.condition_evaluation.missing_inputs.length" class="pa-warn">

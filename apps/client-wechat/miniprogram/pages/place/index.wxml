@@ -6,7 +6,7 @@
   <view wx:elif="{{missing}}">
     <view class="pa-title">场所不可用</view>
     <view class="pa-empty">{{notFoundText}}</view>
-    <view class="pa-fine">数据版本 {{version}}。你可以先更新数据包，或返回空间列表。</view>
+    <view class="pa-fine">数据版本 {{version}}。先更新数据包，或返回场所。</view>
     <view class="pa-button" bindtap="goRecords" hidden>记录</view>
   </view>
 
@@ -23,7 +23,7 @@
       <view class="pa-meta">{{cover.caption}}</view>
       <view wx:if="{{cover.credit}}" class="pa-fine">图片：{{cover.credit}}</view>
       <view wx:if="{{cover.licenseUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{cover.licenseUrl}}" bindtap="openSource">复制许可条款链接（{{cover.license}}）</view>
-      <view class="pa-meta">头图 · 已审核 · {{cover.rights}} · 来源：{{cover.sourceTitle}}</view>
+      <view class="pa-meta">头图 · 已审核</view>
       <view wx:if="{{cover.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{cover.sourceUrl}}" bindtap="openSource">复制图片来源链接</view>
     </view>
 
@@ -31,13 +31,13 @@
       <view class="pa-section-title">能不能进</view>
       <view wx:if="{{answer}}" class="pa-effect">{{answer}}</view>
       <view wx:if="{{summary}}" class="pa-meta">已发布规则 {{summary.current}} 条 · 条件 {{summary.conditional}} · 区域级 {{summary.zoneScoped}}</view>
-      <view wx:else class="pa-empty">未指定动物语境，不给出个体结论。规则不等于现场事实。</view>
+      <view wx:else class="pa-empty">未指定动物语境；以下是规则本身。</view>
       <view class="pa-fine">未知不等于允许，也不等于禁止。</view>
     </view>
 
     <view class="pa-section">
       <view class="pa-section-title">怎么规定的</view>
-      <view wx:if="{{rules.length === 0}}" class="pa-empty">该场所尚无已发布规则。没有规则不等于允许进入。</view>
+      <view wx:if="{{rules.length === 0}}" class="pa-empty">尚无已发布规则。没有规则不等于允许。</view>
       <view class="pa-row" wx:for="{{rules}}" wx:key="id">
         <view><text class="pa-tag">{{item.scope}}</text><text class="pa-tag">{{item.action}}</text><text class="pa-tag">{{item.effect}}</text><text class="pa-tag">{{item.zone}}</text></view>
         <view wx:if="{{item.conditions}}" class="pa-meta">条件：{{item.conditions}}</view>
@@ -45,8 +45,8 @@
         <view wx:for="{{item.evidence}}" wx:for-item="evidence" wx:key="id" class="pa-evidence">
           <image wx:if="{{evidence.image}}" class="pa-evidence-img" src="{{evidence.image}}" mode="widthFix"></image>
           <image wx:elif="{{evidence.poster}}" class="pa-evidence-img" src="{{evidence.poster}}" mode="widthFix"></image>
-          <view wx:if="{{evidence.video}}" class="pa-fine">视频证据 · 小程序内不播放，请在网页端查看。</view>
-          <view class="pa-meta">{{evidence.caption}} · 证据 · 已审核 · {{evidence.rights}}</view>
+          <view wx:if="{{evidence.video}}" class="pa-fine">视频证据（请在网页端查看）</view>
+          <view class="pa-meta">{{evidence.caption}} · 证据 · 已审核</view>
           <view wx:if="{{evidence.credit}}" class="pa-fine">图片：{{evidence.credit}}</view>
           <view wx:if="{{evidence.licenseUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.licenseUrl}}" bindtap="openSource">复制许可条款链接（{{evidence.license}}）</view>
           <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
@@ -61,7 +61,7 @@
 
     <view class="pa-section">
       <view class="pa-section-title">有人亲眼见过吗</view>
-      <view wx:if="{{reality.length === 0}}" class="pa-empty">暂无已发布的现场记录。没有记录不等于从来没有动物出现。</view>
+      <view wx:if="{{reality.length === 0}}" class="pa-empty">暂无现场记录。没有记录不等于没有动物出现。</view>
       <view class="pa-row" wx:for="{{reality}}" wx:key="id">
         <view class="pa-row-main">{{item.summary}}</view>
         <view class="pa-meta">观察于 {{item.observed}} · {{item.zone}} · {{item.freshness}}</view>

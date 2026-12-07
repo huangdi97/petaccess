@@ -80,7 +80,15 @@ const mobile = { width: 390, height: 844 };
     await shot(page, "web-mobile-03-place");
     const text = await page.locator("main").innerText();
     record("A:place detail renders rules", /规则/.test(text));
-    record("A:place detail shows a source with time", /来源/.test(text) && /检索|发布/.test(text));
+    // Sources and their retrieval times live behind the 设施与来源 fold.
+    await page.evaluate(() => {
+      for (const fold of document.querySelectorAll("details.pa-fold")) fold.open = true;
+    });
+    const sourceText = await page.locator("main").innerText();
+    record(
+      "A:place detail shows a source with its retrieval time",
+      /来源/.test(sourceText) && /检索时间/.test(sourceText),
+    );
     record(
       "A:header states dataset version",
       (await page.locator("header.pa-static-header").innerText()).includes("数据版本"),

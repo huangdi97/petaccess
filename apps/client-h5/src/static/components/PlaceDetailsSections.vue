@@ -128,7 +128,7 @@ function zoneName(zoneId: string | null): string {
           <span class="pa-verdict-effect">{{ record.summary || record.fact_type }}</span>
         </p>
         <p v-if="record.contradicts_rule_id" class="pa-contradiction">
-          与规则不符：该场所的某条规则写着相反的情况。这是现场发现，不是规则本身。
+          与规则不符：现场发现，不是规则本身。
         </p>
         <p class="pa-scope">
           {{ freshnessLabel(record.freshness) }} · {{ zoneName(record.zone_id) }} · 观察于

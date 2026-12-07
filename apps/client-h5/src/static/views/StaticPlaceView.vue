@@ -173,9 +173,6 @@ watch(
             </select>
           </label>
         </div>
-        <p class="pa-fine">
-          「整个场所」不会把区域级规则读成场所结论；区域级规则只在指定该区域时生效。
-        </p>
       </section>
 
       <section v-if="bundle.operatorStatements.length" class="pa-block pa-operator">
@@ -184,7 +181,7 @@ watch(
         <p class="pa-scope">
           — {{ bundle.operatorStatements[0]?.claimant }}（{{
             bundle.operatorStatements[0]?.role
-          }}）， 审核于 {{ formatTimestamp(bundle.operatorStatements[0]?.decided_at) }}
+          }}）· 审核于 {{ formatTimestamp(bundle.operatorStatements[0]?.decided_at).slice(0, 10) }}
         </p>
       </section>
 
