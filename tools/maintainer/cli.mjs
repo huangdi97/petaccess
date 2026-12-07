@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 import { buildSearchIndex } from "../../packages/static-data/src/search.ts";
 import { validateBundle } from "../../packages/static-data/src/validate.ts";
 import { reviewDecide, reviewQueue } from "./media-review.mjs";
-import { decideDispute, importClaims, importDisputes } from "./dispute-intake.mjs";
+import { decideClaim, decideDispute, importClaims, importDisputes } from "./dispute-intake.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const CONTRIBUTION_SCHEMA = "petaccess-contribution/1";
@@ -502,6 +502,16 @@ const COMMANDS = {
       decideDispute(resolve(REPO, "datasets/registry/dispute-decisions.json"), {
         disputeKey: flag("dispute") ?? fail("--dispute <dispute_id> is required"),
         decision: flag("decision") ?? fail("--decision upheld|withdrawn|rejected is required"),
+        reviewer: flag("reviewer") ?? fail("--reviewer <name> is required"),
+        at: flag("at") ?? fail("--at <ISO> is required"),
+        note: flag("note"),
+      }),
+    ),
+  "decide-claim": () =>
+    console.log(
+      decideClaim(resolve(REPO, "datasets/registry/claim-decisions.json"), {
+        claimKey: flag("claim") ?? fail("--claim <claim_id> is required"),
+        decision: flag("decision") ?? fail("--decision sustained|rejected is required"),
         reviewer: flag("reviewer") ?? fail("--reviewer <name> is required"),
         at: flag("at") ?? fail("--at <ISO> is required"),
         note: flag("note"),

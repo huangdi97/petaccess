@@ -54,6 +54,7 @@
         <view wx:if="{{item.dispute}}" class="pa-warn">{{item.dispute}}</view>
         <view class="pa-meta">来源：{{item.sourceTitle}}</view>
         <view wx:if="{{item.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{item.sourceUrl}}" bindtap="openSource">复制来源链接</view>
+        <view class="pa-button-plain" style="margin-top:6px" data-id="{{item.id}}" bindtap="fileDispute">对这条提出异议</view>
       </view>
     </view>
 

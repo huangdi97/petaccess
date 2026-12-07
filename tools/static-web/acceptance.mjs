@@ -347,6 +347,15 @@ const mobile = { width: 390, height: 844 };
       resolved.upheld && resolved.claim,
       `${resolved.upheld ? "upheld" : "none"} + ${resolved.claim ? "claim form" : "no claim"}`,
     );
+    const operator = await page.evaluate(() => {
+      const block = document.querySelector(".pa-operator");
+      return block ? block.innerText.replace(/\s+/g, " ").trim() : null;
+    });
+    record(
+      "A:a claimed venue speaks for itself, attributed",
+      operator !== null && /管理方说明/.test(operator) && /审核于/.test(operator),
+      (operator ?? "none").slice(0, 40),
+    );
     record(
       "A:place aggregates every cited source",
       sourceTexts.length >= 3,

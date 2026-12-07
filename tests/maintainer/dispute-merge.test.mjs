@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   latestDecision,
+  mergeClaims,
   mergeDisputes,
   subjectExists,
 } from "../../tools/dataset-builder/dispute-merge.mjs";
@@ -144,4 +145,52 @@ test("the newest decision wins", () => {
     "d1",
   );
   assert.equal(newest.decision, "withdrawn");
+});
+
+const claim = {
+  claim_id: "c1",
+  imported_at: "2026-12-03T00:00:00Z",
+  claim: {
+    place_id: "p1",
+    claimant: "管理方",
+    role: "管理方",
+    proof: "官网联系页与回拨电话已核验",
+    filed_at: "2026-12-03T00:00:00Z",
+  },
+};
+
+test("a claim speaks only after a reviewer sustained it", () => {
+  const undecided = mergeClaims({ registryClaims: [claim], claimDecisions: [] });
+  assert.equal(undecided.published.length, 0);
+
+  const sustained = mergeClaims({
+    registryClaims: [claim],
+    claimDecisions: [
+      {
+        applied_to: "c1",
+        decision: "sustained",
+        reviewer: "lin",
+        decided_at: "2026-12-04T00:00:00Z",
+      },
+    ],
+  });
+  assert.equal(sustained.published.length, 1);
+  assert.equal(sustained.published[0].decided_by, "lin");
+  assert.equal(sustained.published[0].claimant, "管理方");
+});
+
+test("a rejected claim publishes nothing and says why", () => {
+  const rejected = mergeClaims({
+    registryClaims: [claim],
+    claimDecisions: [
+      {
+        applied_to: "c1",
+        decision: "rejected",
+        reviewer: "lin",
+        decided_at: "2026-12-04T00:00:00Z",
+      },
+    ],
+  });
+  assert.equal(rejected.published.length, 0);
+  assert.match(rejected.dropped[0].reason, /rejected/);
 });

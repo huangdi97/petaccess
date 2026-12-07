@@ -129,3 +129,23 @@ export function decideDispute(decisionsPath, { disputeKey, decision, reviewer, a
   writeJson(decisionsPath, decisions);
   return decisions.decisions.length;
 }
+
+/** A claim is sustained or rejected by a named reviewer; nothing else publishes it. */
+export function decideClaim(decisionsPath, { claimKey, decision, reviewer, at, note }) {
+  if (!reviewer || !at) throw new Error("a claim decision must name its reviewer and time");
+  if (!["sustained", "rejected"].includes(decision)) {
+    throw new Error("decision must be sustained or rejected");
+  }
+  const decisions = existsSync(decisionsPath)
+    ? readJson(decisionsPath)
+    : { registry_version: "petaccess-claim-decisions/1", decisions: [] };
+  decisions.decisions.push({
+    applied_to: claimKey,
+    decision,
+    reviewer,
+    decided_at: at,
+    note: note ?? null,
+  });
+  writeJson(decisionsPath, decisions);
+  return decisions.decisions.length;
+}

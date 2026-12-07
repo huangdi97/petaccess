@@ -376,6 +376,19 @@ export function validateCityDataset(
     coverByPlace.set(media.place_id, media.media_id);
   }
 
+  for (const statement of dataset.operator_statements ?? []) {
+    const at = `cities/${cityId}/operator-statements/${statement.statement_id}`;
+    if (!placeIds.has(statement.place_id))
+      fail(at, `operator statement references unknown place ${statement.place_id}`);
+    if (!isNonEmptyString(statement.statement))
+      fail(at, "an operator statement must say something");
+    if (!isNonEmptyString(statement.claimant))
+      fail(at, "an operator statement must name who speaks");
+    if (!isNonEmptyString(statement.decided_by) || !isIso(statement.decided_at)) {
+      fail(at, "an operator statement must be published under a decision");
+    }
+  }
+
   const mediaIds = new Set((dataset.media ?? []).map((item) => item.media_id));
   for (const dispute of dataset.disputes ?? []) {
     const at = `cities/${cityId}/disputes/${dispute.dispute_id}`;

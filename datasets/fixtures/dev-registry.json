@@ -402,6 +402,18 @@
           "status": "upheld",
           "resolution_note": "已更正：规则说明中补充了适用范围为主园路。"
         }
+      ],
+      "operator_statements": [
+        {
+          "statement_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+          "place_id": "11111111-1111-4111-8111-111111111111",
+          "claimant": "示例公园管理处（演示）",
+          "role": "管理方",
+          "statement": "本园全天允许牵引犬通行；标有禁止入内的区域不在此列。",
+          "filed_at": "2026-11-06T10:00:00",
+          "decided_by": "development-fixture",
+          "decided_at": "2026-11-07T00:00:00"
+        }
       ]
     },
     {

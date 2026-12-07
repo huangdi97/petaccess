@@ -91,3 +91,31 @@ export function mergeDisputes({ buckets, fixtureDisputes, registryDisputes, deci
 
   return { published, dropped };
 }
+
+/**
+ * A claim becomes an operator statement only when a reviewer sustained it. Anything
+ * else stays in the registry: a venue cannot speak for a place by filing a form.
+ */
+export function mergeClaims({ registryClaims, claimDecisions }) {
+  const published = [];
+  const dropped = [];
+  for (const entry of registryClaims) {
+    const decision = latestDecision(claimDecisions, entry.claim_id);
+    if (!decision) continue;
+    if (decision.decision !== "sustained") {
+      dropped.push({ claim_id: entry.claim_id, reason: `${decision.decision} by reviewer` });
+      continue;
+    }
+    published.push({
+      statement_id: entry.claim_id,
+      place_id: entry.claim.place_id,
+      claimant: entry.claim.claimant,
+      role: entry.claim.role ?? "管理方",
+      statement: entry.claim.proof,
+      filed_at: entry.claim.filed_at ?? entry.imported_at,
+      decided_by: decision.reviewer,
+      decided_at: decision.decided_at,
+    });
+  }
+  return { published, dropped };
+}

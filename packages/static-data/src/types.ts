@@ -252,6 +252,18 @@ export interface DisputeRecord {
   resolution_note: string | null;
 }
 
+/** What a claimed venue says for itself. Published only after a decision. */
+export interface OperatorStatement {
+  statement_id: string;
+  place_id: string;
+  claimant: string;
+  role: string;
+  statement: string;
+  filed_at: string;
+  decided_by: string;
+  decided_at: string;
+}
+
 export interface CityDataset {
   city_id: string;
   places: PlaceRecord[];
@@ -263,6 +275,7 @@ export interface CityDataset {
   evidence: EvidenceRecord[];
   media: PlaceMediaRecord[];
   disputes: DisputeRecord[];
+  operator_statements: OperatorStatement[];
   search_index: SearchIndex;
 }
 

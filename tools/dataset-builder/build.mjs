@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { buildSearchIndex } from "../../packages/static-data/src/search.ts";
 import { assertValidBundle } from "../../packages/static-data/src/validate.ts";
 import { approvalFor, loadLog, validateLog as validateReviewLog } from "../maintainer/review.mjs";
-import { mergeDisputes } from "./dispute-merge.mjs";
+import { mergeClaims, mergeDisputes } from "./dispute-merge.mjs";
 import { PUBLIC_SCHEMA_VERSION } from "../../packages/static-data/src/types.ts";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -111,6 +111,9 @@ for (const candidate of registry.candidates) {
   bucket.evidence.push(...(candidate.evidence ?? []).map(projectEvidence));
   bucket.media.push(...(candidate.media ?? []).map(projectMedia));
   bucket.disputes.push(...(candidate.disputes ?? []).map(projectDispute));
+  bucket.operatorStatements.push(
+    ...(candidate.operator_statements ?? []).map(projectOperatorStatement),
+  );
 }
 
 // A published item carries the reviewer and the date of a recorded decision, never
@@ -145,6 +148,23 @@ const mergedDisputes = mergeDisputes({
 for (const dispute of mergedDisputes.published) {
   cityBuckets.get(dispute.city_id)?.disputes.push(dispute);
 }
+const claimsRegistryPath = join(REPO, "datasets/registry/claims.json");
+const claimDecisionsPath = join(REPO, "datasets/registry/claim-decisions.json");
+const registryClaims = existsSync(claimsRegistryPath)
+  ? (JSON.parse(readFileSync(claimsRegistryPath, "utf8")).claims ?? [])
+  : [];
+const claimDecisions = existsSync(claimDecisionsPath)
+  ? (JSON.parse(readFileSync(claimDecisionsPath, "utf8")).decisions ?? [])
+  : [];
+const mergedClaims = mergeClaims({ registryClaims, claimDecisions });
+for (const statement of mergedClaims.published) {
+  const cityId = statement.city_id ?? "demo";
+  cityBuckets.get(cityId)?.operatorStatements.push(statement);
+}
+if (mergedClaims.dropped.length > 0) {
+  console.log(`claims dropped: ${mergedClaims.dropped.length}`);
+}
+
 if (mergedDisputes.dropped.length > 0) {
   console.log(`disputes dropped: ${mergedDisputes.dropped.length}`);
 }
@@ -201,6 +221,7 @@ for (const [cityId, bucket] of [...cityBuckets.entries()].sort((a, b) =>
     ["evidence", bucket.evidence],
     ["media", bucket.media],
     ["disputes", bucket.disputes],
+    ["operator-statements", bucket.operatorStatements],
     ["search-index", index],
   ]) {
     const path = `cities/${cityId}/${name}.json`;
@@ -320,6 +341,7 @@ function newCity(cityId) {
     evidence: [],
     media: [],
     disputes: [],
+    operatorStatements: [],
   };
 }
 
@@ -437,6 +459,19 @@ function projectSource(source) {
 }
 
 /** Publication whitelist for imagery: rights + source + a named review, or nothing. */
+function projectOperatorStatement(statement) {
+  return {
+    statement_id: statement.statement_id,
+    place_id: statement.place_id,
+    claimant: statement.claimant,
+    role: statement.role ?? "管理方",
+    statement: statement.statement,
+    filed_at: statement.filed_at,
+    decided_by: statement.decided_by,
+    decided_at: statement.decided_at,
+  };
+}
+
 function projectDispute(dispute) {
   return {
     dispute_id: dispute.dispute_id,

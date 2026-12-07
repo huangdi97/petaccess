@@ -205,6 +205,13 @@ Page({
     wx.setClipboardData({ data: url });
   },
 
+  fileDispute(event) {
+    const ruleId = event.currentTarget.dataset.id;
+    wx.navigateTo({
+      url: `/pages/dispute/index?place_id=${this.data.placeId}&rule_id=${ruleId}`,
+    });
+  },
+
   openSource(event) {
     const url = event.currentTarget.dataset.url;
     if (!url) return;

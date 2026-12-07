@@ -175,6 +175,16 @@ watch(
         </p>
       </section>
 
+      <section v-if="bundle.operatorStatements.length" class="pa-block pa-operator">
+        <h2>管理方说明</h2>
+        <p class="pa-line">{{ bundle.operatorStatements[0]?.statement }}</p>
+        <p class="pa-scope">
+          — {{ bundle.operatorStatements[0]?.claimant }}（{{
+            bundle.operatorStatements[0]?.role
+          }}）， 审核于 {{ formatTimestamp(bundle.operatorStatements[0]?.decided_at) }}
+        </p>
+      </section>
+
       <ClaimRequest :place-id="bundle.place.place_id" />
 
       <PlaceDetailsSections :bundle="bundle" />

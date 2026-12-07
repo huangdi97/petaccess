@@ -1,0 +1,21 @@
+<view class="pa-page">
+  <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view class="pa-title">对这条提出异议</view>
+  <view class="pa-meta">异议针对的是具体一条记录，不是对整个场所的评价。提交后由维护者决定是否更正或撤回。</view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">理由</view>
+    <picker mode="selector" range="{{reasons}}" range-key="label" value="{{reasonIndex}}" bindchange="pickReason">
+      <view class="pa-button-plain">{{reasons[reasonIndex].label}}</view>
+    </picker>
+    <view class="pa-meta" style="margin-top:8px">写清依据（至少 10 个字）</view>
+    <textarea class="pa-input" maxlength="600" value="{{statement}}" bindinput="onStatement" placeholder="你看到了什么、依据是什么"></textarea>
+    <input class="pa-input" value="{{filedBy}}" bindinput="onFiledBy" placeholder="署名（可选，例如：管理方 / 店长）" />
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-button-plain" bindtap="toggleAgreed">{{agreed ? "☑" : "☐"}} 我已阅读并同意《用户协议》（{{'2026-12-07'}}）</view>
+    <view class="pa-fine">内容须为亲眼所见、我有权提交、不含他人可识别信息。协议见「我的 · 方法说明」。</view>
+    <view class="pa-button-plain" style="margin-top:10px" bindtap="submit">生成异议包（复制到剪贴板）</view>
+  </view>
+</view>
