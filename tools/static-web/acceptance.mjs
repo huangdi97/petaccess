@@ -431,7 +431,11 @@ const mobile = { width: 390, height: 844 };
       typography.verdict >= 16,
       `${typography.verdict}px`,
     );
-    record("A:section headings are body size", typography.section >= 16, `${typography.section}px`);
+    record(
+      "A:section headings outrank body type",
+      typography.section >= 18,
+      `${typography.section}px`,
+    );
     record("A:secondary copy stays above 12px", typography.scope >= 13, `${typography.scope}px`);
     record(
       "A:no published text below 12px",
@@ -449,7 +453,7 @@ const mobile = { width: 390, height: 844 };
       return { distinct: [...new Set(sizes)].sort((a, b) => a - b) };
     });
     record(
-      "A:type scale has at most five steps",
+      "A:type scale stays within six steps",
       scale.distinct.length <= 6,
       scale.distinct.join("/"),
     );

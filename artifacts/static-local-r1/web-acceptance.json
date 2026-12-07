@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T05:29:12.874Z",
-  "base": "http://127.0.0.1:4253",
+  "generated_at": "2026-12-07T09:44:07.125Z",
+  "base": "http://127.0.0.1:4262",
   "dataset_version": null,
   "checks": 65,
   "failed": 0,
@@ -206,9 +206,9 @@
       "detail": "16px"
     },
     {
-      "check": "A:section headings are body size",
+      "check": "A:section headings outrank body type",
       "ok": true,
-      "detail": "16px"
+      "detail": "18px"
     },
     {
       "check": "A:secondary copy stays above 12px",
@@ -221,9 +221,9 @@
       "detail": "0 tiny nodes"
     },
     {
-      "check": "A:type scale has at most five steps",
+      "check": "A:type scale stays within six steps",
       "ok": true,
-      "detail": "12/14/16/20/24"
+      "detail": "12/14/16/18/20/24"
     },
     {
       "check": "A:evidence media is attached to its claim",

@@ -650,3 +650,35 @@ a.pill.active {
   font-size: 12px;
   color: var(--pa-color-text-muted);
 }
+
+/* Disclosure toggles are buttons: 22px tall text is not a touch target. */
+details > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  cursor: pointer;
+}
+/* Inline links gain hit area without breaking the paragraph they sit in. */
+main p a,
+main li a,
+main dd a {
+  padding-block: 6px;
+}
+/* One rhythm between sections, whatever the section contains. */
+.pa-block + .pa-block,
+.pa-block + details,
+details + .pa-block {
+  margin-top: 24px;
+}
+details.pa-more {
+  margin-top: 8px;
+}
+
+/* The judgement card and the section under it share one gap, not two. */
+.pa-answer + .pa-block {
+  margin-top: 24px;
+}
+.pa-block:first-of-type {
+  margin-top: 0;
+}
