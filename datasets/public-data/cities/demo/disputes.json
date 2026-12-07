@@ -9,7 +9,8 @@
     "filed_by": "场地管理方（演示）",
     "filed_at": "2026-11-05T09:00:00",
     "status": "open",
-    "resolution_note": null
+    "resolution_note": null,
+    "city_id": "demo"
   },
   {
     "dispute_id": "99999999-9999-4999-8999-999999999902",
@@ -21,6 +22,7 @@
     "filed_by": "场地管理方（演示）",
     "filed_at": "2026-11-06T10:00:00",
     "status": "upheld",
-    "resolution_note": "已更正：规则说明中补充了适用范围为主园路。"
+    "resolution_note": "已更正：规则说明中补充了适用范围为主园路。",
+    "city_id": "demo"
   }
 ]

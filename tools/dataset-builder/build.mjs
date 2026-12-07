@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { buildSearchIndex } from "../../packages/static-data/src/search.ts";
 import { assertValidBundle } from "../../packages/static-data/src/validate.ts";
 import { approvalFor, loadLog, validateLog as validateReviewLog } from "../maintainer/review.mjs";
+import { mergeDisputes } from "./dispute-merge.mjs";
 import { PUBLIC_SCHEMA_VERSION } from "../../packages/static-data/src/types.ts";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -121,20 +122,31 @@ const reviewLogErrors = validateReviewLog(reviewLog);
 if (reviewLogErrors.length > 0) {
   throw new Error(`review log is inconsistent: ${reviewLogErrors.join("; ")}`);
 }
-// A decision overrides the dispute's own status; a rejected challenge is dropped.
+// Disputes publish only through a decision, and only while their subject exists.
 const decisionsPath = join(REPO, "datasets/registry/dispute-decisions.json");
 const disputeDecisions = existsSync(decisionsPath)
   ? (JSON.parse(readFileSync(decisionsPath, "utf8")).decisions ?? [])
   : [];
-for (const bucket of cityBuckets.values()) {
-  bucket.disputes = bucket.disputes.filter((dispute) => {
-    const decision = disputeDecisions.find((entry) => entry.applied_to === dispute.dispute_id);
-    if (!decision) return true;
-    if (decision.decision === "rejected") return false;
-    dispute.status = decision.decision;
-    dispute.resolution_note = decision.note ?? dispute.resolution_note ?? null;
-    return true;
-  });
+const registryDisputesPath = join(REPO, "datasets/registry/disputes.json");
+const registryDisputes = existsSync(registryDisputesPath)
+  ? (JSON.parse(readFileSync(registryDisputesPath, "utf8")).disputes ?? [])
+  : [];
+const fixtureDisputes = [];
+for (const [cityId, bucket] of cityBuckets.entries()) {
+  for (const dispute of bucket.disputes) fixtureDisputes.push({ ...dispute, city_id: cityId });
+  bucket.disputes = [];
+}
+const mergedDisputes = mergeDisputes({
+  buckets: cityBuckets,
+  fixtureDisputes,
+  registryDisputes,
+  decisions: disputeDecisions,
+});
+for (const dispute of mergedDisputes.published) {
+  cityBuckets.get(dispute.city_id)?.disputes.push(dispute);
+}
+if (mergedDisputes.dropped.length > 0) {
+  console.log(`disputes dropped: ${mergedDisputes.dropped.length}`);
 }
 
 for (const bucket of cityBuckets.values()) {
