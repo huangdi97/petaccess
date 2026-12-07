@@ -62,103 +62,107 @@ const conditions = computed(() =>
 </script>
 
 <template>
-  <article class="pa-rule" :data-effect="rule.effect">
-    <p class="pa-verdict">
+  <details class="pa-rule" :data-effect="rule.effect">
+    <summary class="pa-verdict">
       <span class="pa-verdict-scope"
         >{{ scopeLabel(rule.animal_scope) }} · {{ actionLabel(rule.action) }}</span
       >
       <span class="pa-verdict-effect">{{ effectLabel(rule.effect) }}</span>
-    </p>
-    <p v-if="rule.status !== 'current'" class="pa-superseded">
-      该规则状态：{{ rule.status === "superseded" ? "已被新规则取代" : rule.status }}
-      <template v-if="replacement">
-        · 现行规则：{{ effectLabel(replacement.effect) }}
-        <span class="pa-superseded-diff">（原为 {{ effectLabel(rule.effect) }}）</span>
-        <template v-if="(replacement.conditions ?? []).length">
-          （{{
-            (replacement.conditions ?? []).map((c) => conditionLabel(c.condition_type)).join(" · ")
-          }}）
+      <span v-if="rule.status !== 'current'" class="pa-superseded">
+        该规则状态：{{ rule.status === "superseded" ? "已被新规则取代" : rule.status }}
+        <template v-if="replacement">
+          · 现行规则：{{ effectLabel(replacement.effect) }}
+          <span class="pa-superseded-diff">（原为 {{ effectLabel(rule.effect) }}）</span>
+          <template v-if="(replacement.conditions ?? []).length">
+            （{{
+              (replacement.conditions ?? [])
+                .map((c) => conditionLabel(c.condition_type))
+                .join(" · ")
+            }}）
+          </template>
         </template>
-      </template>
-    </p>
-    <p v-else-if="rule.supersedes_rule_id" class="pa-superseded">该规则取代了此前的一条规则。</p>
-
-    <p class="pa-scope">
-      {{ zoneName }}<template v-if="conditions.length"> · {{ conditions.join(" · ") }}</template>
-      <template v-if="rule.last_verified_at">
-        · 核验于 {{ formatTimestamp(rule.last_verified_at) }}</template
-      >
-    </p>
-
-    <p v-if="disputes.length" class="pa-dispute" :data-status="disputes[0]?.status">
-      {{
-        disputes[0]?.status === "upheld"
-          ? "异议成立"
-          : disputes[0]?.status === "withdrawn"
-            ? "异议已撤回"
-            : "存在争议"
-      }}（{{ reasonLabel(disputes[0]?.reason_code) }}）：{{ disputes[0]?.statement }}
-      <span class="pa-dispute-by">— {{ disputes[0]?.filed_by }}</span>
-      <span v-if="disputes[0]?.resolution_note" class="pa-dispute-note">
-        {{ disputes[0]?.resolution_note }}
       </span>
-    </p>
+      <span v-else-if="rule.supersedes_rule_id" class="pa-superseded"
+        >该规则取代了此前的一条规则。</span
+      >
+      <span v-if="disputes.length" class="pa-dispute" :data-status="disputes[0]?.status">
+        {{
+          disputes[0]?.status === "upheld"
+            ? "异议成立"
+            : disputes[0]?.status === "withdrawn"
+              ? "异议已撤回"
+              : "存在争议"
+        }}（{{ reasonLabel(disputes[0]?.reason_code) }}）：{{ disputes[0]?.statement }}
+        <span class="pa-dispute-by">— {{ disputes[0]?.filed_by }}</span>
+        <span v-if="disputes[0]?.resolution_note" class="pa-dispute-note">
+          {{ disputes[0]?.resolution_note }}
+        </span>
+      </span>
+      <span v-if="contradictions.length" class="pa-contradiction">
+        现场记录与之不符：{{ contradictions[0]?.summary }}
+      </span>
+    </summary>
 
-    <p v-if="contradictions.length" class="pa-contradiction">
-      现场记录与之不符：{{ contradictions[0]?.summary }}
-    </p>
+    <div class="pa-rule-body">
+      <p class="pa-scope">
+        {{ zoneName }}<template v-if="conditions.length"> · {{ conditions.join(" · ") }}</template>
+        <template v-if="rule.last_verified_at">
+          · 核验于 {{ formatTimestamp(rule.last_verified_at) }}</template
+        >
+      </p>
 
-    <PlaceMediaList v-if="media.length" :items="media" :sources="sources" />
+      <PlaceMediaList v-if="media.length" :items="media" :sources="sources" />
 
-    <details class="pa-more">
-      <summary>对这条提出异议</summary>
-      <form class="pa-dispute-form" @submit.prevent="fileDispute">
-        <select v-model="reason" aria-label="异议理由">
-          <option v-for="item in reasons" :key="item.code" :value="item.code">
-            {{ item.label }}
-          </option>
-        </select>
-        <textarea
-          v-model="statement"
-          rows="3"
-          placeholder="写清理由：你看到了什么、依据是什么（至少 10 个字）"
-        ></textarea>
-        <input v-model="filedBy" type="text" placeholder="署名（可选，例如：管理方 / 店长）" />
-        <button type="submit" class="pa-secondary">生成异议包</button>
-        <p v-if="filed" class="pa-scope">{{ filed }}</p>
-      </form>
-    </details>
+      <details class="pa-more">
+        <summary>对这条提出异议</summary>
+        <form class="pa-dispute-form" @submit.prevent="fileDispute">
+          <select v-model="reason" aria-label="异议理由">
+            <option v-for="item in reasons" :key="item.code" :value="item.code">
+              {{ item.label }}
+            </option>
+          </select>
+          <textarea
+            v-model="statement"
+            rows="3"
+            placeholder="写清理由：你看到了什么、依据是什么（至少 10 个字）"
+          ></textarea>
+          <input v-model="filedBy" type="text" placeholder="署名（可选，例如：管理方 / 店长）" />
+          <button type="submit" class="pa-secondary">生成异议包</button>
+          <p v-if="filed" class="pa-scope">{{ filed }}</p>
+        </form>
+      </details>
 
-    <details class="pa-more">
-      <summary>来源与核验细节</summary>
-      <dl class="pa-pairs">
-        <div>
-          <dt>规则层级</dt>
-          <dd>{{ rule.rule_layer ?? "未记录" }}</dd>
-        </div>
-        <div>
-          <dt>强制程度</dt>
-          <dd>{{ rule.mandatory_level ?? "未记录" }}</dd>
-        </div>
-        <div>
-          <dt>生效区间</dt>
-          <dd>
-            {{ formatTimestamp(rule.effective_from) }} → {{ formatTimestamp(rule.effective_to) }}
-          </dd>
-        </div>
-        <div>
-          <dt>来源</dt>
-          <dd>
-            <a v-if="source?.url" :href="source.url" target="_blank" rel="noopener noreferrer">{{
-              source.title
-            }}</a>
-            <template v-else-if="source">{{ source.title }}（无公开链接）</template>
-            <template v-else>来源未收录</template>
-          </dd>
-        </div>
-      </dl>
-    </details>
-  </article>
+      <details class="pa-more">
+        <summary>来源与核验细节</summary>
+        <dl class="pa-pairs">
+          <div>
+            <dt>规则层级</dt>
+            <dd>{{ rule.rule_layer ?? "未记录" }}</dd>
+          </div>
+          <div>
+            <dt>强制程度</dt>
+            <dd>{{ rule.mandatory_level ?? "未记录" }}</dd>
+          </div>
+          <div>
+            <dt>生效区间</dt>
+            <dd>
+              {{ formatTimestamp(rule.effective_from) }} → {{ formatTimestamp(rule.effective_to) }}
+            </dd>
+          </div>
+          <div>
+            <dt>来源</dt>
+            <dd>
+              <a v-if="source?.url" :href="source.url" target="_blank" rel="noopener noreferrer">{{
+                source.title
+              }}</a>
+              <template v-else-if="source">{{ source.title }}（无公开链接）</template>
+              <template v-else>来源未收录</template>
+            </dd>
+          </div>
+        </dl>
+      </details>
+    </div>
+  </details>
 </template>
 
 <style scoped src="./RuleCard.css"></style>

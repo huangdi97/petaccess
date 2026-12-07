@@ -1,11 +1,42 @@
 /* Rule card: verdict → scope → disclosure. No raw colours; tokens only. */
 .pa-rule {
-  padding: 16px;
   margin-bottom: 12px;
   border: 1px solid var(--pa-color-border-subtle);
   border-left: 4px solid transparent;
   border-radius: 12px;
   background: var(--pa-color-bg-surface);
+}
+/* The verdict is the whole row until someone wants the detail behind it. */
+.pa-rule > summary {
+  padding: 14px 16px;
+  min-height: 44px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  cursor: pointer;
+}
+.pa-rule > summary::-webkit-details-marker {
+  display: none;
+}
+.pa-rule > summary::after {
+  content: "展开";
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-rule[open] > summary::after {
+  content: "收起";
+}
+.pa-rule > summary .pa-superseded,
+.pa-rule > summary .pa-dispute,
+.pa-rule > summary .pa-contradiction {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+}
+.pa-rule-body {
+  padding: 0 16px 14px;
 }
 .pa-rule[data-effect="allowed"] {
   border-left-color: var(--pa-color-status-allowed);
