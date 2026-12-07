@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T03:06:08.494Z",
-  "base": "http://127.0.0.1:4252",
+  "generated_at": "2026-12-07T05:29:12.874Z",
+  "base": "http://127.0.0.1:4253",
   "dataset_version": null,
   "checks": 65,
   "failed": 0,
@@ -144,7 +144,7 @@
     {
       "check": "A:a superseded rule shows the rule that replaced it",
       "ok": true,
-      "detail": "该规则状态：已被新规则取代 · 现行规则：允许"
+      "detail": "该规则状态：已被新规则取代 · 现行规则：允许 （原为 禁止）"
     },
     {
       "check": "A:an upheld dispute shows its correction, and the venue can claim",

@@ -5,6 +5,7 @@
     "pages/place/index",
     "pages/records/index",
     "pages/dispute/index",
+    "pages/claim/index",
     "pages/pets/index",
     "pages/mine/index",
     "pages/data/index",

@@ -205,6 +205,10 @@ Page({
     wx.setClipboardData({ data: url });
   },
 
+  fileClaim() {
+    wx.navigateTo({ url: `/pages/claim/index?place_id=${this.data.placeId}` });
+  },
+
   fileDispute(event) {
     const ruleId = event.currentTarget.dataset.id;
     wx.navigateTo({

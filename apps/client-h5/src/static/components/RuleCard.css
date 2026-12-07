@@ -117,3 +117,6 @@
   line-height: 1.5;
   color: var(--pa-color-text-muted);
 }
+.pa-superseded-diff {
+  color: var(--pa-color-text-muted);
+}

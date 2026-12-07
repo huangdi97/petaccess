@@ -329,7 +329,10 @@ const mobile = { width: 390, height: 844 };
     });
     record(
       "A:a superseded rule shows the rule that replaced it",
-      superseded !== null && /已被新规则取代/.test(superseded) && /现行规则/.test(superseded),
+      superseded !== null &&
+        /已被新规则取代/.test(superseded) &&
+        /现行规则/.test(superseded) &&
+        /原为/.test(superseded),
       (superseded ?? "none").slice(0, 40),
     );
     const resolved = await page.evaluate(() => {

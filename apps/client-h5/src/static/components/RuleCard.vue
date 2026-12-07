@@ -73,6 +73,7 @@ const conditions = computed(() =>
       该规则状态：{{ rule.status === "superseded" ? "已被新规则取代" : rule.status }}
       <template v-if="replacement">
         · 现行规则：{{ effectLabel(replacement.effect) }}
+        <span class="pa-superseded-diff">（原为 {{ effectLabel(rule.effect) }}）</span>
         <template v-if="(replacement.conditions ?? []).length">
           （{{
             (replacement.conditions ?? []).map((c) => conditionLabel(c.condition_type)).join(" · ")
