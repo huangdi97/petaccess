@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T09:44:07.125Z",
-  "base": "http://127.0.0.1:4262",
+  "generated_at": "2026-12-07T11:26:45.493Z",
+  "base": "http://127.0.0.1:4265",
   "dataset_version": null,
-  "checks": 65,
+  "checks": 67,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -209,6 +209,16 @@
       "check": "A:section headings outrank body type",
       "ok": true,
       "detail": "18px"
+    },
+    {
+      "check": "A:rules read as cards with a verdict edge",
+      "ok": true,
+      "detail": "12px radius, 4px edge, 3 colours"
+    },
+    {
+      "check": "A:section headings carry an accent bar",
+      "ok": true,
+      "detail": "4px"
     },
     {
       "check": "A:secondary copy stays above 12px",

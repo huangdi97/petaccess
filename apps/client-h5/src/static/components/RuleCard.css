@@ -1,7 +1,20 @@
 /* Rule card: verdict → scope → disclosure. No raw colours; tokens only. */
 .pa-rule {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--pa-color-border-subtle);
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-left: 4px solid transparent;
+  border-radius: 12px;
+  background: var(--pa-color-bg-surface);
+}
+.pa-rule[data-effect="allowed"] {
+  border-left-color: var(--pa-color-status-allowed);
+}
+.pa-rule[data-effect="conditional"] {
+  border-left-color: var(--pa-color-status-conditional);
+}
+.pa-rule[data-effect="prohibited"] {
+  border-left-color: var(--pa-color-status-restricted);
 }
 .pa-verdict {
   margin: 0;

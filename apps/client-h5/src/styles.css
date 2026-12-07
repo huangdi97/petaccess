@@ -682,3 +682,14 @@ details.pa-more {
 .pa-block:first-of-type {
   margin-top: 0;
 }
+
+/* A heading earns its weight with a bar, not with a bigger number. */
+.pa-block > h2::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--pa-color-accent);
+}

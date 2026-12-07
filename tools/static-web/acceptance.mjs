@@ -436,6 +436,22 @@ const mobile = { width: 390, height: 844 };
       typography.section >= 18,
       `${typography.section}px`,
     );
+    const weight = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll(".pa-rule")];
+      const heading = document.querySelector(".pa-block > h2");
+      return {
+        radius: cards.length ? getComputedStyle(cards[0]).borderTopLeftRadius : "0px",
+        left: cards.length ? parseFloat(getComputedStyle(cards[0]).borderLeftWidth) : 0,
+        colours: [...new Set(cards.map((card) => getComputedStyle(card).borderLeftColor))].length,
+        bar: heading ? getComputedStyle(heading, "::before").width : "0px",
+      };
+    });
+    record(
+      "A:rules read as cards with a verdict edge",
+      parseFloat(weight.radius) >= 10 && weight.left >= 3 && weight.colours >= 2,
+      `${weight.radius} radius, ${weight.left}px edge, ${weight.colours} colours`,
+    );
+    record("A:section headings carry an accent bar", parseFloat(weight.bar) >= 3, weight.bar);
     record("A:secondary copy stays above 12px", typography.scope >= 13, `${typography.scope}px`);
     record(
       "A:no published text below 12px",
@@ -464,10 +480,18 @@ const mobile = { width: 390, height: 844 };
       evidenceCount >= 2,
       `${evidenceCount} cards`,
     );
-    const evidenceWidth = await evidenceCards
-      .first()
-      .locator("img.pa-evidence-frame")
-      .evaluate((img) => img.complete && img.naturalWidth);
+    const evidenceImage = evidenceCards.first().locator("img.pa-evidence-frame");
+    // Lazy images below the fold report naturalWidth 0 until they are scrolled into view.
+    await evidenceImage.scrollIntoViewIfNeeded().catch(() => {});
+    await evidenceImage.evaluate(
+      (img) =>
+        new Promise((resolve) => {
+          if (img.complete && img.naturalWidth) return resolve();
+          img.addEventListener("load", () => resolve(), { once: true });
+          setTimeout(resolve, 2000);
+        }),
+    );
+    const evidenceWidth = await evidenceImage.evaluate((img) => img.naturalWidth);
     record("A:evidence image renders", evidenceWidth > 0, `${evidenceWidth}px wide`);
     record(
       "A:photo credit and licence are published",

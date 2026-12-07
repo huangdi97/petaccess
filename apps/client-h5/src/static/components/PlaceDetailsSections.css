@@ -31,8 +31,12 @@
   color: var(--pa-color-text-muted);
 }
 .pa-reality {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--pa-color-border-subtle);
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-left: 4px solid var(--pa-color-border);
+  border-radius: 12px;
+  background: var(--pa-color-bg-surface);
 }
 .pa-verdict {
   margin: 0;
