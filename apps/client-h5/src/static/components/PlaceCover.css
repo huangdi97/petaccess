@@ -83,8 +83,8 @@
   padding: 48px 16px 16px;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.55) 45%,
-    rgba(0, 0, 0, 0.72) 100%
+    var(--pa-color-scrim-clear) 0%,
+    var(--pa-color-scrim) 45%,
+    var(--pa-color-scrim-strong) 100%
   );
 }

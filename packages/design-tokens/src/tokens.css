@@ -48,6 +48,15 @@
   --pa-color-border-focus: #34618e;
 
   /* --- colour: brand / action -------------------------------------------- */
+  /* Media overlays and status washes: literals live here, never in a component. */
+  --pa-color-scrim-clear: rgba(0, 0, 0, 0);
+  --pa-color-scrim: rgba(0, 0, 0, 0.55);
+  --pa-color-scrim-strong: rgba(0, 0, 0, 0.72);
+  --pa-color-text-on-media: #ffffff;
+  --pa-color-text-on-media-shadow: rgba(0, 0, 0, 0.4);
+  --pa-color-wash-allowed: rgba(47, 109, 71, 0.12);
+  --pa-color-wash-conditional: rgba(160, 61, 44, 0.1);
+  --pa-color-wash-restricted: rgba(160, 61, 44, 0.18);
   --pa-color-accent: #34618e;
   /* One hue per place category: the list stays scannable without decorating facts */
   --pa-color-category-park: #2f6d47;
