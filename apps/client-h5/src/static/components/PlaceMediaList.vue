@@ -43,20 +43,23 @@ function sourceOf(sourceId: string) {
         {{ item.caption }}
         <span class="pa-media-rights">证据 · 已审核</span>
       </p>
-      <p class="pa-evidence-meta">
-        <template v-if="item.attribution">图片：{{ item.attribution }} · </template>
-        <template v-if="item.captured_at"
-          >拍摄于 {{ formatTimestamp(item.captured_at) }} ·
-        </template>
-        <a
-          v-if="sourceOf(item.source_id)?.url"
-          :href="sourceOf(item.source_id)?.url ?? '#'"
-          target="_blank"
-          rel="noopener noreferrer"
-          >来源：{{ sourceOf(item.source_id)?.title }}</a
-        >
-        <span v-else>来源：{{ sourceOf(item.source_id)?.title ?? "未收录" }}（无公开链接）</span>
-      </p>
+      <details class="pa-more pa-evidence-more">
+        <summary>来源与核验</summary>
+        <p class="pa-evidence-meta">
+          <template v-if="item.attribution">图片：{{ item.attribution }} · </template>
+          <template v-if="item.captured_at"
+            >拍摄于 {{ formatTimestamp(item.captured_at) }} ·
+          </template>
+          <a
+            v-if="sourceOf(item.source_id)?.url"
+            :href="sourceOf(item.source_id)?.url ?? '#'"
+            target="_blank"
+            rel="noopener noreferrer"
+            >来源：{{ sourceOf(item.source_id)?.title }}</a
+          >
+          <span v-else>来源：{{ sourceOf(item.source_id)?.title ?? "未收录" }}（无公开链接）</span>
+        </p>
+      </details>
     </li>
   </ul>
 </template>

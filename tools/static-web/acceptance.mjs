@@ -520,6 +520,7 @@ const mobile = { width: 390, height: 844 };
     // Evidence lives behind the rule fold: open every rule before looking for it.
     await page.evaluate(() => {
       for (const rule of document.querySelectorAll("details.pa-rule")) rule.open = true;
+      for (const more of document.querySelectorAll("details.pa-evidence-more")) more.open = true;
     });
     const evidenceCards = page.locator("li.pa-evidence-item");
     const evidenceCount = await evidenceCards.count();
