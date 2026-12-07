@@ -130,10 +130,13 @@ watch(
         </div>
       </header>
 
-      <PlaceAnswerSection />
+      <section class="pa-question">
+        <h2>能不能进</h2>
+        <PlaceAnswerSection />
+      </section>
 
       <section class="pa-block">
-        <h2>筛选条件</h2>
+        <h2>你的情况</h2>
         <div class="pa-controls">
           <label class="pa-field">
             <span>我的角色</span>
@@ -176,7 +179,7 @@ watch(
       </section>
 
       <section v-if="bundle.operatorStatements.length" class="pa-block pa-operator">
-        <h2>管理方说明</h2>
+        <h2>管理方怎么说</h2>
         <p class="pa-line">{{ bundle.operatorStatements[0]?.statement }}</p>
         <p class="pa-scope">
           — {{ bundle.operatorStatements[0]?.claimant }}（{{

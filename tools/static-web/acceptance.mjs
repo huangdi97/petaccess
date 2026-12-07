@@ -373,7 +373,7 @@ const mobile = { width: 390, height: 844 };
     });
     record(
       "A:a claimed venue speaks for itself, attributed",
-      operator !== null && /管理方说明/.test(operator) && /审核于/.test(operator),
+      operator !== null && /管理方怎么说/.test(operator) && /审核于/.test(operator),
       (operator ?? "none").slice(0, 40),
     );
     record(
@@ -474,6 +474,25 @@ const mobile = { width: 390, height: 844 };
       "A:no published text below 12px",
       typography.tiny === 0,
       `${typography.tiny} tiny nodes`,
+    );
+    const voice = await page.evaluate(() => {
+      const main = document.querySelector(".pa-static-main") ?? document.body;
+      const text = main.textContent ?? "";
+      const wanted = [
+        "能不能进",
+        "你的情况",
+        "怎么规定的",
+        "管理方怎么说",
+        "有人亲眼见过吗",
+        "还需要什么条件",
+        "依据从哪来",
+      ];
+      return wanted.filter((phrase) => !text.includes(phrase));
+    });
+    record(
+      "A:section headings ask the visitor's question",
+      voice.length === 0,
+      voice.length ? `missing ${voice.join("/")}` : "all seven present",
     );
     const scale = await page.evaluate(() => {
       const sizes = [

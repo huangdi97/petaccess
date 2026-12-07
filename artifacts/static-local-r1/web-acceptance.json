@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T13:42:58.672Z",
-  "base": "http://127.0.0.1:4269",
+  "generated_at": "2026-12-07T14:00:38.232Z",
+  "base": "http://127.0.0.1:4272",
   "dataset_version": null,
-  "checks": 69,
+  "checks": 70,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -164,7 +164,7 @@
     {
       "check": "A:a claimed venue speaks for itself, attributed",
       "ok": true,
-      "detail": "管理方说明 本园全天允许牵引犬通行；标有禁止入内的区域不在此列。 — 示例公园管"
+      "detail": "管理方怎么说 本园全天允许牵引犬通行；标有禁止入内的区域不在此列。 — 示例公园"
     },
     {
       "check": "A:place aggregates every cited source",
@@ -239,6 +239,11 @@
       "check": "A:no published text below 12px",
       "ok": true,
       "detail": "0 tiny nodes"
+    },
+    {
+      "check": "A:section headings ask the visitor's question",
+      "ok": true,
+      "detail": "all seven present"
     },
     {
       "check": "A:type scale stays within six steps",

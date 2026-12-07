@@ -28,7 +28,7 @@
     </view>
 
     <view class="pa-section">
-      <view class="pa-section-title">判断</view>
+      <view class="pa-section-title">能不能进</view>
       <view wx:if="{{answer}}" class="pa-effect">{{answer}}</view>
       <view wx:if="{{summary}}" class="pa-meta">已发布规则 {{summary.current}} 条 · 条件 {{summary.conditional}} · 区域级 {{summary.zoneScoped}}</view>
       <view wx:else class="pa-empty">未指定动物语境，不给出个体结论。规则不等于现场事实。</view>
@@ -36,7 +36,7 @@
     </view>
 
     <view class="pa-section">
-      <view class="pa-section-title">规则</view>
+      <view class="pa-section-title">怎么规定的</view>
       <view wx:if="{{rules.length === 0}}" class="pa-empty">该场所尚无已发布规则。没有规则不等于允许进入。</view>
       <view class="pa-row" wx:for="{{rules}}" wx:key="id">
         <view><text class="pa-tag">{{item.scope}}</text><text class="pa-tag">{{item.action}}</text><text class="pa-tag">{{item.effect}}</text><text class="pa-tag">{{item.zone}}</text></view>
@@ -60,7 +60,7 @@
     </view>
 
     <view class="pa-section">
-      <view class="pa-section-title">现场事实</view>
+      <view class="pa-section-title">有人亲眼见过吗</view>
       <view wx:if="{{reality.length === 0}}" class="pa-empty">暂无已发布的现场记录。没有记录不等于从来没有动物出现。</view>
       <view class="pa-row" wx:for="{{reality}}" wx:key="id">
         <view class="pa-row-main">{{item.summary}}</view>
@@ -80,12 +80,12 @@
     </view>
 
     <view class="pa-section" wx:if="{{facilities.length}}">
-      <view class="pa-section-title">设施</view>
+      <view class="pa-section-title">还需要什么条件</view>
       <view class="pa-meta" wx:for="{{facilities}}" wx:key="*this">{{item}}</view>
     </view>
 
     <view class="pa-section">
-      <view class="pa-section-title">来源与证据</view>
+      <view class="pa-section-title">依据从哪来</view>
       <view class="pa-row" wx:for="{{sources}}" wx:key="id">
         <view class="pa-row-main">{{item.title}}</view>
         <view class="pa-meta">{{item.meta}}</view>
