@@ -23,3 +23,12 @@
   margin-bottom: 6px;
   border-radius: 6px;
 }
+/* A fold, not a button: it reveals provenance, it does not submit anything. */
+.pa-fold-toggle {
+  margin-top: 6px;
+  padding: 8px 0;
+  min-height: 40px;
+  font-size: 13px;
+  color: #23503b;
+  text-decoration: underline;
+}

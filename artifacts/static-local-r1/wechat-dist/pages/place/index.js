@@ -14,6 +14,8 @@ Page({
     facilities: [],
     sources: [],
     evidence: [],
+    // Provenance is one tap away, per image, not three lines under every thumbnail.
+    evidenceOpen: {},
     answer: null,
     answerStatus: null,
     summary: null,
@@ -194,6 +196,11 @@ Page({
       this.setData({ favorite: added });
       wx.showToast({ title: added ? "已收藏" : "已取消", icon: "none" });
     });
+  },
+
+  toggleEvidence(event) {
+    const id = event.currentTarget.dataset.id;
+    this.setData({ [`evidenceOpen.${id}`]: !this.data.evidenceOpen[id] });
   },
 
   goRecords() {

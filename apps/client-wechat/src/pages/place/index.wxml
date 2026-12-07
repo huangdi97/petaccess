@@ -47,10 +47,13 @@
           <image wx:elif="{{evidence.poster}}" class="pa-evidence-img" src="{{evidence.poster}}" mode="widthFix"></image>
           <view wx:if="{{evidence.video}}" class="pa-fine">视频证据（请在网页端查看）</view>
           <view class="pa-meta">{{evidence.caption}} · 证据 · 已审核</view>
-          <view wx:if="{{evidence.credit}}" class="pa-fine">图片：{{evidence.credit}}</view>
-          <view wx:if="{{evidence.licenseUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.licenseUrl}}" bindtap="openSource">复制许可条款链接（{{evidence.license}}）</view>
-          <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
-          <view wx:if="{{evidence.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.sourceUrl}}" bindtap="openSource">复制证据来源链接</view>
+<view class="pa-fold-toggle" data-id="{{evidence.id}}" bindtap="toggleEvidence">{{evidenceOpen[evidence.id] ? "收起来源与核验" : "来源与核验"}}</view>
+          <view wx:if="{{evidenceOpen[evidence.id]}}">
+            <view wx:if="{{evidence.credit}}" class="pa-fine">图片：{{evidence.credit}}</view>
+            <view wx:if="{{evidence.licenseUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.licenseUrl}}" bindtap="openSource">复制许可链接（{{evidence.license}}）</view>
+            <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
+            <view wx:if="{{evidence.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.sourceUrl}}" bindtap="openSource">复制来源链接</view>
+          </view>
         </view>
         <view wx:if="{{item.dispute}}" class="pa-warn">{{item.dispute}}</view>
         <view class="pa-meta">来源：{{item.sourceTitle}}</view>
@@ -68,10 +71,13 @@
         <view wx:for="{{item.evidence}}" wx:for-item="evidence" wx:key="id" class="pa-evidence">
           <image wx:if="{{evidence.image}}" class="pa-evidence-img" src="{{evidence.image}}" mode="widthFix"></image>
           <image wx:elif="{{evidence.poster}}" class="pa-evidence-img" src="{{evidence.poster}}" mode="widthFix"></image>
-          <view wx:if="{{evidence.video}}" class="pa-fine">视频证据 · 小程序内不播放，请在网页端查看。</view>
-          <view class="pa-meta">{{evidence.caption}} · 证据 · 已审核 · {{evidence.rights}}</view>
-          <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
-          <view wx:if="{{evidence.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.sourceUrl}}" bindtap="openSource">复制证据来源链接</view>
+          <view wx:if="{{evidence.video}}" class="pa-fine">视频证据（请在网页端查看）</view>
+          <view class="pa-meta">{{evidence.caption}} · 证据 · 已审核</view>
+<view class="pa-fold-toggle" data-id="{{evidence.id}}" bindtap="toggleEvidence">{{evidenceOpen[evidence.id] ? "收起来源与核验" : "来源与核验"}}</view>
+          <view wx:if="{{evidenceOpen[evidence.id]}}">
+            <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
+            <view wx:if="{{evidence.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.sourceUrl}}" bindtap="openSource">复制来源链接</view>
+          </view>
         </view>
         <view class="pa-meta">来源：{{item.sourceTitle}}</view>
         <view wx:if="{{item.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{item.sourceUrl}}" bindtap="openSource">复制来源链接</view>
