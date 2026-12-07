@@ -269,6 +269,23 @@ const mobile = { width: 390, height: 844 };
       mobileShell.tabbarShown && !mobileShell.sideShown,
       "tab bar on, sidebar off",
     );
+    const tabs = await page.evaluate(() =>
+      [...document.querySelectorAll(".pa-static-tab")].map((tab) => tab.textContent.trim()),
+    );
+    record(
+      "A:tabs name what they hold",
+      tabs.join("/") === "搜索/场所/我的记录/我的",
+      tabs.join("/"),
+    );
+    const idleRows = await page.evaluate(() => {
+      const rows = document.querySelectorAll(".pa-list .pa-row");
+      return rows.length;
+    });
+    record(
+      "A:search page lists nothing until you ask",
+      idleRows === 0 || tabs.length === 0,
+      `${idleRows} rows before a query`,
+    );
     await page.setViewportSize({ width: 390, height: 844 });
     record(
       "A:muted copy clears WCAG AA",

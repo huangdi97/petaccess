@@ -14,13 +14,13 @@ export const staticRoutes: RouteRecordRaw[] = [
     path: "/",
     name: "discovery",
     component: () => import("./views/StaticDiscoveryView.vue"),
-    meta: { title: "发现" },
+    meta: { title: "搜索" },
   },
   {
     path: "/spaces",
     name: "spaces",
     component: () => import("./views/StaticSpacesView.vue"),
-    meta: { title: "空间" },
+    meta: { title: "场所" },
   },
   {
     path: "/place/:id",
@@ -32,7 +32,7 @@ export const staticRoutes: RouteRecordRaw[] = [
     path: "/records",
     name: "records",
     component: () => import("./views/StaticRecordsView.vue"),
-    meta: { title: "记录" },
+    meta: { title: "我的记录" },
   },
   {
     path: "/pets",
@@ -79,13 +79,13 @@ export const staticRoutes: RouteRecordRaw[] = [
 ];
 
 /**
- * Four tabs, not five: the bar answers "where can I go", not "what can I set up".
- * A pet profile is a thing you configure once, so it lives inside 我的; recording
+ * Four tabs, not five, and each names what it holds: 搜索 finds one place, 场所 browses
+ * them all, 我的记录 keeps what you saw yourself. A pet profile is configured once, so it lives inside 我的; recording
  * on site is a thing you do at the door, so it keeps its own tab.
  */
 export const primaryTabs = [
-  { name: "discovery", path: "/", label: "发现", icon: "search" },
-  { name: "spaces", path: "/spaces", label: "空间", icon: "map" },
-  { name: "records", path: "/records", label: "记录", icon: "document" },
+  { name: "discovery", path: "/", label: "搜索", icon: "search" },
+  { name: "spaces", path: "/spaces", label: "场所", icon: "map" },
+  { name: "records", path: "/records", label: "我的记录", icon: "document" },
   { name: "mine", path: "/mine", label: "我的", icon: "settings" },
 ] as const satisfies readonly { name: string; path: string; label: string; icon: IconName }[];

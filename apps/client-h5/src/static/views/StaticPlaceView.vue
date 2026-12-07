@@ -133,7 +133,7 @@ watch(
       <PlaceAnswerSection />
 
       <section class="pa-block">
-        <h2>查询语境</h2>
+        <h2>筛选条件</h2>
         <div class="pa-controls">
           <label class="pa-field">
             <span>我的角色</span>
@@ -185,9 +185,9 @@ watch(
         </p>
       </section>
 
-      <ClaimRequest :place-id="bundle.place.place_id" />
-
       <PlaceDetailsSections :bundle="bundle" />
+
+      <ClaimRequest :place-id="bundle.place.place_id" />
     </template>
   </section>
 </template>

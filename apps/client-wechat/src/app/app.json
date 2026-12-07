@@ -25,15 +25,15 @@
     "list": [
       {
         "pagePath": "pages/discovery/index",
-        "text": "发现"
+        "text": "搜索"
       },
       {
         "pagePath": "pages/spaces/index",
-        "text": "空间"
+        "text": "场所"
       },
       {
         "pagePath": "pages/records/index",
-        "text": "记录"
+        "text": "我的记录"
       },
       {
         "pagePath": "pages/mine/index",

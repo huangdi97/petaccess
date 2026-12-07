@@ -6,6 +6,7 @@ Page({
     cities: [],
     cityIndex: 0,
     places: [],
+    hasQuery: false,
     reason: "",
     banner: null,
     version: null,
@@ -26,10 +27,12 @@ Page({
       0,
       state.cities.findIndex((city) => city.city_id === state.cityId),
     );
+    const hasQuery = this.data.text.trim().length > 0;
     this.setData({
       cities,
       cityIndex,
-      places: state.places.map((place) => ({
+      hasQuery,
+      places: (hasQuery ? state.places : []).map((place) => ({
         id: place.place_id,
         name: place.display_name,
         meta: [place.category, place.administrative_area_name].filter(Boolean).join(" · "),

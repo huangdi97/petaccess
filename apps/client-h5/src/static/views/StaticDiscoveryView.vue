@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** 发现：先让用户完成一次查询，不要先要账号、宠物或定位。 */
+/** 搜索：先让用户完成一次查询，不要先要账号、宠物或定位。列表只在有查询时出现。 */
 import { computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
@@ -15,6 +15,10 @@ const categories = Object.entries(CATEGORY_LABELS);
 const roles = ["browse_public_facts", "with_animal", "personal_coexistence_preference"] as const;
 const actions = RULE_ACTIONS.map((value) => ({ value, label: actionLabel(value) }));
 const coverage = computed(() => state.manifest?.coverage_statistics ?? null);
+/** 没有查询就没有结果：这页负责回答，不负责陈列。 */
+const hasQuery = computed(
+  () => state.searchText.trim().length > 0 || state.searchCategory !== null,
+);
 const emptyCopy = computed(() => {
   if (state.searching) return "";
   if (state.searchReason === "no_match") return "没有匹配的场所。换一个名称、品牌或别名试试。";
@@ -102,6 +106,10 @@ onMounted(() => {
 
     <p v-if="emptyCopy" class="pa-empty">{{ emptyCopy }}</p>
 
+    <p v-else-if="!hasQuery" class="pa-fine">
+      还没有查询。输入名称，或直接去「场所」按城市和类别浏览。
+    </p>
+
     <ul v-else class="pa-list">
       <li v-for="place in state.searchResults.slice(0, 3)" :key="place.place_id">
         <button
@@ -133,12 +141,12 @@ onMounted(() => {
 
     <div class="pa-actions">
       <button type="button" class="pa-secondary" @click="router.push('/spaces')">
-        按城市浏览全部空间
+        浏览全部场所
       </button>
     </div>
 
     <section v-if="state.history.length" class="pa-section">
-      <h2>最近浏览</h2>
+      <h2>最近查过</h2>
       <ul class="pa-list">
         <li v-for="entry in state.history.slice(0, 3)" :key="entry.place_id">
           <button type="button" class="pa-row" @click="router.push(`/place/${entry.place_id}`)">
