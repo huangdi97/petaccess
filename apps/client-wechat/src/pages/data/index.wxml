@@ -1,0 +1,27 @@
+<view class="pa-page">
+  <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view class="pa-title">数据与更新</view>
+  <view class="pa-lede">数据随代码包发布，是版本化快照，不连接后端服务。</view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">当前数据包</view>
+    <view class="pa-meta">版本 {{info.version}}</view>
+    <view class="pa-meta">发布 {{info.publishedAt}}</view>
+    <view class="pa-meta">状态 {{info.status}}</view>
+    <view wx:if="{{info.coverage}}" class="pa-meta">
+      {{info.coverage.cities}} 城市 · {{info.coverage.places}} 场所 · {{info.coverage.rules}} 规则 · {{info.coverage.sources}} 来源
+    </view>
+    <view wx:if="{{fixture}}" class="pa-fine">这是虚构测试数据，不是真实场所，也不是已审核的公共数据。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">覆盖</view>
+    <view class="pa-meta" wx:for="{{cities}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">更新策略（真实行为）</view>
+    <view class="pa-fine">本构建不执行任何联网数据更新；不会请求自建 API，也不会在失败时改用别的数据源。远程增量更新与签名校验属于后续工作。</view>
+    <view class="pa-meta" wx:for="{{warnings}}" wx:key="*this">{{item}}</view>
+  </view>
+</view>

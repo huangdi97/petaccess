@@ -1,3 +1,14 @@
+> **v0.3-R1 — Static-First / Local-First（2026-12-04）**
+>
+> 首发渠道已调整为 **Web 静态站 + 微信小程序**，默认 Local-First：
+> **不需要自建后端、不需要地图 Key、不需要 AI Key、不需要注册登录**。
+> 静态站的命令：`pnpm build:web:static` / `pnpm preview:web:static`；
+> 小程序的构建：`node tools/wechat/build.mjs`。
+> 注意：当前随包数据是**显式标注的虚构夹具**（`publication_status=development_fixture`），
+> 真实公共数据发布仍待来源补齐与授权 —— 见 `docs/reports/R1_DATA_GOVERNANCE_REPORT.md`。
+> 架构与决策：`docs/architecture/STATIC_LOCAL_MVP_R1.md`、`DECISIONS.md` ADR-032…036。
+>
+> 下面这段是 v0.1.0 的原始说明，仍然有效（Connected 通道）。
 # PetAccess 宠物共处 — 宠物准入与公共空间共处规则平台
 
 > 产品名：**PetAccess / Place Animal Access Map**
@@ -169,3 +180,4 @@ MIT — 见 `apps/client-h5/src-tauri/Cargo.toml`（`license = "MIT"`）。
 
 `PROJECT_STATE.md` / `DECISIONS.md` / `ACCEPTANCE_MATRIX.md` / `BLOCKERS.md` /
 `docs/MASTER_DESIGN_v0.3_DEV.md` / `docs/release/`（v0.1.0 发布评审报告）。
+

@@ -1,0 +1,322 @@
+{
+  "generated_at": "2026-12-07T05:29:12.874Z",
+  "base": "http://127.0.0.1:4253",
+  "dataset_version": null,
+  "checks": 65,
+  "failed": 0,
+  "cross_origin_requests": 0,
+  "network_requests": 0,
+  "results": [
+    {
+      "check": "A:static shell renders without any API",
+      "ok": true
+    },
+    {
+      "check": "A:spaces list renders",
+      "ok": true
+    },
+    {
+      "check": "A:spaces lists published places",
+      "ok": true,
+      "detail": "5 rows"
+    },
+    {
+      "check": "A:place detail renders rules",
+      "ok": true
+    },
+    {
+      "check": "A:place detail shows a source with time",
+      "ok": true
+    },
+    {
+      "check": "A:header states dataset version",
+      "ok": true
+    },
+    {
+      "check": "A:bottom bar carries four tabs",
+      "ok": true,
+      "detail": "4 tabs"
+    },
+    {
+      "check": "A:footer is not a second navigation",
+      "ok": true,
+      "detail": "0 buttons"
+    },
+    {
+      "check": "A:pet profile stays reachable outside the bar",
+      "ok": true,
+      "detail": "deep link"
+    },
+    {
+      "check": "A:fixture banner is visible for fixture data",
+      "ok": true
+    },
+    {
+      "check": "A:terms page states it is a draft",
+      "ok": true,
+      "detail": "用户协议 · 7 sections"
+    },
+    {
+      "check": "A:submission asks for consent first",
+      "ok": true,
+      "detail": "1 checkbox(es)"
+    },
+    {
+      "check": "A:judgement is a lead even without a context",
+      "ok": true,
+      "detail": "18px"
+    },
+    {
+      "check": "A:judgement leads the page as one sentence",
+      "ok": true,
+      "detail": "20px / unknown"
+    },
+    {
+      "check": "A:judgement sits above the sections",
+      "ok": true,
+      "detail": "top"
+    },
+    {
+      "check": "A:reading measure stays under 720px",
+      "ok": true,
+      "detail": "390px"
+    },
+    {
+      "check": "A:content column is centred",
+      "ok": true,
+      "detail": "0/0"
+    },
+    {
+      "check": "A:desktop measure stays under 720px",
+      "ok": true,
+      "detail": "720px"
+    },
+    {
+      "check": "A:desktop content sits in the body column",
+      "ok": true,
+      "detail": "412/148"
+    },
+    {
+      "check": "A:desktop navigation is a left sidebar",
+      "ok": true,
+      "detail": "264px side, tab bar off"
+    },
+    {
+      "check": "A:mobile navigation is the bottom bar",
+      "ok": true,
+      "detail": "tab bar on, sidebar off"
+    },
+    {
+      "check": "A:muted copy clears WCAG AA",
+      "ok": true,
+      "detail": "5.40"
+    },
+    {
+      "check": "A:judgement is a distinct card",
+      "ok": true,
+      "detail": "rgb(247, 233, 216)"
+    },
+    {
+      "check": "A:buttons clear 44px touch height",
+      "ok": true,
+      "detail": "44,44,44,44,44,44,44,44,44"
+    },
+    {
+      "check": "A:place header carries a category band",
+      "ok": true,
+      "detail": "gradient"
+    },
+    {
+      "check": "A:judgement card carries a colour wash",
+      "ok": true,
+      "detail": "gradient"
+    },
+    {
+      "check": "A:a contradicting observation is stated, not hidden",
+      "ok": true,
+      "detail": "现场记录与之不符：该区域立有禁止入内的标识，但仍有犬只被带入。"
+    },
+    {
+      "check": "A:a disputed rule says so, and can be challenged",
+      "ok": true,
+      "detail": "notice + form"
+    },
+    {
+      "check": "A:a superseded rule shows the rule that replaced it",
+      "ok": true,
+      "detail": "该规则状态：已被新规则取代 · 现行规则：允许 （原为 禁止）"
+    },
+    {
+      "check": "A:an upheld dispute shows its correction, and the venue can claim",
+      "ok": true,
+      "detail": "upheld + claim form"
+    },
+    {
+      "check": "A:a claimed venue speaks for itself, attributed",
+      "ok": true,
+      "detail": "管理方说明 本园全天允许牵引犬通行；标有禁止入内的区域不在此列。 — 示例公园管"
+    },
+    {
+      "check": "A:place aggregates every cited source",
+      "ok": true,
+      "detail": "12 sources"
+    },
+    {
+      "check": "A:observation-cited source is listed",
+      "ok": true,
+      "detail": "onsite signage"
+    },
+    {
+      "check": "A:a source without a page says so",
+      "ok": true,
+      "detail": "explicit hole"
+    },
+    {
+      "check": "A:each source with a page is one click away",
+      "ok": true,
+      "detail": "4 links"
+    },
+    {
+      "check": "A:cover names its origin",
+      "ok": true,
+      "detail": "1 link"
+    },
+    {
+      "check": "A:cover image renders from the dataset",
+      "ok": true,
+      "detail": "600px wide"
+    },
+    {
+      "check": "A:cover is labelled as a header, not evidence",
+      "ok": true
+    },
+    {
+      "check": "A:place title sits on the cover, once",
+      "ok": true,
+      "detail": "1 h1"
+    },
+    {
+      "check": "A:hero scrim is a gradient under white text",
+      "ok": true,
+      "detail": "rgb(255, 255, 255)"
+    },
+    {
+      "check": "A:rule verdict leads at body size",
+      "ok": true,
+      "detail": "16px"
+    },
+    {
+      "check": "A:section headings are body size",
+      "ok": true,
+      "detail": "16px"
+    },
+    {
+      "check": "A:secondary copy stays above 12px",
+      "ok": true,
+      "detail": "14px"
+    },
+    {
+      "check": "A:no published text below 12px",
+      "ok": true,
+      "detail": "0 tiny nodes"
+    },
+    {
+      "check": "A:type scale has at most five steps",
+      "ok": true,
+      "detail": "12/14/16/20/24"
+    },
+    {
+      "check": "A:evidence media is attached to its claim",
+      "ok": true,
+      "detail": "2 cards"
+    },
+    {
+      "check": "A:evidence image renders",
+      "ok": true,
+      "detail": "600px wide"
+    },
+    {
+      "check": "A:photo credit and licence are published",
+      "ok": true
+    },
+    {
+      "check": "A:evidence cards carry caption, rights and provenance",
+      "ok": true
+    },
+    {
+      "check": "A:observation keeps its own evidence",
+      "ok": true,
+      "detail": "1 on observations"
+    },
+    {
+      "check": "A:external links are noopener noreferrer",
+      "ok": true,
+      "detail": "noopener noreferrer"
+    },
+    {
+      "check": "A:listing rows keep one secondary line",
+      "ok": true,
+      "detail": "5/5 rows"
+    },
+    {
+      "check": "A:category chips are coloured, not uniform",
+      "ok": true,
+      "detail": "4 hues / 5 chips"
+    },
+    {
+      "check": "A:rows state the rule count for the current context",
+      "ok": true,
+      "detail": "公园 · 进入 3 条适用 （1 条条件） （1 条禁止） · 演示甲区 · 4 条规则 · 来源 2"
+    },
+    {
+      "check": "A:listing rows carry cover thumbnails",
+      "ok": true,
+      "detail": "5 thumbnails"
+    },
+    {
+      "check": "A:listing thumbnail renders",
+      "ok": true,
+      "detail": "600px wide"
+    },
+    {
+      "check": "A:listing covers are card-sized",
+      "ok": true,
+      "detail": "96px"
+    },
+    {
+      "check": "A:every listed place shows its published cover",
+      "ok": true,
+      "detail": "5 places"
+    },
+    {
+      "check": "A:rows acknowledge a press in under 200ms",
+      "ok": true,
+      "detail": "0.12s, 0.12s, 0.12s"
+    },
+    {
+      "check": "B:pets page is reachable without login",
+      "ok": true
+    },
+    {
+      "check": "B:pet profile is created locally",
+      "ok": true
+    },
+    {
+      "check": "B:pet profile survives a reload",
+      "ok": true
+    },
+    {
+      "check": "B:coexistence preference persists",
+      "ok": true
+    },
+    {
+      "check": "E:service worker active after first load",
+      "ok": true
+    },
+    {
+      "check": "E:reload while offline still serves the shell",
+      "ok": true,
+      "detail": "PA\nPetAccess\n城市动物准入与共处信息\n演示城市（虚构）\n数据版本 2026.12.07 · 测试数据\n当前展示的是虚构测试数据（developmen"
+    }
+  ]
+}

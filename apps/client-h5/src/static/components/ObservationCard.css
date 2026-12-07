@@ -1,0 +1,42 @@
+/* One device-local observation card. Tokens only. */
+.pa-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--pa-color-border-subtle);
+}
+.pa-item-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 3px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.pa-badge {
+  padding: 2px 8px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-meta {
+  margin: 0 0 2px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--pa-color-text-muted);
+}
+.pa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+.pa-link {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  min-height: 32px;
+  font-size: 14px;
+  color: var(--pa-color-accent);
+  text-decoration: underline;
+  cursor: pointer;
+}

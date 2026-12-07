@@ -1,0 +1,25 @@
+/* 场所页复用 app.wxss */
+.pa-effect {
+  color: #23503b;
+}
+.pa-media-img {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  border-radius: 6px;
+}
+
+.pa-cover {
+  margin-bottom: 10px;
+}
+.pa-evidence {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+}
+.pa-evidence-img {
+  display: block;
+  width: 100%;
+  margin-bottom: 6px;
+  border-radius: 6px;
+}

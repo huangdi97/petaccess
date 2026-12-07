@@ -1,3 +1,36 @@
+## Current phase（2026-12-07 — R1 静态通道：产品层回填，规则/证据/异议/协议成型）
+
+- **导航与壳层**：底栏 4 项（发现 / 空间 / 记录 / 我的），宠物档案移入「我的」；≥1024px 改为左侧 264px 常驻侧栏，内容区 720px 居中；页脚不再重复导航。
+- **设计系统（可测量）**：字号 **12 / 14 / 16 / 18 / 20 / 24**（6 档）、行高 1.55/1.35、间距 4/8/12/16/24、控件圆角 8 / 卡片 12、断点 640/1024；次要文字对比 5.40:1、按钮 ≥44px、列表缩略图 96px；头图为 16:9 hero，标题压在图上的 72% 遮罩内（AA）。
+- **坐标已从产品面移除**：不再有坐标行、"未收录坐标"、示意图/散点、覆盖率中的坐标统计；`SpatialSketch`/`SpatialOverview` 删除。数据层仍保留 `location`/`coordinate_source`（未渲染）。
+- **媒体模型**：`role: cover | evidence`，证据必须绑定 `target_type/target_id`；开放许可需署名+条款链接；第三方平台图与视频缺封面均在构建时拒绝；头图只作装饰，永不作证据。
+- **审核留痕**：`datasets/fixtures/review-log.json` 记录决策（reviewer、时间、内容哈希、五项清单）；构建器**用决策覆盖**媒体上的 reviewer/时间，换图即需重审。
+- **提交**：场所级贡献包（`petaccess-contribution/1`，**不含坐标**，含协议版本）；图片走单独通道，包内只放 `filename/sha256/bytes`。
+- **异议与认领**：`petaccess-dispute/1`（五种固定理由，状态 open/upheld/withdrawn，页面原文展示"存在争议/异议成立/已撤回"）、`petaccess-claim/1`（≥20 字证明）；CLI `import-disputes` / `import-claims` / `decide-dispute`（决定需 reviewer+时间+摘要）；**异议 ≠ 下架**。
+- **规则替换**：`supersedes_rule_id`；旧规则标 superseded 并显示"现行规则"，评估器不采用被取代规则；校验器拒绝指向不存在/自身的替换。
+- **协议**：`docs/TERMS.md` 草案（含三处待律师审阅的条款）；`/terms` 页面；提交前必须同意，同意带版本+时间戳并写入包。
+- **实测**：`test:static-local` **154 pass / 0 fail**；浏览器验收 **64 checks / 0 failed**；`files_verified: 18`；ESLint 0；Prettier 全过；Engineering gate PASS；微信包 **610.5 KB**。
+- **已知缺口**：微信端仅有缩略图与来源，尚未提供异议/认领入口；异议包的 `decide-dispute` 结果需人工录入 fixture 才会改变页面（builder 只应用决定日志，不自动导入）；协议仍为草案（BLOCKED_HUMAN：需执业律师）。
+- **工具链**：本机 `git push` 需经 dulwich（`git-remote-https` 缺失）；本轮推送曾多次被网络重置，重试后成功。
+
+## Current phase（2026-12-04 — v0.3-R1 STATIC-LOCAL：Web + 微信小程序首发通道打通）
+
+- **发行路径正式调整**（ADR-032…036）：首发 = `STATIC_LOCAL_WEB` + `STATIC_LOCAL_WECHAT`，
+  默认 Local-First；Connected（`services/api` + `apps/admin` + 现有 H5/Tauri）完整保留，
+  原 release fail-closed 门禁仅对 Connected 生效。
+- **已实测通过**：`pnpm build:web:static`（vue-tsc 0 error）、静态服务器无 API 运行、
+  浏览器验收 13/13 PASS（含断网刷新）、`node tools/wechat/build.mjs`（39 文件 / 123.1 KB）、
+  `pnpm test:static-local`（103 pass / 0 fail：domain-parity 51、local-first 16、static-data 18、
+  web-static 4、wechat 14）、`pnpm --filter @petaccess/client-h5 build`（Connected 回归）。
+- **数据**：真实公共数据发布 **0 条**。pilot 33 条候选的人工决定为 APPROVED 23 / HOLD 9 / REJECTED 5，
+  获批条目尚未补齐一手来源与公开发布授权，因此随包数据是显式标注的虚构夹具
+  （`publication_status=development_fixture`）。详见 `docs/reports/R1_DATA_GOVERNANCE_REPORT.md`。
+- **维护者闭环**：`pnpm maintainer <command>` 七个命令（导入贡献 / 校验候选 / 应用具名真人决定 / 构建 / 校验 / 重建索引 / 发布 dry-run），9 用例全 PASS；Agent 无法代签（无 reviewer 即退出码 1 且不改动 registry）。\r\n- **CI 与 PR**：分支已推送，Draft PR **#3**；`Static Local CI`（新增）与既有 `PR CI`（Engineering gate / Frontend / Backend / Playwright）**全绿**。`git push` 通过 dulwich 完成（本机 Git 缺 HTTPS helper）。
+- **阻塞**：小程序 DevTools/真机（BLOCKED_EXTERNAL）、正式托管/域名/备案（BLOCKED_HUMAN/EXTERNAL）、
+  真人视觉验收（PENDING_REVIEW）、`v05_resolver` 语义移植（DEFERRED）。
+- **本机工具链缺陷**：Git 2.55 缺 `git-remote-https`，`git fetch/push` 不可用；
+  本轮用 `gh api` + dulwich 取回真实远端对象，**因此无法推送分支或创建 PR**（BLOCKED_EXTERNAL）。
+- 证据目录：`artifacts/static-local-r1/`；报告：`docs/reports/R1_*.md`。
 ## Current phase（2026-11-05 — v0.2.0 已打 tag；Release CI 因缺公共 API 配置而阻塞）
 
 - **`v0.2.0` 已打 tag**（`8eb5f32e`）：版本 SSOT 全量升到 0.2.0（7 个 `package.json` + `tauri.conf.json` + `Cargo.toml` + `Cargo.lock` 的 crate 条目 + `check_version_drift.py` 的 `EXPECTED`），`VERSION_DRIFT = 0`。`release-ci.yml` 的产物名改为按 tag 派生（`github.ref_name` / `GITHUB_REF_NAME#v`），不再硬编码版本；否则下一版会产出标着旧版本号的文件。`tauri.conf.json` 的 `longDescription` 与 `Cargo.toml` 的 `description` 中的 "0.1.0 Early Preview" 同步为 0.2.0 —— 这两处是用户可见文案，不同步就会对用户说谎。`apps/client/manifest.json` 的 `versionName` 同步；其 `versionCode` 保持 100（升 `versionCode` 属上架发布决策，不是版本 SSOT 的事），需要你定。
@@ -946,3 +979,6 @@ direct-v8 在若干页面达到了机器契约，但出现了「结构正确、�
 
 ## Truth rule
 Never infer PASS。
+
+
+

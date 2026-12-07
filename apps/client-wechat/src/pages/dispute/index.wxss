@@ -1,0 +1,13 @@
+.pa-input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid rgba(28, 43, 36, 0.16);
+  border-radius: 8px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+textarea.pa-input {
+  min-height: 96px;
+}

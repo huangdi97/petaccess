@@ -1,0 +1,94 @@
+/* Style for StaticSpacesView.vue — kept out of the SFC so the file stays inside
+   the engineering gate's vue budget. Tokens only: no raw colour literals. */
+.pa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pa-page-head h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.pa-lede {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--pa-color-text-muted);
+}
+.pa-filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pa-filters select {
+  padding: 9px 8px;
+  font-size: 14px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 8px;
+  background: var(--pa-color-bg-surface);
+  min-width: 0;
+}
+.pa-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pa-list li + li {
+  border-top: 1px solid var(--pa-color-border-subtle);
+}
+.pa-row {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 18px 2px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  row-gap: 3px;
+  align-items: start;
+  cursor: pointer;
+}
+.pa-row-thumb {
+  grid-row: span 3;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--pa-color-surface-warm);
+}
+
+.pa-row-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.pa-row-meta {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--pa-color-text-muted);
+}
+
+.pa-note,
+.pa-empty {
+  font-size: 14px;
+  color: var(--pa-color-text-muted);
+  padding: 16px 0;
+}
+.pa-fine {
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+  line-height: 1.55;
+  border-top: 1px solid var(--pa-color-border-subtle);
+  padding-top: 8px;
+}
+@media (max-width: 640px) {
+  .pa-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pa-row-title :deep(.place-type-glyph) {
+  vertical-align: -3px;
+  margin-right: 8px;
+  color: var(--pa-color-accent);
+}

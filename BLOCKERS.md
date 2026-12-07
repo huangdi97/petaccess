@@ -299,3 +299,38 @@ HBuilderX is not a current Android blocker.
   `uv run python scripts/isolated_db.py --role TEST --reset` →
   `DATABASE_URL=…petaccess_test uv run pytest -q` 全量绿；
   `docs/reality/REALITY_DB_MIGRATION_VERIFICATION.md` 结论改 PASS。
+
+---
+
+## B-32 真实公共数据尚未发布 — BLOCKED_HUMAN
+
+- 缺什么：23 条人工批准候选的**(a) 一手来源与权利状态补齐**、**(b) 产品所有者对静态公开发布的授权**。
+- 为什么：发布是对外行为；Agent 不得代签、不得代发布。历史台账中多条证据仍是 `snippet ×N（需核验）`。
+- 用户要做什么：逐条确认来源；给出「授权发布」的明确决定。
+- 拿到后执行：`pnpm data:build --registry datasets/registry/<city>-reviewed.json --publication-status reviewed`
+  → `pnpm data:validate` → `pnpm build:web:static` → `node tools/wechat/build.mjs`。
+- 影响 Gate：G21、G39。
+
+## B-33 微信小程序 DevTools / 真机未验证 — BLOCKED_EXTERNAL
+
+- 缺什么：微信开发者工具安装、正式 AppID（当前 `touristappid` 占位）、真机。
+- 为什么：无 AppID 与设备，无法执行预览/真机验收，也不能把「可构建」说成「可上线」。
+- 用户要做什么：提供 AppID 与一台设备；或在有 DevTools 的机器上导入 `apps/client-wechat`。
+- 拿到后执行：导入工程 → 预览 → 真机跑 发现/搜索/场所/判断/分享/记录 → 回填 `R1_WECHAT_RUNTIME_REPORT.md` §6。
+- 影响 Gate：G32、G37（部分）。
+
+## B-34 正式公网托管 / 域名 / 备案 — BLOCKED_EXTERNAL + BLOCKED_HUMAN
+
+- 缺什么：托管账号与费用授权、域名、如适用则需备案、内容治理与隐私披露的对外确认。
+- 为什么：未经授权不得购买资源、注册域名或修改 DNS。
+- 用户要做什么：确定托管方式（GitHub Pages 项目页 / Cloudflare Pages / 国内合规静态托管）并授权。
+- 拿到后执行：上传 `artifacts/static-local-r1/web-dist`（或 CI artifact `static-local-web`）→ 配置子路径 base → 验证深链接与离线。
+- 影响 Gate：G33（公网部分）、G38、G39。
+
+## B-35 Git HTTPS transport 缺失 — BLOCKED_EXTERNAL（工具链）
+
+- 缺什么：`git-remote-https.exe`（本机 Git 2.55 安装缺失/被杀软移除）。
+- 为什么：`git fetch/push/ls-remote` 全部失败；本轮通过 `gh api` + dulwich 取回对象并完成本地提交。
+- 用户要做什么：修复 Git 安装（重装或恢复 helper），或授权改用 SSH 远程。
+- 拿到后执行：`git push -u origin feat/static-local-web-miniprogram-r1` + 创建 Draft PR。
+- 影响 Gate：§34 的「推送工作分支并创建 Draft PR」。

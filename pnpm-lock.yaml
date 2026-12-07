@@ -230,6 +230,15 @@ importers:
       '@petaccess/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
+      '@petaccess/domain-core':
+        specifier: workspace:*
+        version: link:../../packages/domain-core
+      '@petaccess/static-data':
+        specifier: workspace:*
+        version: link:../../packages/static-data
+      '@petaccess/storage-adapters':
+        specifier: workspace:*
+        version: link:../../packages/storage-adapters
       '@tauri-apps/api':
         specifier: 2.11.1
         version: 2.11.1
@@ -256,6 +265,25 @@ importers:
         specifier: ^2.1.10
         version: 2.2.12(typescript@5.9.3)
 
+  apps/client-wechat:
+    dependencies:
+      '@petaccess/domain-core':
+        specifier: workspace:*
+        version: link:../../packages/domain-core
+      '@petaccess/static-data':
+        specifier: workspace:*
+        version: link:../../packages/static-data
+      '@petaccess/storage-adapters':
+        specifier: workspace:*
+        version: link:../../packages/storage-adapters
+    devDependencies:
+      esbuild:
+        specifier: ^0.25.12
+        version: 0.25.12
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
   packages/api-client:
     devDependencies:
       openapi-typescript:
@@ -279,6 +307,28 @@ importers:
         version: 5.9.3
 
   packages/design-tokens: {}
+
+  packages/domain-core:
+    devDependencies:
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  packages/static-data:
+    dependencies:
+      '@petaccess/domain-core':
+        specifier: workspace:*
+        version: link:../domain-core
+    devDependencies:
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
+
+  packages/storage-adapters:
+    devDependencies:
+      typescript:
+        specifier: ^5.7.0
+        version: 5.9.3
 
 packages:
 
@@ -699,6 +749,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@tauri-apps/api@2.11.1':
+    resolution: {integrity: sha512-M2FPuYND2m+wh5hfW9ZpSdxMPdEJovPBWwoHJmwUpysTYNHaOkVFN419m/K0LIgjb/7KU2vBgsUepJWugQCvAA==}
+
   '@tauri-apps/cli-darwin-arm64@2.11.5':
     resolution: {integrity: sha512-tggOiVOohjIHdiElbjeBfB41s6cmfsq+ZQ0PX0fEtCdsDdZ9cCi54e5gNK7tdPbR6JbdDe7RA4kbQdyyBUUk/Q==}
     engines: {node: '>= 10'}
@@ -769,9 +822,6 @@ packages:
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [win32]
-
-  '@tauri-apps/api@2.11.1':
-    resolution: {integrity: sha512-M2FPuYND2m+wh5hfW9ZpSdxMPdEJovPBWwoHJmwUpysTYNHaOkVFN419m/K0LIgjb/7KU2vBgsUepJWugQCvAA==}
 
   '@tauri-apps/cli@2.11.5':
     resolution: {integrity: sha512-YbeJ6tctNoo40purO4u3Eeo3RVqmsjJr0NoKQRu+4pvO4gMLzkjta7x0k96SxSLmx+rQ+8um1ThOlw+HLpgFug==}
@@ -1793,6 +1843,8 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.63.1':
     optional: true
 
+  '@tauri-apps/api@2.11.1': {}
+
   '@tauri-apps/cli-darwin-arm64@2.11.5':
     optional: true
 
@@ -1825,8 +1877,6 @@ snapshots:
 
   '@tauri-apps/cli-win32-x64-msvc@2.11.5':
     optional: true
-
-  '@tauri-apps/api@2.11.1': {}
 
   '@tauri-apps/cli@2.11.5':
     optionalDependencies:

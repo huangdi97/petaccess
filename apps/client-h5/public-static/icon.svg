@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="PetAccess">
+  <rect width="192" height="192" fill="#faf8f4"/>
+  <rect x="26" y="26" width="140" height="140" rx="6" fill="none" stroke="#23503b" stroke-width="4"/>
+  <text x="96" y="112" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="52" fill="#23503b">PA</text>
+</svg>

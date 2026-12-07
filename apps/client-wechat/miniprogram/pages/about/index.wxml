@@ -1,0 +1,27 @@
+<view class="pa-page">
+  <view class="pa-title">关于 PetAccess</view>
+  <view class="pa-lede">面向人与动物共处关系的城市公共空间信息与决策平台。收录准入规则、现场事实与来源。</view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">它不做什么</view>
+    <view class="pa-fine">不做宠物友好评分与场所排行榜；不做黑名单；不把「没有记录」说成「没有动物出现」；不把动物出现等同于卫生或安全违规；不让 AI 裁定事实或法律责任。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">结论怎么来的</view>
+    <view class="pa-fine">当前动物 → 当前行为 → 当前空间 → 适用规则 → 条件匹配 → 未知事项 → 来源。判定是确定性的，同一份数据与同一个语境永远得到同一个结论。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">词义</view>
+    <view class="pa-meta">允许：有已发布规则明确允许且无冲突。</view>
+    <view class="pa-meta">有条件允许：允许但需满足附加条件。</view>
+    <view class="pa-meta">禁止：有已发布规则明确禁止。</view>
+    <view class="pa-meta">信息不足：没有规则覆盖或缺少输入，不得据此认为允许或禁止。</view>
+    <view class="pa-meta">冲突：两条规则结论相反，客户端不裁定。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-fine">本小程序不请求手机号、微信登录、头像授权或后台定位；个人数据只保存在本设备。</view>
+  </view>
+</view>

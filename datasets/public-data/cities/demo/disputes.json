@@ -1,0 +1,28 @@
+[
+  {
+    "dispute_id": "99999999-9999-4999-8999-999999999901",
+    "place_id": "11111111-1111-4111-8111-111111111111",
+    "subject_type": "rule",
+    "subject_id": "33333333-3333-4333-8333-333333333332",
+    "reason_code": "out_of_date",
+    "statement": "该区域的禁入标识已于上月起撤除，现行管理方允许携犬通过。",
+    "filed_by": "场地管理方（演示）",
+    "filed_at": "2026-11-05T09:00:00",
+    "status": "open",
+    "resolution_note": null,
+    "city_id": "demo"
+  },
+  {
+    "dispute_id": "99999999-9999-4999-8999-999999999902",
+    "place_id": "11111111-1111-4111-8111-111111111111",
+    "subject_type": "rule",
+    "subject_id": "33333333-3333-4333-8333-333333333331",
+    "reason_code": "factually_wrong",
+    "statement": "该规则只适用于主园路，支路并未要求牵引。",
+    "filed_by": "场地管理方（演示）",
+    "filed_at": "2026-11-06T10:00:00",
+    "status": "upheld",
+    "resolution_note": "已更正：规则说明中补充了适用范围为主园路。",
+    "city_id": "demo"
+  }
+]

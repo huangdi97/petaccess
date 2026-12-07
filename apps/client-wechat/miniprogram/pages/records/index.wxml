@@ -1,0 +1,42 @@
+<view class="pa-page">
+  <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view class="pa-title">记录</view>
+  <view class="pa-lede">公开已核验事实、你自己的本地观察、尚未提交的草稿，是三种不同的东西。</view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">本设备私人观察（不上传）</view>
+    <input class="pa-input" placeholder="场所 ID" value="{{placeId}}" bindinput="onPlaceInput" />
+    <picker mode="selector" range="{{factTypes}}" value="{{factIndex}}" bindchange="onFactChange">
+      <view class="pa-input" style="margin-top:8px">类型：{{factTypes[factIndex]}}</view>
+    </picker>
+    <picker mode="date" value="{{observedAt}}" bindchange="onDateChange">
+      <view class="pa-input" style="margin-top:8px">观察日期：{{observedAt}}</view>
+    </picker>
+    <input class="pa-input" style="margin-top:8px" placeholder="只写你实际看到的事实" value="{{note}}" bindinput="onNoteInput" />
+    <view class="pa-button" bindtap="addObservation">保存本地观察</view>
+    <view class="pa-row" wx:for="{{observations}}" wx:key="id">
+      <view class="pa-row-main">{{item.text}}</view>
+      <view class="pa-meta">{{item.place}} · {{item.note}}</view>
+      <view class="pa-button-plain" style="margin-top:6px" data-id="{{item.id}}" bindtap="exportPackage">生成提交包</view>
+      <view class="pa-button-plain" style="margin-top:6px" data-id="{{item.id}}" bindtap="removeObservation">删除</view>
+    </view>
+    <view wx:if="{{observations.length === 0}}" class="pa-empty">还没有本地观察。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">贡献草稿（未提交）</view>
+    <picker mode="selector" range="{{draftKinds}}" value="{{draftKindIndex}}" bindchange="onDraftKindChange">
+      <view class="pa-input">类别：{{draftKinds[draftKindIndex]}}</view>
+    </picker>
+    <input class="pa-input" style="margin-top:8px" placeholder="事实摘要" value="{{draftNote}}" bindinput="onDraftNoteInput" />
+    <view class="pa-button" bindtap="addDraft">保存草稿</view>
+    <view class="pa-row" wx:for="{{drafts}}" wx:key="id">
+      <view class="pa-row-main">{{item.text}}</view>
+      <view class="pa-meta">{{item.place}}</view>
+      <view class="pa-button-plain" style="margin-top:6px" data-id="{{item.id}}" bindtap="exportDraft">导出</view>
+      <view class="pa-button-plain" data-id="{{item.id}}" bindtap="removeDraft">删除</view>
+    </view>
+    <view wx:if="{{drafts.length === 0}}" class="pa-empty">还没有草稿。</view>
+    <view class="pa-fine">导出只是把内容交给你，不代表已送达维护者，更不代表已发布。</view>
+  </view>
+</view>

@@ -15,7 +15,7 @@
   /* v0.2.4 Productization (§9/§45): 去黄收口 —— app 背景回退中性暖白/浅灰,
    * sunken/supporting 用极浅中性灰；warm tint 只保留给真正 conditional 语义区,
    * 不作为通用页面背景。中性 surface 占 >=90%。 */
-  --pa-color-bg-app: #f8f8f7;
+  --pa-color-bg-app: #faf7f2;
   --pa-color-bg-surface: #ffffff;
   --pa-color-bg-sunken: #f2f4f6;
   --pa-color-bg-overlay: rgba(20, 28, 36, 0.44);
@@ -42,13 +42,40 @@
 
   /* --- colour: lines ----------------------------------------------------- */
   --pa-color-border: #e4e8ec;
-  --pa-color-border-subtle: #eef2f5;
+  --pa-color-border-subtle: #dde3e9;
   --pa-color-border-strong: #c8d0d8;
   --pa-color-focus: #34618e;
   --pa-color-border-focus: #34618e;
 
   /* --- colour: brand / action -------------------------------------------- */
+  /* Media overlays and status washes: literals live here, never in a component. */
+  --pa-color-scrim-clear: rgba(0, 0, 0, 0);
+  --pa-color-scrim: rgba(0, 0, 0, 0.55);
+  --pa-color-scrim-strong: rgba(0, 0, 0, 0.72);
+  --pa-color-text-on-media: #ffffff;
+  --pa-color-text-on-media-shadow: rgba(0, 0, 0, 0.4);
+  --pa-color-wash-allowed: rgba(47, 109, 71, 0.12);
+  --pa-color-wash-conditional: rgba(160, 61, 44, 0.1);
+  --pa-color-wash-restricted: rgba(160, 61, 44, 0.18);
   --pa-color-accent: #34618e;
+  /* One hue per place category: the list stays scannable without decorating facts */
+  --pa-color-category-park: #2f6d47;
+  --pa-color-category-park-bg: #d7e9da;
+  --pa-color-category-park-band: #eef6ee;
+  --pa-color-category-mall: #8a5321;
+  --pa-color-category-mall-bg: #f6e3c8;
+  --pa-color-category-mall-band: #fbf0dd;
+  --pa-color-category-restaurant: #a03d2c;
+  --pa-color-category-restaurant-bg: #f7dcd4;
+  --pa-color-category-restaurant-band: #fbe9e3;
+  --pa-color-category-transit: #2f5a86;
+  --pa-color-category-transit-bg: #d8e6f5;
+  --pa-color-category-transit-band: #e9f1fa;
+  --pa-color-category-culture: #6b4f86;
+  --pa-color-category-culture-bg: #e4dbf2;
+  --pa-color-category-culture-band: #f0eaf8;
+  --pa-color-category-other: #5c6772;
+  --pa-color-category-other-bg: #edf0f2;
   --pa-color-accent-hover: #2b5379;
   --pa-color-accent-active: #244763;
   --pa-color-accent-weak: #e7eef5;
@@ -148,10 +175,10 @@
   /* --- typography -------------------------------------------------------- */
   --pa-font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
   --pa-font-family-numeric: "Segoe UI", "SF Pro Text", system-ui, sans-serif;
-  --pa-font-size-xs: 11px;
+  --pa-font-size-xs: 12px;
   --pa-font-size-sm: 12px;
-  --pa-font-size-md: 13px;
-  --pa-font-size-base: 15px;
+  --pa-font-size-md: 14px;
+  --pa-font-size-base: 16px;
   --pa-font-size-lg: 16px;
   --pa-font-size-xl: 18px;
   --pa-font-size-2xl: 20px;

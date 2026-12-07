@@ -7,14 +7,19 @@
   "scripts": {
     "dev": "vite --port 5174",
     "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview --port 5175"
+    "preview": "vite preview --port 5175",
+    "build:web:static": "vue-tsc --noEmit && vite build --config vite.static.config.ts && node ../../tools/static-web/assemble.mjs",
+    "preview:web:static": "node ../../tools/static-web/serve.mjs ../../apps/client-h5/dist-static"
   },
   "dependencies": {
     "@petaccess/client-core": "workspace:*",
     "@petaccess/design-tokens": "workspace:*",
     "@tauri-apps/api": "2.11.1",
     "vue": "^3.5.13",
-    "vue-router": "^4.5.0"
+    "vue-router": "^4.5.0",
+    "@petaccess/domain-core": "workspace:*",
+    "@petaccess/static-data": "workspace:*",
+    "@petaccess/storage-adapters": "workspace:*"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.11.5",
