@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T15:09:49.698Z",
-  "base": "http://127.0.0.1:4295",
+  "generated_at": "2026-12-08T17:49:54.057Z",
+  "base": "http://127.0.0.1:4297",
   "dataset_version": null,
   "checks": 73,
   "failed": 0,
@@ -144,7 +144,7 @@
     {
       "check": "A:buttons clear 44px touch height",
       "ok": true,
-      "detail": "44,44,44,44,44,44,44,44,44"
+      "detail": "44,44,44,44,44,44,44,44,44,44"
     },
     {
       "check": "A:place header carries a category band",

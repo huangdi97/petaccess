@@ -21,6 +21,14 @@ Page({
     });
   },
 
+  onShareAppMessage() {
+    return { title: "按城市浏览：哪些场所允许带宠物", path: "/pages/spaces/index" };
+  },
+
+  onShareTimeline() {
+    return { title: "按城市浏览：哪些场所允许带宠物" };
+  },
+
   openPlace(event) {
     wx.navigateTo({ url: `/pages/place/index?place_id=${event.currentTarget.dataset.id}` });
   },

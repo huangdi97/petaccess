@@ -248,6 +248,13 @@ Page({
     });
   },
 
+  onShareTimeline() {
+    return {
+      title: `${this.data.name || "PetAccess"} · 能不能带宠物进`,
+      query: `place_id=${this.data.placeId}`,
+    };
+  },
+
   onShareAppMessage() {
     // Public facts only: no pet, no preferences, no private observations.
     return {

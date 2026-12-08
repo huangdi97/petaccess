@@ -10,6 +10,7 @@ import PlaceAnswerSection from "../components/PlaceAnswerSection.vue";
 import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
 import PlaceCover from "../components/PlaceCover.vue";
 import ClaimRequest from "../components/ClaimRequest.vue";
+import PlaceActions from "../components/PlaceActions.vue";
 import PlaceDetailsSections from "../components/PlaceDetailsSections.vue";
 import {
   isFavorite,
@@ -34,15 +35,6 @@ const roles: QueryRole[] = [
   "with_animal",
   "personal_coexistence_preference",
 ];
-
-async function copyLink(): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(window.location.href);
-    notify("已复制场所链接");
-  } catch {
-    notify("复制失败，请手动复制地址栏链接");
-  }
-}
 
 /**
  * The header image: a cover, never evidence. A picture proves nothing about access
@@ -119,15 +111,12 @@ watch(
             <dd>{{ formatTimestamp(bundle.place.updated_at) }}</dd>
           </div>
         </dl>
-        <div class="pa-place-actions">
-          <button type="button" class="pa-secondary" @click="toggleFavoriteHere">
-            {{ isFavorite(bundle.place.place_id) ? "已收藏" : "收藏" }}
-          </button>
-          <button type="button" class="pa-secondary" @click="copyLink">复制链接</button>
-          <button type="button" class="pa-secondary" @click="router.push('/records')">
-            记录现场
-          </button>
-        </div>
+        <PlaceActions
+          :favorite="isFavorite(bundle.place.place_id)"
+          :place-name="bundle.place.display_name"
+          @favorite="toggleFavoriteHere"
+          @records="router.push('/records')"
+        />
       </header>
 
       <section class="pa-question">

@@ -131,4 +131,16 @@ Page({
   goSpaces() {
     wx.switchTab({ url: "/pages/spaces/index" });
   },
+
+  /** Sharing carries the public entry, never the person's pet or preferences. */
+  onShareAppMessage() {
+    return {
+      title: "出门前先查一下：这里能不能带宠物进",
+      path: "/pages/discovery/index",
+    };
+  },
+
+  onShareTimeline() {
+    return { title: "出门前先查一下：这里能不能带宠物进" };
+  },
 });
