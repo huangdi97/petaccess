@@ -2,20 +2,17 @@
 /** 搜索：先让用户完成一次查询，不要先要账号、宠物或定位。列表只在有查询时出现。 */
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
-import type { QueryRole } from "../store";
 import { state, runSearch, setAction, setCity, setQueryRole } from "../store";
-import { ROLE_LABELS, actionLabel } from "../labels";
 import { CATEGORY_LABELS } from "../labels";
 import SearchFilters from "../components/SearchFilters.vue";
+import SearchContext from "../components/SearchContext.vue";
 import SearchResults from "../components/SearchResults.vue";
 import DiscoveryTail from "../components/DiscoveryTail.vue";
+import CityCard from "../components/CityCard.vue";
 
 const router = useRouter();
 
 const categories = Object.entries(CATEGORY_LABELS);
-const roles = ["browse_public_facts", "with_animal", "personal_coexistence_preference"] as const;
-const actions = RULE_ACTIONS.map((value) => ({ value, label: actionLabel(value) }));
 const coverage = computed(() => state.manifest?.coverage_statistics ?? null);
 /** 没有查询就没有结果：这页负责回答，不负责陈列。 */
 const hasQuery = computed(
@@ -102,40 +99,26 @@ onMounted(() => {
       <p class="pa-lede">城市公共空间的动物准入规则、现场事实与来源。无需登录，不要求定位。</p>
     </header>
 
-    <div class="pa-city-row">
-      <label class="pa-field">
-        <span>城市</span>
-        <select
-          :value="state.cityId ?? ''"
-          @change="setCity(($event.target as HTMLSelectElement).value)"
-        >
-          <option v-for="city in state.cities" :key="city.city_id" :value="city.city_id">
-            {{ city.display_name }}（{{ city.place_count }} 个场所）
-          </option>
-        </select>
-      </label>
-    </div>
+    <CityCard
+      :city-name="
+        state.cities.find((city) => city.city_id === state.cityId)?.display_name ?? '未选择城市'
+      "
+      :place-count="coverage?.places ?? 0"
+      :rule-count="coverage?.rules ?? 0"
+      :source-count="coverage?.sources ?? 0"
+      :areas="state.placeAreas"
+      :is-fixture="state.manifest?.publication_status === 'development_fixture'"
+    />
 
-    <section class="pa-context" aria-label="当前语境">
-      <span class="pa-context-label">当前语境</span>
-      <select
-        :value="state.queryRole"
-        aria-label="我的角色"
-        @change="setQueryRole(($event.target as HTMLSelectElement).value as QueryRole)"
-      >
-        <option v-for="role in roles" :key="role" :value="role">{{ ROLE_LABELS[role] }}</option>
-      </select>
-      <select
-        :value="state.action"
-        aria-label="打算做什么"
-        @change="setAction(($event.target as HTMLSelectElement).value as RuleAction)"
-      >
-        <option v-for="entry in actions" :key="entry.value" :value="entry.value">
-          {{ entry.label }}
-        </option>
-      </select>
-      <span class="pa-context-note">只影响结论，不改规则。</span>
-    </section>
+    <SearchContext
+      :cities="state.cities"
+      :city-id="state.cityId"
+      :query-role="state.queryRole"
+      :action="state.action"
+      @city="setCity"
+      @role="setQueryRole"
+      @action="setAction"
+    />
     <form class="pa-search" @submit.prevent="runSearch(state.searchText)">
       <input
         v-model="state.searchText"
@@ -158,6 +141,12 @@ onMounted(() => {
       >
         {{ label }}
       </button>
+    </div>
+
+    <div v-if="state.searching" class="pa-skeleton" aria-hidden="true">
+      <span class="pa-skeleton-row"></span>
+      <span class="pa-skeleton-row"></span>
+      <span class="pa-skeleton-row"></span>
     </div>
 
     <SearchResults

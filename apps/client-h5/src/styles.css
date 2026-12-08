@@ -715,3 +715,206 @@ details.pa-more {
   border-radius: 2px;
   background: var(--pa-color-accent);
 }
+
+/* ---- P1: city card ------------------------------------------------------- */
+.pa-city-card {
+  position: relative;
+  margin-top: 16px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--pa-color-bg-surface);
+}
+/* Reserved for a licensed city photograph; empty is honest, not broken. */
+.pa-city-card-photo {
+  height: 96px;
+  background: linear-gradient(
+    135deg,
+    var(--pa-color-wash-allowed) 0%,
+    var(--pa-color-bg-subtle, var(--pa-color-bg-surface)) 100%
+  );
+}
+.pa-city-card-body {
+  padding: 14px 16px 16px;
+}
+.pa-city-card-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-city-card-name {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+.pa-city-card-counts {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-area-bars {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.pa-area-bars li {
+  display: grid;
+  grid-template-columns: 4.5em 1fr 2em;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.pa-area-name {
+  color: var(--pa-color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pa-area-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--pa-color-border-subtle);
+  overflow: hidden;
+}
+.pa-area-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--pa-color-accent);
+}
+.pa-area-count {
+  text-align: right;
+  color: var(--pa-color-text-muted);
+}
+.pa-city-card-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--pa-color-status-conditional);
+}
+
+/* ---- P1: results as cards ------------------------------------------------ */
+.pa-row.pa-row--card,
+.pa-list .pa-row {
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 12px;
+  background: var(--pa-color-bg-surface);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+/* ---- P1: typing does not leave a blank screen --------------------------- */
+.pa-skeleton {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.pa-skeleton-row {
+  display: block;
+  height: 72px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--pa-color-border-subtle) 25%,
+    var(--pa-color-bg-subtle, #f2f2ef) 37%,
+    var(--pa-color-border-subtle) 63%
+  );
+  background-size: 400% 100%;
+  animation: pa-shimmer 1.2s ease-in-out infinite;
+}
+@keyframes pa-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* ---- P2: the verdict follows you down the page -------------------------- */
+.pa-sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px -16px 0;
+  padding: 10px 16px;
+  background: var(--pa-color-bg-surface);
+  border-bottom: 1px solid var(--pa-color-border-subtle);
+}
+.pa-sticky-name {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pa-sticky-effect {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--pa-color-bg-subtle, var(--pa-color-border-subtle));
+  color: var(--pa-color-text);
+}
+.pa-sticky-bar[data-effect="allowed"] .pa-sticky-effect {
+  background: var(--pa-color-status-allowed-bg);
+  color: var(--pa-color-status-allowed);
+}
+.pa-sticky-bar[data-effect="conditional"] .pa-sticky-effect {
+  background: var(--pa-color-status-conditional-bg);
+  color: var(--pa-color-status-conditional);
+}
+.pa-sticky-bar[data-effect="prohibited"] .pa-sticky-effect {
+  background: var(--pa-color-status-restricted-bg);
+  color: var(--pa-color-status-restricted);
+}
+
+/* ---- P2: actions reachable with a thumb -------------------------------- */
+@media (max-width: 640px) {
+  .pa-place-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+    background: var(--pa-color-bg-surface);
+    border-top: 1px solid var(--pa-color-border-subtle);
+  }
+  .pa-place-actions .pa-secondary {
+    width: 100%;
+  }
+}
+
+/* ---- P3: filters fold into one bar, with the count beside them ---------- */
+.pa-filter-panel {
+  margin-top: 12px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 12px;
+  background: var(--pa-color-bg-surface);
+}
+.pa-filter-panel > summary {
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+.pa-filter-panel > summary::-webkit-details-marker {
+  display: none;
+}
+.pa-filter-panel[open] > summary {
+  border-bottom: 1px solid var(--pa-color-border-subtle);
+}
+.pa-filter-panel .pa-filters {
+  padding: 12px 14px;
+  margin: 0;
+}

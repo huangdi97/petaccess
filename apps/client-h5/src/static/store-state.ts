@@ -60,7 +60,7 @@ export interface StaticState {
   /** Public names per place, so local history can render without storing names. */
   placeNames: Record<string, string>;
   /** Administrative areas present in the loaded city, for the search filter. */
-  placeAreas: { id: string; name: string }[];
+  placeAreas: { id: string; name: string; count: number }[];
   /** How many published rules match the current role/action, per place. */
   contextSummary: Record<string, { applicable: number; conditional: number; prohibited: number }>;
   searching: boolean;

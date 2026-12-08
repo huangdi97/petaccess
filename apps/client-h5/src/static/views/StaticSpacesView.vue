@@ -53,47 +53,50 @@ onMounted(loadCity);
 <template>
   <section class="pa-page">
     <header class="pa-page-head">
-      <h1>空间</h1>
+      <h1>场所</h1>
       <p class="pa-lede">
         按城市、区域与类别浏览已收录场所。地图不是必需的：列表本身就是完整入口。
       </p>
     </header>
 
-    <div class="pa-filters">
-      <select
-        :value="state.cityId ?? ''"
-        aria-label="城市"
-        @change="setCity(($event.target as HTMLSelectElement).value)"
-      >
-        <option v-for="entry in state.cities" :key="entry.city_id" :value="entry.city_id">
-          {{ entry.display_name }}
-        </option>
-      </select>
-      <select
-        :value="state.searchAreaId ?? ''"
-        aria-label="行政区"
-        @change="
-          state.searchAreaId = ($event.target as HTMLSelectElement).value || null;
-          runSearch(state.searchText, { keepText: true });
-        "
-      >
-        <option value="">全部区域</option>
-        <option v-for="[id, name] in areas" :key="id" :value="id">{{ name }}</option>
-      </select>
-      <select
-        :value="state.searchCategory ?? ''"
-        aria-label="类别"
-        @change="
-          state.searchCategory = ($event.target as HTMLSelectElement).value || null;
-          runSearch(state.searchText, { keepText: true });
-        "
-      >
-        <option value="">全部类别</option>
-        <option v-for="[value, label] in categories" :key="value" :value="value">
-          {{ label }}
-        </option>
-      </select>
-    </div>
+    <details class="pa-filter-panel">
+      <summary>筛选 · {{ state.searchResults.length }} 个场所</summary>
+      <div class="pa-filters">
+        <select
+          :value="state.cityId ?? ''"
+          aria-label="城市"
+          @change="setCity(($event.target as HTMLSelectElement).value)"
+        >
+          <option v-for="entry in state.cities" :key="entry.city_id" :value="entry.city_id">
+            {{ entry.display_name }}
+          </option>
+        </select>
+        <select
+          :value="state.searchAreaId ?? ''"
+          aria-label="行政区"
+          @change="
+            state.searchAreaId = ($event.target as HTMLSelectElement).value || null;
+            runSearch(state.searchText, { keepText: true });
+          "
+        >
+          <option value="">全部区域</option>
+          <option v-for="[id, name] in areas" :key="id" :value="id">{{ name }}</option>
+        </select>
+        <select
+          :value="state.searchCategory ?? ''"
+          aria-label="类别"
+          @change="
+            state.searchCategory = ($event.target as HTMLSelectElement).value || null;
+            runSearch(state.searchText, { keepText: true });
+          "
+        >
+          <option value="">全部类别</option>
+          <option v-for="[value, label] in categories" :key="value" :value="value">
+            {{ label }}
+          </option>
+        </select>
+      </div>
+    </details>
 
     <p v-if="loading" class="pa-note">正在读取本城市数据…</p>
 

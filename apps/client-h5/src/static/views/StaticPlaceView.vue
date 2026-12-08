@@ -14,7 +14,6 @@ import PlaceActions from "../components/PlaceActions.vue";
 import PlaceDetailsSections from "../components/PlaceDetailsSections.vue";
 import {
   isFavorite,
-  notify,
   openPlace,
   setAction,
   setQueryRole,
@@ -23,7 +22,7 @@ import {
   toggleFavorite,
   type QueryRole,
 } from "../store";
-import { actionLabel, categoryLabel, formatTimestamp, ROLE_LABELS } from "../labels";
+import { actionLabel, categoryLabel, effectLabel, formatTimestamp, ROLE_LABELS } from "../labels";
 
 const route = useRoute();
 const router = useRouter();
@@ -111,6 +110,16 @@ watch(
             <dd>{{ formatTimestamp(bundle.place.updated_at) }}</dd>
           </div>
         </dl>
+        <div
+          class="pa-sticky-bar"
+          :data-effect="state.answer?.normative_result.effect ?? 'neutral'"
+        >
+          <span class="pa-sticky-name">{{ bundle.place.display_name }}</span>
+          <span class="pa-sticky-effect">
+            {{ state.answer ? effectLabel(state.answer.normative_result.effect) : "未指定语境" }}
+          </span>
+        </div>
+
         <PlaceActions
           :favorite="isFavorite(bundle.place.place_id)"
           :place-name="bundle.place.display_name"
