@@ -1748,6 +1748,7 @@ var state = {
   searchText: "",
   searchAreaId: null,
   placeAreas: [],
+  placeNames: {},
   contextSummary: {},
   searchReason: null,
   searching: false,
@@ -1839,6 +1840,9 @@ async function search(text, options = {}) {
       }
     }
     state.placeAreas = [...areaMap.entries()].map(([id, name]) => ({ id, name }));
+    state.placeNames = Object.fromEntries(
+      (city?.places ?? []).map((place) => [place.place_id, place.display_name])
+    );
     state.contextSummary = {};
     const scope = state.queryRole === "browse_public_facts" ? null : "ordinary_pet";
     if (city && scope) {

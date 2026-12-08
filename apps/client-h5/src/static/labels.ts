@@ -207,3 +207,46 @@ export function mandatoryLevelLabel(value: string | null | undefined): string {
   if (!value) return "未记录";
   return MANDATORY_LEVEL_LABELS[value] ?? value;
 }
+
+/** Observation types and draft states are data; the page prints Chinese. */
+export const FACT_TYPE_LABELS: Record<string, string> = {
+  presence_observed: "看到动物在场",
+  access_denied: "被拒绝进入",
+  access_allowed: "被允许进入",
+  signage_seen: "看到标识",
+  staff_statement: "工作人员说明",
+  condition_enforced: "条件被检查",
+  incident: "发生冲突",
+  other: "其他",
+};
+
+export const DRAFT_KIND_LABELS: Record<string, string> = {
+  animal_observation: "现场观察",
+  rule_contribution: "规则补充",
+  source_contribution: "来源补充",
+  dispute: "异议",
+  claim: "认领",
+};
+
+export const DRAFT_STATE_LABELS: Record<string, string> = {
+  draft: "草稿",
+  exported: "已导出",
+  submitted: "已提交",
+  pending: "待处理",
+  rejected: "被拒绝",
+};
+
+const lookup = (map: Record<string, string>, value: string | null | undefined, fallback: string) =>
+  value ? (map[value] ?? value) : fallback;
+
+export function factTypeLabel(value: string | null | undefined): string {
+  return lookup(FACT_TYPE_LABELS, value, "类型未填");
+}
+
+export function draftKindLabel(value: string | null | undefined): string {
+  return lookup(DRAFT_KIND_LABELS, value, "类别未填");
+}
+
+export function draftStateLabel(value: string | null | undefined): string {
+  return lookup(DRAFT_STATE_LABELS, value, "状态未记录");
+}

@@ -91,6 +91,11 @@ const mobile = { width: 390, height: 844 };
     filters.chips.map((chip) => (chip.disabled ? `${chip.label}:off` : chip.label)).join("/"),
   );
 
+  // Typing must answer without a click.
+  await page.fill('input[type="search"]', "滨江");
+  await page.waitForTimeout(1000);
+  const liveRows = await page.evaluate(() => document.querySelectorAll(".pa-list .pa-row").length);
+  record("A:typing searches without pressing a button", liveRows > 0, `${liveRows} rows`);
   await page.goto(`${base}/static.html#/spaces`, { waitUntil: "networkidle" });
   await page.waitForTimeout(700);
   await shot(page, "web-mobile-02-spaces");

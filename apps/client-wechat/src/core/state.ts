@@ -47,6 +47,8 @@ export interface AppState {
   searchAreaId: string | null;
   /** Administrative areas present in the loaded city, for the search filter. */
   placeAreas: { id: string; name: string }[];
+  /** Public names per place, so local records can name a place instead of an id. */
+  placeNames: Record<string, string>;
   /** Published-rule counts per place, for the verdict filter. */
   contextSummary: Record<string, { applicable: number; conditional: number; prohibited: number }>;
   searchReason: SearchReason | null;
@@ -91,6 +93,7 @@ const state: AppState = {
   searchText: "",
   searchAreaId: null,
   placeAreas: [],
+  placeNames: {},
   contextSummary: {},
   searchReason: null,
   searching: false,
@@ -204,6 +207,9 @@ export async function search(
       }
     }
     state.placeAreas = [...areaMap.entries()].map(([id, name]) => ({ id, name }));
+    state.placeNames = Object.fromEntries(
+      (city?.places ?? []).map((place) => [place.place_id, place.display_name]),
+    );
 
     // Verdict counts only exist for an animal context, exactly like the web app.
     state.contextSummary = {};

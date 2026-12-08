@@ -10,7 +10,13 @@ import {
   notify,
   state,
 } from "../store";
-import { formatTimestamp, sourceTypeLabel } from "../labels";
+import {
+  formatTimestamp,
+  sourceTypeLabel,
+  draftKindLabel,
+  draftStateLabel,
+  factTypeLabel,
+} from "../labels";
 import ObservationCard from "../components/ObservationCard.vue";
 import { polishSummary } from "../polish";
 import { readTermsAcceptance } from "../terms";
@@ -83,25 +89,7 @@ async function saveDraft(): Promise<void> {
       </p>
     </header>
 
-    <section class="pa-block">
-      <h2>已发布的现场记录</h2>
-      <p v-if="!publicReality.length" class="pa-empty">
-        尚未选择场所，或该场所暂无已核验的公开记录。没有记录不等于没有动物出现。
-      </p>
-      <article v-for="record in publicReality" :key="record.reality_id" class="pa-item">
-        <p class="pa-item-head">
-          <span class="pa-badge pa-badge-public">已核验 · 公开</span>
-          {{ record.summary || record.fact_type }}
-        </p>
-        <p class="pa-meta">
-          观察于 {{ formatTimestamp(record.observed_at) }} · 核验
-          {{ formatTimestamp(record.verified_at) }}
-        </p>
-      </article>
-      <p v-if="bundle" class="pa-fine">
-        来源类型：{{ sourceTypeLabel(bundle.sources[0]?.source_type) }}（详见场所页来源列表）
-      </p>
-    </section>
+    <PublicRecordList :records="publicReality" />
 
     <section class="pa-block">
       <h2>本设备私人观察</h2>
@@ -176,11 +164,12 @@ async function saveDraft(): Promise<void> {
         <li v-for="draft in state.drafts" :key="draft.id">
           <div class="pa-item">
             <p class="pa-item-head">
-              <span class="pa-badge">{{ draft.state }}</span>
-              {{ draft.kind }}
+              <span class="pa-badge">{{ draftStateLabel(draft.state) }}</span>
+              {{ draftKindLabel(draft.kind) }}
             </p>
             <p class="pa-meta">
-              {{ draft.place_id.slice(0, 8) }} · {{ formatTimestamp(draft.created_at) }}
+              {{ state.placeNames[draft.place_id] ?? "未关联场所" }} ·
+              {{ formatTimestamp(draft.created_at) }}
             </p>
             <div class="pa-row-actions">
               <button type="button" class="pa-link" @click="exportContribution(draft.id)">

@@ -56,6 +56,15 @@ const suggestions = computed(() => {
     .map(([placeId, name]) => ({ place_id: placeId, display_name: name }));
 });
 
+/** Typing should answer, not wait for a click: the query runs as you type. */
+let searchTimer: ReturnType<typeof setTimeout> | null = null;
+function onSearchInput(): void {
+  if (searchTimer) clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    void runSearch(state.searchText, { keepText: true });
+  }, 250);
+}
+
 function openPlace(placeId: string): void {
   void router.push(`/place/${placeId}`);
 }
@@ -130,6 +139,7 @@ onMounted(() => {
     <form class="pa-search" @submit.prevent="runSearch(state.searchText)">
       <input
         v-model="state.searchText"
+        @input="onSearchInput"
         type="search"
         placeholder="场所名、品牌名或别名，例如「示例滨江公园」"
         aria-label="搜索场所"

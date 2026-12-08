@@ -1,5 +1,28 @@
 const core = require("../../shared/core.js");
 
+const FACT_TYPE_LABELS = {
+  observed_animal_present: "看到动物出现",
+  observed_rule_change: "规则发生变化",
+  observed_staff_response: "工作人员响应",
+  observed_facility: "设施情况",
+  presence_observed: "看到动物在场",
+  access_denied: "被拒绝进入",
+  access_allowed: "被允许进入",
+  signage_seen: "看到标识",
+  staff_statement: "工作人员说明",
+};
+const DRAFT_KIND_LABELS = {
+  animal_observation: "现场观察",
+  place_correction: "场所资料纠错",
+  new_rule: "新增规则",
+  rule_change: "规则变化",
+  staff_response: "工作人员响应",
+  facility: "设施情况",
+  new_place: "发现新场所",
+};
+const DRAFT_STATE_LABELS = { draft: "草稿", exported: "已导出", submitted: "已提交" };
+const labelOf = (map, value, fallback) => (value ? (map[value] ?? value) : fallback);
+
 const FACT_TYPES = [
   "observed_animal_present",
   "observed_rule_change",
@@ -62,14 +85,14 @@ Page({
       placeId: state.bundle ? state.bundle.place.place_id : this.data.placeId,
       observations: state.observations.map((item) => ({
         id: item.id,
-        text: `${item.fact_type} · ${item.observed_at.slice(0, 10)}`,
+        text: `${labelOf(FACT_TYPE_LABELS, item.fact_type, "类型未填")} · ${item.observed_at.slice(0, 10)}`,
         note: item.note || "",
-        place: item.place_id.slice(0, 8),
+        place: state.placeNames[item.place_id] ?? "未关联场所",
       })),
       drafts: state.drafts.map((draft) => ({
         id: draft.id,
-        text: `${draft.kind} · ${draft.state}`,
-        place: draft.place_id.slice(0, 8),
+        text: `${labelOf(DRAFT_KIND_LABELS, draft.kind, "类别未填")} · ${labelOf(DRAFT_STATE_LABELS, draft.state, "状态未记录")}`,
+        place: state.placeNames[draft.place_id] ?? "未关联场所",
       })),
     });
   },
