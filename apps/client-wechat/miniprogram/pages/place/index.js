@@ -92,7 +92,7 @@ Page({
       banner: state.banner,
       name: bundle.place.display_name,
       meta: {
-        category: bundle.place.category,
+        category: labels.categoryLabel(bundle.place.category),
         area: bundle.place.administrative_area_name || "未收录区域",
         address: bundle.place.address || "未收录地址",
         updated: labels.shortTime(bundle.place.updated_at),
@@ -110,7 +110,7 @@ Page({
           conditions: (rule.conditions || [])
             .map((condition) => labels.conditionLabel(condition.condition_type))
             .join(" · "),
-          layer: rule.rule_layer || "层级未记录",
+          layer: labels.ruleLayerLabel(rule.rule_layer),
           valid: `${labels.shortTime(rule.effective_from)} → ${labels.shortTime(rule.effective_to)}`,
           verified: labels.shortTime(rule.last_verified_at),
           dispute:
@@ -134,7 +134,7 @@ Page({
           summary: record.summary || record.fact_type,
           observed: labels.shortTime(record.observed_at),
           zone: zoneName(record.zone_id),
-          freshness: record.freshness,
+          freshness: labels.freshnessLabel(record.freshness),
           sourceTitle: source ? source.title : "来源未收录",
           sourceUrl: source ? source.url : null,
           evidence: evidenceFor("observation", record.reality_id),

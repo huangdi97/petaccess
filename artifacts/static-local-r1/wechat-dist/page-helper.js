@@ -52,8 +52,65 @@ function scopeLabel(scope) {
 function actionLabel(action) {
   return ACTION_LABELS[action] || action;
 }
+
+const CATEGORY_LABELS = {
+  park: "公园",
+  plaza: "广场",
+  mall: "商场",
+  restaurant: "餐厅",
+  cafe: "咖啡馆",
+  transit: "交通枢纽",
+  culture: "公共文化空间",
+  sports: "运动场所",
+  community: "社区空间",
+  other: "其他",
+};
+const FRESHNESS_LABELS = {
+  recent: "近期",
+  fresh: "近期",
+  aging: "渐旧",
+  stale: "过时",
+  unknown: "时效未记录",
+};
+const RULE_LAYER_LABELS = {
+  national_law: "国家法律",
+  municipal_regulation: "地方规定",
+  venue_policy: "场所规定",
+  platform_curated: "平台整理",
+  user_observation: "用户观察",
+};
+const LIFECYCLE_LABELS = {
+  development_fixture: "虚构测试数据",
+  published: "已发布",
+  draft: "草稿",
+  retired: "已撤回",
+};
+
+function categoryLabel(value) {
+  return value ? CATEGORY_LABELS[value] || value : "类别未填";
+}
+function freshnessLabel(value) {
+  return value ? FRESHNESS_LABELS[value] || value : "时效未记录";
+}
+function ruleLayerLabel(value) {
+  return value ? RULE_LAYER_LABELS[value] || value : "层级未记录";
+}
+function lifecycleLabel(value) {
+  return value ? LIFECYCLE_LABELS[value] || value : "状态未记录";
+}
+
 function shortTime(value) {
   return value ? String(value).replace("T", " ").slice(0, 16) : "未记录";
 }
 
-module.exports = { conditionLabel, effectLabel, scopeLabel, actionLabel, shortTime };
+module.exports = {
+  conditionLabel,
+  effectLabel,
+  scopeLabel,
+  actionLabel,
+  categoryLabel,
+  freshnessLabel,
+  ruleLayerLabel,
+  lifecycleLabel,
+  shortTime,
+};

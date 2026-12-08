@@ -1,5 +1,14 @@
 const core = require("../../shared/core.js");
 
+const STORAGE_LABELS = {
+  wx: "微信本机存储",
+  "wx-storage": "微信本机存储",
+  indexeddb: "浏览器本机数据库",
+  localstorage: "浏览器本机存储",
+  memory: "临时内存（关闭即失）",
+};
+const storageLabel = (kind) => (kind ? (STORAGE_LABELS[kind] ?? kind) : "未记录");
+
 const ROLES = ["browse_public_facts", "with_animal", "personal_coexistence_preference"];
 const ROLE_LABELS = {
   browse_public_facts: "只浏览公共事实",
@@ -25,7 +34,7 @@ Page({
       role: state.queryRole,
       roleLabels: ROLES.map((code) => ROLE_LABELS[code]),
       roleIndex: Math.max(0, ROLES.indexOf(state.queryRole)),
-      storageKind: state.storageKind,
+      storageKind: storageLabel(state.storageKind),
       pets: state.pets.length,
       observations: state.observations.length,
       drafts: state.drafts.length,

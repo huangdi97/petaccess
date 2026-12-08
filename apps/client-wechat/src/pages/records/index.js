@@ -23,6 +23,15 @@ const DRAFT_KIND_LABELS = {
 const DRAFT_STATE_LABELS = { draft: "草稿", exported: "已导出", submitted: "已提交" };
 const labelOf = (map, value, fallback) => (value ? (map[value] ?? value) : fallback);
 
+const DRAFT_KINDS = [
+  "animal_observation",
+  "place_correction",
+  "new_rule",
+  "rule_change",
+  "staff_response",
+  "facility",
+];
+
 const FACT_TYPES = [
   "observed_animal_present",
   "observed_rule_change",
@@ -35,20 +44,13 @@ Page({
     banner: null,
     placeId: "",
     factIndex: 0,
-    factTypes: FACT_TYPES,
+    factTypes: FACT_TYPES.map((code) => FACT_TYPE_LABELS[code] ?? code),
     observedAt: "",
     note: "",
     observations: [],
     drafts: [],
     draftKindIndex: 0,
-    draftKinds: [
-      "animal_observation",
-      "place_correction",
-      "new_rule",
-      "rule_change",
-      "staff_response",
-      "facility",
-    ],
+    draftKinds: DRAFT_KINDS.map((code) => DRAFT_KIND_LABELS[code] ?? code),
     draftNote: "",
   },
 
@@ -143,7 +145,7 @@ Page({
     if (!this.data.placeId) return;
     core
       .addDraft({
-        kind: this.data.draftKinds[this.data.draftKindIndex],
+        kind: DRAFT_KINDS[this.data.draftKindIndex],
         placeId: this.data.placeId,
         fields: { note: this.data.draftNote },
         sourceUrl: null,

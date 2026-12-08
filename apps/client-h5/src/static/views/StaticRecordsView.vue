@@ -10,13 +10,7 @@ import {
   notify,
   state,
 } from "../store";
-import {
-  formatTimestamp,
-  sourceTypeLabel,
-  draftKindLabel,
-  draftStateLabel,
-  factTypeLabel,
-} from "../labels";
+import { formatTimestamp, draftKindLabel, draftStateLabel } from "../labels";
 import ObservationCard from "../components/ObservationCard.vue";
 import { polishSummary } from "../polish";
 import { readTermsAcceptance } from "../terms";

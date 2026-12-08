@@ -1,4 +1,5 @@
 const core = require("../../shared/core.js");
+const labels = require("../../page-helper.js");
 
 Page({
   data: { banner: null, info: null, warnings: [], cities: [], fixture: false },
@@ -12,7 +13,7 @@ Page({
       info: {
         version: info.version,
         publishedAt: info.publishedAt,
-        status: info.status,
+        status: labels.lifecycleLabel(info.status),
         coverage: info.coverage,
       },
       warnings: state.warnings,

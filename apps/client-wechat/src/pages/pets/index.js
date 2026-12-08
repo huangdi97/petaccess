@@ -1,5 +1,14 @@
 const core = require("../../shared/core.js");
 
+const STORAGE_LABELS = {
+  wx: "微信本机存储",
+  "wx-storage": "微信本机存储",
+  indexeddb: "浏览器本机数据库",
+  localstorage: "浏览器本机存储",
+  memory: "临时内存（关闭即失）",
+};
+const storageLabel = (kind) => (kind ? (STORAGE_LABELS[kind] ?? kind) : "未记录");
+
 /**
  * The mini program keeps the same field set as the web profile: a rule can ask
  * about age, neutering, how the animal travels, vaccination, or gear, so a
@@ -57,7 +66,7 @@ Page({
     this.setData({
       banner: state.banner,
       activePetId: state.activePetId,
-      storageKind: state.storageKind,
+      storageKind: storageLabel(state.storageKind),
       pets: state.pets.map((pet) => ({
         id: pet.id,
         name: pet.name,
