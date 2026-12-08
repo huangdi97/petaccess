@@ -9,7 +9,15 @@ import { computed, ref } from "vue";
 import { DISPUTE_REASONS, buildDisputePackage } from "../dispute";
 import type { PlaceBundle } from "../runtime";
 import PlaceMediaList from "./PlaceMediaList.vue";
-import { actionLabel, conditionLabel, effectLabel, formatTimestamp, scopeLabel } from "../labels";
+import {
+  actionLabel,
+  conditionLabel,
+  effectLabel,
+  formatTimestamp,
+  mandatoryLevelLabel,
+  ruleLayerLabel,
+  scopeLabel,
+} from "../labels";
 
 const props = defineProps<{
   rule: PlaceBundle["rules"][number];
@@ -137,11 +145,11 @@ const conditions = computed(() =>
         <dl class="pa-pairs">
           <div>
             <dt>规则层级</dt>
-            <dd>{{ rule.rule_layer ?? "未记录" }}</dd>
+            <dd>{{ ruleLayerLabel(rule.rule_layer) }}</dd>
           </div>
           <div>
             <dt>强制程度</dt>
-            <dd>{{ rule.mandatory_level ?? "未记录" }}</dd>
+            <dd>{{ mandatoryLevelLabel(rule.mandatory_level) }}</dd>
           </div>
           <div>
             <dt>生效区间</dt>

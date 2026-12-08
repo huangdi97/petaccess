@@ -3,6 +3,7 @@
 import { ref } from "vue";
 import { deletePet, randomId, savePet, setActivePet, state } from "../store";
 import type { PetProfile } from "@petaccess/storage-adapters";
+import { serviceRoleLabel, speciesLabel } from "../labels";
 
 const editing = ref<PetProfile | null>(null);
 
@@ -62,7 +63,7 @@ function numberOrNull(value: string): number | null {
       <li v-for="pet in state.pets" :key="pet.id">
         <div class="pa-item">
           <p class="pa-item-head">
-            <span class="pa-badge">{{ pet.species }}</span>
+            <span class="pa-badge">{{ speciesLabel(pet.species) }}</span>
             {{ pet.name }}
             <span v-if="state.activePetId === pet.id" class="pa-badge pa-badge-active"
               >当前出行</span
@@ -70,7 +71,7 @@ function numberOrNull(value: string): number | null {
           </p>
           <p class="pa-meta">
             {{ pet.breed ?? "品种未填" }} · {{ pet.weight_kg ?? "?" }}kg · 肩高
-            {{ pet.shoulder_height_cm ?? "?" }}cm · 身份 {{ pet.service_role }}
+            {{ pet.shoulder_height_cm ?? "?" }}cm · {{ serviceRoleLabel(pet.service_role) }}
           </p>
           <div class="pa-row-actions">
             <button type="button" class="pa-link" @click="setActivePet(pet.id)">设为当前</button>

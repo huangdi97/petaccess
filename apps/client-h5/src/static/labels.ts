@@ -136,3 +136,50 @@ export function formatTimestamp(value: string | null | undefined): string {
     .replace(/:00(\.000)?(Z)?$/, "")
     .replace(/Z$/, "");
 }
+
+/** Enum values are data; what a visitor reads is Chinese. */
+export const SPECIES_LABELS: Record<string, string> = {
+  dog: "犬",
+  cat: "猫",
+  other: "其他",
+};
+
+export const SERVICE_ROLE_LABELS: Record<string, string> = {
+  none: "普通宠物",
+  ordinary_pet: "普通宠物",
+  service_dog: "服务犬",
+};
+
+export const RULE_LAYER_LABELS: Record<string, string> = {
+  national_law: "国家法律",
+  municipal_regulation: "地方规定",
+  venue_policy: "场所规定",
+  platform_curated: "平台整理",
+  user_observation: "用户观察",
+};
+
+export const MANDATORY_LEVEL_LABELS: Record<string, string> = {
+  mandatory: "强制",
+  advisory: "建议",
+  recommended: "建议",
+};
+
+export function speciesLabel(value: string | null | undefined): string {
+  if (!value) return "未填写";
+  return SPECIES_LABELS[value] ?? value;
+}
+
+export function serviceRoleLabel(value: string | null | undefined): string {
+  if (!value) return "未填写";
+  return SERVICE_ROLE_LABELS[value] ?? value;
+}
+
+export function ruleLayerLabel(value: string | null | undefined): string {
+  if (!value) return "未记录";
+  return RULE_LAYER_LABELS[value] ?? value;
+}
+
+export function mandatoryLevelLabel(value: string | null | undefined): string {
+  if (!value) return "未记录";
+  return MANDATORY_LEVEL_LABELS[value] ?? value;
+}

@@ -10,6 +10,8 @@ import type { CoexistencePreferences } from "@petaccess/storage-adapters";
 
 type FlagKey = keyof CoexistencePreferences;
 
+const roles = ["browse_public_facts", "with_animal", "personal_coexistence_preference"] as const;
+
 const flagDefs: { key: FlagKey; label: string }[] = [
   { key: "focus_animal_allowed_spaces", label: "优先看允许动物进入的空间" },
   { key: "focus_animal_restricted_spaces", label: "优先看明确限制动物进入的空间" },
@@ -67,22 +69,15 @@ async function setRole(role: QueryRole): Promise<void> {
         {{ flag.label }}
       </label>
       <p class="pa-fine">偏好是个人过滤与提醒的依据，不会写回公共数据，也不会生成场所评分。</p>
-      <div class="pa-role-row">
-        <button
-          v-for="role in [
-            'browse_public_facts',
-            'with_animal',
-            'personal_coexistence_preference',
-          ] as QueryRole[]"
-          :key="role"
-          type="button"
-          class="pa-chip"
-          :class="{ 'is-on': state.preferences.query_role === role }"
-          @click="setRole(role)"
+      <label class="pa-field">
+        <span>我平时怎么看</span>
+        <select
+          :value="state.preferences.query_role"
+          @change="setRole(($event.target as HTMLSelectElement).value as QueryRole)"
         >
-          {{ ROLE_LABELS[role] }}
-        </button>
-      </div>
+          <option v-for="role in roles" :key="role" :value="role">{{ ROLE_LABELS[role] }}</option>
+        </select>
+      </label>
     </section>
 
     <section class="pa-block">
