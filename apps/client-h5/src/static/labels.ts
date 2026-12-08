@@ -146,9 +146,33 @@ export const SPECIES_LABELS: Record<string, string> = {
 
 export const SERVICE_ROLE_LABELS: Record<string, string> = {
   none: "普通宠物",
-  ordinary_pet: "普通宠物",
-  service_dog: "服务犬",
+  in_training: "服役犬（训练中）",
+  working: "服役犬（工作中）",
+  unknown: "不确定",
 };
+
+export const HANDLING_LABELS: Record<string, string> = {
+  leash: "牵引绳",
+  harness: "胸背带",
+  carrier: "背包或推车",
+  free: "无约束",
+};
+
+export const FRIENDLINESS_LABELS: Record<string, string> = {
+  unknown: "未填",
+  friendly: "友好",
+  cautious: "需谨慎",
+};
+
+export function handlingLabel(value: string | null | undefined): string {
+  if (!value) return "未填";
+  return HANDLING_LABELS[value] ?? value;
+}
+
+export function friendlinessLabel(value: string | null | undefined): string {
+  if (!value) return "未填";
+  return FRIENDLINESS_LABELS[value] ?? value;
+}
 
 export const RULE_LAYER_LABELS: Record<string, string> = {
   national_law: "国家法律",

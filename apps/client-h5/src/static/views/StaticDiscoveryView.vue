@@ -1,13 +1,15 @@
 <script setup lang="ts">
 /** 搜索：先让用户完成一次查询，不要先要账号、宠物或定位。列表只在有查询时出现。 */
-import { computed, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
 import type { QueryRole } from "../store";
 import { state, runSearch, setAction, setCity, setQueryRole } from "../store";
 import { ROLE_LABELS, actionLabel } from "../labels";
-import { CATEGORY_LABELS, categoryLabel, formatTimestamp } from "../labels";
-import { datasetFileUrl } from "../runtime";
+import { CATEGORY_LABELS } from "../labels";
+import SearchFilters from "../components/SearchFilters.vue";
+import SearchResults from "../components/SearchResults.vue";
+import DiscoveryTail from "../components/DiscoveryTail.vue";
 
 const router = useRouter();
 
@@ -17,8 +19,54 @@ const actions = RULE_ACTIONS.map((value) => ({ value, label: actionLabel(value) 
 const coverage = computed(() => state.manifest?.coverage_statistics ?? null);
 /** 没有查询就没有结果：这页负责回答，不负责陈列。 */
 const hasQuery = computed(
-  () => state.searchText.trim().length > 0 || state.searchCategory !== null,
+  () =>
+    state.searchText.trim().length > 0 ||
+    state.searchCategory !== null ||
+    state.searchAreaId !== null,
 );
+
+/** Areas come from the loaded city, not from a hard-coded list. */
+const areas = computed(() => state.placeAreas);
+
+const conclusion = ref<"all" | "allowed" | "conditional" | "prohibited">("all");
+/** The conclusion filter needs an animal context; without one there is no verdict to filter on. */
+const canFilterByConclusion = computed(() => state.queryRole !== "browse_public_facts");
+
+const visibleResults = computed(() => {
+  const rows = state.searchResults;
+  if (conclusion.value === "all" || !canFilterByConclusion.value) return rows;
+  return rows.filter((place) => {
+    const summary = state.contextSummary[place.place_id];
+    if (!summary) return false;
+    if (conclusion.value === "allowed")
+      return summary.prohibited === 0 && summary.conditional === 0;
+    if (conclusion.value === "conditional") return summary.conditional > 0;
+    return summary.prohibited > 0;
+  });
+});
+
+/** Before saying "no match", suggest what the typed prefix might have meant. */
+const suggestions = computed(() => {
+  const query = state.searchText.trim();
+  if (state.searchReason !== "no_match" || query.length < 2) return [];
+  const head = query.slice(0, 2);
+  return Object.entries(state.placeNames)
+    .filter(([, name]) => name.includes(head))
+    .slice(0, 3)
+    .map(([placeId, name]) => ({ place_id: placeId, display_name: name }));
+});
+
+function openPlace(placeId: string): void {
+  void router.push(`/place/${placeId}`);
+}
+
+function pickArea(value: string): void {
+  state.searchAreaId = value || null;
+  void runSearch(state.searchText, { keepText: true });
+}
+function pickConclusion(value: "all" | "allowed" | "conditional" | "prohibited"): void {
+  conclusion.value = value;
+}
 const emptyCopy = computed(() => {
   if (state.searching) return "";
   if (state.searchReason === "no_match") return "没有匹配的场所。换一个名称、品牌或别名试试。";
@@ -102,38 +150,23 @@ onMounted(() => {
       </button>
     </div>
 
-    <p v-if="emptyCopy" class="pa-empty">{{ emptyCopy }}</p>
+    <SearchResults
+      :empty-copy="emptyCopy"
+      :has-query="hasQuery"
+      :results="visibleResults.slice(0, 3)"
+      :suggestions="suggestions"
+      :covers="state.covers"
+      @open="openPlace"
+    />
 
-    <p v-else-if="!hasQuery" class="pa-fine">输入名称查询，或去「场所」浏览。</p>
-
-    <ul v-else class="pa-list">
-      <li v-for="place in state.searchResults.slice(0, 3)" :key="place.place_id">
-        <button
-          type="button"
-          class="pa-row"
-          :data-category="place.category"
-          @click="router.push(`/place/${place.place_id}`)"
-        >
-          <img
-            v-if="state.covers[place.place_id]"
-            class="pa-row-thumb"
-            :class="`pa-thumb--${place.category}`"
-            :src="datasetFileUrl(state.covers[place.place_id])"
-            alt=""
-            loading="lazy"
-          />
-          <span class="pa-row-title">{{ place.display_name }}</span>
-          <span class="pa-row-meta">
-            <span class="pa-chip" :data-category="place.category">{{
-              categoryLabel(place.category)
-            }}</span>
-            <template v-if="place.administrative_area_name">
-              · {{ place.administrative_area_name }}</template
-            >
-          </span>
-        </button>
-      </li>
-    </ul>
+    <SearchFilters
+      :areas="areas"
+      :area-id="state.searchAreaId"
+      :conclusion="conclusion"
+      :can-filter-by-conclusion="canFilterByConclusion"
+      @area="pickArea"
+      @conclusion="pickConclusion"
+    />
 
     <div class="pa-actions">
       <button type="button" class="pa-secondary" @click="router.push('/spaces')">
@@ -141,32 +174,14 @@ onMounted(() => {
       </button>
     </div>
 
-    <section v-if="state.history.length" class="pa-section">
-      <h2>最近查过</h2>
-      <ul class="pa-list">
-        <li v-for="entry in state.history.slice(0, 3)" :key="entry.place_id">
-          <button type="button" class="pa-row" @click="router.push(`/place/${entry.place_id}`)">
-            <span class="pa-row-title">
-              {{ state.placeNames[entry.place_id] ?? "该场所未包含在当前数据包中" }}
-            </span>
-            <span class="pa-row-meta">{{ formatTimestamp(entry.visited_at) }}</span>
-          </button>
-        </li>
-      </ul>
-    </section>
-
-    <section v-if="coverage" class="pa-section pa-coverage">
-      <h2>当前数据覆盖</h2>
-      <p>
-        {{ coverage.cities }} 个城市 · {{ coverage.places }} 个场所 ·
-        {{ coverage.rules }} 条已发布规则 · {{ coverage.reality_records }} 条现场记录 ·
-        {{ coverage.sources }} 个来源。
-      </p>
-      <p class="pa-fine">版本 {{ state.manifest?.dataset_version }} · 静态快照，不代表实时状态。</p>
-      <p v-if="state.manifest?.publication_status === 'development_fixture'" class="pa-warn">
-        当前为虚构测试数据（development fixture），不是真实场所，也不是真实公共数据。
-      </p>
-    </section>
+    <DiscoveryTail
+      :history="state.history"
+      :place-names="state.placeNames"
+      :coverage="coverage"
+      :dataset-version="state.manifest?.dataset_version"
+      :is-fixture="state.manifest?.publication_status === 'development_fixture'"
+      @open="openPlace"
+    />
   </section>
 </template>
 

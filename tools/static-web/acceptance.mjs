@@ -65,6 +65,31 @@ const mobile = { width: 390, height: 844 };
   record("A:static shell renders without any API", booted);
   await page.waitForTimeout(400);
   await shot(page, "web-mobile-01-discovery");
+  // The area list fills after the city loads, so wait for it rather than race it.
+  await page
+    .waitForFunction(() => document.querySelectorAll(".pa-filters select option").length >= 2, {
+      timeout: 5000,
+    })
+    .catch(() => {});
+  const filters = await page.evaluate(() => {
+    const row = document.querySelector(".pa-filters");
+    const area = row ? row.querySelector("select") : null;
+    const chips = row ? [...row.querySelectorAll(".pa-chip")] : [];
+    return {
+      areas: area ? area.options.length : 0,
+      chips: chips.map((chip) => ({ label: chip.textContent.trim(), disabled: chip.disabled })),
+    };
+  });
+  record(
+    "A:search filters by area, from the loaded city",
+    filters.areas >= 2,
+    `${filters.areas} area options`,
+  );
+  record(
+    "A:verdict filter waits for an animal context",
+    filters.chips.length === 4 && filters.chips.slice(1).every((chip) => chip.disabled),
+    filters.chips.map((chip) => (chip.disabled ? `${chip.label}:off` : chip.label)).join("/"),
+  );
 
   await page.goto(`${base}/static.html#/spaces`, { waitUntil: "networkidle" });
   await page.waitForTimeout(700);

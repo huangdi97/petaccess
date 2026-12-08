@@ -147,6 +147,20 @@ export interface PetProfile {
   weight_kg: number | null;
   shoulder_height_cm: number | null;
   service_role: "none" | "in_training" | "working" | "unknown";
+  /**
+   * Everything below exists because a rule can depend on it: age and neutering
+   * appear in venue policies, handling decides whether "enter" is even the right
+   * action, and vaccination dates are checked at some doors. Nothing here is a
+   * location or a household record.
+   */
+  birthday: string | null;
+  neutered: boolean | null;
+  handling: "leash" | "harness" | "carrier" | "free" | null;
+  friendly_with_children: "unknown" | "friendly" | "cautious";
+  friendly_with_dogs: "unknown" | "friendly" | "cautious";
+  vaccination_valid_until: string | null;
+  vaccination_note: string | null;
+  gear: string[];
   confirmed_by_user: boolean;
   notes: string | null;
   created_at: string;

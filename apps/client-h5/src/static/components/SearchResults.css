@@ -1,0 +1,11 @@
+/* Suggestions are links to a place, not a second result list. */
+.pa-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+.pa-suggest .pa-link {
+  text-decoration: underline;
+}

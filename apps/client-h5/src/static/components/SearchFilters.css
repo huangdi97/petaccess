@@ -1,0 +1,15 @@
+/* Filters sit between the query and the answer: area first, then verdict. */
+.pa-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.pa-filters .pa-field {
+  margin: 0;
+}
+.pa-chips[aria-label="按结论筛选"] .pa-chip[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

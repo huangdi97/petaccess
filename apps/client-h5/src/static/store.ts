@@ -44,6 +44,13 @@ export async function runSearch(text: string, options: { keepText?: boolean } = 
     state.placeNames = Object.fromEntries(
       (city?.places ?? []).map((place) => [place.place_id, place.display_name]),
     );
+    const areaMap = new Map<string, string>();
+    for (const place of city?.places ?? []) {
+      if (place.administrative_area_id && place.administrative_area_name) {
+        areaMap.set(place.administrative_area_id, place.administrative_area_name);
+      }
+    }
+    state.placeAreas = [...areaMap.entries()].map(([id, name]) => ({ id, name }));
     state.contextSummary = {};
     if (city && scope) {
       for (const rule of city.rules) {

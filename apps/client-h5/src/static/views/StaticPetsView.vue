@@ -3,7 +3,8 @@
 import { ref } from "vue";
 import { deletePet, randomId, savePet, setActivePet, state } from "../store";
 import type { PetProfile } from "@petaccess/storage-adapters";
-import { serviceRoleLabel, speciesLabel } from "../labels";
+import { friendlinessLabel, handlingLabel, serviceRoleLabel, speciesLabel } from "../labels";
+import PetForm from "../components/PetForm.vue";
 
 const editing = ref<PetProfile | null>(null);
 
@@ -17,6 +18,14 @@ function blank(): PetProfile {
     weight_kg: null,
     shoulder_height_cm: null,
     service_role: "none",
+    birthday: null,
+    neutered: null,
+    handling: null,
+    friendly_with_children: "unknown",
+    friendly_with_dogs: "unknown",
+    vaccination_valid_until: null,
+    vaccination_note: null,
+    gear: [],
     confirmed_by_user: true,
     notes: null,
     created_at: now,
@@ -30,15 +39,10 @@ function startNew(): void {
 function startEdit(pet: PetProfile): void {
   editing.value = { ...pet };
 }
-async function submit(): Promise<void> {
-  if (!editing.value || !editing.value.name.trim()) return;
-  const payload = { ...editing.value, updated_at: new Date().toISOString() };
+async function submit(pet: PetProfile): Promise<void> {
+  const payload = { ...pet, updated_at: new Date().toISOString() };
   await savePet(payload);
   editing.value = null;
-}
-function numberOrNull(value: string): number | null {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) && value !== "" ? parsed : null;
 }
 </script>
 
@@ -73,6 +77,21 @@ function numberOrNull(value: string): number | null {
             {{ pet.breed ?? "品种未填" }} · {{ pet.weight_kg ?? "?" }}kg · 肩高
             {{ pet.shoulder_height_cm ?? "?" }}cm · {{ serviceRoleLabel(pet.service_role) }}
           </p>
+          <p class="pa-meta">
+            {{ pet.birthday ? `生日 ${pet.birthday}` : "生日未填" }} ·
+            {{ pet.neutered === null ? "绝育未填" : pet.neutered ? "已绝育" : "未绝育" }} ·
+            {{ handlingLabel(pet.handling) }}
+          </p>
+          <p class="pa-meta">
+            对儿童 {{ friendlinessLabel(pet.friendly_with_children) }} · 对其他犬
+            {{ friendlinessLabel(pet.friendly_with_dogs) }} ·
+            {{
+              pet.vaccination_valid_until
+                ? `疫苗有效至 ${pet.vaccination_valid_until}`
+                : "疫苗日期未填"
+            }}
+          </p>
+          <p v-if="(pet.gear ?? []).length" class="pa-meta">装备：{{ pet.gear.join("、") }}</p>
           <div class="pa-row-actions">
             <button type="button" class="pa-link" @click="setActivePet(pet.id)">设为当前</button>
             <button type="button" class="pa-link" @click="startEdit(pet)">编辑</button>
@@ -82,74 +101,13 @@ function numberOrNull(value: string): number | null {
       </li>
     </ul>
 
-    <form v-if="editing" class="pa-form" @submit.prevent="submit">
-      <h2>{{ state.pets.some((pet) => pet.id === editing?.id) ? "编辑档案" : "新建档案" }}</h2>
-      <label class="pa-field"
-        ><span>名称</span><input v-model="editing.name" type="text" required
-      /></label>
-      <label class="pa-field"
-        ><span>物种</span>
-        <select v-model="editing.species">
-          <option value="dog">犬</option>
-          <option value="cat">猫</option>
-          <option value="other">其他</option>
-        </select>
-      </label>
-      <label class="pa-field"
-        ><span>品种</span>
-        <input
-          :value="editing.breed ?? ''"
-          type="text"
-          @input="editing.breed = ($event.target as HTMLInputElement).value || null"
-        />
-      </label>
-      <label class="pa-field"
-        ><span>体重 kg</span>
-        <input
-          :value="editing.weight_kg ?? ''"
-          type="number"
-          step="0.1"
-          min="0"
-          @input="editing.weight_kg = numberOrNull(($event.target as HTMLInputElement).value)"
-        />
-      </label>
-      <label class="pa-field"
-        ><span>肩高 cm</span>
-        <input
-          :value="editing.shoulder_height_cm ?? ''"
-          type="number"
-          step="1"
-          min="0"
-          @input="
-            editing.shoulder_height_cm = numberOrNull(($event.target as HTMLInputElement).value)
-          "
-        />
-      </label>
-      <label class="pa-field"
-        ><span>身份</span>
-        <select v-model="editing.service_role">
-          <option value="none">普通宠物</option>
-          <option value="in_training">服役犬（训练中）</option>
-          <option value="working">服役犬（工作中）</option>
-          <option value="unknown">不确定</option>
-        </select>
-      </label>
-      <label class="pa-field"
-        ><span>备注</span>
-        <input
-          :value="editing.notes ?? ''"
-          type="text"
-          @input="editing.notes = ($event.target as HTMLInputElement).value || null"
-        />
-      </label>
-      <label class="pa-check">
-        <input v-model="editing.confirmed_by_user" type="checkbox" /> 我已确认以上信息由我本人填写
-      </label>
-      <div class="pa-actions">
-        <button type="submit" class="pa-primary">保存</button>
-        <button type="button" class="pa-secondary" @click="editing = null">取消</button>
-      </div>
-    </form>
+    <PetForm
+      v-if="editing"
+      :pet="editing"
+      :editing-existing="state.pets.some((pet) => pet.id === editing?.id)"
+      @save="submit"
+      @cancel="editing = null"
+    />
 
     <p class="pa-fine">
       服务犬与普通宠物在规则适用范围上不是一回事：服役犬规则只约束服役犬查询，

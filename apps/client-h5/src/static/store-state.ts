@@ -59,6 +59,8 @@ export interface StaticState {
   covers: Record<string, string>;
   /** Public names per place, so local history can render without storing names. */
   placeNames: Record<string, string>;
+  /** Administrative areas present in the loaded city, for the search filter. */
+  placeAreas: { id: string; name: string }[];
   /** How many published rules match the current role/action, per place. */
   contextSummary: Record<string, { applicable: number; conditional: number; prohibited: number }>;
   searching: boolean;
@@ -103,6 +105,7 @@ export const state = reactive<StaticState>({
   searchReason: null,
   covers: {},
   placeNames: {},
+  placeAreas: [],
   contextSummary: {},
   searching: false,
   bundle: null,
