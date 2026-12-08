@@ -99,3 +99,29 @@ page {
   padding: 1px 5px;
   margin-right: 6px;
 }
+
+/* Filter chips: same idea as the web, sized for a thumb. */
+.pa-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pa-chip {
+  padding: 0 14px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  border-radius: 18px;
+  border: 1px solid rgba(28, 43, 36, 0.16);
+  background: #ffffff;
+  font-size: 13px;
+  color: #3c4a43;
+}
+.pa-chip.is-on {
+  background: #23503b;
+  border-color: #23503b;
+  color: #ffffff;
+}
+.pa-chip.is-off {
+  opacity: 0.45;
+}

@@ -1,5 +1,12 @@
 const core = require("../../shared/core.js");
 
+const ROLES = ["browse_public_facts", "with_animal", "personal_coexistence_preference"];
+const ROLE_LABELS = {
+  browse_public_facts: "只浏览公共事实",
+  with_animal: "按我的宠物判断",
+  personal_coexistence_preference: "按我的共处偏好",
+};
+
 Page({
   data: {
     banner: null,
@@ -16,6 +23,8 @@ Page({
     this.setData({
       banner: state.banner,
       role: state.queryRole,
+      roleLabels: ROLES.map((code) => ROLE_LABELS[code]),
+      roleIndex: Math.max(0, ROLES.indexOf(state.queryRole)),
       storageKind: state.storageKind,
       pets: state.pets.length,
       observations: state.observations.length,
@@ -30,6 +39,11 @@ Page({
 
   openPets() {
     wx.navigateTo({ url: "/pages/pets/index" });
+  },
+
+  onRoleChange(event) {
+    const role = ROLES[Number(event.detail.value)];
+    core.setQueryRole(role).then(() => this.onShow());
   },
 
   toggleRole() {

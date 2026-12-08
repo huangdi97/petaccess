@@ -93,6 +93,7 @@ __export(index_exports, {
   setAction: () => setAction,
   setActivePet: () => setActivePet,
   setQueryRole: () => setQueryRole,
+  setSearchArea: () => setSearchArea,
   setZone: () => setZone,
   speciesLabel: () => speciesLabel,
   statusLabel: () => statusLabel,
@@ -1745,6 +1746,9 @@ var state = {
   warnings: [],
   places: [],
   searchText: "",
+  searchAreaId: null,
+  placeAreas: [],
+  contextSummary: {},
   searchReason: null,
   searching: false,
   bundle: null,
@@ -1810,7 +1814,9 @@ async function selectCity(cityId) {
   });
   await search(state.searchText);
 }
-async function search(text) {
+async function search(text, options = {}) {
+  var _a, _b;
+  if (options.areaId !== void 0) state.searchAreaId = options.areaId;
   if (!runtime || !state.cityId) {
     state.places = [];
     state.searchReason = "city_not_loaded";
@@ -1819,12 +1825,41 @@ async function search(text) {
   state.searchText = text;
   state.searching = true;
   try {
-    const outcome = await searchCity(runtime, text, { cityId: state.cityId });
+    const outcome = await searchCity(runtime, text, {
+      cityId: state.cityId,
+      administrativeAreaId: state.searchAreaId
+    });
     state.places = outcome.places;
     state.searchReason = outcome.reason;
+    const city = await runtime.publicRepository.loadCity(state.cityId);
+    const areaMap = /* @__PURE__ */ new Map();
+    for (const place of city?.places ?? []) {
+      if (place.administrative_area_id && place.administrative_area_name) {
+        areaMap.set(place.administrative_area_id, place.administrative_area_name);
+      }
+    }
+    state.placeAreas = [...areaMap.entries()].map(([id, name]) => ({ id, name }));
+    state.contextSummary = {};
+    const scope = state.queryRole === "browse_public_facts" ? null : "ordinary_pet";
+    if (city && scope) {
+      for (const rule of city.rules) {
+        if (rule.animal_scope !== scope || rule.action !== state.action) continue;
+        const entry = (_a = state.contextSummary)[_b = rule.place_id] ?? (_a[_b] = {
+          applicable: 0,
+          conditional: 0,
+          prohibited: 0
+        });
+        entry.applicable += 1;
+        if (rule.effect === "conditional") entry.conditional += 1;
+        if (rule.effect === "prohibited") entry.prohibited += 1;
+      }
+    }
   } finally {
     state.searching = false;
   }
+}
+async function setSearchArea(areaId) {
+  await search(state.searchText, { areaId });
 }
 async function cityCovers(cityId) {
   if (!runtime) return {};

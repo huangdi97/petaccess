@@ -1,0 +1,75 @@
+/**
+ * Mini Program search filters: an area picker that goes through the core, and a
+ * verdict filter that must stay inert without an animal context. WXML rendering
+ * cannot run here, so this pins the contract between page, core and markup.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const REPO = join(here, "../..");
+const PAGE = join(REPO, "apps/client-wechat/src/pages/discovery");
+const CORE = join(REPO, "apps/client-wechat/src/core/state.ts");
+
+const wxml = readFileSync(join(PAGE, "index.wxml"), "utf8");
+const js = readFileSync(join(PAGE, "index.js"), "utf8");
+const core = readFileSync(CORE, "utf8");
+
+test("the search page offers an area picker fed by the city", () => {
+  assert.match(wxml, /range="\{\{areas\}\}"/);
+  assert.match(wxml, /range-key="name"/);
+  assert.match(wxml, /bindchange="onAreaChange"/);
+  assert.match(js, /core\.setSearchArea\(/);
+});
+
+test("the verdict filter offers four options and is inert without a context", () => {
+  assert.match(wxml, /wx:for="\{\{conclusionLabels\}\}"/);
+  for (const [code, label] of [
+    ["all", "全部"],
+    ["allowed", "允许"],
+    ["conditional", "有条件"],
+    ["prohibited", "禁止"],
+  ]) {
+    assert.ok(js.includes(`${code}: "${label}"`), `${code} must be labelled in Chinese`);
+  }
+  assert.match(js, /if \(!this\.data\.canFilter && CONCLUSIONS\[index\] !== "all"\) return;/);
+  assert.match(wxml, /选「带动物出门」后，才能按结论筛选。/);
+});
+
+test("filtering happens on loaded rows, not with a second query", () => {
+  assert.match(js, /applyFilter\(\)/);
+  assert.ok(/this\.data\.all\.filter/.test(js), "verdict filter must run over the loaded rows");
+});
+
+test("the core carries the area through the query and counts verdicts", () => {
+  assert.match(core, /administrativeAreaId: state\.searchAreaId/);
+  assert.match(core, /export async function setSearchArea/);
+  assert.match(core, /state\.contextSummary\[rule\.place_id\]/);
+  assert.match(core, /placeAreas: \{ id: string; name: string \}\[\]/);
+});
+
+test("verdict counts are only computed for an animal context", () => {
+  assert.match(
+    core,
+    /const scope = state\.queryRole === "browse_public_facts" \? null : "ordinary_pet";/,
+  );
+});
+
+test("the role is a choice on both pages, not a toggle", () => {
+  for (const page of ["place", "mine"]) {
+    const wxml = readFileSync(
+      join(REPO, `apps/client-wechat/src/pages/${page}/index.wxml`),
+      "utf8",
+    );
+    const js = readFileSync(join(REPO, `apps/client-wechat/src/pages/${page}/index.js`), "utf8");
+    assert.match(wxml, /range="\{\{roleLabels\}\}"/, `${page} must offer a role picker`);
+    assert.ok(!wxml.includes('bindtap="toggleRole"'), `${page} must not toggle the role`);
+    assert.match(js, /onRoleChange\(event\)/, `${page} must handle the picker`);
+    for (const label of ["只浏览公共事实", "按我的宠物判断", "按我的共处偏好"]) {
+      assert.ok(js.includes(label), `${page} must label ${label}`);
+    }
+  }
+});

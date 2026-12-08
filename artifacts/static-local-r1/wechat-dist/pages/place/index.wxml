@@ -104,7 +104,9 @@
     </view>
 
     <view class="pa-section">
-      <view class="pa-button-plain" bindtap="toggleRole">{{role === 'with_animal' ? '切换为只浏览公共事实' : '按我的宠物判断'}}</view>
+      <picker mode="selector" range="{{roleLabels}}" value="{{roleIndex}}" bindchange="onRoleChange">
+      <view class="pa-input">我平时怎么看：{{roleLabels[roleIndex]}}</view>
+    </picker>
       <view class="pa-button-plain" bindtap="toggleFavorite">{{favorite ? '已收藏' : '收藏'}}</view>
       <view class="pa-button-plain" bindtap="goRecords">记录现场</view>
       <button class="pa-button-plain" open-type="share">分享此场所</button>

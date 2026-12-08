@@ -5,7 +5,9 @@
 
   <view class="pa-section">
     <view class="pa-section-title">查询语境</view>
-    <view class="pa-button-plain" bindtap="toggleRole">{{role === 'with_animal' ? '当前：按我的宠物判断' : '当前：只浏览公共事实'}} · 点击切换</view>
+    <picker mode="selector" range="{{roleLabels}}" value="{{roleIndex}}" bindchange="onRoleChange">
+      <view class="pa-input">我平时怎么看：{{roleLabels[roleIndex]}}</view>
+    </picker>
     <view class="pa-fine">未指定动物语境时不给出个体结论。</view>
   </view>
 

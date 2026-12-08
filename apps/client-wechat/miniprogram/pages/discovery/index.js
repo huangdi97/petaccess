@@ -1,11 +1,27 @@
 const core = require("../../shared/core.js");
 
+/** Verdict filter labels; the codes stay English in the data, never on screen. */
+const CONCLUSION_LABELS = {
+  all: "全部",
+  allowed: "允许",
+  conditional: "有条件",
+  prohibited: "禁止",
+};
+const CONCLUSIONS = ["all", "allowed", "conditional", "prohibited"];
+
 Page({
   data: {
     text: "",
     cities: [],
     cityIndex: 0,
     places: [],
+    all: [],
+    areas: [],
+    areaIndex: 0,
+    conclusion: "all",
+    conclusionCodes: CONCLUSIONS,
+    conclusionLabels: CONCLUSIONS.map((code) => CONCLUSION_LABELS[code]),
+    canFilter: false,
     hasQuery: false,
     reason: "",
     banner: null,
@@ -27,16 +43,28 @@ Page({
       0,
       state.cities.findIndex((city) => city.city_id === state.cityId),
     );
-    const hasQuery = this.data.text.trim().length > 0;
+    const hasQuery = this.data.text.trim().length > 0 || (state.searchAreaId ?? "") !== "";
+    const canFilter = state.queryRole !== "browse_public_facts";
+
     this.setData({
       cities,
       cityIndex,
       hasQuery,
-      places: (hasQuery ? state.places : []).map((place) => ({
+      canFilter,
+      conclusion: canFilter ? this.data.conclusion : "all",
+      areas: [{ id: "", name: "全部区域" }, ...state.placeAreas],
+      areaIndex: Math.max(
+        0,
+        [{ id: "" }, ...state.placeAreas].findIndex(
+          (area) => area.id === (state.searchAreaId ?? ""),
+        ),
+      ),
+      all: (hasQuery ? state.places : []).map((place) => ({
         id: place.place_id,
         name: place.display_name,
         meta: [place.category, place.administrative_area_name].filter(Boolean).join(" · "),
         cover: covers[place.place_id] ?? null,
+        counts: state.contextSummary[place.place_id] ?? null,
       })),
       reason:
         state.searchReason === "no_match"
@@ -50,6 +78,22 @@ Page({
       ready: state.ready,
       error: state.error,
     });
+    this.applyFilter();
+  },
+
+  /** Filtering happens on the already-loaded rows: no second query, no flicker. */
+  applyFilter() {
+    const conclusion = this.data.conclusion;
+    const places = this.data.all.filter((place) => {
+      if (conclusion === "all") return true;
+      if (!place.counts) return false;
+      if (conclusion === "allowed") {
+        return place.counts.prohibited === 0 && place.counts.conditional === 0;
+      }
+      if (conclusion === "conditional") return place.counts.conditional > 0;
+      return place.counts.prohibited > 0;
+    });
+    this.setData({ places });
   },
 
   onInput(event) {
@@ -59,6 +103,20 @@ Page({
 
   onSearch() {
     core.search(this.data.text).then(() => this.refresh());
+  },
+
+  onAreaChange(event) {
+    const index = Number(event.detail.value);
+    const area = this.data.areas[index];
+    this.setData({ areaIndex: index });
+    core.setSearchArea(area && area.id ? area.id : null).then(() => this.refresh());
+  },
+
+  onConclusion(event) {
+    const index = Number(event.currentTarget.dataset.index);
+    if (!this.data.canFilter && CONCLUSIONS[index] !== "all") return;
+    this.setData({ conclusion: CONCLUSIONS[index] });
+    this.applyFilter();
   },
 
   onCityChange(event) {

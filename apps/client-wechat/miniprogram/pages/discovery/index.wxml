@@ -11,6 +11,28 @@
   <input class="pa-input" style="margin-top:10px" placeholder="场所名、品牌或别名" value="{{text}}" bindinput="onInput" bindconfirm="onSearch" />
   <view class="pa-button" bindtap="onSearch">搜索</view>
 
+  <picker
+    mode="selector"
+    range="{{areas}}"
+    range-key="name"
+    value="{{areaIndex}}"
+    bindchange="onAreaChange"
+  >
+    <view class="pa-input" style="margin-top:8px">区域：{{areas[areaIndex].name}}</view>
+  </picker>
+
+  <view class="pa-chips" style="margin-top:8px">
+    <view
+      wx:for="{{conclusionLabels}}"
+      wx:key="*this"
+      class="pa-chip {{conclusion === conclusionCodes[index] ? 'is-on' : ''}} {{!canFilter && index > 0 ? 'is-off' : ''}}"
+      data-index="{{index}}"
+      bindtap="onConclusion"
+      >{{item}}</view
+    >
+  </view>
+  <view wx:if="{{!canFilter}}" class="pa-fine">选「带动物出门」后，才能按结论筛选。</view>
+
   <view wx:if="{{reason}}" class="pa-empty">{{reason}}</view>
   <view wx:elif="{{!hasQuery}}" class="pa-fine">还没有查询。输入名称，或直接去「场所」按城市和类别浏览。</view>
   <view wx:else>

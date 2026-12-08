@@ -44,6 +44,11 @@ export interface AppState {
   warnings: string[];
   places: PlaceRecord[];
   searchText: string;
+  searchAreaId: string | null;
+  /** Administrative areas present in the loaded city, for the search filter. */
+  placeAreas: { id: string; name: string }[];
+  /** Published-rule counts per place, for the verdict filter. */
+  contextSummary: Record<string, { applicable: number; conditional: number; prohibited: number }>;
   searchReason: SearchReason | null;
   searching: boolean;
   bundle: PlaceBundle | null;
@@ -84,6 +89,9 @@ const state: AppState = {
   warnings: [],
   places: [],
   searchText: "",
+  searchAreaId: null,
+  placeAreas: [],
+  contextSummary: {},
   searchReason: null,
   searching: false,
   bundle: null,
@@ -168,7 +176,11 @@ export async function selectCity(cityId: string): Promise<void> {
   await search(state.searchText);
 }
 
-export async function search(text: string): Promise<void> {
+export async function search(
+  text: string,
+  options: { areaId?: string | null } = {},
+): Promise<void> {
+  if (options.areaId !== undefined) state.searchAreaId = options.areaId;
   if (!runtime || !state.cityId) {
     state.places = [];
     state.searchReason = "city_not_loaded";
@@ -177,12 +189,45 @@ export async function search(text: string): Promise<void> {
   state.searchText = text;
   state.searching = true;
   try {
-    const outcome = await searchCity(runtime, text, { cityId: state.cityId });
+    const outcome = await searchCity(runtime, text, {
+      cityId: state.cityId,
+      administrativeAreaId: state.searchAreaId,
+    });
     state.places = outcome.places;
     state.searchReason = outcome.reason;
+
+    const city = await runtime.publicRepository.loadCity(state.cityId);
+    const areaMap = new Map<string, string>();
+    for (const place of city?.places ?? []) {
+      if (place.administrative_area_id && place.administrative_area_name) {
+        areaMap.set(place.administrative_area_id, place.administrative_area_name);
+      }
+    }
+    state.placeAreas = [...areaMap.entries()].map(([id, name]) => ({ id, name }));
+
+    // Verdict counts only exist for an animal context, exactly like the web app.
+    state.contextSummary = {};
+    const scope = state.queryRole === "browse_public_facts" ? null : "ordinary_pet";
+    if (city && scope) {
+      for (const rule of city.rules) {
+        if (rule.animal_scope !== scope || rule.action !== state.action) continue;
+        const entry = (state.contextSummary[rule.place_id] ??= {
+          applicable: 0,
+          conditional: 0,
+          prohibited: 0,
+        });
+        entry.applicable += 1;
+        if (rule.effect === "conditional") entry.conditional += 1;
+        if (rule.effect === "prohibited") entry.prohibited += 1;
+      }
+    }
   } finally {
     state.searching = false;
   }
+}
+
+export async function setSearchArea(areaId: string | null): Promise<void> {
+  await search(state.searchText, { areaId });
 }
 
 /** Published cover images for a city, keyed by place, as package-relative paths. */
