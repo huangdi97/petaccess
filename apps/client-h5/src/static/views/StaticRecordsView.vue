@@ -90,7 +90,7 @@ async function saveDraft(): Promise<void> {
       <p class="pa-fine">只保存在这台设备上，不会上传，也不会自动变成公开记录。</p>
       <div class="pa-form">
         <label class="pa-field"
-          ><span>场所 ID</span
+          ><span>场所</span
           ><input v-model="placeId" type="text" placeholder="先打开一个场所会自动填入"
         /></label>
         <label class="pa-field"
