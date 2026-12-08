@@ -6,24 +6,100 @@
   <view class="pa-section">
     <view class="pa-section-title">新建档案</view>
     <input class="pa-input" placeholder="名称" value="{{name}}" bindinput="onNameInput" />
+
     <picker mode="selector" range="{{species}}" value="{{speciesIndex}}" bindchange="onSpeciesChange">
       <view class="pa-input" style="margin-top:8px">物种：{{species[speciesIndex]}}</view>
     </picker>
-    <input class="pa-input" style="margin-top:8px" type="digit" placeholder="体重 kg（可空）" value="{{weight}}" bindinput="onWeightInput" />
-    <input class="pa-input" style="margin-top:8px" type="digit" placeholder="肩高 cm（可空）" value="{{height}}" bindinput="onHeightInput" />
+
+    <input
+      class="pa-input"
+      style="margin-top:8px"
+      type="digit"
+      placeholder="体重 kg（可空）"
+      value="{{weight}}"
+      bindinput="onWeightInput"
+    />
+    <input
+      class="pa-input"
+      style="margin-top:8px"
+      type="digit"
+      placeholder="肩高 cm（可空）"
+      value="{{height}}"
+      bindinput="onHeightInput"
+    />
+
     <picker mode="selector" range="{{roles}}" value="{{roleIndex}}" bindchange="onRoleChange">
       <view class="pa-input" style="margin-top:8px">身份：{{roles[roleIndex]}}</view>
     </picker>
+
+    <picker mode="date" value="{{birthday}}" bindchange="onBirthdayChange">
+      <view class="pa-input" style="margin-top:8px">生日：{{birthday || '未填'}}</view>
+    </picker>
+
+    <picker
+      mode="selector"
+      range="{{neutered}}"
+      value="{{neuteredIndex}}"
+      bindchange="onNeuteredChange"
+    >
+      <view class="pa-input" style="margin-top:8px">绝育：{{neutered[neuteredIndex]}}</view>
+    </picker>
+
+    <picker
+      mode="selector"
+      range="{{handling}}"
+      value="{{handlingIndex}}"
+      bindchange="onHandlingChange"
+    >
+      <view class="pa-input" style="margin-top:8px">外出方式：{{handling[handlingIndex]}}</view>
+    </picker>
+
+    <picker mode="selector" range="{{friendly}}" value="{{childIndex}}" bindchange="onChildChange">
+      <view class="pa-input" style="margin-top:8px">对儿童：{{friendly[childIndex]}}</view>
+    </picker>
+
+    <picker mode="selector" range="{{friendly}}" value="{{dogIndex}}" bindchange="onDogChange">
+      <view class="pa-input" style="margin-top:8px">对其他犬：{{friendly[dogIndex]}}</view>
+    </picker>
+
+    <picker mode="date" value="{{vaccination}}" bindchange="onVaccinationChange">
+      <view class="pa-input" style="margin-top:8px">疫苗有效至：{{vaccination || '未填'}}</view>
+    </picker>
+    <input
+      class="pa-input"
+      style="margin-top:8px"
+      placeholder="疫苗说明（可空，例如：狂犬 2026-05）"
+      value="{{vaccinationNote}}"
+      bindinput="onVaccinationNoteInput"
+    />
+
+    <input
+      class="pa-input"
+      style="margin-top:8px"
+      placeholder="常用装备（用顿号分隔，例如：牵引绳、水碗）"
+      value="{{gear}}"
+      bindinput="onGearInput"
+    />
+
     <view class="pa-button" bindtap="save">保存</view>
   </view>
 
   <view class="pa-section">
     <view class="pa-section-title">已有档案</view>
-    <view wx:if="{{pets.length === 0}}" class="pa-empty">还没有本地宠物档案。你也可以不建档案，直接浏览公共事实。</view>
+    <view wx:if="{{pets.length === 0}}" class="pa-empty">
+      还没有本地宠物档案。你也可以不建档案，直接浏览公共事实。
+    </view>
     <view class="pa-row" wx:for="{{pets}}" wx:key="id">
       <view class="pa-row-main">{{item.name}}{{item.active ? ' · 当前出行' : ''}}</view>
       <view class="pa-meta">{{item.meta}}</view>
-      <view class="pa-button-plain" style="margin-top:6px" data-id="{{item.id}}" bindtap="activate">设为当前</view>
+      <view class="pa-meta">{{item.extra}}</view>
+      <view
+        class="pa-button-plain"
+        style="margin-top:6px"
+        data-id="{{item.id}}"
+        bindtap="activate"
+        >设为当前</view
+      >
       <view class="pa-button-plain" data-id="{{item.id}}" bindtap="remove">删除</view>
     </view>
     <view class="pa-fine">存储：{{storageKind}}。清除微信缓存会导致这些数据丢失，且无法恢复。</view>

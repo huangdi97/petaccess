@@ -294,6 +294,16 @@ export async function savePet(
     weight_kg: input.weight_kg ?? existing?.weight_kg ?? null,
     shoulder_height_cm: input.shoulder_height_cm ?? existing?.shoulder_height_cm ?? null,
     service_role: input.service_role ?? existing?.service_role ?? "none",
+    birthday: input.birthday ?? existing?.birthday ?? null,
+    neutered: input.neutered ?? existing?.neutered ?? null,
+    handling: input.handling ?? existing?.handling ?? null,
+    friendly_with_children:
+      input.friendly_with_children ?? existing?.friendly_with_children ?? "unknown",
+    friendly_with_dogs: input.friendly_with_dogs ?? existing?.friendly_with_dogs ?? "unknown",
+    vaccination_valid_until:
+      input.vaccination_valid_until ?? existing?.vaccination_valid_until ?? null,
+    vaccination_note: input.vaccination_note ?? existing?.vaccination_note ?? null,
+    gear: input.gear ?? existing?.gear ?? [],
     confirmed_by_user: input.confirmed_by_user ?? true,
     notes: input.notes ?? existing?.notes ?? null,
     created_at: existing?.created_at ?? now,
