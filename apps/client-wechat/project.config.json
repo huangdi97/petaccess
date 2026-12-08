@@ -1,6 +1,6 @@
 {
   "description": "PetAccess static WeChat Mini Program (no backend, bundled dataset)",
-  "appid": "touristappid",
+  "appid": "wx3abf3ddd170dfdc4",
   "projectname": "petaccess-wechat",
   "compileType": "miniprogram",
   "miniprogramRoot": "miniprogram/",

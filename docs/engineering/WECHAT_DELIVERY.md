@@ -82,12 +82,25 @@ WX_APPID=wx... WX_PRIVATE_KEY=./private.wx....key \
 - **不能替你提交审核**：类目（例如"工具-信息查询"）、隐私协议、资质材料都要人工判断。
 - 没有 AppID 时，任何人（包括我）都无法把代码放进微信；`touristappid` 是死路。
 
-## 5. 现状判定
+## 5. 现状判定（2026-12-08 更新）
+
+AppID `wx3abf3ddd170dfdc4` 已写入 `apps/client-wechat/project.config.json`；
+上传密钥存放在仓库外的 `.secrets/private.wx3abf3ddd170dfdc4.key`（`.gitignore` 已忽略 `*.key` 与 `.secrets/`）。
 
 | 步骤 | 状态 |
 |---|---|
-| 小程序工程可构建、体积 620.9 KB（预算 1900） | PASS |
-| 无 GUI 交付脚本 + 失败提示 | PASS（已用假凭证实跑到微信接口） |
-| 真机/模拟器渲染验证 | BLOCKED_EXTERNAL（缺 AppID 与开发者工具） |
-| 上传版本 / 生成体验版 | BLOCKED_HUMAN（缺 AppID 与上传密钥） |
+| 小程序工程可构建，包体 620.9 KB / 解压 758 KB（预算 1900） | PASS |
+| 无 GUI 交付脚本 + 失败提示 | PASS（5 条守卫测试） |
+| **预览二维码** | **PASS** — `artifacts/wechat-preview.png`，扫码即预览 |
+| **上传版本 0.1.0** | **PASS** — `{"name":"__FULL__","size":758374}` |
+| 设为体验版 / 加体验成员 | BLOCKED_HUMAN（平台界面操作，需要管理员） |
 | 提交审核 | BLOCKED_HUMAN（需主体与类目判断） |
+| 真机/模拟器渲染验证 | BLOCKED_EXTERNAL（本机未装开发者工具） |
+
+复现命令（密钥路径已固定）：
+
+```bash
+WX_APPID=wx3abf3ddd170dfdc4 \
+WX_PRIVATE_KEY=.secrets/private.wx3abf3ddd170dfdc4.key \
+  pnpm wechat:preview
+```

@@ -55,7 +55,8 @@ desktop.ini
 *.p12
 *.pfx
 *.jks
-*.keystore
+*.key
+.secrets/store
 *.mobileprovision
 *.cer
 *.pem
