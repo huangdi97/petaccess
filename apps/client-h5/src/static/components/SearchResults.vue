@@ -4,7 +4,6 @@
  * the search page stays under the size gate, and because results are their own
  * concern: the view owns the query, this owns the answer list.
  */
-import { datasetFileUrl } from "../runtime";
 import { categoryLabel } from "../labels";
 import type { PlaceRecord } from "@petaccess/static-data";
 
@@ -13,7 +12,6 @@ const props = defineProps<{
   hasQuery: boolean;
   results: PlaceRecord[];
   suggestions: { place_id: string; display_name: string }[];
-  covers: Record<string, string>;
 }>();
 
 const emit = defineEmits<{ open: [placeId: string] }>();
@@ -45,14 +43,6 @@ const emit = defineEmits<{ open: [placeId: string] }>();
         :data-category="place.category"
         @click="emit('open', place.place_id)"
       >
-        <img
-          v-if="props.covers[place.place_id]"
-          class="pa-row-thumb"
-          :class="`pa-thumb--${place.category}`"
-          :src="datasetFileUrl(props.covers[place.place_id])"
-          alt=""
-          loading="lazy"
-        />
         <span class="pa-row-title">{{ place.display_name }}</span>
         <span class="pa-row-meta">
           <span class="pa-chip" :data-category="place.category">{{

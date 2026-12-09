@@ -4,7 +4,6 @@
   <view class="pa-lede">{{cityName}} · 已收录场所按名称与相关度排列，不按动物出现情况，也不产出评分。</view>
   <view wx:if="{{places.length === 0}}" class="pa-empty">当前城市尚未收录场所。</view>
   <view class="pa-row pa-row-with-thumb" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
-    <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
     <view class="pa-row-body">
       <view class="pa-row-main">{{item.name}}</view>
       <view class="pa-meta">{{item.meta}}</view>

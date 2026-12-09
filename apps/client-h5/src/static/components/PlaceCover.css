@@ -74,7 +74,7 @@
 .pa-hero > img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 21 / 9;
   object-fit: cover;
 }
 .pa-hero-scrim {

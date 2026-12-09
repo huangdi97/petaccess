@@ -3,7 +3,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { getRuntime, runSearch, setCity, state } from "../store";
-import { datasetFileUrl, summarizeRules, type RuleSummary } from "../runtime";
+import { summarizeRules, type RuleSummary } from "../runtime";
 import { CATEGORY_LABELS, categoryLabel, formatTimestamp } from "../labels";
 import type { CityDataset } from "@petaccess/static-data";
 import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
@@ -116,14 +116,6 @@ onMounted(loadCity);
           :data-category="place.category"
           @click="router.push(`/place/${place.place_id}`)"
         >
-          <img
-            v-if="state.covers[place.place_id]"
-            class="pa-row-thumb"
-            :class="`pa-thumb--${place.category}`"
-            :src="datasetFileUrl(state.covers[place.place_id])"
-            alt=""
-            loading="lazy"
-          />
           <span class="pa-row-title">
             <PlaceTypeGlyph :place-type="place.category" size="sm" />
             {{ place.display_name }}

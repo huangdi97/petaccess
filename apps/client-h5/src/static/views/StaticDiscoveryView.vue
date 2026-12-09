@@ -154,7 +154,6 @@ onMounted(() => {
       :has-query="hasQuery"
       :results="visibleResults.slice(0, 3)"
       :suggestions="suggestions"
-      :covers="state.covers"
       @open="openPlace"
     />
 

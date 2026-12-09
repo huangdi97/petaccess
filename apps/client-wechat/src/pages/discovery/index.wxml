@@ -57,7 +57,6 @@
   <view wx:elif="{{!hasQuery}}" class="pa-fine">还没有查询。输入名称，或直接去「场所」按城市和类别浏览。</view>
   <view wx:else>
     <view class="pa-row pa-row-with-thumb" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
-      <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
       <view class="pa-row-body">
         <view class="pa-row-main">{{item.name}}</view>
         <view class="pa-meta">{{item.meta}}</view>

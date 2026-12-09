@@ -647,27 +647,27 @@ const mobile = { width: 390, height: 844 };
     /允许|有条件|禁止/.test(await page.locator("main").innerText()),
     "verdict chip",
   );
-  record("A:listing rows carry cover thumbnails", thumbCount >= 4, `${thumbCount} thumbnails`);
-  const thumbWidth = thumbCount
-    ? await thumbs.first().evaluate((img) => img.complete && img.naturalWidth)
-    : 0;
-  record("A:listing thumbnail renders", thumbWidth > 0, `${thumbWidth}px wide`);
+  // Text first: the list carries no cover image, only type and verdict.
+  record(
+    "A:listing rows are text first, with no covers",
+    thumbCount === 0,
+    `${thumbCount} thumbnails`,
+  );
   await shot(page, "web-mobile-08-spaces-covers");
 
   const density = await page.evaluate(() => {
-    const thumb = document.querySelector(".pa-row-thumb");
     const row = document.querySelector("li .pa-row");
-    if (!thumb || !row) return null;
+    if (!row) return null;
     const rowStyle = getComputedStyle(row);
     return {
-      thumb: Math.round(thumb.getBoundingClientRect().height),
+      row: Math.round(row.getBoundingClientRect().height),
       transition: rowStyle.transitionDuration,
     };
   });
   record(
-    "A:listing covers are card-sized",
-    density !== null && density.thumb >= 96,
-    density ? `${density.thumb}px` : "none",
+    "A:listing rows stay at text density",
+    density !== null && density.row >= 48 && density.row <= 140,
+    density ? `${density.row}px row` : "none",
   );
   const places = await (await fetch(`${base}/data/cities/demo/places.json`)).json();
   const missing = [];
