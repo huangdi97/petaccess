@@ -975,3 +975,31 @@ details.pa-more {
   background: var(--pa-color-status-restricted-bg);
   color: var(--pa-color-status-restricted);
 }
+
+/* Text-first rows: one line of facts, not a stack of fragments. */
+.pa-list .pa-row {
+  display: block;
+  padding: 12px;
+}
+.pa-list .pa-row .pa-row-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+}
+.pa-list .pa-row .pa-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 4px;
+}
+
+/* Chips inside a row shrink to a label, not a button. */
+.pa-list .pa-row .pa-chip,
+.pa-list .pa-row .pa-verdict-chip {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+  margin-left: 0;
+}

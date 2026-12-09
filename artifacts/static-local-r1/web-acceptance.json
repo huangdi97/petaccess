@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T06:16:34.887Z",
-  "base": "http://127.0.0.1:4313",
+  "generated_at": "2026-12-09T07:11:35.803Z",
+  "base": "http://127.0.0.1:4314",
   "dataset_version": null,
   "checks": 72,
   "failed": 0,
@@ -316,7 +316,7 @@
     {
       "check": "A:listing rows stay at text density",
       "ok": true,
-      "detail": "102px row"
+      "detail": "111px row"
     },
     {
       "check": "A:every listed place shows its published cover",
