@@ -98,6 +98,12 @@ Page({
         updated: labels.shortTime(bundle.place.updated_at),
         aliases: (bundle.place.aliases || []).join(" · "),
       },
+      operator: (bundle.operatorStatements || []).map((entry) => ({
+        statement: entry.statement,
+        claimant: entry.claimant,
+        role: entry.role,
+        decidedAt: labels.shortTime(entry.decided_at),
+      })),
       rules: bundle.rules.map((rule) => {
         const source = sourcesById.get(rule.source_id);
         return {

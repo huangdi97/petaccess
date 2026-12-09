@@ -1,0 +1,6 @@
+    <view wx:if="{{operator.length}}" class="pa-section">
+      <view class="pa-section-title">管理方怎么说</view>
+      <view class="pa-row-main">{{operator[0].statement}}</view>
+      <view class="pa-meta">{{operator[0].claimant}}（{{operator[0].role}}）· 审核于 {{operator[0].decidedAt}}</view>
+      <view class="pa-fine">这是场所管理方在认领被支持后的说明，不是规则本身。</view>
+    </view>

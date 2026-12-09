@@ -40,6 +40,7 @@ export interface PlaceBundle {
   zones: CityDataset["zones"];
   rules: CityDataset["rules"];
   reality: CityDataset["reality"];
+  operatorStatements: CityDataset["operator_statements"];
   facilities: CityDataset["facilities"];
   evidence: CityDataset["evidence"];
   sources: CityDataset["sources"];
@@ -268,6 +269,9 @@ export async function loadPlaceBundle(
     zones: city.zones.filter((zone) => zone.place_id === placeId),
     rules: city.rules.filter((rule) => rule.place_id === placeId),
     reality: city.reality.filter((record) => record.place_id === placeId),
+    operatorStatements: (city.operator_statements ?? []).filter(
+      (statement) => statement.place_id === placeId,
+    ),
     facilities: city.facilities.filter((record) => record.place_id === placeId),
     evidence: city.evidence.filter(
       (record) =>

@@ -65,6 +65,7 @@ for (const city of manifest.supported_cities) {
     sources: read("sources"),
     evidence: read("evidence"),
     disputes: read("disputes"),
+    operator_statements: read("operator-statements"),
     media: read("media"),
     search_index: read("search-index"),
   };
