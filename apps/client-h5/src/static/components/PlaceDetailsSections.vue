@@ -83,7 +83,7 @@ function zoneName(zoneId: string | null): string {
 
 <template>
   <div class="place-sections">
-    <section class="pa-block">
+    <section id="q-rules" class="pa-block">
       <h2><PaIcon :name="'shield'" size="sm" />怎么规定的</h2>
       <p v-if="bundle.rules.length === 0" class="pa-empty">
         该场所尚无已发布规则。没有规则不等于允许进入。
@@ -118,7 +118,7 @@ function zoneName(zoneId: string | null): string {
       </div>
     </section>
 
-    <section class="pa-block">
+    <section id="q-reality" class="pa-block">
       <h2><PaIcon :name="'eye'" size="sm" />有人亲眼见过吗</h2>
       <p v-if="bundle.reality.length === 0" class="pa-empty">
         该场所暂无已发布的现场记录。没有记录不等于从来没有动物出现，也不等于不允许。
@@ -161,12 +161,12 @@ function zoneName(zoneId: string | null): string {
       <summary>
         设施与来源（{{ bundle.facilities.length }} 项设施 · {{ citedSources.length }} 个来源）
       </summary>
-      <section v-if="(bundle?.facilities ?? []).length" class="pa-block">
+      <section v-if="(bundle?.facilities ?? []).length" id="q-facilities" class="pa-block">
         <h2><PaIcon :name="'check-circle'" size="sm" />还需要什么条件</h2>
         <PlaceFacilities :items="bundle.facilities" :zone-name="zoneName" />
       </section>
 
-      <section class="pa-block">
+      <section id="q-sources" class="pa-block">
         <h2><PaIcon :name="'document'" size="sm" />依据从哪来</h2>
         <PlaceSourceList :entries="citedSources" :evidence="bundle.evidence" />
       </section>

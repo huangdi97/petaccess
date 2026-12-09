@@ -4,7 +4,7 @@ import { computed, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { getRuntime, runSearch, setCity, state } from "../store";
 import { datasetFileUrl, summarizeRules, type RuleSummary } from "../runtime";
-import { CATEGORY_LABELS, actionLabel, categoryLabel, formatTimestamp } from "../labels";
+import { CATEGORY_LABELS, categoryLabel, formatTimestamp } from "../labels";
 import type { CityDataset } from "@petaccess/static-data";
 import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
 
@@ -14,6 +14,14 @@ const loading = ref(false);
 /** Default is the list: the schematic view is optional context, not a gate. */
 
 const categories = Object.entries(CATEGORY_LABELS);
+function verdictFor(placeId: string): { effect: string; label: string } | null {
+  const summary = state.contextSummary[placeId];
+  if (!summary || !summary.applicable) return null;
+  if (summary.prohibited > 0) return { effect: "prohibited", label: "禁止" };
+  if (summary.conditional > 0) return { effect: "conditional", label: "有条件" };
+  return { effect: "allowed", label: "允许" };
+}
+
 const summaries = computed(() => {
   const map = new Map<string, RuleSummary>();
   if (!city.value) return map;
@@ -124,16 +132,13 @@ onMounted(loadCity);
             <span class="pa-chip" :data-category="place.category">{{
               categoryLabel(place.category)
             }}</span>
-            <template v-if="state.contextSummary[place.place_id]">
-              · {{ actionLabel(state.action) }}
-              {{ state.contextSummary[place.place_id].applicable }} 条适用<template
-                v-if="state.contextSummary[place.place_id].conditional"
-              >
-                （{{ state.contextSummary[place.place_id].conditional }} 条条件）</template
-              ><template v-if="state.contextSummary[place.place_id].prohibited">
-                （{{ state.contextSummary[place.place_id].prohibited }} 条禁止）</template
-              >
-            </template>
+            <span
+              v-if="verdictFor(place.place_id)"
+              class="pa-verdict-chip"
+              :data-effect="verdictFor(place.place_id)?.effect"
+            >
+              {{ verdictFor(place.place_id)?.label }}
+            </span>
             <template v-if="place.administrative_area_name">
               · {{ place.administrative_area_name }}</template
             >

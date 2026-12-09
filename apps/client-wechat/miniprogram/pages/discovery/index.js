@@ -17,6 +17,9 @@ Page({
     places: [],
     all: [],
     areas: [],
+    areaBars: [],
+    cityName: "",
+    coverageLine: "",
     areaIndex: 0,
     conclusion: "all",
     conclusionCodes: CONCLUSIONS,
@@ -53,6 +56,15 @@ Page({
       canFilter,
       conclusion: canFilter ? this.data.conclusion : "all",
       areas: [{ id: "", name: "全部区域" }, ...state.placeAreas],
+      areaBars: state.placeAreas.map((area) => ({
+        name: area.name,
+        count: area.count,
+        width: Math.round(
+          (area.count / Math.max(1, ...state.placeAreas.map((a) => a.count))) * 100,
+        ),
+      })),
+      cityName:
+        state.cities.find((city) => city.city_id === state.cityId)?.display_name ?? "未选择城市",
       areaIndex: Math.max(
         0,
         [{ id: "" }, ...state.placeAreas].findIndex(

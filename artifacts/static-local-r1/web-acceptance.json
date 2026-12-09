@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T19:43:10.139Z",
-  "base": "http://127.0.0.1:4306",
+  "generated_at": "2026-12-09T04:43:14.062Z",
+  "base": "http://127.0.0.1:4310",
   "dataset_version": null,
   "checks": 73,
   "failed": 0,
@@ -304,9 +304,9 @@
       "detail": "4 hues / 5 chips"
     },
     {
-      "check": "A:rows state the rule count for the current context",
+      "check": "A:rows state the verdict for the current context",
       "ok": true,
-      "detail": "公园 · 进入 3 条适用 （1 条条件） （1 条禁止） · 演示甲区 · 4 条规则 · 来源 2"
+      "detail": "verdict chip"
     },
     {
       "check": "A:listing rows carry cover thumbnails",

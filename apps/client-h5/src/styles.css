@@ -918,3 +918,60 @@ details.pa-more {
   padding: 12px 14px;
   margin: 0;
 }
+
+/* ---- P2: jump to a question instead of scrolling ------------------------ */
+.pa-anchor-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0;
+  margin: 0 -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  scrollbar-width: none;
+}
+.pa-anchor-nav::-webkit-scrollbar {
+  display: none;
+}
+.pa-anchor {
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 999px;
+  background: var(--pa-color-bg-surface);
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+  cursor: pointer;
+}
+.pa-anchor:active {
+  background: var(--pa-color-border-subtle);
+}
+/* Sticky offsets must clear the sticky verdict bar. */
+.pa-block[id],
+.pa-question[id] {
+  scroll-margin-top: 64px;
+}
+
+/* A verdict is one chip, not four numbers in a sentence. */
+.pa-verdict-chip {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--pa-color-border-subtle);
+  color: var(--pa-color-text);
+}
+.pa-verdict-chip[data-effect="allowed"] {
+  background: var(--pa-color-status-allowed-bg);
+  color: var(--pa-color-status-allowed);
+}
+.pa-verdict-chip[data-effect="conditional"] {
+  background: var(--pa-color-status-conditional-bg);
+  color: var(--pa-color-status-conditional);
+}
+.pa-verdict-chip[data-effect="prohibited"] {
+  background: var(--pa-color-status-restricted-bg);
+  color: var(--pa-color-status-restricted);
+}

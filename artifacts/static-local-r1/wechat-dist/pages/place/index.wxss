@@ -32,3 +32,26 @@
   color: #23503b;
   text-decoration: underline;
 }
+
+/* The verdict carries its own colour, so it reads before the text does. */
+.pa-effect {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  background: rgba(28, 43, 36, 0.06);
+}
+.pa-effect[data-effect="allowed"] {
+  background: #e7efe4;
+  color: #2f5d46;
+}
+.pa-effect[data-effect="conditional"] {
+  background: #f7e9d8;
+  color: #a5622a;
+}
+.pa-effect[data-effect="prohibited"] {
+  background: #f6e3df;
+  color: #a34d40;
+}

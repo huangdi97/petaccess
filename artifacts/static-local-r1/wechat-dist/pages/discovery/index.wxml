@@ -4,6 +4,26 @@
   <view class="pa-title">先查清楚，再走进去。</view>
   <view class="pa-lede">城市公共空间里的动物准入规则、现场事实与来源。无需登录，也不要求定位。</view>
 
+  <view class="pa-city-card">
+    <view class="pa-city-card-photo"></view>
+    <view class="pa-city-card-body">
+      <view class="pa-fine">当前城市</view>
+      <view class="pa-city-name">{{cityName}}</view>
+      <view class="pa-meta" wx:if="{{coverage}}">
+        {{coverage.places}} 个场所 · {{coverage.rules}} 条规则 · {{coverage.sources}} 个来源
+      </view>
+      <view class="pa-area-bars" wx:if="{{areaBars.length}}">
+        <view class="pa-area-row" wx:for="{{areaBars}}" wx:key="name">
+          <view class="pa-area-name">{{item.name}}</view>
+          <view class="pa-area-track"
+            ><view class="pa-area-fill" style="width:{{item.width}}%"></view
+          ></view>
+          <view class="pa-area-count">{{item.count}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
   <picker mode="selector" range="{{cities}}" value="{{cityIndex}}" bindchange="onCityChange">
     <view class="pa-input">城市：{{cities[cityIndex] || '未选择'}}</view>
   </picker>

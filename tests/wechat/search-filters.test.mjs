@@ -48,7 +48,7 @@ test("the core carries the area through the query and counts verdicts", () => {
   assert.match(core, /administrativeAreaId: state\.searchAreaId/);
   assert.match(core, /export async function setSearchArea/);
   assert.match(core, /state\.contextSummary\[rule\.place_id\]/);
-  assert.match(core, /placeAreas: \{ id: string; name: string \}\[\]/);
+  assert.match(core, /placeAreas: \{ id: string; name: string; count: number \}\[\]/);
 });
 
 test("verdict counts are only computed for an animal context", () => {

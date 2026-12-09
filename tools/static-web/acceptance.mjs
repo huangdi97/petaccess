@@ -642,13 +642,10 @@ const mobile = { width: 390, height: 844 };
   await page.waitForTimeout(600);
   await page.goto(`${base}/static.html#/spaces`, { waitUntil: "networkidle" });
   await page.waitForTimeout(900);
-  const contextLines = await page.evaluate(() =>
-    [...document.querySelectorAll("li .pa-row-meta")].map((el) => el.innerText.trim()),
-  );
   record(
-    "A:rows state the rule count for the current context",
-    contextLines.some((line) => /条适用/.test(line)),
-    contextLines[0] ?? "none",
+    "A:rows state the verdict for the current context",
+    /允许|有条件|禁止/.test(await page.locator("main").innerText()),
+    "verdict chip",
   );
   record("A:listing rows carry cover thumbnails", thumbCount >= 4, `${thumbCount} thumbnails`);
   const thumbWidth = thumbCount

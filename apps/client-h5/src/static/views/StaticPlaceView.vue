@@ -11,6 +11,7 @@ import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
 import PlaceCover from "../components/PlaceCover.vue";
 import ClaimRequest from "../components/ClaimRequest.vue";
 import PlaceActions from "../components/PlaceActions.vue";
+import PlaceAnchorNav from "../components/PlaceAnchorNav.vue";
 import PlaceDetailsSections from "../components/PlaceDetailsSections.vue";
 import {
   isFavorite,
@@ -120,6 +121,8 @@ watch(
           </span>
         </div>
 
+        <PlaceAnchorNav />
+
         <PlaceActions
           :favorite="isFavorite(bundle.place.place_id)"
           :place-name="bundle.place.display_name"
@@ -128,12 +131,12 @@ watch(
         />
       </header>
 
-      <section class="pa-question">
+      <section id="q-verdict" class="pa-question">
         <h2>能不能进</h2>
         <PlaceAnswerSection />
       </section>
 
-      <section class="pa-block">
+      <section id="q-context" class="pa-block">
         <h2>你的情况</h2>
         <div class="pa-controls">
           <label class="pa-field">
@@ -173,7 +176,7 @@ watch(
         </div>
       </section>
 
-      <section v-if="bundle.operatorStatements.length" class="pa-block pa-operator">
+      <section v-if="bundle.operatorStatements.length" id="q-operator" class="pa-block pa-operator">
         <h2>管理方怎么说</h2>
         <p class="pa-line">{{ bundle.operatorStatements[0]?.statement }}</p>
         <p class="pa-scope">

@@ -16,3 +16,58 @@
   flex: 1;
   min-width: 0;
 }
+
+/* City card: counts and districts, never a drawn map. */
+.pa-city-card {
+  margin-top: 12px;
+  border: 1px solid rgba(28, 43, 36, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.pa-city-card-photo {
+  height: 88px;
+  background: linear-gradient(135deg, rgba(47, 109, 71, 0.12) 0%, rgba(250, 248, 244, 1) 100%);
+}
+.pa-city-card-body {
+  padding: 12px 14px 14px;
+}
+.pa-city-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.pa-area-bars {
+  margin-top: 10px;
+}
+.pa-area-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.pa-area-name {
+  width: 4.5em;
+  font-size: 12px;
+  color: #5c6772;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.pa-area-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(28, 43, 36, 0.1);
+  overflow: hidden;
+}
+.pa-area-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: #23503b;
+}
+.pa-area-count {
+  width: 2em;
+  text-align: right;
+  font-size: 12px;
+  color: #5c6772;
+}

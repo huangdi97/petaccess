@@ -1835,11 +1835,16 @@ async function search(text, options = {}) {
     const city = await runtime.publicRepository.loadCity(state.cityId);
     const areaMap = /* @__PURE__ */ new Map();
     for (const place of city?.places ?? []) {
-      if (place.administrative_area_id && place.administrative_area_name) {
-        areaMap.set(place.administrative_area_id, place.administrative_area_name);
-      }
+      if (!place.administrative_area_id || !place.administrative_area_name) continue;
+      const entry = areaMap.get(place.administrative_area_id) ?? {
+        id: place.administrative_area_id,
+        name: place.administrative_area_name,
+        count: 0
+      };
+      entry.count += 1;
+      areaMap.set(place.administrative_area_id, entry);
     }
-    state.placeAreas = [...areaMap.entries()].map(([id, name]) => ({ id, name }));
+    state.placeAreas = [...areaMap.values()].sort((a, b) => b.count - a.count);
     state.placeNames = Object.fromEntries(
       (city?.places ?? []).map((place) => [place.place_id, place.display_name])
     );

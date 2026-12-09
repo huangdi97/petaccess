@@ -46,7 +46,7 @@ export interface AppState {
   searchText: string;
   searchAreaId: string | null;
   /** Administrative areas present in the loaded city, for the search filter. */
-  placeAreas: { id: string; name: string }[];
+  placeAreas: { id: string; name: string; count: number }[];
   /** Public names per place, so local records can name a place instead of an id. */
   placeNames: Record<string, string>;
   /** Published-rule counts per place, for the verdict filter. */
@@ -200,13 +200,18 @@ export async function search(
     state.searchReason = outcome.reason;
 
     const city = await runtime.publicRepository.loadCity(state.cityId);
-    const areaMap = new Map<string, string>();
+    const areaMap = new Map<string, { id: string; name: string; count: number }>();
     for (const place of city?.places ?? []) {
-      if (place.administrative_area_id && place.administrative_area_name) {
-        areaMap.set(place.administrative_area_id, place.administrative_area_name);
-      }
+      if (!place.administrative_area_id || !place.administrative_area_name) continue;
+      const entry = areaMap.get(place.administrative_area_id) ?? {
+        id: place.administrative_area_id,
+        name: place.administrative_area_name,
+        count: 0,
+      };
+      entry.count += 1;
+      areaMap.set(place.administrative_area_id, entry);
     }
-    state.placeAreas = [...areaMap.entries()].map(([id, name]) => ({ id, name }));
+    state.placeAreas = [...areaMap.values()].sort((a, b) => b.count - a.count);
     state.placeNames = Object.fromEntries(
       (city?.places ?? []).map((place) => [place.place_id, place.display_name]),
     );
