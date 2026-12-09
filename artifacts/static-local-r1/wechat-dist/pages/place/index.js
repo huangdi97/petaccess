@@ -31,6 +31,7 @@ Page({
       { id: "q-facilities", label: "条件" },
       { id: "q-sources", label: "依据" },
     ],
+    sourcesOpen: false,
     answer: null,
     answerStatus: null,
     summary: null,
@@ -227,10 +228,19 @@ Page({
     });
   },
 
-  /** Jump to a section by id; folds are already open in the mini program. */
+  toggleSources() {
+    this.setData({ sourcesOpen: !this.data.sourcesOpen });
+  },
+
+  /** Jump to a section by id, opening the fold when the target is inside one. */
   onAnchorTap(event) {
     const target = event.currentTarget.dataset.target;
-    wx.pageScrollTo({ selector: `#${target}`, duration: 260, fail: () => {} });
+    const scroll = () => wx.pageScrollTo({ selector: `#${target}`, duration: 260, fail: () => {} });
+    if (target === "q-sources" && !this.data.sourcesOpen) {
+      this.setData({ sourcesOpen: true }, () => setTimeout(scroll, 60));
+      return;
+    }
+    scroll();
   },
 
   toggleEvidence(event) {

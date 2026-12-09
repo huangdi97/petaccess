@@ -35,7 +35,9 @@ function sections() {
 }
 
 test("each evidence image offers a provenance toggle", () => {
-  const toggles = wxml.split(TOGGLE).length - 1;
+  // Only evidence toggles carry a media id; the sources fold has its own switch.
+  const toggles = (wxml.match(/class="pa-fold-toggle"[^>]*data-id="\{\{evidence\.id\}\}"/g) || [])
+    .length;
   const evidenceLoops = wxml.split('wx:for="{{item.evidence}}"').length - 1;
   assert.ok(
     evidenceLoops >= 2,

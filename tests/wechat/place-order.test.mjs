@@ -104,3 +104,22 @@ test("every operator statement is rendered, not just the first", () => {
   assert.match(web, /v-for="statement in bundle\.operatorStatements"/);
   assert.match(wx, /wx:for="\{\{operator\}\}"/);
 });
+
+test("the sources fold opens when jumped to", () => {
+  const js = readFileSync(join(PAGE, "index.js"), "utf8");
+  const sources = partial("sources");
+  assert.match(sources, /wx:if="\{\{sourcesOpen\}\}"/, "sources must start folded");
+  assert.match(sources, /bindtap="toggleSources"/);
+  assert.match(js, /toggleSources\(\)/);
+  assert.match(js, /target === "q-sources" && !this\.data\.sourcesOpen/);
+});
+
+test("the claim entry lives where the other actions are", () => {
+  const actionsIndex = page.indexOf('class="pa-button-plain" bindtap="goRecords"');
+  const claimIndex = page.indexOf('bindtap="fileClaim"');
+  assert.ok(actionsIndex > 0 && claimIndex > actionsIndex, "claim after the record action");
+  assert.ok(
+    page.indexOf("fileClaim") > page.indexOf('open-type="share"'),
+    "claim sits with share, not with the title",
+  );
+});

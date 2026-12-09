@@ -16,7 +16,6 @@
     <view class="pa-meta">更新于 {{meta.updated}}</view>
     <view wx:if="{{meta.aliases}}" class="pa-meta">别名：{{meta.aliases}}</view>
     <button class="pa-button-plain" style="margin-top:8px" open-type="share">分享给朋友</button>
-    <view class="pa-button-plain" style="margin-top:8px" bindtap="fileClaim">我是管理方，申请认领</view>
 
     <view wx:if="{{cover}}" class="pa-cover">
       <image wx:if="{{cover.hasImage}}" class="pa-media-img" src="{{cover.src}}" mode="widthFix"></image>
@@ -58,6 +57,7 @@
       <view class="pa-button-plain" bindtap="toggleFavorite">{{favorite ? '已收藏' : '收藏'}}</view>
       <view class="pa-button-plain" bindtap="goRecords">记录现场</view>
       <button class="pa-button-plain" open-type="share">分享此场所</button>
+      <view class="pa-button-plain" bindtap="fileClaim">我是管理方，申请认领</view>
     </view>
   </block>
 </view>

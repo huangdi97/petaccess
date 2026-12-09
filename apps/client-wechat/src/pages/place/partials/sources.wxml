@@ -1,12 +1,17 @@
     <view id="q-sources" class="pa-section">
       <view class="pa-section-title">依据从哪来</view>
-      <view class="pa-row" wx:for="{{sources}}" wx:key="id">
-        <view class="pa-row-main">{{item.title}}</view>
-        <view class="pa-meta">{{item.meta}}</view>
-        <view wx:if="{{item.url}}" class="pa-button-plain" style="margin-top:6px" data-url="{{item.url}}" bindtap="openSource">复制原始来源</view>
-        <view wx:else class="pa-fine">该来源没有公开链接（如现场标识、内部通知）。</view>
+      <view class="pa-fold-toggle" bindtap="toggleSources">
+        {{sourcesOpen ? "收起来源" : "展开 " + sources.length + " 个来源"}}
       </view>
-      <view class="pa-row" wx:for="{{evidence}}" wx:key="id">
-        <view class="pa-meta">“{{item.excerpt}}”</view>
-      </view>
+      <block wx:if="{{sourcesOpen}}">
+        <view class="pa-row" wx:for="{{sources}}" wx:key="id">
+          <view class="pa-row-main">{{item.title}}</view>
+          <view class="pa-meta">{{item.meta}}</view>
+          <view wx:if="{{item.url}}" class="pa-button-plain" style="margin-top:6px" data-url="{{item.url}}" bindtap="openSource">复制原始来源</view>
+          <view wx:else class="pa-fine">该来源没有公开链接（如现场标识、内部通知）。</view>
+        </view>
+        <view class="pa-row" wx:for="{{evidence}}" wx:key="id">
+          <view class="pa-meta">“{{item.excerpt}}”</view>
+        </view>
+      </block>
     </view>
