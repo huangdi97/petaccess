@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T07:11:35.803Z",
-  "base": "http://127.0.0.1:4314",
+  "generated_at": "2026-12-09T08:12:02.052Z",
+  "base": "http://127.0.0.1:4317",
   "dataset_version": null,
-  "checks": 72,
+  "checks": 73,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -159,7 +159,7 @@
     {
       "check": "A:a contradicting observation is stated, not hidden",
       "ok": true,
-      "detail": "现场记录与之不符：该区域立有禁止入内的标识，但仍有犬只被带入。"
+      "detail": "与规则不符：现场发现，不是规则本身。"
     },
     {
       "check": "A:a disputed rule says so, and can be challenged",
@@ -254,6 +254,11 @@
       "check": "A:no published text below 12px",
       "ok": true,
       "detail": "0 tiny nodes"
+    },
+    {
+      "check": "A:field facts come before the rules",
+      "ok": true,
+      "detail": "reality first"
     },
     {
       "check": "A:section headings ask the visitor's question",

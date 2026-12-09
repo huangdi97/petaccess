@@ -527,6 +527,22 @@ const mobile = { width: 390, height: 844 };
       ];
       return wanted.filter((phrase) => !text.includes(phrase));
     });
+    // Document order, not viewport position: the page may already be scrolled.
+    const sectionOrder = await page.evaluate(() => {
+      const reality = document.getElementById("q-reality");
+      const rules = document.getElementById("q-rules");
+      if (!reality || !rules) return null;
+      return {
+        realityBeforeRules:
+          (reality.compareDocumentPosition(rules) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      };
+    });
+    record(
+      "A:field facts come before the rules",
+      sectionOrder !== null && sectionOrder.realityBeforeRules,
+      sectionOrder ? "reality first" : "missing sections",
+    );
+
     record(
       "A:section headings ask the visitor's question",
       voice.length === 0,

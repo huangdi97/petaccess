@@ -6,9 +6,9 @@
 const sections = [
   { id: "q-verdict", label: "能不能进" },
   { id: "q-context", label: "你的情况" },
+  { id: "q-reality", label: "亲眼见过吗" },
   { id: "q-rules", label: "怎么规定的" },
   { id: "q-operator", label: "管理方怎么说" },
-  { id: "q-reality", label: "亲眼见过吗" },
   { id: "q-facilities", label: "条件" },
   { id: "q-sources", label: "依据" },
 ];

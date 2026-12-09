@@ -13,6 +13,7 @@ import ClaimRequest from "../components/ClaimRequest.vue";
 import PlaceActions from "../components/PlaceActions.vue";
 import PlaceAnchorNav from "../components/PlaceAnchorNav.vue";
 import PlaceDetailsSections from "../components/PlaceDetailsSections.vue";
+import PlaceRealitySection from "../components/PlaceRealitySection.vue";
 import {
   isFavorite,
   openPlace,
@@ -185,6 +186,8 @@ watch(
           }}）· 审核于 {{ formatTimestamp(bundle.operatorStatements[0]?.decided_at).slice(0, 10) }}
         </p>
       </section>
+
+      <PlaceRealitySection :bundle="bundle" />
 
       <PlaceDetailsSections :bundle="bundle" />
 
