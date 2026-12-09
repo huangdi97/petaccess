@@ -1,4 +1,4 @@
-    <view class="pa-section">
+    <view id="q-reality" class="pa-section">
       <view class="pa-section-title">有人亲眼见过吗</view>
       <view wx:if="{{reality.length === 0}}" class="pa-empty">暂无现场记录。没有记录不等于没有动物出现。</view>
       <view class="pa-row" wx:for="{{reality}}" wx:key="id">

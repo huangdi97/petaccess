@@ -55,3 +55,21 @@
   background: #f6e3df;
   color: #a34d40;
 }
+
+/* Anchor strip: jump to a question, same set as the web. */
+.pa-anchor-nav {
+  white-space: nowrap;
+  margin: 10px 0 4px;
+}
+.pa-anchor {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 12px;
+  height: 32px;
+  line-height: 32px;
+  border-radius: 16px;
+  border: 1px solid rgba(28, 43, 36, 0.16);
+  background: #ffffff;
+  font-size: 12px;
+  color: #5c6772;
+}

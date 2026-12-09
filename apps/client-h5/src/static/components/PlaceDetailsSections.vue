@@ -119,11 +119,17 @@ function zoneName(zoneId: string | null): string {
 
     <section v-if="bundle.operatorStatements.length" id="q-operator" class="pa-block pa-operator">
       <h2>管理方怎么说</h2>
-      <p class="pa-line">{{ bundle.operatorStatements[0]?.statement }}</p>
-      <p class="pa-scope">
-        — {{ bundle.operatorStatements[0]?.claimant }}（{{ bundle.operatorStatements[0]?.role }}）·
-        审核于 {{ formatTimestamp(bundle.operatorStatements[0]?.decided_at).slice(0, 10) }}
-      </p>
+      <div
+        v-for="statement in bundle.operatorStatements"
+        :key="statement.statement_id"
+        class="pa-operator-statement"
+      >
+        <p class="pa-line">{{ statement.statement }}</p>
+        <p class="pa-scope">
+          — {{ statement.claimant }}（{{ statement.role }}）· 审核于
+          {{ formatTimestamp(statement.decided_at).slice(0, 10) }}
+        </p>
+      </div>
     </section>
 
     <details class="pa-fold">

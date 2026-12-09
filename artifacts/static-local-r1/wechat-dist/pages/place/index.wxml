@@ -28,6 +28,17 @@
       <view wx:if="{{cover.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{cover.sourceUrl}}" bindtap="openSource">复制图片来源链接</view>
     </view>
 
+<scroll-view scroll-x class="pa-anchor-nav" enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{anchors}}"
+        wx:key="id"
+        class="pa-anchor"
+        data-target="{{item.id}}"
+        bindtap="onAnchorTap"
+        >{{item.label}}</view
+      >
+    </scroll-view>
+
 <include src="./partials/answer.wxml" />
 
 <include src="./partials/reality.wxml" />

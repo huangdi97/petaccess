@@ -73,3 +73,34 @@ test("the bundle carries the operator statement and the core maps it", () => {
   );
   assert.ok(page.includes("bundle.operatorStatements"), "the page reads the mapped field");
 });
+
+test("the anchor strip points at real section ids", () => {
+  const js = readFileSync(join(PAGE, "index.js"), "utf8");
+  assert.match(page, /scroll-view[^>]*class="pa-anchor-nav"/);
+  assert.match(page, /bindtap="onAnchorTap"/);
+  assert.match(js, /onAnchorTap\(event\)/);
+  const targets = [...js.matchAll(/id: "(q-[a-z]+)"/g)].map((match) => match[1]);
+  assert.ok(targets.length >= 5, "expected the six anchors");
+  for (const target of targets) {
+    const id = target.replace("q-", "");
+    const source =
+      id === "answer" ||
+      id === "reality" ||
+      id === "rules" ||
+      id === "facilities" ||
+      id === "sources"
+        ? partial(id)
+        : readFileSync(join(PAGE, "partials", "operator.wxml"), "utf8");
+    assert.ok(source.includes(`id="${target}"`), `${target} must exist in the markup`);
+  }
+});
+
+test("every operator statement is rendered, not just the first", () => {
+  const web = readFileSync(
+    join(REPO, "apps/client-h5/src/static/components/PlaceDetailsSections.vue"),
+    "utf8",
+  );
+  const wx = readFileSync(join(PAGE, "partials/operator.wxml"), "utf8");
+  assert.match(web, /v-for="statement in bundle\.operatorStatements"/);
+  assert.match(wx, /wx:for="\{\{operator\}\}"/);
+});

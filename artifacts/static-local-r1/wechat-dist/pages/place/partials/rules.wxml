@@ -1,4 +1,4 @@
-    <view class="pa-section">
+    <view id="q-rules" class="pa-section">
       <view class="pa-section-title">怎么规定的</view>
       <view wx:if="{{rules.length === 0}}" class="pa-empty">尚无已发布规则。没有规则不等于允许。</view>
       <view class="pa-row" wx:for="{{rules}}" wx:key="id">

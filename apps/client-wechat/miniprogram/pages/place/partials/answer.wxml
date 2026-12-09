@@ -1,4 +1,4 @@
-    <view class="pa-section">
+    <view id="q-answer" class="pa-section">
       <view class="pa-section-title">能不能进</view>
       <view wx:if="{{answer}}" class="pa-effect" data-effect="{{answerStatus}}">{{answer}}</view>
       <view wx:if="{{summary}}" class="pa-meta">已发布规则 {{summary.current}} 条 · 条件 {{summary.conditional}} · 区域级 {{summary.zoneScoped}}</view>

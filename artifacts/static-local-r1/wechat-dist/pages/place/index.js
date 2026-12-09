@@ -23,6 +23,14 @@ Page({
     evidence: [],
     // Provenance is one tap away, per image, not three lines under every thumbnail.
     evidenceOpen: {},
+    anchors: [
+      { id: "q-answer", label: "能不能进" },
+      { id: "q-reality", label: "亲眼见过吗" },
+      { id: "q-rules", label: "怎么规定的" },
+      { id: "q-operator", label: "管理方怎么说" },
+      { id: "q-facilities", label: "条件" },
+      { id: "q-sources", label: "依据" },
+    ],
     answer: null,
     answerStatus: null,
     summary: null,
@@ -99,6 +107,7 @@ Page({
         aliases: (bundle.place.aliases || []).join(" · "),
       },
       operator: (bundle.operatorStatements || []).map((entry) => ({
+        id: entry.statement_id,
         statement: entry.statement,
         claimant: entry.claimant,
         role: entry.role,
@@ -216,6 +225,12 @@ Page({
       this.setData({ favorite: added });
       wx.showToast({ title: added ? "已收藏" : "已取消", icon: "none" });
     });
+  },
+
+  /** Jump to a section by id; folds are already open in the mini program. */
+  onAnchorTap(event) {
+    const target = event.currentTarget.dataset.target;
+    wx.pageScrollTo({ selector: `#${target}`, duration: 260, fail: () => {} });
   },
 
   toggleEvidence(event) {
