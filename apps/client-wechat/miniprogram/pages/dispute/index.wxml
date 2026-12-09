@@ -1,5 +1,6 @@
 <view class="pa-page">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view class="pa-button-plain" style="margin-bottom:6px" bindtap="goBack">‹ 返回</view>
   <view class="pa-title">对这条提出异议</view>
   <view class="pa-meta">异议针对的是具体一条记录，不是对整个场所的评价。提交后由维护者决定是否更正或撤回。</view>
 

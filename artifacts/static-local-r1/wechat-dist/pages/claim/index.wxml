@@ -1,5 +1,6 @@
 <view class="pa-page">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view class="pa-button-plain" style="margin-bottom:6px" bindtap="goBack">‹ 返回</view>
   <view class="pa-title">申请认领</view>
   <view class="pa-meta">{{name || placeId}}</view>
   <view class="pa-meta">认领通过后，你可以发布「管理方说明」——它会显示在规则旁边，不能改动规则本身。</view>

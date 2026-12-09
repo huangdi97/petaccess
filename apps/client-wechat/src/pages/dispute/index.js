@@ -46,6 +46,16 @@ Page({
     this.setData({ agreed: !this.data.agreed });
   },
 
+  /** Native back exists, but a visible one helps when the page is the entry. */
+  goBack() {
+    const stack = getCurrentPages();
+    if (stack.length > 1) {
+      wx.navigateBack();
+      return;
+    }
+    wx.switchTab({ url: "/pages/spaces/index" });
+  },
+
   submit() {
     const { agreed, statement, placeId, ruleId, reasonIndex, filedBy } = this.data;
     if (!agreed) {

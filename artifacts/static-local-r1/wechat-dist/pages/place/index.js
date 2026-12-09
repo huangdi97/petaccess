@@ -228,6 +228,16 @@ Page({
     });
   },
 
+  /** Back to the list even when this page is the entry point (share, scan, card). */
+  goList() {
+    const stack = getCurrentPages();
+    if (stack.length > 1) {
+      wx.navigateBack();
+      return;
+    }
+    wx.switchTab({ url: "/pages/spaces/index" });
+  },
+
   toggleSources() {
     this.setData({ sourcesOpen: !this.data.sourcesOpen });
   },

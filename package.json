@@ -28,11 +28,11 @@
     "test:domain-parity": "node --experimental-strip-types --test tests/domain-parity/",
     "test:local-first": "node --experimental-strip-types --test tests/local-first/ tests/static-data/",
     "build:wechat:static": "node tools/wechat/build.mjs",
-    "test:wechat": "node --experimental-strip-types --test tests/wechat/core.test.mjs tests/wechat/place-fold.test.mjs tests/wechat/deliver.test.mjs tests/wechat/search-filters.test.mjs tests/wechat/place-order.test.mjs",
+    "test:wechat": "node --experimental-strip-types --test tests/wechat/core.test.mjs tests/wechat/place-fold.test.mjs tests/wechat/deliver.test.mjs tests/wechat/search-filters.test.mjs tests/wechat/place-order.test.mjs tests/wechat/navigation.test.mjs",
     "accept:web:static": "node tools/static-web/acceptance.mjs",
     "maintainer": "node --experimental-strip-types tools/maintainer/cli.mjs",
     "test:maintainer": "node --experimental-strip-types --test tests/maintainer/cli.test.mjs tests/maintainer/review.test.mjs",
-    "test:static-local": "node --experimental-strip-types --test tests/domain-parity/evaluator-parity.test.mjs tests/local-first/storage.test.mjs tests/local-first/contribution.test.mjs tests/local-first/polish.test.mjs tests/local-first/dispute.test.mjs tests/static-data/dataset.test.mjs tests/web-static/no-backend.test.mjs tests/wechat/core.test.mjs tests/wechat/place-fold.test.mjs tests/wechat/deliver.test.mjs tests/wechat/search-filters.test.mjs tests/wechat/place-order.test.mjs tests/maintainer/cli.test.mjs tests/maintainer/review.test.mjs tests/maintainer/dispute-intake.test.mjs tests/maintainer/dispute-merge.test.mjs",
+    "test:static-local": "node --experimental-strip-types --test tests/domain-parity/evaluator-parity.test.mjs tests/local-first/storage.test.mjs tests/local-first/contribution.test.mjs tests/local-first/polish.test.mjs tests/local-first/dispute.test.mjs tests/static-data/dataset.test.mjs tests/web-static/no-backend.test.mjs tests/wechat/core.test.mjs tests/wechat/place-fold.test.mjs tests/wechat/deliver.test.mjs tests/wechat/search-filters.test.mjs tests/wechat/place-order.test.mjs tests/wechat/navigation.test.mjs tests/maintainer/cli.test.mjs tests/maintainer/review.test.mjs tests/maintainer/dispute-intake.test.mjs tests/maintainer/dispute-merge.test.mjs",
     "wechat:preview": "node tools/wechat/deliver.mjs preview",
     "wechat:upload": "node tools/wechat/deliver.mjs upload"
   },
