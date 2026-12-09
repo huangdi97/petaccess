@@ -11,6 +11,7 @@ import PlaceFacilities from "./PlaceFacilities.vue";
 import RuleCard from "./RuleCard.vue";
 import PlaceSourceList from "./PlaceSourceList.vue";
 import type { PlaceBundle } from "../runtime";
+import { formatTimestamp } from "../labels";
 
 const props = defineProps<{ bundle: PlaceBundle }>();
 
@@ -114,6 +115,15 @@ function zoneName(zoneId: string | null): string {
           :replacement="replacementFor(rule.id)"
         />
       </div>
+    </section>
+
+    <section v-if="bundle.operatorStatements.length" id="q-operator" class="pa-block pa-operator">
+      <h2>管理方怎么说</h2>
+      <p class="pa-line">{{ bundle.operatorStatements[0]?.statement }}</p>
+      <p class="pa-scope">
+        — {{ bundle.operatorStatements[0]?.claimant }}（{{ bundle.operatorStatements[0]?.role }}）·
+        审核于 {{ formatTimestamp(bundle.operatorStatements[0]?.decided_at).slice(0, 10) }}
+      </p>
     </section>
 
     <details class="pa-fold">
