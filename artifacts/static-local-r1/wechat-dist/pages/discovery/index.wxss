@@ -71,3 +71,27 @@
   font-size: 12px;
   color: #5c6772;
 }
+
+/* The clear button lives inside the field, where the thumb already is. */
+.pa-search-row {
+  position: relative;
+  margin-top: 10px;
+}
+.pa-search-row .pa-input {
+  margin-top: 0;
+  padding-right: 44px;
+}
+.pa-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 50%;
+  color: #5c6772;
+  background: rgba(28, 43, 36, 0.08);
+  font-size: 16px;
+}

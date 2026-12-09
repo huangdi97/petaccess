@@ -28,8 +28,20 @@
     <view class="pa-input">城市：{{cities[cityIndex] || '未选择'}}</view>
   </picker>
 
-  <input class="pa-input" style="margin-top:10px" placeholder="场所名、品牌或别名" value="{{text}}" bindinput="onInput" bindconfirm="onSearch" />
+  <view class="pa-search-row">
+    <input
+      class="pa-input"
+      placeholder="场所名、品牌或别名"
+      value="{{text}}"
+      bindinput="onInput"
+      bindconfirm="onSearch"
+    />
+    <view wx:if="{{text}}" class="pa-clear" bindtap="clearInput">×</view>
+  </view>
   <view class="pa-button" bindtap="onSearch">搜索</view>
+  <view class="pa-button-plain" style="margin-top:8px" bindtap="goFavorites"
+    >我的收藏{{favoriteCount ? "（" + favoriteCount + "）" : ""}}</view
+  >
 
   <picker
     mode="selector"

@@ -18,6 +18,7 @@ Page({
     all: [],
     areas: [],
     areaBars: [],
+    favoriteCount: 0,
     cityName: "",
     coverageLine: "",
     areaIndex: 0,
@@ -53,6 +54,7 @@ Page({
       cities,
       cityIndex,
       hasQuery,
+      favoriteCount: (core.getState().favorites || []).length,
       canFilter,
       conclusion: canFilter ? this.data.conclusion : "all",
       areas: [{ id: "", name: "全部区域" }, ...state.placeAreas],
@@ -111,6 +113,15 @@ Page({
   onInput(event) {
     this.setData({ text: event.detail.value });
     core.search(event.detail.value).then(() => this.refresh());
+  },
+
+  clearInput() {
+    this.setData({ text: "" });
+    core.search("").then(() => this.refresh());
+  },
+
+  goFavorites() {
+    wx.switchTab({ url: "/pages/mine/index" });
   },
 
   onSearch() {

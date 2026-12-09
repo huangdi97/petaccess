@@ -62,6 +62,11 @@ function onSearchInput(): void {
   }, 250);
 }
 
+function clearSearch(): void {
+  state.searchText = "";
+  void runSearch("", { keepText: true });
+}
+
 function openPlace(placeId: string): void {
   void router.push(`/place/${placeId}`);
 }
@@ -127,6 +132,9 @@ onMounted(() => {
         placeholder="场所名、品牌名或别名，例如「示例滨江公园」"
         aria-label="搜索场所"
       />
+      <button v-if="state.searchText" type="button" class="pa-search-clear" @click="clearSearch">
+        ×
+      </button>
       <button type="submit">{{ state.searching ? "搜索中…" : "搜索" }}</button>
     </form>
 

@@ -1003,3 +1003,23 @@ details.pa-more {
   font-size: 12px;
   margin-left: 0;
 }
+
+/* Clear button inside the search field. */
+.pa-search {
+  position: relative;
+}
+.pa-search-clear {
+  position: absolute;
+  right: 76px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--pa-color-border-subtle);
+  color: var(--pa-color-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
