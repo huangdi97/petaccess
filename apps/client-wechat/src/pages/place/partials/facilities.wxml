@@ -1,0 +1,4 @@
+    <view class="pa-section" wx:if="{{facilities.length}}">
+      <view class="pa-section-title">还需要什么条件</view>
+      <view class="pa-meta" wx:for="{{facilities}}" wx:key="*this">{{item}}</view>
+    </view>

@@ -15,7 +15,13 @@ const here = dirname(fileURLToPath(import.meta.url));
 const REPO = join(here, "../..");
 const PAGE = join(REPO, "apps/client-wechat/src/pages/place");
 
-const wxml = readFileSync(join(PAGE, "index.wxml"), "utf8");
+/** The page is assembled from partials, so read the assembly, not just the shell. */
+const wxml = [
+  readFileSync(join(PAGE, "index.wxml"), "utf8"),
+  ...["answer", "reality", "rules", "facilities", "sources"].map((name) =>
+    readFileSync(join(PAGE, "partials", `${name}.wxml`), "utf8"),
+  ),
+].join("\n");
 const js = readFileSync(join(PAGE, "index.js"), "utf8");
 const wxss = readFileSync(join(PAGE, "index.wxss"), "utf8");
 

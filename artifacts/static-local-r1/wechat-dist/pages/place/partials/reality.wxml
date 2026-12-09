@@ -1,0 +1,22 @@
+    <view class="pa-section">
+      <view class="pa-section-title">有人亲眼见过吗</view>
+      <view wx:if="{{reality.length === 0}}" class="pa-empty">暂无现场记录。没有记录不等于没有动物出现。</view>
+      <view class="pa-row" wx:for="{{reality}}" wx:key="id">
+        <view class="pa-row-main">{{item.summary}}</view>
+        <view class="pa-meta">观察于 {{item.observed}} · {{item.zone}} · {{item.freshness}}</view>
+        <view wx:for="{{item.evidence}}" wx:for-item="evidence" wx:key="id" class="pa-evidence">
+          <image wx:if="{{evidence.image}}" class="pa-evidence-img" src="{{evidence.image}}" mode="widthFix"></image>
+          <image wx:elif="{{evidence.poster}}" class="pa-evidence-img" src="{{evidence.poster}}" mode="widthFix"></image>
+          <view wx:if="{{evidence.video}}" class="pa-fine">视频证据（请在网页端查看）</view>
+          <view class="pa-meta">{{evidence.caption}} · 证据 · 已审核</view>
+<view class="pa-fold-toggle" data-id="{{evidence.id}}" bindtap="toggleEvidence">{{evidenceOpen[evidence.id] ? "收起来源与核验" : "来源与核验"}}</view>
+          <view wx:if="{{evidenceOpen[evidence.id]}}">
+            <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
+            <view wx:if="{{evidence.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.sourceUrl}}" bindtap="openSource">复制来源链接</view>
+          </view>
+        </view>
+        <view class="pa-meta">来源：{{item.sourceTitle}}</view>
+        <view wx:if="{{item.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{item.sourceUrl}}" bindtap="openSource">复制来源链接</view>
+        <view wx:else class="pa-fine">该来源没有公开链接。</view>
+      </view>
+    </view>

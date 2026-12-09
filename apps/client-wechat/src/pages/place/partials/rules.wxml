@@ -1,0 +1,26 @@
+    <view class="pa-section">
+      <view class="pa-section-title">怎么规定的</view>
+      <view wx:if="{{rules.length === 0}}" class="pa-empty">尚无已发布规则。没有规则不等于允许。</view>
+      <view class="pa-row" wx:for="{{rules}}" wx:key="id">
+        <view><text class="pa-tag">{{item.scope}}</text><text class="pa-tag">{{item.action}}</text><text class="pa-tag">{{item.effect}}</text><text class="pa-tag">{{item.zone}}</text></view>
+        <view wx:if="{{item.conditions}}" class="pa-meta">条件：{{item.conditions}}</view>
+        <view class="pa-meta">{{item.layer}} · 生效 {{item.valid}} · 最后核验 {{item.verified}}</view>
+        <view wx:for="{{item.evidence}}" wx:for-item="evidence" wx:key="id" class="pa-evidence">
+          <image wx:if="{{evidence.image}}" class="pa-evidence-img" src="{{evidence.image}}" mode="widthFix"></image>
+          <image wx:elif="{{evidence.poster}}" class="pa-evidence-img" src="{{evidence.poster}}" mode="widthFix"></image>
+          <view wx:if="{{evidence.video}}" class="pa-fine">视频证据（请在网页端查看）</view>
+          <view class="pa-meta">{{evidence.caption}} · 证据 · 已审核</view>
+<view class="pa-fold-toggle" data-id="{{evidence.id}}" bindtap="toggleEvidence">{{evidenceOpen[evidence.id] ? "收起来源与核验" : "来源与核验"}}</view>
+          <view wx:if="{{evidenceOpen[evidence.id]}}">
+            <view wx:if="{{evidence.credit}}" class="pa-fine">图片：{{evidence.credit}}</view>
+            <view wx:if="{{evidence.licenseUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.licenseUrl}}" bindtap="openSource">复制许可链接（{{evidence.license}}）</view>
+            <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
+            <view wx:if="{{evidence.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.sourceUrl}}" bindtap="openSource">复制来源链接</view>
+          </view>
+        </view>
+        <view wx:if="{{item.dispute}}" class="pa-warn">{{item.dispute}}</view>
+        <view class="pa-meta">来源：{{item.sourceTitle}}</view>
+        <view wx:if="{{item.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{item.sourceUrl}}" bindtap="openSource">复制来源链接</view>
+        <view class="pa-button-plain" style="margin-top:6px" data-id="{{item.id}}" bindtap="fileDispute">对这条提出异议</view>
+      </view>
+    </view>

@@ -1,0 +1,7 @@
+    <view class="pa-section">
+      <view class="pa-section-title">能不能进</view>
+      <view wx:if="{{answer}}" class="pa-effect" data-effect="{{answerStatus}}">{{answer}}</view>
+      <view wx:if="{{summary}}" class="pa-meta">已发布规则 {{summary.current}} 条 · 条件 {{summary.conditional}} · 区域级 {{summary.zoneScoped}}</view>
+      <view wx:else class="pa-empty">未指定动物语境；以下是规则本身。</view>
+      <view class="pa-fine">未知不等于允许，也不等于禁止。</view>
+    </view>
