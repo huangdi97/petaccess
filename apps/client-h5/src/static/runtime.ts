@@ -65,28 +65,64 @@ export function createHttpDatasetSource(base: string): DatasetSource {
     return (await response.json()) as T;
   };
   let manifest: PublicManifest | null = null;
+  const cityCache = new Map<string, Promise<CityDataset>>();
   return {
     async readManifest() {
       if (!manifest) manifest = await readJson<PublicManifest>("manifest.json");
       return manifest;
     },
     async readCity(cityId: string) {
+      // Every place visit used to refetch eleven files, one after another. Cache
+      // the promise per city and fetch in parallel: opening a second place in the
+      // same city is then instant, and the first one costs one round trip.
+      const cached = cityCache.get(cityId);
+      if (cached) return cached;
       const read = <T>(name: string) => readJson<T>(`cities/${cityId}/${name}.json`);
-      const city = {
-        city_id: cityId,
-        places: await read<CityDataset["places"]>("places"),
-        zones: await read<CityDataset["zones"]>("zones"),
-        rules: await read<CityDataset["rules"]>("rules"),
-        reality: await read<CityDataset["reality"]>("reality"),
-        facilities: await read<CityDataset["facilities"]>("facilities"),
-        sources: await read<CityDataset["sources"]>("sources"),
-        evidence: await read<CityDataset["evidence"]>("evidence"),
-        media: await read<CityDataset["media"]>("media"),
-        disputes: await read<CityDataset["disputes"]>("disputes"),
-        operator_statements: await read<CityDataset["operator_statements"]>("operator-statements"),
-        search_index: await read<SearchIndex>("search-index"),
-      } satisfies CityDataset;
-      return city;
+      const pending = Promise.all([
+        read<CityDataset["places"]>("places"),
+        read<CityDataset["zones"]>("zones"),
+        read<CityDataset["rules"]>("rules"),
+        read<CityDataset["reality"]>("reality"),
+        read<CityDataset["facilities"]>("facilities"),
+        read<CityDataset["sources"]>("sources"),
+        read<CityDataset["evidence"]>("evidence"),
+        read<CityDataset["media"]>("media"),
+        read<CityDataset["disputes"]>("disputes"),
+        read<CityDataset["operator_statements"]>("operator-statements"),
+        read<SearchIndex>("search-index"),
+      ]).then(
+        ([
+          places,
+          zones,
+          rules,
+          reality,
+          facilities,
+          sources,
+          evidence,
+          media,
+          disputes,
+          operator_statements,
+          search_index,
+        ]) =>
+          ({
+            city_id: cityId,
+            places,
+            zones,
+            rules,
+            reality,
+            facilities,
+            sources,
+            evidence,
+            media,
+            disputes,
+            operator_statements,
+            search_index,
+          }) satisfies CityDataset,
+      );
+      cityCache.set(cityId, pending);
+      // A failed fetch must not poison the cache for the rest of the session.
+      pending.catch(() => cityCache.delete(cityId));
+      return pending;
     },
   };
 }
