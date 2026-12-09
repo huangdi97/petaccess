@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T17:39:42.661Z",
-  "base": "http://127.0.0.1:4341",
+  "generated_at": "2026-12-09T17:53:57.214Z",
+  "base": "http://127.0.0.1:4345",
   "dataset_version": null,
   "checks": 73,
   "failed": 0,
@@ -122,9 +122,9 @@
       "detail": "tab bar on, sidebar off"
     },
     {
-      "check": "A:tabs name what they hold",
+      "check": "A:tabs follow the product: 首页 / 地图 / 贡献 / 我的",
       "ok": true,
-      "detail": "搜索/场所/我的记录/我的"
+      "detail": "首页/地图/贡献/我的"
     },
     {
       "check": "A:search page lists nothing until you ask",
@@ -134,7 +134,7 @@
     {
       "check": "A:muted copy clears WCAG AA",
       "ok": true,
-      "detail": "5.40"
+      "detail": "5.30"
     },
     {
       "check": "A:judgement is a distinct card",

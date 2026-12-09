@@ -14,7 +14,7 @@ export const staticRoutes: RouteRecordRaw[] = [
     path: "/",
     name: "discovery",
     component: () => import("./views/StaticDiscoveryView.vue"),
-    meta: { title: "搜索" },
+    meta: { title: "首页" },
   },
   {
     path: "/spaces",
@@ -29,11 +29,19 @@ export const staticRoutes: RouteRecordRaw[] = [
     meta: { title: "场所" },
   },
   {
-    path: "/records",
-    name: "records",
-    component: () => import("./views/StaticRecordsView.vue"),
-    meta: { title: "我的记录" },
+    path: "/map",
+    name: "map",
+    component: () => import("./views/StaticMapView.vue"),
+    meta: { title: "地图" },
   },
+  {
+    path: "/contribute",
+    name: "contribute",
+    component: () => import("./views/StaticRecordsView.vue"),
+    meta: { title: "贡献" },
+  },
+  // The old address keeps working: bookmarks and shared links outlive a rename.
+  { path: "/records", redirect: { name: "contribute" } },
   {
     path: "/pets",
     name: "pets",
@@ -84,8 +92,8 @@ export const staticRoutes: RouteRecordRaw[] = [
  * on site is a thing you do at the door, so it keeps its own tab.
  */
 export const primaryTabs = [
-  { name: "discovery", path: "/", label: "搜索", icon: "search" },
-  { name: "spaces", path: "/spaces", label: "场所", icon: "map" },
-  { name: "records", path: "/records", label: "我的记录", icon: "document" },
-  { name: "mine", path: "/mine", label: "我的", icon: "settings" },
+  { name: "discovery", path: "/", label: "首页", icon: "home" },
+  { name: "map", path: "/map", label: "地图", icon: "map" },
+  { name: "contribute", path: "/contribute", label: "贡献", icon: "plus" },
+  { name: "mine", path: "/mine", label: "我的", icon: "user" },
 ] as const satisfies readonly { name: string; path: string; label: string; icon: IconName }[];

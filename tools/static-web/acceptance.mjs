@@ -311,8 +311,8 @@ const mobile = { width: 390, height: 844 };
       [...document.querySelectorAll(".pa-static-tab")].map((tab) => tab.textContent.trim()),
     );
     record(
-      "A:tabs name what they hold",
-      tabs.join("/") === "搜索/场所/我的记录/我的",
+      "A:tabs follow the product: 首页 / 地图 / 贡献 / 我的",
+      tabs.join("/") === "首页/地图/贡献/我的",
       tabs.join("/"),
     );
     const idleRows = await page.evaluate(() => {

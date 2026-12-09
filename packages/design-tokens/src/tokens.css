@@ -15,7 +15,7 @@
   /* v0.2.4 Productization (§9/§45): 去黄收口 —— app 背景回退中性暖白/浅灰,
    * sunken/supporting 用极浅中性灰；warm tint 只保留给真正 conditional 语义区,
    * 不作为通用页面背景。中性 surface 占 >=90%。 */
-  --pa-color-bg-app: #faf7f2;
+  --pa-color-bg-app: #f7f5f1;
   --pa-color-bg-surface: #ffffff;
   --pa-color-bg-sunken: #f2f4f6;
   --pa-color-bg-overlay: rgba(20, 28, 36, 0.44);
@@ -57,7 +57,7 @@
   --pa-color-wash-allowed: rgba(47, 109, 71, 0.12);
   --pa-color-wash-conditional: rgba(160, 61, 44, 0.1);
   --pa-color-wash-restricted: rgba(160, 61, 44, 0.18);
-  --pa-color-accent: #34618e;
+  --pa-color-accent: #315c49;
   /* One hue per place category: the list stays scannable without decorating facts */
   --pa-color-category-park: #2f6d47;
   --pa-color-category-park-bg: #d7e9da;
@@ -76,9 +76,9 @@
   --pa-color-category-culture-band: #f0eaf8;
   --pa-color-category-other: #5c6772;
   --pa-color-category-other-bg: #edf0f2;
-  --pa-color-accent-hover: #2b5379;
-  --pa-color-accent-active: #244763;
-  --pa-color-accent-weak: #e7eef5;
+  --pa-color-accent-hover: #294e3d;
+  --pa-color-accent-active: #213f31;
+  --pa-color-accent-weak: #e6ece7;
 
   /* --- colour: map ------------------------------------------------------- */
   /* The mock map shell renders the same markers as the future real provider
@@ -93,11 +93,11 @@
   /* --- colour: status (semantic; never the ONLY signal) ------------------ */
   /* Rule status palette. ALLOWED is a calm green, never a wall of bright green;
    * PROHIBITED is a muted brick, never a danger screen; UNKNOWN stays neutral. */
-  --pa-color-status-allowed: #2f5d46;
+  --pa-color-status-allowed: #315c49;
   --pa-color-status-allowed-bg: #e7efe4;
-  --pa-color-status-conditional: #a5622a;
+  --pa-color-status-conditional: #b5772b;
   --pa-color-status-conditional-bg: #f7e9d8;
-  --pa-color-status-restricted: #a34d40;
+  --pa-color-status-restricted: #b0544c;
   --pa-color-status-restricted-bg: #f6e3df;
   --pa-color-status-unknown: #5e685f;
   --pa-color-status-unknown-bg: #ece8dd;
