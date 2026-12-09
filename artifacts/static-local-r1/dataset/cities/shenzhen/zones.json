@@ -1,0 +1,149 @@
+[
+  {
+    "zone_id": "1a37f646-c50c-4d02-9820-55ef932f28ff",
+    "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+    "display_name": "全园",
+    "zone_type": "area",
+    "notes": null
+  },
+  {
+    "zone_id": "abdaf17a-1bf4-47f8-af2c-41884ef6f912",
+    "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+    "display_name": "日落剧场附近直饮水点",
+    "zone_type": "facility_area",
+    "notes": "人用直饮水供水点；2026-06 犬只舔饮事件发生处（素材包 S10）。"
+  },
+  {
+    "zone_id": "1c3df4f2-6362-4743-9a8c-0a2639916f3c",
+    "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
+    "display_name": "全园",
+    "zone_type": "area",
+    "notes": null
+  },
+  {
+    "zone_id": "f36b73c0-4439-4f3d-891e-ee089ca27729",
+    "place_id": "a7e6506b-14bb-4310-8809-08af7675251b",
+    "display_name": "全园",
+    "zone_type": "area",
+    "notes": null
+  },
+  {
+    "zone_id": "bd03e260-cb2c-4d71-af7f-7a476b3f0420",
+    "place_id": "d5bf37bb-9daa-4d74-a098-7b76270000ba",
+    "display_name": "全园",
+    "zone_type": "area",
+    "notes": null
+  },
+  {
+    "zone_id": "d956f37b-027b-4e4a-9487-ac8548b969b0",
+    "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+    "display_name": "宠物活动区",
+    "zone_type": "area",
+    "notes": "宠物活动区与休闲区分设（S17）。"
+  },
+  {
+    "zone_id": "7c56097e-067e-450f-bd02-89320c25c26f",
+    "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+    "display_name": "休闲区",
+    "zone_type": "area",
+    "notes": null
+  },
+  {
+    "zone_id": "01d1aa29-0c7e-44fa-9a45-e719d7c96c29",
+    "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+    "display_name": "公园本体（游憩区）",
+    "zone_type": "area",
+    "notes": "2025-11 光明区答复仍称本体禁入（S15）。"
+  },
+  {
+    "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+    "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+    "display_name": "宠物游乐场",
+    "zone_type": "pet_area",
+    "notes": "园内的独立功能区，与本体分开管理（S15、S18）。"
+  },
+  {
+    "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+    "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+    "display_name": "宠物活动区（下沉式环岛）",
+    "zone_type": "pet_area",
+    "notes": "围栏、双层门，人、狗、行人动线分开（S19）。"
+  },
+  {
+    "zone_id": "9f93156b-23a5-43d9-afa7-7fbaadced573",
+    "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+    "display_name": "宠物乐园",
+    "zone_type": "pet_area",
+    "notes": "围栏小型宠物区，草坪开阔、人宠分区（S20）。"
+  },
+  {
+    "zone_id": "4d037336-cc2d-4cfe-8d6f-bd40b5734741",
+    "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+    "display_name": "大型犬区",
+    "zone_type": "pet_area",
+    "notes": "大/中/小型犬分区（S20）。"
+  },
+  {
+    "zone_id": "020303df-5415-4845-9d64-8a56e042fb98",
+    "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+    "display_name": "中型犬区",
+    "zone_type": "pet_area",
+    "notes": null
+  },
+  {
+    "zone_id": "bec61034-afa0-47c6-840c-e2982f27d67a",
+    "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+    "display_name": "小型犬区",
+    "zone_type": "pet_area",
+    "notes": null
+  },
+  {
+    "zone_id": "73acd585-77e3-4685-8810-290e2f5316af",
+    "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
+    "display_name": "宠物乐园",
+    "zone_type": "pet_area",
+    "notes": "跳台、圆筒障碍、主人座椅（S20）。"
+  },
+  {
+    "zone_id": "8bbbb23b-0697-4aca-9b5d-3426f0fec325",
+    "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
+    "display_name": "宠物活动区",
+    "zone_type": "pet_area",
+    "notes": "全围合 + 双层门（S18）。"
+  },
+  {
+    "zone_id": "4fc07d8b-22a2-487d-b82b-89de3fbb7d6e",
+    "place_id": "56f0b713-b6ba-4bac-9f04-d4336688d489",
+    "display_name": "宠物区",
+    "zone_type": "pet_area",
+    "notes": "再生材料设施（S18）。"
+  },
+  {
+    "zone_id": "012a04a9-e12a-4d3a-a952-b0063513d4b5",
+    "place_id": "97708364-89e3-4135-a5ce-95df10a85907",
+    "display_name": "宠物游乐场",
+    "zone_type": "pet_area",
+    "notes": "邻滨水绿道，经 U Dream Plaza 进入，傍晚遛宠热门（S18）。"
+  },
+  {
+    "zone_id": "950e188f-3190-46fa-8f61-7af06a150321",
+    "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
+    "display_name": "郊野径（约 2 km 手作步道）",
+    "zone_type": "trail",
+    "notes": "深圳首条宠物友好郊野径；以现场公示为准（S18）。"
+  },
+  {
+    "zone_id": "8a084d56-630b-4e20-871d-e6ef2f4251f3",
+    "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+    "display_name": "宠物公园",
+    "zone_type": "pet_area",
+    "notes": "约 600 ㎡，独立围栏分区（S20）。"
+  },
+  {
+    "zone_id": "6527d194-d2e2-4977-ae89-59ed782a4aad",
+    "place_id": "56a50d6e-4f6a-4a73-af13-341af9431849",
+    "display_name": "直饮水点",
+    "zone_type": "facility_area",
+    "notes": "记者走访见一处直饮水点被围挡、立「设施维护中」告示（S10）。"
+  }
+]

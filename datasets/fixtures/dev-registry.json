@@ -1,7 +1,7 @@
 {
   "registry_version": "petaccess-registry/1",
   "publication_status": "development_fixture",
-  "note": "FICTIONAL venues for engineering verification only (AGENTS.md: Demo 默认虚构场所). These are NOT real places and this registry must never be published under publication_status=reviewed.",
+  "note": "demo candidates are FICTIONAL venues for engineering verification only (AGENTS.md: Demo 默认虚构场所) and must never be published under publication_status=reviewed. Candidates with city_id=shenzhen are REAL venues imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs: every rule cites a published source, but no human review decision exists, so they are published as development_fixture as well.",
   "candidates": [
     {
       "candidate_id": "dev-place-park-01",
@@ -17,10 +17,7 @@
         "administrative_area_name": "演示甲区",
         "category": "park",
         "address": "演示甲区示例路 1 号（虚构地址）",
-        "location": {
-          "lat": 31.2304,
-          "lng": 121.4737
-        },
+        "location": { "lat": 31.2304, "lng": 121.4737 },
         "coordinate_source": "development_fixture",
         "lifecycle_status": "open",
         "updated_at": "2026-11-01T00:00:00"
@@ -50,12 +47,7 @@
           "status": "current",
           "place_id": "11111111-1111-4111-8111-111111111111",
           "zone_id": "22222222-2222-4222-8222-222222222222",
-          "conditions": [
-            {
-              "condition_type": "leash_required",
-              "value_flag": true
-            }
-          ],
+          "conditions": [{ "condition_type": "leash_required", "value_flag": true }],
           "rule_layer": "OPERATOR",
           "mandatory_level": "MANDATORY",
           "normative_effect": "permission_required",
@@ -116,18 +108,9 @@
           "conditions": [
             {
               "condition_type": "time_windows",
-              "value_json": [
-                {
-                  "days": [0, 1, 2, 3, 4, 5, 6],
-                  "start": "06:00",
-                  "end": "09:00"
-                }
-              ]
+              "value_json": [{ "days": [0, 1, 2, 3, 4, 5, 6], "start": "06:00", "end": "09:00" }]
             },
-            {
-              "condition_type": "max_weight_kg",
-              "value_numeric": 15
-            }
+            { "condition_type": "max_weight_kg", "value_numeric": 15 }
           ],
           "rule_layer": "OPERATOR",
           "mandatory_level": "RECOMMENDED",
@@ -461,14 +444,8 @@
           "place_id": "11111111-1111-4111-8111-111111111112",
           "zone_id": "22222222-2222-4222-8222-222222222232",
           "conditions": [
-            {
-              "condition_type": "carrier_required",
-              "value_flag": true
-            },
-            {
-              "condition_type": "max_shoulder_height_cm",
-              "value_numeric": 40
-            }
+            { "condition_type": "carrier_required", "value_flag": true },
+            { "condition_type": "max_shoulder_height_cm", "value_numeric": 40 }
           ],
           "rule_layer": "OPERATOR",
           "mandatory_level": "MANDATORY",
@@ -624,10 +601,7 @@
         "administrative_area_name": "演示甲区",
         "category": "restaurant",
         "address": "演示甲区示例路 27 号（虚构地址）",
-        "location": {
-          "lat": 31.2355,
-          "lng": 121.4792
-        },
+        "location": { "lat": 31.2355, "lng": 121.4792 },
         "coordinate_source": "development_fixture",
         "lifecycle_status": "open",
         "updated_at": "2026-11-20T00:00:00"
@@ -657,12 +631,7 @@
           "status": "current",
           "place_id": "11111111-1111-4111-8111-111111111113",
           "zone_id": "22222222-2222-4222-8222-222222222251",
-          "conditions": [
-            {
-              "condition_type": "leash_required",
-              "value_flag": true
-            }
-          ],
+          "conditions": [{ "condition_type": "leash_required", "value_flag": true }],
           "rule_layer": "OPERATOR",
           "mandatory_level": "MANDATORY",
           "source_id": "44444444-4444-4444-8444-444444444452",
@@ -762,10 +731,7 @@
         "administrative_area_name": "演示丙区",
         "category": "mall",
         "address": "演示丙区滨江路 5 号（虚构地址）",
-        "location": {
-          "lat": 31.2262,
-          "lng": 121.4661
-        },
+        "location": { "lat": 31.2262, "lng": 121.4661 },
         "coordinate_source": "development_fixture",
         "lifecycle_status": "open",
         "updated_at": "2026-11-20T00:00:00"
@@ -788,12 +754,7 @@
           "status": "current",
           "place_id": "11111111-1111-4111-8111-111111111114",
           "zone_id": "22222222-2222-4222-8222-222222222261",
-          "conditions": [
-            {
-              "condition_type": "carrier_required",
-              "value_flag": true
-            }
-          ],
+          "conditions": [{ "condition_type": "carrier_required", "value_flag": true }],
           "rule_layer": "OPERATOR",
           "mandatory_level": "MANDATORY",
           "source_id": "44444444-4444-4444-8444-444444444453",
@@ -874,10 +835,7 @@
         "administrative_area_name": "演示乙区",
         "category": "transit",
         "address": "演示乙区示例大道与示例路口（虚构）",
-        "location": {
-          "lat": 31.2402,
-          "lng": 121.4705
-        },
+        "location": { "lat": 31.2402, "lng": 121.4705 },
         "coordinate_source": "development_fixture",
         "lifecycle_status": "open",
         "updated_at": "2026-11-20T00:00:00"
@@ -977,6 +935,2461 @@
           "reviewed_at": "2026-12-06T00:00:00"
         }
       ]
+    },
+    {
+      "candidate_id": "sz-candidate-bay-park",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+        "display_name": "深圳湾公园",
+        "aliases": ["深圳湾公园滨海长廊", "滨海休闲带"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-nanshan",
+        "administrative_area_name": "南山区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "1a37f646-c50c-4d02-9820-55ef932f28ff",
+          "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+          "display_name": "全园",
+          "zone_type": "area",
+          "notes": null
+        },
+        {
+          "zone_id": "abdaf17a-1bf4-47f8-af2c-41884ef6f912",
+          "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+          "display_name": "日落剧场附近直饮水点",
+          "zone_type": "facility_area",
+          "notes": "人用直饮水供水点；2026-06 犬只舔饮事件发生处（素材包 S10）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "0d709cee-16b3-49a9-9bea-b9015f3f7a06",
+          "animal_scope": "dog",
+          "action": "enter",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s6-bay-park",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "LEGAL",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "公园（《深圳市养犬管理条例》第二十四条）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S6 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        },
+        {
+          "id": "0bd70f92-7d01-421d-a291-7b32f3044c3f",
+          "animal_scope": "service_dog",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s6-bay-park",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "LEGAL",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "导盲犬、扶助犬例外（《深圳市养犬管理条例》第二十四条）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S6 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        },
+        {
+          "id": "a15a0931-974f-4d15-ab68-dadb078147fc",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s10-bay-park",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "园方对媒体的口头口径（未见到书面游园守则）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S10 (B-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [
+        {
+          "reality_id": "2323e3bc-7be9-4f8f-92fb-145fd34f82a4",
+          "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+          "zone_id": "abdaf17a-1bf4-47f8-af2c-41884ef6f912",
+          "fact_type": "media_report_incident",
+          "observed_at": "2026-06-05T00:00:00",
+          "submitted_at": "2026-12-09T00:00:00",
+          "verified_at": null,
+          "source_id": "sz-src-s10-bay-park",
+          "contradicts_rule_id": "0d709cee-16b3-49a9-9bea-b9015f3f7a06",
+          "publishable": true,
+          "summary": "2026-06 网友视频：深圳湾公园日落剧场附近直饮水供水点，一只金毛在主人协助下攀上平台反复舔舐出水口。园方处置：设备彻底消杀、更换全部水龙头、线索移交执法部门对责任人索赔追责、加强巡查（S10）。"
+        },
+        {
+          "reality_id": "d7cf3514-8435-4f21-b6b8-722216a3e437",
+          "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+          "zone_id": null,
+          "fact_type": "ugc_guide_vs_official",
+          "observed_at": "2026-08-01T00:00:00",
+          "submitted_at": "2026-12-09T00:00:00",
+          "verified_at": null,
+          "source_id": "sz-src-s22",
+          "contradicts_rule_id": "0d709cee-16b3-49a9-9bea-b9015f3f7a06",
+          "publishable": true,
+          "summary": "自媒体《深圳宠物友好场所地图》把「深圳湾公园滨海长廊」列为「周末遛狗胜地，海风+日落+草坪，需牵绳，部分入口高峰期限流，建议早 7-9 点或傍晚 5 点后」，与官方禁令直接矛盾（S22）。素材包只给出 2026-08，日期按月初记录。"
+        },
+        {
+          "reality_id": "9ca069ae-6b0f-4f79-8923-61a3b1e9cca5",
+          "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+          "zone_id": null,
+          "fact_type": "operator_statement_to_media",
+          "observed_at": "2026-06-05T00:00:00",
+          "submitted_at": "2026-12-09T00:00:00",
+          "verified_at": null,
+          "source_id": "sz-src-s10-bay-park",
+          "contradicts_rule_id": null,
+          "publishable": true,
+          "summary": "2026-06 园方对媒体明确「公园是禁止宠物进入的」，后续会加强巡查（S10）。"
+        }
+      ],
+      "facilities": [
+        {
+          "facility_id": "2cb139df-0d87-4d46-b18f-2fd7bf770460",
+          "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+          "zone_id": "abdaf17a-1bf4-47f8-af2c-41884ef6f912",
+          "facility_type": "drinking_water",
+          "purpose": "human_drinking",
+          "notes": "直饮水供水点，供人使用。设施牌原本只写「讲公德，禁洗手、吐痰」，未提宠物（S10）。"
+        },
+        {
+          "facility_id": "53eef620-0685-43fe-b120-81dfa7dc763e",
+          "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+          "zone_id": null,
+          "facility_type": "signage",
+          "purpose": "visitor_notice",
+          "notes": "园内提示牌文字未含宠物条款；园方称将加强巡查（S10）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s1-bay-park",
+          "source_type": "government_service",
+          "title": "深圳市城管局《犬只能不能进入公园？》（2022-04-18）",
+          "url": "https://cgj.sz.gov.cn/xsmh/cgzf/jczdcjwt/content/post_9711096.html",
+          "issuer": "深圳市城市管理和综合执法局",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2022-04-18T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "sz-src-s6-bay-park",
+          "source_type": "statute_or_regulation",
+          "title": "深圳政府在线《深圳市养犬管理条例》全文",
+          "url": "https://www.sz.gov.cn/zfgb/2019/gb1129/content/post_6593345.html",
+          "issuer": "深圳市人民政府（公报）",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": null,
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_law",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "primary_law"
+        },
+        {
+          "source_id": "sz-src-s8",
+          "source_type": "government_service",
+          "title": "深圳市城管局 2025 年第一期以案释法典型案例（第 39 条罚则）",
+          "url": "https://cgj.sz.gov.cn/zwgk/ztzl/ztzl1/pfjy/pfxc/content/post_12145953.html",
+          "issuer": "深圳市城市管理和综合执法局",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": null,
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "sz-src-s10-bay-park",
+          "source_type": "external_web_reference",
+          "title": "光明网《公园直饮水点被狗舔喝，还不止一处！》（2026-06-05）",
+          "url": "https://m.gmw.cn/2026-06/05/content_1304484763.htm",
+          "issuer": "光明网",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": "2026-06-05T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "news_report"
+        },
+        {
+          "source_id": "sz-src-s22",
+          "source_type": "external_web_reference",
+          "title": "鹏城宠物频道《深圳宠物友好场所地图》（2026-08，含与官方冲突的深圳湾条目）",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzY5MTQwMTAyNw==&mid=2247483694&idx=1&sn=8fb7d1ec4d84184615992031e48e5363",
+          "issuer": "鹏城宠物频道（微信公众号）",
+          "directness": "tertiary",
+          "scope": "深圳",
+          "issued_at": "2026-08-01T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "ugc_listing"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-bay-law-24",
+          "source_id": "sz-src-s6-bay-park",
+          "rule_id": "0d709cee-16b3-49a9-9bea-b9015f3f7a06",
+          "reality_id": null,
+          "excerpt": "第二十四条：禁止携带犬只进入「公园、社区公共健身场所、候车厅、候机室等公共场所」；例外仅为盲人携带导盲犬、肢体重残人携带扶助犬。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-bay-qa-24",
+          "source_id": "sz-src-s1-bay-park",
+          "rule_id": "0d709cee-16b3-49a9-9bea-b9015f3f7a06",
+          "reality_id": null,
+          "excerpt": "市城管局「犬只能不能进入公园？」问答页发布时间 2022-04-18，至今仍按第二十四条答复。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-bay-penalty",
+          "source_id": "sz-src-s8",
+          "rule_id": "0d709cee-16b3-49a9-9bea-b9015f3f7a06",
+          "reality_id": null,
+          "excerpt": "违反第二十三、二十四、二十五条……管理单位可以暂扣其犬只，由区主管部门给予警告，并处 500 元罚款。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-bay-operator",
+          "source_id": "sz-src-s10-bay-park",
+          "rule_id": "a15a0931-974f-4d15-ab68-dadb078147fc",
+          "reality_id": null,
+          "excerpt": "2026-06 园方对媒体明确：「公园是禁止宠物进入的」，后续会加强巡查。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-bay-incident",
+          "source_id": "sz-src-s10-bay-park",
+          "rule_id": null,
+          "reality_id": "2323e3bc-7be9-4f8f-92fb-145fd34f82a4",
+          "excerpt": "2026-06 网友视频：深圳湾公园日落剧场附近直饮水供水点，一只金毛在主人协助下攀上平台反复舔舐出水口。设施牌原本只写「讲公德，禁洗手、吐痰」，未提宠物。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-bay-ugc",
+          "source_id": "sz-src-s22",
+          "rule_id": null,
+          "reality_id": "d7cf3514-8435-4f21-b6b8-722216a3e437",
+          "excerpt": "自媒体《深圳宠物友好场所地图》把「深圳湾公园滨海长廊」列为「周末遛狗胜地，海风+日落+草坪，需牵绳，部分入口高峰期限流，建议早 7-9 点或傍晚 5 点后」。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-mangrove-park",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
+        "display_name": "福田红树林生态公园",
+        "aliases": ["福田红树林生态公园"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-futian",
+        "administrative_area_name": "福田区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "1c3df4f2-6362-4743-9a8c-0a2639916f3c",
+          "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
+          "display_name": "全园",
+          "zone_type": "area",
+          "notes": null
+        }
+      ],
+      "rules": [
+        {
+          "id": "e6bca40b-0d2c-42ee-8750-8b17d525543f",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s13",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "公园入园须知（比市条例更宽：按「宠物」而非「犬只」）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S13 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        },
+        {
+          "id": "98dd4ee5-9235-4baa-a4f0-76ec74e22649",
+          "animal_scope": "service_dog",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s13",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "入园须知例外（导盲犬、辅助犬）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S13 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [
+        {
+          "reality_id": "6dae99ec-4848-4209-9027-21941b1509c7",
+          "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
+          "zone_id": null,
+          "fact_type": "complaint_and_enforcement",
+          "observed_at": "2025-04-13T00:00:00",
+          "submitted_at": "2026-12-09T00:00:00",
+          "verified_at": null,
+          "source_id": "sz-src-s13",
+          "contradicts_rule_id": "e6bca40b-0d2c-42ee-8750-8b17d525543f",
+          "publishable": true,
+          "summary": "居民投诉「宠物狗入园情况频繁，有时成群结队，更有遛狗不牵绳」；区水务局答复：加强园区巡逻及入口管控、周边显眼位置增设「禁止宠物入园」标识、对拒不配合者处罚或报送城管部门（S13）。"
+        }
+      ],
+      "facilities": [
+        {
+          "facility_id": "fc68d69a-153b-4ff1-a8c9-54d8528aa0c9",
+          "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
+          "zone_id": null,
+          "facility_type": "signage",
+          "purpose": "pet_rule_notice",
+          "notes": "各主要出入口均贴有明显「禁止宠物入园」标识；区水务局答复将对周边显眼位置增设标识（S13）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s13",
+          "source_type": "government_service",
+          "title": "福田政府在线《福田红树林生态公园宠物狗入园情况咨询和反映》（2025-04-13）",
+          "url": "https://www.szft.gov.cn/hdjlpt/detail?pid=3136580",
+          "issuer": "福田区水务局",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2025-04-13T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "official_statement"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-mangrove-notice",
+          "source_id": "sz-src-s13",
+          "rule_id": "e6bca40b-0d2c-42ee-8750-8b17d525543f",
+          "reality_id": null,
+          "excerpt": "福田区水务局 2025-04-13 答复，依据公园入园须知禁止携带宠物入园（导盲犬、辅助犬除外）；理由是该园处于深圳湾红树林生态系统重要生态廊道，以生态保育立园。各主要出入口均贴有明显标识。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-mangrove-complaint",
+          "source_id": "sz-src-s13",
+          "rule_id": null,
+          "reality_id": "6dae99ec-4848-4209-9027-21941b1509c7",
+          "excerpt": "居民投诉「宠物狗入园情况频繁，有时成群结队，更有遛狗不牵绳」。区水务局回复措施：加强园区巡逻及入口管控、周边显眼位置增设「禁止宠物入园」标识、对拒不配合者处罚或报送城管部门。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-meilin-park",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "a7e6506b-14bb-4310-8809-08af7675251b",
+        "display_name": "梅林公园",
+        "aliases": ["梅林公园（福田）"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-futian",
+        "administrative_area_name": "福田区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "f36b73c0-4439-4f3d-891e-ee089ca27729",
+          "place_id": "a7e6506b-14bb-4310-8809-08af7675251b",
+          "display_name": "全园",
+          "zone_type": "area",
+          "notes": null
+        }
+      ],
+      "rules": [
+        {
+          "id": "a00b4f1d-6232-4731-9b89-9d2429a109de",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "a7e6506b-14bb-4310-8809-08af7675251b",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s12",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "全园（依《深圳市养犬管理条例》第二十四条答复）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S12 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [
+        {
+          "reality_id": "4487e1b9-95b6-4df9-b3b5-222f4eb0e095",
+          "place_id": "a7e6506b-14bb-4310-8809-08af7675251b",
+          "zone_id": null,
+          "fact_type": "enforcement_practice",
+          "observed_at": "2024-11-08T00:00:00",
+          "submitted_at": "2026-12-09T00:00:00",
+          "verified_at": null,
+          "source_id": "sz-src-s12",
+          "contradicts_rule_id": null,
+          "publishable": true,
+          "summary": "福田区城管局 2024-11-08 答复：全园禁止携带宠物进入，主要出入口设提示牌，安保人员对携宠入园做文明劝导（S12）。"
+        }
+      ],
+      "facilities": [
+        {
+          "facility_id": "e2af0533-afd2-46ad-8af9-7be4418e1c49",
+          "place_id": "a7e6506b-14bb-4310-8809-08af7675251b",
+          "zone_id": null,
+          "facility_type": "signage",
+          "purpose": "pet_rule_notice",
+          "notes": "听涛区北门、西门、南门出入口显著位置均设「禁止携带宠物入园」提示牌（S12）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s12",
+          "source_type": "government_service",
+          "title": "福田政府在线《梅林公园是否能带宠物进入》（2024-11-08）",
+          "url": "https://www.szft.gov.cn/hdjlpt/detail?pid=3027553",
+          "issuer": "福田区城市管理和综合执法局",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2024-11-08T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "official_statement"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-meilin-notice",
+          "source_id": "sz-src-s12",
+          "rule_id": "a00b4f1d-6232-4731-9b89-9d2429a109de",
+          "reality_id": null,
+          "excerpt": "福田区城管局 2024-11-08 答复：依据第 24 条全园禁止携带宠物进入；听涛区北门、西门、南门出入口显著位置均设「禁止携带宠物入园」提示牌。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-lianhuashan-park",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "d5bf37bb-9daa-4d74-a098-7b76270000ba",
+        "display_name": "莲花山公园",
+        "aliases": ["莲花山公园（福田）"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-futian",
+        "administrative_area_name": "福田区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "bd03e260-cb2c-4d71-af7f-7a476b3f0420",
+          "place_id": "d5bf37bb-9daa-4d74-a098-7b76270000ba",
+          "display_name": "全园",
+          "zone_type": "area",
+          "notes": null
+        }
+      ],
+      "rules": [
+        {
+          "id": "cb715443-6b18-418f-8238-e2dcfd268156",
+          "animal_scope": "dog",
+          "action": "enter",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "d5bf37bb-9daa-4d74-a098-7b76270000ba",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s1-lianhuashan-park",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "LEGAL",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "公园（市城管局问答按第二十四条答复，未开列例外名单）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S1 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        },
+        {
+          "id": "2269d078-b5c6-46be-a91e-ab057277ab2e",
+          "animal_scope": "service_dog",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "d5bf37bb-9daa-4d74-a098-7b76270000ba",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s6-lianhuashan-park",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "LEGAL",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "导盲犬、扶助犬例外（《深圳市养犬管理条例》第二十四条）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S6 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [
+        {
+          "reality_id": "3a359a63-6a57-467d-96fc-b67a8bad28ac",
+          "place_id": "d5bf37bb-9daa-4d74-a098-7b76270000ba",
+          "zone_id": null,
+          "fact_type": "enforcement_practice",
+          "observed_at": "2025-12-15T00:00:00",
+          "submitted_at": "2026-12-09T00:00:00",
+          "verified_at": null,
+          "source_id": "sz-src-s11",
+          "contradicts_rule_id": "cb715443-6b18-418f-8238-e2dcfd268156",
+          "publishable": true,
+          "summary": "2025-12-15 市公园管理中心答复市民投诉「公园管理松懈，遛狗、骑自行车等现象缺乏管控」：强化入口/主干道/广场巡逻频次与定点值守、机动巡查+园内监控、完善园区提醒标识、加强劝阻引导与人员培训（S11）。"
+        }
+      ],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "sz-src-s1-lianhuashan-park",
+          "source_type": "government_service",
+          "title": "深圳市城管局《犬只能不能进入公园？》（2022-04-18）",
+          "url": "https://cgj.sz.gov.cn/xsmh/cgzf/jczdcjwt/content/post_9711096.html",
+          "issuer": "深圳市城市管理和综合执法局",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2022-04-18T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "sz-src-s6-lianhuashan-park",
+          "source_type": "statute_or_regulation",
+          "title": "深圳政府在线《深圳市养犬管理条例》全文",
+          "url": "https://www.sz.gov.cn/zfgb/2019/gb1129/content/post_6593345.html",
+          "issuer": "深圳市人民政府（公报）",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": null,
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_law",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "primary_law"
+        },
+        {
+          "source_id": "sz-src-s11",
+          "source_type": "government_service",
+          "title": "深圳论坛 / 深圳市公园管理中心关于莲花山公园遛狗管控答复（2025-12-15）",
+          "url": "https://szbbs.sznews.com/thread-4339871-1-61.html",
+          "issuer": "深圳市公园管理中心（经深圳论坛答复）",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": "2025-12-15T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "official_statement"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-lianhuashan-enforcement",
+          "source_id": "sz-src-s11",
+          "rule_id": null,
+          "reality_id": "3a359a63-6a57-467d-96fc-b67a8bad28ac",
+          "excerpt": "2025-12-15 深圳市公园管理中心答复市民关于「公园管理松懈，遛狗、骑自行车等现象缺乏管控」的投诉：强化入口/主干道/广场巡逻频次与定点值守、机动巡查+园内监控、完善园区提醒标识、加强劝阻引导与人员培训。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-lianhuashan-city-qa",
+          "source_id": "sz-src-s1-lianhuashan-park",
+          "rule_id": "cb715443-6b18-418f-8238-e2dcfd268156",
+          "reality_id": null,
+          "excerpt": "市城管局「犬只能不能进入公园？」问答页发布时间 2022-04-18，至今仍按第二十四条答复。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-jingtian-pet-park",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+        "display_name": "景田北六街宠物主题公园",
+        "aliases": ["景田北六街宠物公园", "景田北六街宠物主题园"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-futian",
+        "administrative_area_name": "福田区",
+        "category": "park",
+        "address": null,
+        "location": { "lat": 22.558213, "lng": 114.035704 },
+        "coordinate_source": "sz-src-s30",
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "d956f37b-027b-4e4a-9487-ac8548b969b0",
+          "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+          "display_name": "宠物活动区",
+          "zone_type": "area",
+          "notes": "宠物活动区与休闲区分设（S17）。"
+        },
+        {
+          "zone_id": "7c56097e-067e-450f-bd02-89320c25c26f",
+          "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+          "display_name": "休闲区",
+          "zone_type": "area",
+          "notes": null
+        }
+      ],
+      "rules": [
+        {
+          "id": "5a08ea4a-3efd-428e-83cb-d9affe75809b",
+          "animal_scope": "dog",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s17",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "深圳首个宠物主题社区公园（市城管/公园管理中心答复中的「允许携犬进入」样例）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S17 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        },
+        {
+          "id": "f9d0e759-4eb3-4ba0-82bb-fcafef6f9aa6",
+          "animal_scope": "dog",
+          "action": "enter",
+          "effect": "conditional",
+          "status": "current",
+          "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+          "zone_id": null,
+          "conditions": [
+            { "condition_type": "registration_required", "value_flag": true },
+            { "condition_type": "vaccination_required", "value_flag": true },
+            { "condition_type": "leash_required", "value_flag": true }
+          ],
+          "source_id": "sz-src-s16",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "LEGAL",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "按《深圳市养犬管理条例》执行：登记、免疫检疫、成年人牵领、携带号牌、束犬链",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S16 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [
+        {
+          "facility_id": "b0522b5d-cdcd-4d26-872f-f169ae7390ee",
+          "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+          "zone_id": "d956f37b-027b-4e4a-9487-ac8548b969b0",
+          "facility_type": "hand_wash",
+          "purpose": "pet_cleaning",
+          "notes": "洗手池（S17）。"
+        },
+        {
+          "facility_id": "a1b36b0e-0042-4be3-8922-cf665b133c70",
+          "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+          "zone_id": "d956f37b-027b-4e4a-9487-ac8548b969b0",
+          "facility_type": "waste_station",
+          "purpose": "animal_waste",
+          "notes": "宠物便池 / 拾便站（S17）。"
+        },
+        {
+          "facility_id": "1acc3d96-ede9-4531-aa2a-d7d037fcc03a",
+          "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+          "zone_id": "d956f37b-027b-4e4a-9487-ac8548b969b0",
+          "facility_type": "training_equipment",
+          "purpose": "pet_activity",
+          "notes": "训练设施（S17）。"
+        },
+        {
+          "facility_id": "cf14a4bf-1fdd-4e7c-8a21-34230f8a96a6",
+          "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+          "zone_id": "d956f37b-027b-4e4a-9487-ac8548b969b0",
+          "facility_type": "education_board",
+          "purpose": "visitor_education",
+          "notes": "宠物科普知识栏（S17）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s2",
+          "source_type": "government_service",
+          "title": "深圳市城管局《深圳有宠物公园吗？园区点位如何查找？》（2026-07-10）",
+          "url": "https://cgj.sz.gov.cn/gkmlpt/content/12/12886/post_12886581.html",
+          "issuer": "深圳市城市管理和综合执法局",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-07-10T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "sz-src-s4",
+          "source_type": "statute_or_regulation",
+          "title": "深圳市城管局《深圳经济特区公园条例》政策库版",
+          "url": "https://cgj.sz.gov.cn/ydmh/zcg/content/post_11941958.html",
+          "issuer": "深圳市城市管理和综合执法局",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": null,
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_law",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "primary_law"
+        },
+        {
+          "source_id": "sz-src-s16",
+          "source_type": "government_service",
+          "title": "深圳政府在线《狗狗的问题》（市公园管理中心答复，2022）",
+          "url": "https://www.sz.gov.cn/hdjlpt/detail?pid=2413794",
+          "issuer": "深圳市公园管理中心",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": null,
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "sz-src-s17",
+          "source_type": "government_service",
+          "title": "福田政府在线英文版：景田北六街宠物公园设施介绍",
+          "url": "https://www.szft.gov.cn/en/life/dogservices/content/post_10767013.html",
+          "issuer": "福田区人民政府",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": null,
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "sz-src-s30",
+          "source_type": "external_web_reference",
+          "title": "腾讯地图 POI：景田北六街公园-宠物主题公园坐标与评价",
+          "url": null,
+          "issuer": "腾讯地图",
+          "directness": "tertiary",
+          "scope": "深圳",
+          "issued_at": null,
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "ugc_poi"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-jingtian-official",
+          "source_id": "sz-src-s17",
+          "rule_id": "5a08ea4a-3efd-428e-83cb-d9affe75809b",
+          "reality_id": null,
+          "excerpt": "官方定位：深圳首个宠物主题社区公园，市城管/公园管理中心多次答复中作为「唯一/首个允许携犬进入」的样例；地铁 9 号线梅景站 A2 出口。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-jingtian-conditions",
+          "source_id": "sz-src-s16",
+          "rule_id": "f9d0e759-4eb3-4ba0-82bb-fcafef6f9aa6",
+          "reality_id": null,
+          "excerpt": "入园条件（2022 年市公园管理中心答复）：按《深圳市养犬管理条例》执行——犬只登记、免疫检疫、成年人牵领、携带号牌、束犬链。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-jingtian-legal-basis",
+          "source_id": "sz-src-s4",
+          "rule_id": "5a08ea4a-3efd-428e-83cb-d9affe75809b",
+          "reality_id": null,
+          "excerpt": "第四十五条：有条件的公园可设置独立、围合的宠物活动区域；市城管和综合执法部门应当制定、公布可携带宠物的公园名单，并明确携带宠物游园的行为规范。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-jingtian-official-list",
+          "source_id": "sz-src-s2",
+          "rule_id": "5a08ea4a-3efd-428e-83cb-d9affe75809b",
+          "reality_id": null,
+          "excerpt": "市城管局 2026-07-10 答复：市民可进入「深i公园」微信小程序 → 公园导览 → 左上角「按特色」→ 选择「宠物角」获取有宠物活动空间的公园信息。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-dayanshan-park",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+        "display_name": "大雁山森林公园",
+        "aliases": [],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-guangming",
+        "administrative_area_name": "光明区",
+        "category": "park",
+        "address": "光明区入口处长圳社区（宠物游乐场位置，S18）",
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "01d1aa29-0c7e-44fa-9a45-e719d7c96c29",
+          "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+          "display_name": "公园本体（游憩区）",
+          "zone_type": "area",
+          "notes": "2025-11 光明区答复仍称本体禁入（S15）。"
+        },
+        {
+          "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+          "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+          "display_name": "宠物游乐场",
+          "zone_type": "pet_area",
+          "notes": "园内的独立功能区，与本体分开管理（S15、S18）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "94a40fb9-741b-4600-b4d5-003f6c8476e8",
+          "animal_scope": "dog",
+          "action": "enter",
+          "effect": "prohibited",
+          "status": "current",
+          "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s15",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "公园本体（受理「建议允许中小型宠物狗进入」后仍答复禁入）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S15 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        },
+        {
+          "id": "fa8d5d8d-24f6-4d8b-800f-7f30ecfa845a",
+          "animal_scope": "dog",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+          "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+          "conditions": [],
+          "source_id": "sz-src-s15",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "园内宠物区（独立功能区）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S15 (A-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [
+        {
+          "reality_id": "f66dc26f-cf0e-45d9-9be0-8d324722cdea",
+          "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+          "zone_id": null,
+          "fact_type": "official_reply",
+          "observed_at": "2025-11-21T00:00:00",
+          "submitted_at": "2026-12-09T00:00:00",
+          "verified_at": null,
+          "source_id": "sz-src-s15",
+          "contradicts_rule_id": null,
+          "publishable": true,
+          "summary": "2025-11-21 光明区答复市民「建议大雁山森林公园允许中小型宠物狗进入」：本体仍禁入，园内宠物区属独立功能区（S15）。"
+        },
+        {
+          "reality_id": "89d4ca79-b60e-4437-ac7d-e2d514bfd686",
+          "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+          "zone_id": null,
+          "fact_type": "scope_divergence",
+          "observed_at": "2025-11-21T00:00:00",
+          "submitted_at": "2026-12-09T00:00:00",
+          "verified_at": null,
+          "source_id": "sz-src-s15",
+          "contradicts_rule_id": null,
+          "publishable": true,
+          "summary": "同一份光明区答复把「犬、猫、家禽及观赏鸟类」都纳入未经同意的室外公共场所禁入范围，口径宽于《深圳市养犬管理条例》只列犬只（S15）。"
+        }
+      ],
+      "facilities": [
+        {
+          "facility_id": "1f1f7c06-1501-49c3-9be1-657181602b0c",
+          "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+          "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+          "facility_type": "agility_course",
+          "purpose": "pet_activity",
+          "notes": "彩虹赛道（S18）。"
+        },
+        {
+          "facility_id": "899c9269-5b84-4023-a44f-1343f5d3f5eb",
+          "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+          "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+          "facility_type": "platform",
+          "purpose": "pet_activity",
+          "notes": "抬高平台（S18）。"
+        },
+        {
+          "facility_id": "43a253c5-c90a-42d1-80f4-3561d96a663f",
+          "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+          "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+          "facility_type": "pet_toilet",
+          "purpose": "animal_waste",
+          "notes": "宠物公厕（S18）。"
+        },
+        {
+          "facility_id": "aaa4124e-9526-476a-80cd-ac96ec8f18c8",
+          "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+          "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+          "facility_type": "signage",
+          "purpose": "visitor_education",
+          "notes": "文明养犬宣传牌（S18）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s15",
+          "source_type": "government_service",
+          "title": "光明区政府在线《建议大雁山森林公园允许中小型宠物狗进入》（2025-11-21）",
+          "url": "https://www.szgm.gov.cn/hdjlpt/detail?pid=3298743",
+          "issuer": "光明区人民政府",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2025-11-21T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "sz-src-s18-dayanshan-park",
+          "source_type": "external_web_reference",
+          "title": "深圳日报《List of Shenzhen's pet parks (select)》（2026-03-27）",
+          "url": "http://www.szdaily.com/content/2026-03/27/content_31993932.htm",
+          "issuer": "深圳日报",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": "2026-03-27T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "news_report"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-dayanshan-reply",
+          "source_id": "sz-src-s15",
+          "rule_id": "94a40fb9-741b-4600-b4d5-003f6c8476e8",
+          "reality_id": null,
+          "excerpt": "2025-11 光明区答复仍称「大雁山森林公园」本体禁入，园内宠物区属独立功能区，务必分区建模。",
+          "captured_at": "2026-12-09T00:00:00"
+        },
+        {
+          "evidence_id": "sz-ev-dayanshan-playground",
+          "source_id": "sz-src-s18-dayanshan-park",
+          "rule_id": "fa8d5d8d-24f6-4d8b-800f-7f30ecfa845a",
+          "reality_id": null,
+          "excerpt": "大雁山森林公园宠物游乐场（光明）：入口处长圳社区，彩虹赛道、抬高平台、宠物公厕、文明养犬宣传牌。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-nigang-dugout-pet-park",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+        "display_name": "泥岗东路宠物友好口袋公园",
+        "aliases": ["泥岗东路宠物友好口袋公园", "罗湖泥岗东路环岛公园"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-luohu",
+        "administrative_area_name": "罗湖区",
+        "category": "park",
+        "address": "罗湖区泥岗东路（紧邻主干道的下沉式环岛）",
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+          "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+          "display_name": "宠物活动区（下沉式环岛）",
+          "zone_type": "pet_area",
+          "notes": "围栏、双层门，人、狗、行人动线分开（S19）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "1315d9e2-215b-46c3-97d3-81bb598e95d8",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+          "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+          "conditions": [],
+          "source_id": "sz-src-s19",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "GUIDANCE",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": "implied_by_named_pet_facility",
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "定位为「人宠共融」的宠物活动区（罗湖发布报道，未见管理方书面规则）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S19 (B-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [
+        {
+          "facility_id": "f44a3931-3452-4c79-ae87-e79b2dc54b1d",
+          "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+          "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+          "facility_type": "fence",
+          "purpose": "containment",
+          "notes": "围栏、全封闭高围栏（S19；自媒体补充）。"
+        },
+        {
+          "facility_id": "3773bea2-8a8f-4c8c-9663-d8e420084fbb",
+          "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+          "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+          "facility_type": "double_gate",
+          "purpose": "containment",
+          "notes": "双层门（S19）。"
+        },
+        {
+          "facility_id": "410d62d1-175d-4063-8839-2e41e0d8989d",
+          "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+          "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+          "facility_type": "drinking_water",
+          "purpose": "pet_drinking",
+          "notes": "两处宠物专用饮水池；配饮水（S19；自媒体补充）。"
+        },
+        {
+          "facility_id": "541c6aa3-ae6b-403b-8a5b-8d6807139222",
+          "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+          "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+          "facility_type": "shower",
+          "purpose": "pet_cleaning",
+          "notes": "配淋浴与清洁区（S19）。"
+        },
+        {
+          "facility_id": "85d69588-bbe8-4f91-a0f7-67e5ef409bc8",
+          "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+          "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+          "facility_type": "seating",
+          "purpose": "visitor_rest",
+          "notes": "主人座椅（S19）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s19",
+          "source_type": "external_web_reference",
+          "title": "罗湖发布《空地变乐园！罗湖微更新，处处有惊喜》（泥岗东路口袋公园）",
+          "url": "https://mp.weixin.qq.com/s?src=11&timestamp=1796829205&ver=7138",
+          "issuer": "罗湖发布（微信公众号）",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": null,
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "news_report"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-nigang-report",
+          "source_id": "sz-src-s19",
+          "rule_id": "1315d9e2-215b-46c3-97d3-81bb598e95d8",
+          "reality_id": null,
+          "excerpt": "约 6000 ㎡ 下沉式环岛，紧邻泥岗东路主干道；利用街头零碎地块改造，罗湖首个「人宠共融」环岛公园。设围栏、双层门，分宠物训练区、活动区、清洁区，配饮水、淋浴、清洁区与主人座椅。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-sihai-pet-playground",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+        "display_name": "四海公园宠物乐园",
+        "aliases": ["四海公园宠物乐园（东门旁）"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-nanshan",
+        "administrative_area_name": "南山区",
+        "category": "park",
+        "address": "四海公园东门旁（S20）",
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "9f93156b-23a5-43d9-afa7-7fbaadced573",
+          "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+          "display_name": "宠物乐园",
+          "zone_type": "pet_area",
+          "notes": "围栏小型宠物区，草坪开阔、人宠分区（S20）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "2f2571a0-4eb2-4921-ac80-6c5cdf0c7a82",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s20-sihai-pet-playground",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "GUIDANCE",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": "implied_by_named_pet_facility",
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "民间整理名单中的宠物乐园（非官方名单文件）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S20 (C-grade source); no human review decision exists — published as development_fixture only"
+          }
+        },
+        {
+          "id": "0cc09c7e-3ea8-4e5f-8fbd-043ce440da37",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "conditional",
+          "status": "current",
+          "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+          "zone_id": null,
+          "conditions": [
+            {
+              "condition_type": "time_windows",
+              "value_json": [{ "days": [0, 1, 2, 3, 4, 5, 6], "start": "06:00", "end": "22:00" }]
+            }
+          ],
+          "source_id": "sz-src-s20-sihai-pet-playground",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "GUIDANCE",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "宠物乐园开放时间 06:00–22:00（民间整理名单）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S20 (C-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [
+        {
+          "facility_id": "24a0e2bc-77a7-4eac-88ff-385870a9d91c",
+          "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+          "zone_id": "9f93156b-23a5-43d9-afa7-7fbaadced573",
+          "facility_type": "fence",
+          "purpose": "containment",
+          "notes": "围栏小型宠物区（S20）。"
+        },
+        {
+          "facility_id": "a04e9dff-5cbe-4a66-99a3-23769b3662eb",
+          "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+          "zone_id": "9f93156b-23a5-43d9-afa7-7fbaadced573",
+          "facility_type": "training_equipment",
+          "purpose": "pet_activity",
+          "notes": "跨栏、跷跷板（S20）。"
+        },
+        {
+          "facility_id": "cdac7ff3-8039-4975-8f23-0f391915df1a",
+          "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+          "zone_id": "9f93156b-23a5-43d9-afa7-7fbaadced573",
+          "facility_type": "drinking_water",
+          "purpose": "pet_drinking",
+          "notes": "饮水龙头（S20）。"
+        },
+        {
+          "facility_id": "947472c4-a8d9-4a9c-b14e-a88dadc25d58",
+          "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+          "zone_id": "9f93156b-23a5-43d9-afa7-7fbaadced573",
+          "facility_type": "waste_station",
+          "purpose": "animal_waste",
+          "notes": "拾便箱（S20）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s20-sihai-pet-playground",
+          "source_type": "external_web_reference",
+          "title": "深圳本地宝《深圳宠物公园名单（截至2026年7月29日整理）》",
+          "url": "https://m.bendibao.com/show1009084.html",
+          "issuer": "深圳本地宝",
+          "directness": "tertiary",
+          "scope": "深圳",
+          "issued_at": "2026-07-29T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "ugc_listing"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-sihai-listing",
+          "source_id": "sz-src-s20-sihai-pet-playground",
+          "rule_id": "2f2571a0-4eb2-4921-ac80-6c5cdf0c7a82",
+          "reality_id": null,
+          "excerpt": "四海公园宠物乐园（东门旁）｜南山｜围栏小型宠物区、跨栏、跷跷板、饮水龙头、拾便箱；草坪开阔、人宠分区｜06:00–22:00，有配套停车场（车位有限）。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-yunxi-pet-green",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+        "display_name": "云曦萌宠绿地小游园",
+        "aliases": ["云曦萌宠绿地小游园"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-baoan",
+        "administrative_area_name": "宝安区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "4d037336-cc2d-4cfe-8d6f-bd40b5734741",
+          "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+          "display_name": "大型犬区",
+          "zone_type": "pet_area",
+          "notes": "大/中/小型犬分区（S20）。"
+        },
+        {
+          "zone_id": "020303df-5415-4845-9d64-8a56e042fb98",
+          "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+          "display_name": "中型犬区",
+          "zone_type": "pet_area",
+          "notes": null
+        },
+        {
+          "zone_id": "bec61034-afa0-47c6-840c-e2982f27d67a",
+          "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+          "display_name": "小型犬区",
+          "zone_type": "pet_area",
+          "notes": null
+        }
+      ],
+      "rules": [
+        {
+          "id": "60c48fc9-53ca-4992-be89-42f2024850b8",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s20-yunxi-pet-green",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "GUIDANCE",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": "implied_by_named_pet_facility",
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "民间整理名单中的萌宠绿地（非官方名单文件）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S20 (C-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [
+        {
+          "facility_id": "26824095-3928-461c-b10c-0e5601975f86",
+          "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+          "zone_id": null,
+          "facility_type": "partition",
+          "purpose": "containment",
+          "notes": "大/中/小型犬分区（S20）。"
+        },
+        {
+          "facility_id": "99ba8513-c29a-40e2-9c01-0f771c541da4",
+          "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+          "zone_id": null,
+          "facility_type": "training_equipment",
+          "purpose": "pet_activity",
+          "notes": "跑道、攀爬架、沙坑、隧道（S20）。"
+        },
+        {
+          "facility_id": "25511c33-3bc0-4e33-82ae-59d616fb8fd6",
+          "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+          "zone_id": null,
+          "facility_type": "drinking_water",
+          "purpose": "pet_drinking",
+          "notes": "每区宠物直饮水机（S20）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s20-yunxi-pet-green",
+          "source_type": "external_web_reference",
+          "title": "深圳本地宝《深圳宠物公园名单（截至2026年7月29日整理）》",
+          "url": "https://m.bendibao.com/show1009084.html",
+          "issuer": "深圳本地宝",
+          "directness": "tertiary",
+          "scope": "深圳",
+          "issued_at": "2026-07-29T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "ugc_listing"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-yunxi-listing",
+          "source_id": "sz-src-s20-yunxi-pet-green",
+          "rule_id": "60c48fc9-53ca-4992-be89-42f2024850b8",
+          "reality_id": null,
+          "excerpt": "云曦萌宠绿地小游园｜宝安｜约 1.3 万 ㎡，大/中/小型犬分区，跑道、攀爬架、沙坑、隧道，每区宠物直饮水机｜全天免费，配套停车场。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-honghu-east-pet-playground",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
+        "display_name": "洪湖东宠物乐园",
+        "aliases": ["洪湖东宠物乐园"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-luohu",
+        "administrative_area_name": "罗湖区",
+        "category": "park",
+        "address": "近地铁 7 号线洪湖站 B 口（S20）",
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "73acd585-77e3-4685-8810-290e2f5316af",
+          "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
+          "display_name": "宠物乐园",
+          "zone_type": "pet_area",
+          "notes": "跳台、圆筒障碍、主人座椅（S20）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "f1dc4315-64ac-46d0-91b4-8be81f2088e7",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s20-honghu-east-pet-playground",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "GUIDANCE",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": "implied_by_named_pet_facility",
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "民间整理名单中的宠物乐园（非官方名单文件）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S20 (C-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [
+        {
+          "facility_id": "0856b87b-7591-4df9-8c77-2cc77ba1eab3",
+          "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
+          "zone_id": "73acd585-77e3-4685-8810-290e2f5316af",
+          "facility_type": "training_equipment",
+          "purpose": "pet_activity",
+          "notes": "跳台、圆筒障碍（S20）。"
+        },
+        {
+          "facility_id": "6afc349d-28df-4d4e-9a4e-db69aec611cb",
+          "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
+          "zone_id": "73acd585-77e3-4685-8810-290e2f5316af",
+          "facility_type": "seating",
+          "purpose": "visitor_rest",
+          "notes": "主人座椅（S20）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s20-honghu-east-pet-playground",
+          "source_type": "external_web_reference",
+          "title": "深圳本地宝《深圳宠物公园名单（截至2026年7月29日整理）》",
+          "url": "https://m.bendibao.com/show1009084.html",
+          "issuer": "深圳本地宝",
+          "directness": "tertiary",
+          "scope": "深圳",
+          "issued_at": "2026-07-29T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "ugc_listing"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-honghu-listing",
+          "source_id": "sz-src-s20-honghu-east-pet-playground",
+          "rule_id": "f1dc4315-64ac-46d0-91b4-8be81f2088e7",
+          "reality_id": null,
+          "excerpt": "洪湖东宠物乐园｜罗湖｜近 7 号线洪湖站 B 口，跳台、圆筒障碍、主人座椅｜全天免费。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-lianhua-bei-community-park",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
+        "display_name": "莲花北社区公园",
+        "aliases": ["莲花北社区公园"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-futian",
+        "administrative_area_name": "福田区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "8bbbb23b-0697-4aca-9b5d-3426f0fec325",
+          "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
+          "display_name": "宠物活动区",
+          "zone_type": "pet_area",
+          "notes": "全围合 + 双层门（S18）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "4d8c7790-fad7-45e0-aa32-71a02ab89398",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s18-lianhua-bei-community-park",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "GUIDANCE",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": "implied_by_named_pet_facility",
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "媒体选列名单（深圳日报，非全量官方名单）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S18 (B-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [
+        {
+          "facility_id": "f3ee43ec-ae80-414f-8e6b-7c7f7cf82d44",
+          "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
+          "zone_id": "8bbbb23b-0697-4aca-9b5d-3426f0fec325",
+          "facility_type": "double_gate",
+          "purpose": "containment",
+          "notes": "全围合 + 双层门（S18）。"
+        },
+        {
+          "facility_id": "d89f028d-10b0-4955-8e11-ae789544291d",
+          "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
+          "zone_id": "8bbbb23b-0697-4aca-9b5d-3426f0fec325",
+          "facility_type": "training_equipment",
+          "purpose": "pet_activity",
+          "notes": "按犬只体型配置游乐设施（S18）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s18-lianhua-bei-community-park",
+          "source_type": "external_web_reference",
+          "title": "深圳日报《List of Shenzhen's pet parks (select)》（2026-03-27）",
+          "url": "http://www.szdaily.com/content/2026-03/27/content_31993932.htm",
+          "issuer": "深圳日报",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": "2026-03-27T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "news_report"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-lianhuabei-listing",
+          "source_id": "sz-src-s18-lianhua-bei-community-park",
+          "rule_id": "4d8c7790-fad7-45e0-aa32-71a02ab89398",
+          "reality_id": null,
+          "excerpt": "莲花北社区公园｜福田｜全围合 + 双层门，按犬只体型配置游乐设施｜深圳日报选列。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-lingzhi-park-pet-zone",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "56f0b713-b6ba-4bac-9f04-d4336688d489",
+        "display_name": "灵芝公园宠物区",
+        "aliases": ["灵芝公园宠物区"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-baoan",
+        "administrative_area_name": "宝安区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "4fc07d8b-22a2-487d-b82b-89de3fbb7d6e",
+          "place_id": "56f0b713-b6ba-4bac-9f04-d4336688d489",
+          "display_name": "宠物区",
+          "zone_type": "pet_area",
+          "notes": "再生材料设施（S18）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "3370e6fe-6fc3-4334-a462-69bafd47e152",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "56f0b713-b6ba-4bac-9f04-d4336688d489",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s18-lingzhi-park-pet-zone",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "GUIDANCE",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": "implied_by_named_pet_facility",
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "媒体选列名单（深圳日报，非全量官方名单）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S18 (B-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [
+        {
+          "facility_id": "d98e82f7-ca19-415c-b5b4-b47f7c1589a1",
+          "place_id": "56f0b713-b6ba-4bac-9f04-d4336688d489",
+          "zone_id": "4fc07d8b-22a2-487d-b82b-89de3fbb7d6e",
+          "facility_type": "training_equipment",
+          "purpose": "pet_activity",
+          "notes": "再生材料制作攀爬架等设施（S18）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s18-lingzhi-park-pet-zone",
+          "source_type": "external_web_reference",
+          "title": "深圳日报《List of Shenzhen's pet parks (select)》（2026-03-27）",
+          "url": "http://www.szdaily.com/content/2026-03/27/content_31993932.htm",
+          "issuer": "深圳日报",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": "2026-03-27T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "news_report"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-lingzhi-listing",
+          "source_id": "sz-src-s18-lingzhi-park-pet-zone",
+          "rule_id": "3370e6fe-6fc3-4334-a462-69bafd47e152",
+          "reality_id": null,
+          "excerpt": "灵芝公园宠物区｜宝安｜再生材料制作攀爬架等设施｜深圳日报选列。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-longgang-river-pet-playground",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "97708364-89e3-4135-a5ce-95df10a85907",
+        "display_name": "龙岗河干流宠物游乐场",
+        "aliases": ["龙岗河干流宠物游乐场"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-longgang",
+        "administrative_area_name": "龙岗区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "012a04a9-e12a-4d3a-a952-b0063513d4b5",
+          "place_id": "97708364-89e3-4135-a5ce-95df10a85907",
+          "display_name": "宠物游乐场",
+          "zone_type": "pet_area",
+          "notes": "邻滨水绿道，经 U Dream Plaza 进入，傍晚遛宠热门（S18）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "ad42799b-6c13-4440-bc95-0b9e408bc480",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "97708364-89e3-4135-a5ce-95df10a85907",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s18-longgang-river-pet-playground",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "GUIDANCE",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": "implied_by_named_pet_facility",
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "媒体选列名单（深圳日报，非全量官方名单）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S18 (B-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [
+        {
+          "facility_id": "885226e1-0035-4e34-9317-d1be514500dd",
+          "place_id": "97708364-89e3-4135-a5ce-95df10a85907",
+          "zone_id": "012a04a9-e12a-4d3a-a952-b0063513d4b5",
+          "facility_type": "pet_playground",
+          "purpose": "pet_activity",
+          "notes": "邻滨水绿道，经 U Dream Plaza 进入，傍晚遛宠热门（S18）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s18-longgang-river-pet-playground",
+          "source_type": "external_web_reference",
+          "title": "深圳日报《List of Shenzhen's pet parks (select)》（2026-03-27）",
+          "url": "http://www.szdaily.com/content/2026-03/27/content_31993932.htm",
+          "issuer": "深圳日报",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": "2026-03-27T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "news_report"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-longgang-river-listing",
+          "source_id": "sz-src-s18-longgang-river-pet-playground",
+          "rule_id": "ad42799b-6c13-4440-bc95-0b9e408bc480",
+          "reality_id": null,
+          "excerpt": "龙岗河干流宠物游乐场｜龙岗｜邻滨水绿道，经 U Dream Plaza 进入，傍晚遛宠热门｜深圳日报选列。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-luofang-country-trail",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
+        "display_name": "罗芳公园郊野径",
+        "aliases": ["罗芳公园郊野径"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-luohu",
+        "administrative_area_name": "罗湖区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "950e188f-3190-46fa-8f61-7af06a150321",
+          "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
+          "display_name": "郊野径（约 2 km 手作步道）",
+          "zone_type": "trail",
+          "notes": "深圳首条宠物友好郊野径；以现场公示为准（S18）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "bf7c40f7-0dae-43db-ad1b-1a50508fb168",
+          "animal_scope": "ordinary_pet",
+          "action": "walk",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s18-luofang-country-trail",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "GUIDANCE",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": "implied_by_named_pet_facility",
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "宠物友好郊野径（媒体选列；以现场公示为准）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S18 (B-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [
+        {
+          "facility_id": "66e8083b-e1b5-473b-a237-ed3483b93c79",
+          "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
+          "zone_id": "950e188f-3190-46fa-8f61-7af06a150321",
+          "facility_type": "hiking_trail",
+          "purpose": "pet_walk",
+          "notes": "约 2 km 土路手作步道（S18）。"
+        },
+        {
+          "facility_id": "7809ce1e-4baa-40a2-a817-305b833ba2a9",
+          "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
+          "zone_id": "950e188f-3190-46fa-8f61-7af06a150321",
+          "facility_type": "drinking_water",
+          "purpose": "pet_drinking",
+          "notes": "沿途宠物饮水点（S18）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s18-luofang-country-trail",
+          "source_type": "external_web_reference",
+          "title": "深圳日报《List of Shenzhen's pet parks (select)》（2026-03-27）",
+          "url": "http://www.szdaily.com/content/2026-03/27/content_31993932.htm",
+          "issuer": "深圳日报",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": "2026-03-27T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "news_report"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-luofang-listing",
+          "source_id": "sz-src-s18-luofang-country-trail",
+          "rule_id": "bf7c40f7-0dae-43db-ad1b-1a50508fb168",
+          "reality_id": null,
+          "excerpt": "罗芳公园郊野径｜罗湖｜深圳首条宠物友好郊野径，约 2 km 土路手作步道，沿途宠物饮水点｜以现场公示为准。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-nanyou-community-pet-park",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+        "display_name": "南油社区宠物公园",
+        "aliases": ["南油社区宠物公园"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-nanshan",
+        "administrative_area_name": "南山区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "8a084d56-630b-4e20-871d-e6ef2f4251f3",
+          "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+          "display_name": "宠物公园",
+          "zone_type": "pet_area",
+          "notes": "约 600 ㎡，独立围栏分区（S20）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "1e4b7297-048b-4a42-acf2-846dc03a6e20",
+          "animal_scope": "ordinary_pet",
+          "action": "enter",
+          "effect": "allowed",
+          "status": "current",
+          "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+          "zone_id": null,
+          "conditions": [],
+          "source_id": "sz-src-s20-nanyou-community-pet-park",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "GUIDANCE",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": "implied_by_named_pet_facility",
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "民间整理名单中的社区宠物公园（非官方名单文件）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S20 (C-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [
+        {
+          "facility_id": "366c90e4-b231-406a-b4b2-b3f8a1437ecf",
+          "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+          "zone_id": "8a084d56-630b-4e20-871d-e6ef2f4251f3",
+          "facility_type": "fence",
+          "purpose": "containment",
+          "notes": "约 600 ㎡，独立围栏分区（S20）。"
+        },
+        {
+          "facility_id": "7d5a4c73-93fb-4c53-815a-b34bd1779a7a",
+          "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+          "zone_id": "8a084d56-630b-4e20-871d-e6ef2f4251f3",
+          "facility_type": "training_equipment",
+          "purpose": "pet_activity",
+          "notes": "跑道、攀爬土丘、绕杆、钻圈（S20）。"
+        },
+        {
+          "facility_id": "bcaa9cfb-7f4d-42f5-b6a4-fead9e0f9a6d",
+          "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+          "zone_id": "8a084d56-630b-4e20-871d-e6ef2f4251f3",
+          "facility_type": "pet_toilet",
+          "purpose": "animal_waste",
+          "notes": "宠物便池（S20）。"
+        },
+        {
+          "facility_id": "de33f609-230e-472b-b3dd-e2cc272da5e6",
+          "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+          "zone_id": "8a084d56-630b-4e20-871d-e6ef2f4251f3",
+          "facility_type": "hand_wash",
+          "purpose": "pet_cleaning",
+          "notes": "洗手池（S20）。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s20-nanyou-community-pet-park",
+          "source_type": "external_web_reference",
+          "title": "深圳本地宝《深圳宠物公园名单（截至2026年7月29日整理）》",
+          "url": "https://m.bendibao.com/show1009084.html",
+          "issuer": "深圳本地宝",
+          "directness": "tertiary",
+          "scope": "深圳",
+          "issued_at": "2026-07-29T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "ugc_listing"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-nanyou-listing",
+          "source_id": "sz-src-s20-nanyou-community-pet-park",
+          "rule_id": "1e4b7297-048b-4a42-acf2-846dc03a6e20",
+          "reality_id": null,
+          "excerpt": "南油社区宠物公园｜南山｜约 600 ㎡，独立围栏分区，跑道、攀爬土丘、绕杆、钻圈、宠物便池、洗手池｜全天免费。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-hongqiao-park",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "56a50d6e-4f6a-4a73-af13-341af9431849",
+        "display_name": "虹桥公园",
+        "aliases": ["光明虹桥公园"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-guangming",
+        "administrative_area_name": "光明区",
+        "category": "park",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [
+        {
+          "zone_id": "6527d194-d2e2-4977-ae89-59ed782a4aad",
+          "place_id": "56a50d6e-4f6a-4a73-af13-341af9431849",
+          "display_name": "直饮水点",
+          "zone_type": "facility_area",
+          "notes": "记者走访见一处直饮水点被围挡、立「设施维护中」告示（S10）。"
+        }
+      ],
+      "rules": [],
+      "reality": [
+        {
+          "reality_id": "5de65a33-9257-4c6a-b4fe-8712904bd98c",
+          "place_id": "56a50d6e-4f6a-4a73-af13-341af9431849",
+          "zone_id": "6527d194-d2e2-4977-ae89-59ed782a4aad",
+          "fact_type": "media_report_incident",
+          "observed_at": "2026-06-05T00:00:00",
+          "submitted_at": "2026-12-09T00:00:00",
+          "verified_at": null,
+          "source_id": "sz-src-s10-hongqiao-park",
+          "contradicts_rule_id": null,
+          "publishable": true,
+          "summary": "同期光明区虹桥公园也有类似直饮水点争议的爆料，记者走访见一处直饮水点被围挡、立「设施维护中」告示（S10）。素材包未记录该园宠物规则，因此本数据集对该园不设规则。"
+        }
+      ],
+      "facilities": [
+        {
+          "facility_id": "66702ac1-c6cd-4b45-b612-7ac5b426de28",
+          "place_id": "56a50d6e-4f6a-4a73-af13-341af9431849",
+          "zone_id": "6527d194-d2e2-4977-ae89-59ed782a4aad",
+          "facility_type": "drinking_water",
+          "purpose": "human_drinking",
+          "notes": "一处直饮水点被围挡、立「设施维护中」告示（S10）。素材包未给出该园宠物规则。"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "sz-src-s10-hongqiao-park",
+          "source_type": "external_web_reference",
+          "title": "光明网《公园直饮水点被狗舔喝，还不止一处！》（2026-06-05）",
+          "url": "https://m.gmw.cn/2026-06/05/content_1304484763.htm",
+          "issuer": "光明网",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": "2026-06-05T00:00:00",
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "news_report"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-hongqiao-incident",
+          "source_id": "sz-src-s10-hongqiao-park",
+          "rule_id": null,
+          "reality_id": "5de65a33-9257-4c6a-b4fe-8712904bd98c",
+          "excerpt": "同期光明区虹桥公园也有类似爆料，记者走访见一处直饮水点被围挡、立「设施维护中」告示。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-h239-pet-friendly-bus",
+      "note": "Imported from the Shenzhen materials pack by tools/datasets/import-shenzhen.mjs. Real venue, real cited sources; no human review decision — development_fixture only.",
+      "place": {
+        "place_id": "379ef22a-1f67-42cd-b783-e27357345e44",
+        "display_name": "宠物友好巴士 H239 线",
+        "aliases": ["H239", "宠物友好巴士"],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-city",
+        "administrative_area_name": "深圳市",
+        "category": "transit",
+        "address": null,
+        "location": null,
+        "coordinate_source": null,
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-09T00:00:00"
+      },
+      "zones": [],
+      "rules": [
+        {
+          "id": "7bda7817-5322-4fee-ba94-3d227057cce0",
+          "animal_scope": "ordinary_pet",
+          "action": "ride_transport",
+          "effect": "conditional",
+          "status": "current",
+          "place_id": "379ef22a-1f67-42cd-b783-e27357345e44",
+          "zone_id": null,
+          "conditions": [
+            { "condition_type": "reservation_required", "value_flag": true },
+            {
+              "condition_type": "time_windows",
+              "value_json": [{ "days": [0, 6], "start": "00:00", "end": "23:59" }]
+            }
+          ],
+          "source_id": "sz-src-s27",
+          "effective_from": null,
+          "effective_to": null,
+          "supersedes_rule_id": null,
+          "rule_layer": "OPERATOR",
+          "mandatory_level": "MANDATORY",
+          "normative_effect": null,
+          "operator_obligations": null,
+          "holder_scope": null,
+          "source_scope_exact": "H239 宠物友好巴士（仅周末和节假日开行；节假日未建模）",
+          "subject_scope_normalized": null,
+          "normalization_type": null,
+          "last_verified_at": null,
+          "decision": {
+            "final_decision": "APPROVED",
+            "reviewer": "development-fixture",
+            "reviewed_at": "2026-12-09T00:00:00",
+            "note": "transcribed from S27 (B-grade source); no human review decision exists — published as development_fixture only"
+          }
+        }
+      ],
+      "reality": [],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "sz-src-s27",
+          "source_type": "external_web_reference",
+          "title": "南方日报《毛孩子也有商场、候机厅…宠物友好，深圳已在 Next Level》（H239 巴士）",
+          "url": "https://static.nfnews.com/content/202405/13/c8868123.html",
+          "issuer": "南方日报",
+          "directness": "secondary",
+          "scope": "深圳",
+          "issued_at": null,
+          "retrieved_at": "2026-12-09T00:00:00",
+          "rights": "public_statement",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "news_report"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "sz-ev-h239-report",
+          "source_id": "sz-src-s27",
+          "rule_id": "7bda7817-5322-4fee-ba94-3d227057cce0",
+          "reality_id": null,
+          "excerpt": "南方日报《毛孩子也有商场、候机厅…宠物友好，深圳已在 Next Level》（H239 巴士）。素材包补充：仅周末和节假日开行，需在「优点出行」App/小程序预约购票，上车出示养犬登记证（犬）或疫苗注射证明（猫）。",
+          "captured_at": "2026-12-09T00:00:00"
+        }
+      ],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
     }
   ]
 }

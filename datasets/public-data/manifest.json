@@ -1,7 +1,7 @@
 {
   "schema_version": "petaccess-public/1",
-  "dataset_version": "2026.12.07",
-  "published_at": "2026-12-07T03:29:02Z",
+  "dataset_version": "2026.12.09",
+  "published_at": "2026-12-09T16:28:17Z",
   "minimum_client_version": "0.3.0",
   "publication_status": "development_fixture",
   "source_commit": null,
@@ -13,16 +13,24 @@
       "rule_count": 12,
       "reality_count": 2,
       "updated_at": "2026-11-20T00:00:00"
+    },
+    {
+      "city_id": "shenzhen",
+      "display_name": "深圳",
+      "place_count": 17,
+      "rule_count": 23,
+      "reality_count": 9,
+      "updated_at": "2026-12-09T00:00:00"
     }
   ],
   "coverage_statistics": {
-    "cities": 1,
-    "places": 5,
-    "rules": 12,
-    "reality_records": 2,
-    "sources": 14,
-    "places_with_coordinates": 4,
-    "places_without_coordinates": 1
+    "cities": 2,
+    "places": 22,
+    "rules": 35,
+    "reality_records": 11,
+    "sources": 42,
+    "places_with_coordinates": 5,
+    "places_without_coordinates": 17
   },
   "files": [
     {
@@ -92,6 +100,72 @@
       "sha256": "e53d41063958ca33de6aa7f3b221960aa81d61595cda16c6ac6aa6412964de8e"
     },
     {
+      "path": "cities/shenzhen/places.json",
+      "city_id": "shenzhen",
+      "bytes": 9163,
+      "sha256": "79e772e60bec9798acd7837ba02f3b1fd42885fa065b19546b326b07a4289df5"
+    },
+    {
+      "path": "cities/shenzhen/zones.json",
+      "city_id": "shenzhen",
+      "bytes": 5075,
+      "sha256": "b93c1402d3d0f6eb8687c47896af7318a8e743a80877d7be094bd3992c873a0c"
+    },
+    {
+      "path": "cities/shenzhen/rules.json",
+      "city_id": "shenzhen",
+      "bytes": 19656,
+      "sha256": "dea54937f99201f2a62470f71d5fe7fb27bccf9881b9b26584d15c982a33e416"
+    },
+    {
+      "path": "cities/shenzhen/reality.json",
+      "city_id": "shenzhen",
+      "bytes": 6075,
+      "sha256": "4fdf30f0ddf4fef49aa854bb182a00865a0dc6e43b075f951c309b872882aadb"
+    },
+    {
+      "path": "cities/shenzhen/facilities.json",
+      "city_id": "shenzhen",
+      "bytes": 11201,
+      "sha256": "54cb30f38c6ef26fa5e4491103c0ff4ded334dd2f9a33e75153499c1c6c7c60b"
+    },
+    {
+      "path": "cities/shenzhen/sources.json",
+      "city_id": "shenzhen",
+      "bytes": 15854,
+      "sha256": "352b8800d1f84f12038a2a979777ca622bac1af9617c702b00bfeb9bbf890b8f"
+    },
+    {
+      "path": "cities/shenzhen/evidence.json",
+      "city_id": "shenzhen",
+      "bytes": 11479,
+      "sha256": "6326842ef174f0167ec0a027b00503a79b997a9f24494b119baba94723627ed5"
+    },
+    {
+      "path": "cities/shenzhen/media.json",
+      "city_id": "shenzhen",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "cities/shenzhen/disputes.json",
+      "city_id": "shenzhen",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "cities/shenzhen/operator-statements.json",
+      "city_id": "shenzhen",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "cities/shenzhen/search-index.json",
+      "city_id": "shenzhen",
+      "bytes": 6049,
+      "sha256": "1e988da3b20170e527ab7af5df7f3c28627f934f5928c4824898c9d42f666910"
+    },
+    {
       "path": "media/demo-park-cover.jpg",
       "city_id": "demo",
       "bytes": 81595,
@@ -136,8 +210,8 @@
     {
       "path": "cities/index.json",
       "city_id": "",
-      "bytes": 302,
-      "sha256": "8866f55a91c58015554a7636f912462e97da90408fd412443ce7cd412945e327"
+      "bytes": 493,
+      "sha256": "711e05e1dcbfcbb6fd20c6621d6d86613494c790a287961f507464371ca3a018"
     }
   ],
   "redirects": {},

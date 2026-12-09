@@ -30,6 +30,13 @@ const route = useRoute();
 const router = useRouter();
 
 const bundle = computed(() => state.bundle);
+/** The manifest holds the readable city name; the place only carries the id. */
+const cityName = computed(
+  () =>
+    state.cities.find((city) => city.city_id === bundle.value?.place.city_id)?.display_name ??
+    bundle.value?.place.city_id ??
+    "未收录城市",
+);
 const actions = RULE_ACTIONS.map((value) => ({ value, label: actionLabel(value) }));
 const roles: QueryRole[] = [
   "browse_public_facts",
@@ -95,9 +102,7 @@ watch(
         <dl class="pa-meta">
           <div>
             <dt>城市 / 区域</dt>
-            <dd>
-              {{ bundle.place.city_id }} / {{ bundle.place.administrative_area_name ?? "未收录" }}
-            </dd>
+            <dd>{{ cityName }} / {{ bundle.place.administrative_area_name ?? "未收录" }}</dd>
           </div>
           <div>
             <dt>地址</dt>

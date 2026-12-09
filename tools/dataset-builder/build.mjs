@@ -328,10 +328,17 @@ console.log(
   ),
 );
 
+/** Cities a person would recognise; the slug is only a fallback. Declared as a
+ * function so it hoists above the first newCity() call. */
+function cityDisplayName(cityId) {
+  const names = { demo: "演示城市（虚构）", shenzhen: "深圳" };
+  return names[cityId] ?? cityId;
+}
+
 function newCity(cityId) {
   return {
     city_id: cityId,
-    display_name: cityId === "demo" ? "演示城市（虚构）" : cityId,
+    display_name: cityDisplayName(cityId),
     places: [],
     zones: [],
     rules: [],

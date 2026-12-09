@@ -61,6 +61,7 @@ export default defineConfigWithVueTs(
             "apps/client-h5/vite.static.config.ts",
             "apps/client-h5/public-static/*.js",
             "tools/dataset-builder/*.mjs",
+            "tools/datasets/*.mjs",
             "tools/dataset-validator/*.mjs",
             "tools/static-web/*.mjs",
             "tools/wechat/*.mjs",

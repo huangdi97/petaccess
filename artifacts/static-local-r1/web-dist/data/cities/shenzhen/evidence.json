@@ -1,0 +1,226 @@
+[
+  {
+    "evidence_id": "sz-ev-bay-law-24",
+    "source_id": "sz-src-s6-bay-park",
+    "rule_id": "0d709cee-16b3-49a9-9bea-b9015f3f7a06",
+    "reality_id": null,
+    "excerpt": "第二十四条：禁止携带犬只进入「公园、社区公共健身场所、候车厅、候机室等公共场所」；例外仅为盲人携带导盲犬、肢体重残人携带扶助犬。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-bay-qa-24",
+    "source_id": "sz-src-s1-bay-park",
+    "rule_id": "0d709cee-16b3-49a9-9bea-b9015f3f7a06",
+    "reality_id": null,
+    "excerpt": "市城管局「犬只能不能进入公园？」问答页发布时间 2022-04-18，至今仍按第二十四条答复。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-bay-penalty",
+    "source_id": "sz-src-s8",
+    "rule_id": "0d709cee-16b3-49a9-9bea-b9015f3f7a06",
+    "reality_id": null,
+    "excerpt": "违反第二十三、二十四、二十五条……管理单位可以暂扣其犬只，由区主管部门给予警告，并处 500 元罚款。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-bay-operator",
+    "source_id": "sz-src-s10-bay-park",
+    "rule_id": "a15a0931-974f-4d15-ab68-dadb078147fc",
+    "reality_id": null,
+    "excerpt": "2026-06 园方对媒体明确：「公园是禁止宠物进入的」，后续会加强巡查。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-bay-incident",
+    "source_id": "sz-src-s10-bay-park",
+    "rule_id": null,
+    "reality_id": "2323e3bc-7be9-4f8f-92fb-145fd34f82a4",
+    "excerpt": "2026-06 网友视频：深圳湾公园日落剧场附近直饮水供水点，一只金毛在主人协助下攀上平台反复舔舐出水口。设施牌原本只写「讲公德，禁洗手、吐痰」，未提宠物。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-bay-ugc",
+    "source_id": "sz-src-s22",
+    "rule_id": null,
+    "reality_id": "d7cf3514-8435-4f21-b6b8-722216a3e437",
+    "excerpt": "自媒体《深圳宠物友好场所地图》把「深圳湾公园滨海长廊」列为「周末遛狗胜地，海风+日落+草坪，需牵绳，部分入口高峰期限流，建议早 7-9 点或傍晚 5 点后」。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-mangrove-notice",
+    "source_id": "sz-src-s13",
+    "rule_id": "e6bca40b-0d2c-42ee-8750-8b17d525543f",
+    "reality_id": null,
+    "excerpt": "福田区水务局 2025-04-13 答复，依据公园入园须知禁止携带宠物入园（导盲犬、辅助犬除外）；理由是该园处于深圳湾红树林生态系统重要生态廊道，以生态保育立园。各主要出入口均贴有明显标识。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-mangrove-complaint",
+    "source_id": "sz-src-s13",
+    "rule_id": null,
+    "reality_id": "6dae99ec-4848-4209-9027-21941b1509c7",
+    "excerpt": "居民投诉「宠物狗入园情况频繁，有时成群结队，更有遛狗不牵绳」。区水务局回复措施：加强园区巡逻及入口管控、周边显眼位置增设「禁止宠物入园」标识、对拒不配合者处罚或报送城管部门。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-meilin-notice",
+    "source_id": "sz-src-s12",
+    "rule_id": "a00b4f1d-6232-4731-9b89-9d2429a109de",
+    "reality_id": null,
+    "excerpt": "福田区城管局 2024-11-08 答复：依据第 24 条全园禁止携带宠物进入；听涛区北门、西门、南门出入口显著位置均设「禁止携带宠物入园」提示牌。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-lianhuashan-enforcement",
+    "source_id": "sz-src-s11",
+    "rule_id": null,
+    "reality_id": "3a359a63-6a57-467d-96fc-b67a8bad28ac",
+    "excerpt": "2025-12-15 深圳市公园管理中心答复市民关于「公园管理松懈，遛狗、骑自行车等现象缺乏管控」的投诉：强化入口/主干道/广场巡逻频次与定点值守、机动巡查+园内监控、完善园区提醒标识、加强劝阻引导与人员培训。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-lianhuashan-city-qa",
+    "source_id": "sz-src-s1-lianhuashan-park",
+    "rule_id": "cb715443-6b18-418f-8238-e2dcfd268156",
+    "reality_id": null,
+    "excerpt": "市城管局「犬只能不能进入公园？」问答页发布时间 2022-04-18，至今仍按第二十四条答复。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-jingtian-official",
+    "source_id": "sz-src-s17",
+    "rule_id": "5a08ea4a-3efd-428e-83cb-d9affe75809b",
+    "reality_id": null,
+    "excerpt": "官方定位：深圳首个宠物主题社区公园，市城管/公园管理中心多次答复中作为「唯一/首个允许携犬进入」的样例；地铁 9 号线梅景站 A2 出口。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-jingtian-conditions",
+    "source_id": "sz-src-s16",
+    "rule_id": "f9d0e759-4eb3-4ba0-82bb-fcafef6f9aa6",
+    "reality_id": null,
+    "excerpt": "入园条件（2022 年市公园管理中心答复）：按《深圳市养犬管理条例》执行——犬只登记、免疫检疫、成年人牵领、携带号牌、束犬链。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-jingtian-legal-basis",
+    "source_id": "sz-src-s4",
+    "rule_id": "5a08ea4a-3efd-428e-83cb-d9affe75809b",
+    "reality_id": null,
+    "excerpt": "第四十五条：有条件的公园可设置独立、围合的宠物活动区域；市城管和综合执法部门应当制定、公布可携带宠物的公园名单，并明确携带宠物游园的行为规范。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-jingtian-official-list",
+    "source_id": "sz-src-s2",
+    "rule_id": "5a08ea4a-3efd-428e-83cb-d9affe75809b",
+    "reality_id": null,
+    "excerpt": "市城管局 2026-07-10 答复：市民可进入「深i公园」微信小程序 → 公园导览 → 左上角「按特色」→ 选择「宠物角」获取有宠物活动空间的公园信息。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-dayanshan-reply",
+    "source_id": "sz-src-s15",
+    "rule_id": "94a40fb9-741b-4600-b4d5-003f6c8476e8",
+    "reality_id": null,
+    "excerpt": "2025-11 光明区答复仍称「大雁山森林公园」本体禁入，园内宠物区属独立功能区，务必分区建模。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-dayanshan-playground",
+    "source_id": "sz-src-s18-dayanshan-park",
+    "rule_id": "fa8d5d8d-24f6-4d8b-800f-7f30ecfa845a",
+    "reality_id": null,
+    "excerpt": "大雁山森林公园宠物游乐场（光明）：入口处长圳社区，彩虹赛道、抬高平台、宠物公厕、文明养犬宣传牌。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-nigang-report",
+    "source_id": "sz-src-s19",
+    "rule_id": "1315d9e2-215b-46c3-97d3-81bb598e95d8",
+    "reality_id": null,
+    "excerpt": "约 6000 ㎡ 下沉式环岛，紧邻泥岗东路主干道；利用街头零碎地块改造，罗湖首个「人宠共融」环岛公园。设围栏、双层门，分宠物训练区、活动区、清洁区，配饮水、淋浴、清洁区与主人座椅。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-sihai-listing",
+    "source_id": "sz-src-s20-sihai-pet-playground",
+    "rule_id": "2f2571a0-4eb2-4921-ac80-6c5cdf0c7a82",
+    "reality_id": null,
+    "excerpt": "四海公园宠物乐园（东门旁）｜南山｜围栏小型宠物区、跨栏、跷跷板、饮水龙头、拾便箱；草坪开阔、人宠分区｜06:00–22:00，有配套停车场（车位有限）。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-yunxi-listing",
+    "source_id": "sz-src-s20-yunxi-pet-green",
+    "rule_id": "60c48fc9-53ca-4992-be89-42f2024850b8",
+    "reality_id": null,
+    "excerpt": "云曦萌宠绿地小游园｜宝安｜约 1.3 万 ㎡，大/中/小型犬分区，跑道、攀爬架、沙坑、隧道，每区宠物直饮水机｜全天免费，配套停车场。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-honghu-listing",
+    "source_id": "sz-src-s20-honghu-east-pet-playground",
+    "rule_id": "f1dc4315-64ac-46d0-91b4-8be81f2088e7",
+    "reality_id": null,
+    "excerpt": "洪湖东宠物乐园｜罗湖｜近 7 号线洪湖站 B 口，跳台、圆筒障碍、主人座椅｜全天免费。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-lianhuabei-listing",
+    "source_id": "sz-src-s18-lianhua-bei-community-park",
+    "rule_id": "4d8c7790-fad7-45e0-aa32-71a02ab89398",
+    "reality_id": null,
+    "excerpt": "莲花北社区公园｜福田｜全围合 + 双层门，按犬只体型配置游乐设施｜深圳日报选列。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-lingzhi-listing",
+    "source_id": "sz-src-s18-lingzhi-park-pet-zone",
+    "rule_id": "3370e6fe-6fc3-4334-a462-69bafd47e152",
+    "reality_id": null,
+    "excerpt": "灵芝公园宠物区｜宝安｜再生材料制作攀爬架等设施｜深圳日报选列。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-longgang-river-listing",
+    "source_id": "sz-src-s18-longgang-river-pet-playground",
+    "rule_id": "ad42799b-6c13-4440-bc95-0b9e408bc480",
+    "reality_id": null,
+    "excerpt": "龙岗河干流宠物游乐场｜龙岗｜邻滨水绿道，经 U Dream Plaza 进入，傍晚遛宠热门｜深圳日报选列。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-luofang-listing",
+    "source_id": "sz-src-s18-luofang-country-trail",
+    "rule_id": "bf7c40f7-0dae-43db-ad1b-1a50508fb168",
+    "reality_id": null,
+    "excerpt": "罗芳公园郊野径｜罗湖｜深圳首条宠物友好郊野径，约 2 km 土路手作步道，沿途宠物饮水点｜以现场公示为准。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-nanyou-listing",
+    "source_id": "sz-src-s20-nanyou-community-pet-park",
+    "rule_id": "1e4b7297-048b-4a42-acf2-846dc03a6e20",
+    "reality_id": null,
+    "excerpt": "南油社区宠物公园｜南山｜约 600 ㎡，独立围栏分区，跑道、攀爬土丘、绕杆、钻圈、宠物便池、洗手池｜全天免费。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-hongqiao-incident",
+    "source_id": "sz-src-s10-hongqiao-park",
+    "rule_id": null,
+    "reality_id": "5de65a33-9257-4c6a-b4fe-8712904bd98c",
+    "excerpt": "同期光明区虹桥公园也有类似爆料，记者走访见一处直饮水点被围挡、立「设施维护中」告示。",
+    "captured_at": "2026-12-09T00:00:00"
+  },
+  {
+    "evidence_id": "sz-ev-h239-report",
+    "source_id": "sz-src-s27",
+    "rule_id": "7bda7817-5322-4fee-ba94-3d227057cce0",
+    "reality_id": null,
+    "excerpt": "南方日报《毛孩子也有商场、候机厅…宠物友好，深圳已在 Next Level》（H239 巴士）。素材包补充：仅周末和节假日开行，需在「优点出行」App/小程序预约购票，上车出示养犬登记证（犬）或疫苗注射证明（猫）。",
+    "captured_at": "2026-12-09T00:00:00"
+  }
+]

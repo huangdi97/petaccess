@@ -1,6 +1,6 @@
 {
   "schema_version": "petaccess-public/1",
-  "dataset_version": "2026.12.07",
+  "dataset_version": "2026.12.09",
   "cities": [
     {
       "city_id": "demo",
@@ -9,6 +9,14 @@
       "rule_count": 12,
       "reality_count": 2,
       "updated_at": "2026-11-20T00:00:00"
+    },
+    {
+      "city_id": "shenzhen",
+      "display_name": "深圳",
+      "place_count": 17,
+      "rule_count": 23,
+      "reality_count": 9,
+      "updated_at": "2026-12-09T00:00:00"
     }
   ]
 }

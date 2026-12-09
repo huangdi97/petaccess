@@ -1,0 +1,298 @@
+[
+  {
+    "facility_id": "2cb139df-0d87-4d46-b18f-2fd7bf770460",
+    "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+    "zone_id": "abdaf17a-1bf4-47f8-af2c-41884ef6f912",
+    "facility_type": "drinking_water",
+    "purpose": "human_drinking",
+    "notes": "直饮水供水点，供人使用。设施牌原本只写「讲公德，禁洗手、吐痰」，未提宠物（S10）。"
+  },
+  {
+    "facility_id": "53eef620-0685-43fe-b120-81dfa7dc763e",
+    "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+    "zone_id": null,
+    "facility_type": "signage",
+    "purpose": "visitor_notice",
+    "notes": "园内提示牌文字未含宠物条款；园方称将加强巡查（S10）。"
+  },
+  {
+    "facility_id": "fc68d69a-153b-4ff1-a8c9-54d8528aa0c9",
+    "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
+    "zone_id": null,
+    "facility_type": "signage",
+    "purpose": "pet_rule_notice",
+    "notes": "各主要出入口均贴有明显「禁止宠物入园」标识；区水务局答复将对周边显眼位置增设标识（S13）。"
+  },
+  {
+    "facility_id": "e2af0533-afd2-46ad-8af9-7be4418e1c49",
+    "place_id": "a7e6506b-14bb-4310-8809-08af7675251b",
+    "zone_id": null,
+    "facility_type": "signage",
+    "purpose": "pet_rule_notice",
+    "notes": "听涛区北门、西门、南门出入口显著位置均设「禁止携带宠物入园」提示牌（S12）。"
+  },
+  {
+    "facility_id": "b0522b5d-cdcd-4d26-872f-f169ae7390ee",
+    "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+    "zone_id": "d956f37b-027b-4e4a-9487-ac8548b969b0",
+    "facility_type": "hand_wash",
+    "purpose": "pet_cleaning",
+    "notes": "洗手池（S17）。"
+  },
+  {
+    "facility_id": "a1b36b0e-0042-4be3-8922-cf665b133c70",
+    "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+    "zone_id": "d956f37b-027b-4e4a-9487-ac8548b969b0",
+    "facility_type": "waste_station",
+    "purpose": "animal_waste",
+    "notes": "宠物便池 / 拾便站（S17）。"
+  },
+  {
+    "facility_id": "1acc3d96-ede9-4531-aa2a-d7d037fcc03a",
+    "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+    "zone_id": "d956f37b-027b-4e4a-9487-ac8548b969b0",
+    "facility_type": "training_equipment",
+    "purpose": "pet_activity",
+    "notes": "训练设施（S17）。"
+  },
+  {
+    "facility_id": "cf14a4bf-1fdd-4e7c-8a21-34230f8a96a6",
+    "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+    "zone_id": "d956f37b-027b-4e4a-9487-ac8548b969b0",
+    "facility_type": "education_board",
+    "purpose": "visitor_education",
+    "notes": "宠物科普知识栏（S17）。"
+  },
+  {
+    "facility_id": "1f1f7c06-1501-49c3-9be1-657181602b0c",
+    "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+    "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+    "facility_type": "agility_course",
+    "purpose": "pet_activity",
+    "notes": "彩虹赛道（S18）。"
+  },
+  {
+    "facility_id": "899c9269-5b84-4023-a44f-1343f5d3f5eb",
+    "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+    "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+    "facility_type": "platform",
+    "purpose": "pet_activity",
+    "notes": "抬高平台（S18）。"
+  },
+  {
+    "facility_id": "43a253c5-c90a-42d1-80f4-3561d96a663f",
+    "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+    "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+    "facility_type": "pet_toilet",
+    "purpose": "animal_waste",
+    "notes": "宠物公厕（S18）。"
+  },
+  {
+    "facility_id": "aaa4124e-9526-476a-80cd-ac96ec8f18c8",
+    "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+    "zone_id": "fe0b4ce4-1f6e-481a-a7b0-6e7b7ccb5efb",
+    "facility_type": "signage",
+    "purpose": "visitor_education",
+    "notes": "文明养犬宣传牌（S18）。"
+  },
+  {
+    "facility_id": "f44a3931-3452-4c79-ae87-e79b2dc54b1d",
+    "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+    "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+    "facility_type": "fence",
+    "purpose": "containment",
+    "notes": "围栏、全封闭高围栏（S19；自媒体补充）。"
+  },
+  {
+    "facility_id": "3773bea2-8a8f-4c8c-9663-d8e420084fbb",
+    "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+    "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+    "facility_type": "double_gate",
+    "purpose": "containment",
+    "notes": "双层门（S19）。"
+  },
+  {
+    "facility_id": "410d62d1-175d-4063-8839-2e41e0d8989d",
+    "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+    "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+    "facility_type": "drinking_water",
+    "purpose": "pet_drinking",
+    "notes": "两处宠物专用饮水池；配饮水（S19；自媒体补充）。"
+  },
+  {
+    "facility_id": "541c6aa3-ae6b-403b-8a5b-8d6807139222",
+    "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+    "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+    "facility_type": "shower",
+    "purpose": "pet_cleaning",
+    "notes": "配淋浴与清洁区（S19）。"
+  },
+  {
+    "facility_id": "85d69588-bbe8-4f91-a0f7-67e5ef409bc8",
+    "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+    "zone_id": "e55cfe01-142a-47cc-92b4-4add458d4041",
+    "facility_type": "seating",
+    "purpose": "visitor_rest",
+    "notes": "主人座椅（S19）。"
+  },
+  {
+    "facility_id": "24a0e2bc-77a7-4eac-88ff-385870a9d91c",
+    "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+    "zone_id": "9f93156b-23a5-43d9-afa7-7fbaadced573",
+    "facility_type": "fence",
+    "purpose": "containment",
+    "notes": "围栏小型宠物区（S20）。"
+  },
+  {
+    "facility_id": "a04e9dff-5cbe-4a66-99a3-23769b3662eb",
+    "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+    "zone_id": "9f93156b-23a5-43d9-afa7-7fbaadced573",
+    "facility_type": "training_equipment",
+    "purpose": "pet_activity",
+    "notes": "跨栏、跷跷板（S20）。"
+  },
+  {
+    "facility_id": "cdac7ff3-8039-4975-8f23-0f391915df1a",
+    "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+    "zone_id": "9f93156b-23a5-43d9-afa7-7fbaadced573",
+    "facility_type": "drinking_water",
+    "purpose": "pet_drinking",
+    "notes": "饮水龙头（S20）。"
+  },
+  {
+    "facility_id": "947472c4-a8d9-4a9c-b14e-a88dadc25d58",
+    "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+    "zone_id": "9f93156b-23a5-43d9-afa7-7fbaadced573",
+    "facility_type": "waste_station",
+    "purpose": "animal_waste",
+    "notes": "拾便箱（S20）。"
+  },
+  {
+    "facility_id": "26824095-3928-461c-b10c-0e5601975f86",
+    "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+    "zone_id": null,
+    "facility_type": "partition",
+    "purpose": "containment",
+    "notes": "大/中/小型犬分区（S20）。"
+  },
+  {
+    "facility_id": "99ba8513-c29a-40e2-9c01-0f771c541da4",
+    "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+    "zone_id": null,
+    "facility_type": "training_equipment",
+    "purpose": "pet_activity",
+    "notes": "跑道、攀爬架、沙坑、隧道（S20）。"
+  },
+  {
+    "facility_id": "25511c33-3bc0-4e33-82ae-59d616fb8fd6",
+    "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+    "zone_id": null,
+    "facility_type": "drinking_water",
+    "purpose": "pet_drinking",
+    "notes": "每区宠物直饮水机（S20）。"
+  },
+  {
+    "facility_id": "0856b87b-7591-4df9-8c77-2cc77ba1eab3",
+    "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
+    "zone_id": "73acd585-77e3-4685-8810-290e2f5316af",
+    "facility_type": "training_equipment",
+    "purpose": "pet_activity",
+    "notes": "跳台、圆筒障碍（S20）。"
+  },
+  {
+    "facility_id": "6afc349d-28df-4d4e-9a4e-db69aec611cb",
+    "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
+    "zone_id": "73acd585-77e3-4685-8810-290e2f5316af",
+    "facility_type": "seating",
+    "purpose": "visitor_rest",
+    "notes": "主人座椅（S20）。"
+  },
+  {
+    "facility_id": "f3ee43ec-ae80-414f-8e6b-7c7f7cf82d44",
+    "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
+    "zone_id": "8bbbb23b-0697-4aca-9b5d-3426f0fec325",
+    "facility_type": "double_gate",
+    "purpose": "containment",
+    "notes": "全围合 + 双层门（S18）。"
+  },
+  {
+    "facility_id": "d89f028d-10b0-4955-8e11-ae789544291d",
+    "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
+    "zone_id": "8bbbb23b-0697-4aca-9b5d-3426f0fec325",
+    "facility_type": "training_equipment",
+    "purpose": "pet_activity",
+    "notes": "按犬只体型配置游乐设施（S18）。"
+  },
+  {
+    "facility_id": "d98e82f7-ca19-415c-b5b4-b47f7c1589a1",
+    "place_id": "56f0b713-b6ba-4bac-9f04-d4336688d489",
+    "zone_id": "4fc07d8b-22a2-487d-b82b-89de3fbb7d6e",
+    "facility_type": "training_equipment",
+    "purpose": "pet_activity",
+    "notes": "再生材料制作攀爬架等设施（S18）。"
+  },
+  {
+    "facility_id": "885226e1-0035-4e34-9317-d1be514500dd",
+    "place_id": "97708364-89e3-4135-a5ce-95df10a85907",
+    "zone_id": "012a04a9-e12a-4d3a-a952-b0063513d4b5",
+    "facility_type": "pet_playground",
+    "purpose": "pet_activity",
+    "notes": "邻滨水绿道，经 U Dream Plaza 进入，傍晚遛宠热门（S18）。"
+  },
+  {
+    "facility_id": "66e8083b-e1b5-473b-a237-ed3483b93c79",
+    "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
+    "zone_id": "950e188f-3190-46fa-8f61-7af06a150321",
+    "facility_type": "hiking_trail",
+    "purpose": "pet_walk",
+    "notes": "约 2 km 土路手作步道（S18）。"
+  },
+  {
+    "facility_id": "7809ce1e-4baa-40a2-a817-305b833ba2a9",
+    "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
+    "zone_id": "950e188f-3190-46fa-8f61-7af06a150321",
+    "facility_type": "drinking_water",
+    "purpose": "pet_drinking",
+    "notes": "沿途宠物饮水点（S18）。"
+  },
+  {
+    "facility_id": "366c90e4-b231-406a-b4b2-b3f8a1437ecf",
+    "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+    "zone_id": "8a084d56-630b-4e20-871d-e6ef2f4251f3",
+    "facility_type": "fence",
+    "purpose": "containment",
+    "notes": "约 600 ㎡，独立围栏分区（S20）。"
+  },
+  {
+    "facility_id": "7d5a4c73-93fb-4c53-815a-b34bd1779a7a",
+    "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+    "zone_id": "8a084d56-630b-4e20-871d-e6ef2f4251f3",
+    "facility_type": "training_equipment",
+    "purpose": "pet_activity",
+    "notes": "跑道、攀爬土丘、绕杆、钻圈（S20）。"
+  },
+  {
+    "facility_id": "bcaa9cfb-7f4d-42f5-b6a4-fead9e0f9a6d",
+    "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+    "zone_id": "8a084d56-630b-4e20-871d-e6ef2f4251f3",
+    "facility_type": "pet_toilet",
+    "purpose": "animal_waste",
+    "notes": "宠物便池（S20）。"
+  },
+  {
+    "facility_id": "de33f609-230e-472b-b3dd-e2cc272da5e6",
+    "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+    "zone_id": "8a084d56-630b-4e20-871d-e6ef2f4251f3",
+    "facility_type": "hand_wash",
+    "purpose": "pet_cleaning",
+    "notes": "洗手池（S20）。"
+  },
+  {
+    "facility_id": "66702ac1-c6cd-4b45-b612-7ac5b426de28",
+    "place_id": "56a50d6e-4f6a-4a73-af13-341af9431849",
+    "zone_id": "6527d194-d2e2-4977-ae89-59ed782a4aad",
+    "facility_type": "drinking_water",
+    "purpose": "human_drinking",
+    "notes": "一处直饮水点被围挡、立「设施维护中」告示（S10）。素材包未给出该园宠物规则。"
+  }
+]

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T15:06:40.361Z",
-  "base": "http://127.0.0.1:4325",
+  "generated_at": "2026-12-09T16:59:54.569Z",
+  "base": "http://127.0.0.1:4331",
   "dataset_version": null,
   "checks": 73,
   "failed": 0,
@@ -356,7 +356,7 @@
     {
       "check": "E:reload while offline still serves the shell",
       "ok": true,
-      "detail": "PA\nPetAccess\n城市动物准入与共处信息\n演示城市（虚构）\n数据版本 2026.12.07 · 测试数据\n当前展示的是虚构测试数据（developmen"
+      "detail": "PA\nPetAccess\n城市动物准入与共处信息\n演示城市（虚构）\n数据版本 2026.12.09 · 测试数据\n当前展示的是虚构测试数据（developmen"
     }
   ]
 }

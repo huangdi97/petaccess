@@ -1,0 +1,330 @@
+[
+  {
+    "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+    "display_name": "深圳湾公园",
+    "aliases": [
+      "深圳湾公园滨海长廊",
+      "滨海休闲带"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-nanshan",
+    "administrative_area_name": "南山区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
+    "display_name": "福田红树林生态公园",
+    "aliases": [
+      "福田红树林生态公园"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-futian",
+    "administrative_area_name": "福田区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "a7e6506b-14bb-4310-8809-08af7675251b",
+    "display_name": "梅林公园",
+    "aliases": [
+      "梅林公园（福田）"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-futian",
+    "administrative_area_name": "福田区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "d5bf37bb-9daa-4d74-a098-7b76270000ba",
+    "display_name": "莲花山公园",
+    "aliases": [
+      "莲花山公园（福田）"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-futian",
+    "administrative_area_name": "福田区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+    "display_name": "景田北六街宠物主题公园",
+    "aliases": [
+      "景田北六街宠物公园",
+      "景田北六街宠物主题园"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-futian",
+    "administrative_area_name": "福田区",
+    "category": "park",
+    "address": null,
+    "location": {
+      "lat": 22.558213,
+      "lng": 114.035704
+    },
+    "coordinate_source": "sz-src-s30",
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+    "display_name": "大雁山森林公园",
+    "aliases": [],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-guangming",
+    "administrative_area_name": "光明区",
+    "category": "park",
+    "address": "光明区入口处长圳社区（宠物游乐场位置，S18）",
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+    "display_name": "泥岗东路宠物友好口袋公园",
+    "aliases": [
+      "泥岗东路宠物友好口袋公园",
+      "罗湖泥岗东路环岛公园"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-luohu",
+    "administrative_area_name": "罗湖区",
+    "category": "park",
+    "address": "罗湖区泥岗东路（紧邻主干道的下沉式环岛）",
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+    "display_name": "四海公园宠物乐园",
+    "aliases": [
+      "四海公园宠物乐园（东门旁）"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-nanshan",
+    "administrative_area_name": "南山区",
+    "category": "park",
+    "address": "四海公园东门旁（S20）",
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+    "display_name": "云曦萌宠绿地小游园",
+    "aliases": [
+      "云曦萌宠绿地小游园"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-baoan",
+    "administrative_area_name": "宝安区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
+    "display_name": "洪湖东宠物乐园",
+    "aliases": [
+      "洪湖东宠物乐园"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-luohu",
+    "administrative_area_name": "罗湖区",
+    "category": "park",
+    "address": "近地铁 7 号线洪湖站 B 口（S20）",
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
+    "display_name": "莲花北社区公园",
+    "aliases": [
+      "莲花北社区公园"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-futian",
+    "administrative_area_name": "福田区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "56f0b713-b6ba-4bac-9f04-d4336688d489",
+    "display_name": "灵芝公园宠物区",
+    "aliases": [
+      "灵芝公园宠物区"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-baoan",
+    "administrative_area_name": "宝安区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "97708364-89e3-4135-a5ce-95df10a85907",
+    "display_name": "龙岗河干流宠物游乐场",
+    "aliases": [
+      "龙岗河干流宠物游乐场"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-longgang",
+    "administrative_area_name": "龙岗区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
+    "display_name": "罗芳公园郊野径",
+    "aliases": [
+      "罗芳公园郊野径"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-luohu",
+    "administrative_area_name": "罗湖区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+    "display_name": "南油社区宠物公园",
+    "aliases": [
+      "南油社区宠物公园"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-nanshan",
+    "administrative_area_name": "南山区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "56a50d6e-4f6a-4a73-af13-341af9431849",
+    "display_name": "虹桥公园",
+    "aliases": [
+      "光明虹桥公园"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-guangming",
+    "administrative_area_name": "光明区",
+    "category": "park",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  },
+  {
+    "place_id": "379ef22a-1f67-42cd-b783-e27357345e44",
+    "display_name": "宠物友好巴士 H239 线",
+    "aliases": [
+      "H239",
+      "宠物友好巴士"
+    ],
+    "pinyin": [],
+    "brand_id": null,
+    "brand_name": null,
+    "city_id": "shenzhen",
+    "administrative_area_id": "sz-city",
+    "administrative_area_name": "深圳市",
+    "category": "transit",
+    "address": null,
+    "location": null,
+    "coordinate_source": null,
+    "lifecycle_status": "open",
+    "updated_at": "2026-12-09T00:00:00"
+  }
+]
