@@ -63,6 +63,8 @@ export interface StaticState {
   placeAreas: { id: string; name: string; count: number }[];
   /** How many published rules match the current role/action, per place. */
   contextSummary: Record<string, { applicable: number; conditional: number; prohibited: number }>;
+  /** Per place: how many published rules and field records, and when it was last seen. */
+  placeStats: Record<string, { rules: number; reality: number; lastObservedAt: string | null }>;
   searching: boolean;
   bundle: PlaceBundle | null;
   bundleLoading: boolean;
@@ -107,6 +109,7 @@ export const state = reactive<StaticState>({
   placeNames: {},
   placeAreas: [],
   contextSummary: {},
+  placeStats: {},
   searching: false,
   bundle: null,
   bundleLoading: false,

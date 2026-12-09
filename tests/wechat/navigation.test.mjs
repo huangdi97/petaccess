@@ -20,7 +20,12 @@ test("the place page can leave even when it is the entry point", () => {
   assert.match(js, /goList\(\)/);
   assert.match(js, /getCurrentPages\(\)/, "must know whether anything is behind it");
   assert.match(js, /wx\.navigateBack\(\)/);
-  assert.match(js, /wx\.switchTab\(\{ url: "\/pages\/spaces\/index" \}\)/, "fall back to the list");
+  // 场所 is no longer a tab, so the fallback navigates instead of switching.
+  assert.match(
+    js,
+    /wx\.navigateTo\(\{ url: "\/pages\/spaces\/index" \}\)/,
+    "fall back to the list",
+  );
   assert.match(wxml, /bindtap="goList"/);
   assert.match(wxml, /返回场所列表/);
 });

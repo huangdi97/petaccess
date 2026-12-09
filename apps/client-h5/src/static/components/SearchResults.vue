@@ -12,6 +12,7 @@ const props = defineProps<{
   hasQuery: boolean;
   results: PlaceRecord[];
   suggestions: { place_id: string; display_name: string }[];
+  stats: Record<string, { rules: number; reality: number; lastObservedAt: string | null }>;
 }>();
 
 const emit = defineEmits<{ open: [placeId: string] }>();
@@ -51,6 +52,10 @@ const emit = defineEmits<{ open: [placeId: string] }>();
           <template v-if="place.administrative_area_name">
             · {{ place.administrative_area_name }}</template
           >
+          <span v-if="props.stats[place.place_id]" class="pa-row-stats">
+            · {{ props.stats[place.place_id].rules }} 条规则 ·
+            {{ props.stats[place.place_id].reality }} 条现场
+          </span>
         </span>
       </button>
     </li>

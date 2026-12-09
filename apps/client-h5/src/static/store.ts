@@ -58,6 +58,20 @@ export async function runSearch(text: string, options: { keepText?: boolean } = 
     // Sorted so the fullest district leads: the card should answer "where is it".
     state.placeAreas = [...areaMap.values()].sort((a, b) => b.count - a.count);
     state.contextSummary = {};
+    const stats: Record<string, { rules: number; reality: number; lastObservedAt: string | null }> =
+      {};
+    for (const rule of city?.rules ?? []) {
+      const entry = (stats[rule.place_id] ??= { rules: 0, reality: 0, lastObservedAt: null });
+      entry.rules += 1;
+    }
+    for (const record of city?.reality ?? []) {
+      const entry = (stats[record.place_id] ??= { rules: 0, reality: 0, lastObservedAt: null });
+      entry.reality += 1;
+      if (!entry.lastObservedAt || record.observed_at > entry.lastObservedAt) {
+        entry.lastObservedAt = record.observed_at;
+      }
+    }
+    state.placeStats = stats;
     if (city && scope) {
       for (const rule of city.rules) {
         if (rule.animal_scope !== scope || rule.action !== state.action) continue;

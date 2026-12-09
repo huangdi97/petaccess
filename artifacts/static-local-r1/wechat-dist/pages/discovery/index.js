@@ -152,7 +152,7 @@ Page({
   },
 
   goSpaces() {
-    wx.switchTab({ url: "/pages/spaces/index" });
+    wx.navigateTo({ url: "/pages/spaces/index" });
   },
 
   /** Sharing carries the public entry, never the person's pet or preferences. */

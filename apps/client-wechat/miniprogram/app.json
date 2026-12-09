@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/discovery/index",
+    "pages/map/index",
     "pages/spaces/index",
     "pages/place/index",
     "pages/records/index",
@@ -25,15 +26,15 @@
     "list": [
       {
         "pagePath": "pages/discovery/index",
-        "text": "搜索"
+        "text": "首页"
       },
       {
-        "pagePath": "pages/spaces/index",
-        "text": "场所"
+        "pagePath": "pages/map/index",
+        "text": "地图"
       },
       {
         "pagePath": "pages/records/index",
-        "text": "我的记录"
+        "text": "贡献"
       },
       {
         "pagePath": "pages/mine/index",

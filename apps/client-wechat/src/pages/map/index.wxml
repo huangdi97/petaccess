@@ -1,0 +1,20 @@
+<view class="pa-page">
+  <view class="pa-title">地图</view>
+  <view class="pa-lede">按行政区看已收录场所；需要时再取一次位置算距离。</view>
+
+  <view class="pa-button-plain" bindtap="locate">{{locating ? "定位中…" : "用我的位置排序"}}</view>
+  <view class="pa-meta">{{withCoordinates}} / {{total}} 个场所有坐标</view>
+  <view wx:if="{{note}}" class="pa-fine">{{note}}</view>
+
+  <view class="pa-section" wx:for="{{groups}}" wx:key="area" wx:for-item="group">
+    <view class="pa-section-title">{{group.area}}</view>
+    <view class="pa-row" wx:for="{{group.places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
+      <view class="pa-row-main">{{item.name}}</view>
+      <view class="pa-meta">{{item.meta}}</view>
+    </view>
+  </view>
+
+  <view class="pa-fine">
+    地图底图尚未接入：这里没有街道与点位，只有行政区。没有坐标的场所不会被画到任何位置。
+  </view>
+</view>

@@ -44,7 +44,33 @@ Page({
   onLoad(query) {
     const placeId = query.place_id || "";
     this.setData({ placeId, banner: core.getState().banner, version: core.datasetInfo().version });
-    core.openPlace(placeId).then(() => this.render());
+    // A rejection here used to leave 正在读取场所数据 on screen forever.
+    const fail = (error) => {
+      this.setData({
+        loading: false,
+        missing: false,
+        banner: `场所数据读取失败：${error instanceof Error ? error.message : String(error)}`,
+      });
+    };
+    core
+      .openPlace(placeId)
+      .then(() => {
+        try {
+          this.render();
+        } catch (error) {
+          fail(error);
+        }
+      })
+      .catch(fail)
+      .finally(() => {
+        if (this.data.loading) this.setData({ loading: false });
+      });
+    // Watchdog: a slow dataset must say so instead of spinning silently.
+    setTimeout(() => {
+      if (this.data.loading) {
+        this.setData({ loading: false, banner: "场所数据读取较慢，请下拉重试或返回列表" });
+      }
+    }, 4000);
   },
 
   onShow() {
@@ -235,7 +261,7 @@ Page({
       wx.navigateBack();
       return;
     }
-    wx.switchTab({ url: "/pages/spaces/index" });
+    wx.navigateTo({ url: "/pages/spaces/index" });
   },
 
   toggleSources() {
