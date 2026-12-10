@@ -10,8 +10,15 @@
   <view class="pa-section">
     <block wx:if="{{step === 1}}">
       <view class="pa-section-title">你刚刚知道什么？</view>
-      <picker mode="selector" range="{{factTypes}}" value="{{factIndex}}" bindchange="onFactChange">
+      <view class="pa-actions-row" style="margin-bottom:10px">
+        <view class="pa-chip {{mode === 'observe' ? 'is-on' : ''}}" data-mode="observe" bindtap="onModeChange">现场观察</view>
+        <view class="pa-chip {{mode === 'draft' ? 'is-on' : ''}}" data-mode="draft" bindtap="onModeChange">贡献草稿</view>
+      </view>
+      <picker wx:if="{{mode === 'observe'}}" mode="selector" range="{{factTypes}}" value="{{factIndex}}" bindchange="onFactChange">
         <view class="pa-input">{{factTypes[factIndex]}}</view>
+      </picker>
+      <picker wx:else mode="selector" range="{{draftKinds}}" value="{{draftKindIndex}}" bindchange="onDraftKindChange">
+        <view class="pa-input">{{draftKinds[draftKindIndex]}}</view>
       </picker>
     </block>
 
@@ -29,11 +36,20 @@
         value="{{note}}"
         bindinput="onNoteInput"
       ></textarea>
+      <input
+        wx:if="{{mode === 'draft'}}"
+        class="pa-input"
+        style="margin-top:8px"
+        placeholder="来源链接（可选）"
+        value="{{sourceUrl}}"
+        bindinput="onSourceInput"
+      />
     </block>
 
     <block wx:elif="{{step === 3}}">
       <view class="pa-section-title">确认一下</view>
-      <view class="pa-meta">类型：{{factTypes[factIndex]}}</view>
+      <view class="pa-meta">保存为：{{mode === 'draft' ? '贡献草稿（未提交）' : '本设备私人观察'}}</view>
+      <view class="pa-meta">类型：{{mode === 'draft' ? draftKinds[draftKindIndex] : factTypes[factIndex]}}</view>
       <view class="pa-meta">场所：{{placeId || '未填写'}}</view>
       <view class="pa-meta">日期：{{observedAt}}</view>
       <view class="pa-meta">说明：{{note}}</view>
@@ -65,17 +81,6 @@
 
   <view class="pa-section">
     <view class="pa-section-title">贡献草稿（未提交）</view>
-    <picker mode="selector" range="{{draftKinds}}" value="{{draftKindIndex}}" bindchange="onDraftKindChange">
-      <view class="pa-input">类别：{{draftKinds[draftKindIndex]}}</view>
-    </picker>
-    <input
-      class="pa-input"
-      style="margin-top:8px"
-      placeholder="事实摘要"
-      value="{{draftNote}}"
-      bindinput="onDraftNoteInput"
-    />
-    <view class="pa-button" bindtap="addDraft">保存草稿</view>
     <view class="pa-row" wx:for="{{drafts}}" wx:key="id">
       <view class="pa-row-main">{{item.text}}</view>
       <view class="pa-meta">{{item.place}}</view>

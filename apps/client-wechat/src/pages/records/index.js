@@ -50,6 +50,8 @@ Page({
     observations: [],
     drafts: [],
     step: 1,
+    mode: "observe",
+    sourceUrl: "",
     saving: false,
     draftKindIndex: 0,
     draftKinds: DRAFT_KINDS.map((code) => DRAFT_KIND_LABELS[code] ?? code),
@@ -101,6 +103,14 @@ Page({
     });
   },
 
+  onModeChange(event) {
+    this.setData({ mode: event.currentTarget.dataset.mode });
+  },
+
+  onSourceInput(event) {
+    this.setData({ sourceUrl: event.detail.value });
+  },
+
   nextStep() {
     if (this.data.step === 2) {
       if (!this.data.placeId) {
@@ -119,26 +129,35 @@ Page({
     if (this.data.step > 1) this.setData({ step: this.data.step - 1 });
   },
 
-  /** 四步流程的最后一步：只写本设备，绝不发送。 */
+  /** 四步流程的最后一步：只写本设备，绝不发送。观察与草稿在这里同路分流。 */
   saveWizard() {
     if (!this.data.placeId || this.data.note.trim().length < 10) {
       wx.showToast({ title: "内容不完整", icon: "none" });
       return;
     }
     this.setData({ saving: true });
-    core
-      .addObservation({
-        placeId: this.data.placeId,
-        factType: FACT_TYPES[this.data.factIndex],
-        observedAt: this.data.observedAt,
-        note: this.data.note,
-      })
-      .then(() => {
-        this.setData({ saving: false, step: 1, note: "" });
-        this.render();
-        wx.showToast({ title: "已保存到本设备", icon: "none" });
-      })
-      .catch(() => this.setData({ saving: false }));
+    const done = () => {
+      this.setData({ saving: false, step: 1, note: "", sourceUrl: "" });
+      this.render();
+      wx.showToast({ title: "已保存到本设备", icon: "none" });
+    };
+    const failed = () => this.setData({ saving: false });
+    const request =
+      this.data.mode === "draft"
+        ? core.addDraft({
+            kind: DRAFT_KINDS[this.data.draftKindIndex],
+            placeId: this.data.placeId,
+            fields: { note: this.data.note, fact_type: FACT_TYPES[this.data.factIndex] },
+            sourceUrl: this.data.sourceUrl || null,
+            observedAt: this.data.observedAt,
+          })
+        : core.addObservation({
+            placeId: this.data.placeId,
+            factType: FACT_TYPES[this.data.factIndex],
+            observedAt: this.data.observedAt,
+            note: this.data.note,
+          });
+    request.then(done).catch(failed);
   },
 
   onPlaceInput(event) {
