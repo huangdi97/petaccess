@@ -50,11 +50,6 @@ const roles: QueryRole[] = [
  * unless it is bound to a rule or an observation, so the two are kept apart.
  */
 const cover = computed(() => bundle.value?.media.find((item) => item.role === "cover") ?? null);
-const coverSource = computed(() => {
-  const item = cover.value;
-  if (!item) return null;
-  return bundle.value?.sources.find((source) => source.source_id === item.source_id) ?? null;
-});
 
 async function toggleFavoriteHere(): Promise<void> {
   const placeId = bundle.value?.place.place_id;
@@ -92,7 +87,7 @@ watch(
           </span>
         </p>
         <h1 v-if="!cover">{{ bundle.place.display_name }}</h1>
-        <PlaceCover :cover="cover" :source="coverSource" :place="bundle.place">
+        <PlaceCover :bundle="bundle">
           <template #title>
             <h1 class="pa-hero-title">{{ bundle.place.display_name }}</h1>
           </template>

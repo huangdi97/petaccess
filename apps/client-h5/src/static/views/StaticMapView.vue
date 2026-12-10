@@ -5,53 +5,15 @@
  * by district, offers one-tap distance when the visitor allows location, and says
  * plainly what is missing.
  */
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { state, runSearch } from "../store";
 import { categoryLabel } from "../labels";
+import { distanceFor, locate, locating, locationNote, origin } from "../geo";
 
 const router = useRouter();
-const locating = ref(false);
-const locationNote = ref<string | null>(null);
-const origin = ref<{ lat: number; lng: number } | null>(null);
 
 type Place = (typeof state.searchResults)[number];
-
-/** Transient only: the visitor's position is never stored or sent. */
-function distanceKm(from: { lat: number; lng: number }, to: { lat: number; lng: number }): number {
-  const rad = Math.PI / 180;
-  const dLat = (to.lat - from.lat) * rad;
-  const dLng = (to.lng - from.lng) * rad;
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(from.lat * rad) * Math.cos(to.lat * rad) * Math.sin(dLng / 2) ** 2;
-  return Math.round(2 * 6371 * Math.asin(Math.sqrt(a)) * 10) / 10;
-}
-
-function distanceFor(place: Place): number | null {
-  if (!origin.value || !place.location) return null;
-  return distanceKm(origin.value, place.location);
-}
-
-function locate(): void {
-  if (!navigator.geolocation) {
-    locationNote.value = "这个浏览器不支持定位，可以手动选择城市与区域。";
-    return;
-  }
-  locating.value = true;
-  navigator.geolocation.getCurrentPosition(
-    (position) => {
-      origin.value = { lat: position.coords.latitude, lng: position.coords.longitude };
-      locating.value = false;
-      locationNote.value = "已按当前位置排序。坐标只用在这一屏，不保存。";
-    },
-    () => {
-      locating.value = false;
-      locationNote.value = "没有拿到位置权限，仍可按行政区浏览。";
-    },
-    { timeout: 8000, maximumAge: 60000 },
-  );
-}
 
 const groups = computed(() => {
   const byArea = new Map<string, Place[]>();
@@ -60,10 +22,22 @@ const groups = computed(() => {
     byArea.set(key, [...(byArea.get(key) ?? []), place]);
   }
   return [...byArea.entries()]
-    .map(([area, places]) => ({
-      area,
-      places: [...places].sort((a, b) => (distanceFor(a) ?? 1e9) - (distanceFor(b) ?? 1e9)),
-    }))
+    .map(([area, places]) => {
+      const counts = { allowed: 0, conditional: 0, prohibited: 0 };
+      for (const place of places) {
+        const summary = state.contextSummary[place.place_id];
+        if (!summary || !summary.applicable) continue;
+        if (summary.prohibited > 0) counts.prohibited += 1;
+        else if (summary.conditional > 0) counts.conditional += 1;
+        else counts.allowed += 1;
+      }
+      return {
+        area,
+        counts,
+        total: places.length,
+        places: [...places].sort((a, b) => (distanceFor(a) ?? 1e9) - (distanceFor(b) ?? 1e9)),
+      };
+    })
     .sort((a, b) => b.places.length - a.places.length);
 });
 
@@ -95,6 +69,14 @@ onMounted(() => {
 
     <section v-for="group in groups" :key="group.area" class="pa-block">
       <h2>{{ group.area }}</h2>
+      <p
+        v-if="group.counts.allowed + group.counts.conditional + group.counts.prohibited > 0"
+        class="pa-meta"
+      >
+        {{ group.total }} 个场所 · 允许 {{ group.counts.allowed }} · 有条件
+        {{ group.counts.conditional }} · 禁止 {{ group.counts.prohibited }}
+      </p>
+      <p v-else class="pa-meta">{{ group.total }} 个场所 · 未指定动物语境，不逐个给结论</p>
       <ul class="pa-list">
         <li v-for="place in group.places" :key="place.place_id">
           <button type="button" class="pa-row" @click="router.push(`/place/${place.place_id}`)">

@@ -3,11 +3,9 @@
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { state, runSearch, setAction, setCity, setQueryRole } from "../store";
-import SearchFilters from "../components/SearchFilters.vue";
 import HomeHero from "../components/HomeHero.vue";
-import SearchResults from "../components/SearchResults.vue";
-import SearchPreview from "../components/SearchPreview.vue";
-import DiscoveryTail from "../components/DiscoveryTail.vue";
+import HomePane from "../components/HomePane.vue";
+import HomeTail from "../components/HomeTail.vue";
 import QuickEntries from "../components/QuickEntries.vue";
 
 const router = useRouter();
@@ -17,8 +15,8 @@ const coverage = computed(() => state.manifest?.coverage_statistics ?? null);
 const hasQuery = computed(
   () =>
     state.searchText.trim().length > 0 ||
-    state.searchCategory !== null ||
-    state.searchAreaId !== null,
+    Boolean(state.searchCategory) ||
+    Boolean(state.searchAreaId),
 );
 
 /** Areas come from the loaded city, not from a hard-coded list. */
@@ -104,6 +102,19 @@ function pickCategory(category: string): void {
   void runSearch(state.searchText, { keepText: true });
 }
 
+const heroProps = computed(() => ({
+  cities: state.cities,
+  cityId: state.cityId,
+  queryRole: state.queryRole,
+  action: state.action,
+  areas: state.placeAreas,
+  placeCount: coverage.value?.places ?? 0,
+  ruleCount: coverage.value?.rules ?? 0,
+  sourceCount: coverage.value?.sources ?? 0,
+  isFixture: state.manifest?.publication_status === "development_fixture",
+  category: state.searchCategory,
+}));
+
 onMounted(() => {
   if (state.searchResults.length === 0) void runSearch(state.searchText, { keepText: true });
 });
@@ -140,55 +151,37 @@ onMounted(() => {
     />
 
     <HomeHero
-      :cities="state.cities"
-      :city-id="state.cityId"
-      :query-role="state.queryRole"
-      :action="state.action"
-      :areas="state.placeAreas"
-      :place-count="coverage?.places ?? 0"
-      :rule-count="coverage?.rules ?? 0"
-      :source-count="coverage?.sources ?? 0"
-      :is-fixture="state.manifest?.publication_status === 'development_fixture'"
-      :category="state.searchCategory"
+      v-bind="heroProps"
       @city="setCity"
       @role="setQueryRole"
       @action="setAction"
       @category="pickCategory"
     />
 
-    <div class="pa-search-pane">
-      <SearchResults
-        :empty-copy="emptyCopy"
-        :has-query="hasQuery"
-        :results="visibleResults.slice(0, 3)"
-        :suggestions="suggestions"
-        :stats="state.placeStats"
-        @open="openPlace"
-      />
+    <HomePane
+      :has-query="hasQuery"
+      :empty-copy="emptyCopy"
+      :results="visibleResults.slice(0, 3)"
+      :all-places="state.searchResults"
+      :suggestions="suggestions"
+      :stats="state.placeStats"
+      :counts="state.contextSummary"
+      :action="state.action"
+      @open="openPlace"
+    />
 
-      <SearchPreview
-        :place="visibleResults[0] ?? null"
-        :stats="state.placeStats"
-        :counts="state.contextSummary"
-        :action="state.action"
-      />
-    </div>
-
-    <SearchFilters
+    <HomeTail
       :areas="areas"
       :area-id="state.searchAreaId"
       :conclusion="conclusion"
-      :can-filter-by-conclusion="canFilterByConclusion"
-      @area="pickArea"
-      @conclusion="pickConclusion"
-    />
-
-    <DiscoveryTail
+      :can-filter="canFilterByConclusion"
       :history="state.history"
       :place-names="state.placeNames"
       :coverage="coverage"
       :dataset-version="state.manifest?.dataset_version"
       :is-fixture="state.manifest?.publication_status === 'development_fixture'"
+      @area="pickArea"
+      @conclusion="pickConclusion"
       @open="openPlace"
     />
   </section>
