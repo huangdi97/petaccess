@@ -73,3 +73,27 @@
   font-size: 12px;
   color: #5c6772;
 }
+
+/* Evidence chain and timeline day headings. */
+.pa-chain {
+  margin: 6px 0;
+}
+.pa-chain view {
+  font-size: 12px;
+  color: #5c6772;
+}
+.pa-chain view::before {
+  content: "○ ";
+}
+.pa-chain view[data-ok="true"]::before {
+  content: "● ";
+  color: #315c49;
+}
+.pa-chain view[data-ok="false"] {
+  color: #b5772b;
+}
+.pa-day-head {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  color: #5c6772;
+}

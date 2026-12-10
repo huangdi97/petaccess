@@ -2,6 +2,7 @@
       <view class="pa-section-title">有人亲眼见过吗</view>
       <view wx:if="{{reality.length === 0}}" class="pa-empty">暂无现场记录。没有记录不等于没有动物出现。</view>
       <view class="pa-row" wx:for="{{reality}}" wx:key="id">
+        <view wx:if="{{index === 0 || item.day !== reality[index - 1].day}}" class="pa-day-head">{{item.day}}</view>
         <view class="pa-row-main">{{item.summary}}</view>
         <view class="pa-meta">观察于 {{item.observed}} · {{item.zone}} · {{item.freshness}}</view>
         <view wx:for="{{item.evidence}}" wx:for-item="evidence" wx:key="id" class="pa-evidence">
@@ -11,6 +12,12 @@
           <view class="pa-meta">{{evidence.caption}} · 证据 · 已审核</view>
 <view class="pa-fold-toggle" data-id="{{evidence.id}}" bindtap="toggleEvidence">{{evidenceOpen[evidence.id] ? "收起来源与核验" : "来源与核验"}}</view>
           <view wx:if="{{evidenceOpen[evidence.id]}}">
+            <view class="pa-chain">
+              <view data-ok="true">照片存在</view>
+              <view data-ok="{{evidence.captured ? 'true' : 'false'}}">{{evidence.captured ? '拍摄时间 ' + evidence.captured : '拍摄时间 未记录'}}</view>
+              <view data-ok="{{evidence.sourceTitle !== '来源未收录' ? 'true' : 'false'}}">{{evidence.sourceTitle !== '来源未收录' ? '来源已登记' : '来源未收录'}}</view>
+              <view data-ok="{{evidence.reviewed ? 'true' : 'false'}}">{{evidence.reviewed ? '人工核验 ' + evidence.reviewed : '人工核验 未记录'}}</view>
+            </view>
             <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
             <view wx:if="{{evidence.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.sourceUrl}}" bindtap="openSource">复制来源链接</view>
           </view>

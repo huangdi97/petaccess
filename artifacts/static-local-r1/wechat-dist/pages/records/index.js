@@ -49,6 +49,8 @@ Page({
     note: "",
     observations: [],
     drafts: [],
+    step: 1,
+    saving: false,
     draftKindIndex: 0,
     draftKinds: DRAFT_KINDS.map((code) => DRAFT_KIND_LABELS[code] ?? code),
     draftNote: "",
@@ -97,6 +99,46 @@ Page({
         place: state.placeNames[draft.place_id] ?? "未关联场所",
       })),
     });
+  },
+
+  nextStep() {
+    if (this.data.step === 2) {
+      if (!this.data.placeId) {
+        wx.showToast({ title: "请填写场所 ID", icon: "none" });
+        return;
+      }
+      if (this.data.note.trim().length < 10) {
+        wx.showToast({ title: "说明至少 10 个字", icon: "none" });
+        return;
+      }
+    }
+    if (this.data.step < 4) this.setData({ step: this.data.step + 1 });
+  },
+
+  prevStep() {
+    if (this.data.step > 1) this.setData({ step: this.data.step - 1 });
+  },
+
+  /** 四步流程的最后一步：只写本设备，绝不发送。 */
+  saveWizard() {
+    if (!this.data.placeId || this.data.note.trim().length < 10) {
+      wx.showToast({ title: "内容不完整", icon: "none" });
+      return;
+    }
+    this.setData({ saving: true });
+    core
+      .addObservation({
+        placeId: this.data.placeId,
+        factType: FACT_TYPES[this.data.factIndex],
+        observedAt: this.data.observedAt,
+        note: this.data.note,
+      })
+      .then(() => {
+        this.setData({ saving: false, step: 1, note: "" });
+        this.render();
+        wx.showToast({ title: "已保存到本设备", icon: "none" });
+      })
+      .catch(() => this.setData({ saving: false }));
   },
 
   onPlaceInput(event) {

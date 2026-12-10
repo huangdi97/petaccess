@@ -1,19 +1,59 @@
 <view class="pa-page">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
-  <view class="pa-title">记录</view>
+  <view class="pa-title">贡献</view>
   <view class="pa-lede">公开已核验事实、你自己的本地观察、尚未提交的草稿，是三种不同的东西。</view>
 
+  <view class="pa-steps">
+    <view wx:for="{{[1, 2, 3, 4]}}" wx:key="*this" class="pa-step {{step === item ? 'is-on' : ''}}">{{item}}</view>
+  </view>
+
   <view class="pa-section">
-    <view class="pa-section-title">本设备私人观察（不上传）</view>
-    <input class="pa-input" placeholder="场所 ID" value="{{placeId}}" bindinput="onPlaceInput" />
-    <picker mode="selector" range="{{factTypes}}" value="{{factIndex}}" bindchange="onFactChange">
-      <view class="pa-input" style="margin-top:8px">类型：{{factTypes[factIndex]}}</view>
-    </picker>
-    <picker mode="date" value="{{observedAt}}" bindchange="onDateChange">
-      <view class="pa-input" style="margin-top:8px">观察日期：{{observedAt}}</view>
-    </picker>
-    <input class="pa-input" style="margin-top:8px" placeholder="只写你实际看到的事实" value="{{note}}" bindinput="onNoteInput" />
-    <view class="pa-button" bindtap="addObservation">保存本地观察</view>
+    <block wx:if="{{step === 1}}">
+      <view class="pa-section-title">你刚刚知道什么？</view>
+      <picker mode="selector" range="{{factTypes}}" value="{{factIndex}}" bindchange="onFactChange">
+        <view class="pa-input">{{factTypes[factIndex]}}</view>
+      </picker>
+    </block>
+
+    <block wx:elif="{{step === 2}}">
+      <view class="pa-section-title">在哪里、什么时候？</view>
+      <input class="pa-input" placeholder="场所 ID" value="{{placeId}}" bindinput="onPlaceInput" />
+      <picker mode="date" value="{{observedAt}}" bindchange="onDateChange">
+        <view class="pa-input" style="margin-top:8px">日期：{{observedAt}}</view>
+      </picker>
+      <textarea
+        class="pa-input"
+        style="margin-top:8px;min-height:96px"
+        maxlength="500"
+        placeholder="你看到了什么（至少 10 个字，写事实不写结论）"
+        value="{{note}}"
+        bindinput="onNoteInput"
+      ></textarea>
+    </block>
+
+    <block wx:elif="{{step === 3}}">
+      <view class="pa-section-title">确认一下</view>
+      <view class="pa-meta">类型：{{factTypes[factIndex]}}</view>
+      <view class="pa-meta">场所：{{placeId || '未填写'}}</view>
+      <view class="pa-meta">日期：{{observedAt}}</view>
+      <view class="pa-meta">说明：{{note}}</view>
+      <view class="pa-fine">保存后只进本设备，不会上传，也不会自动变成公开事实。</view>
+    </block>
+
+    <block wx:else>
+      <view class="pa-section-title">保存到哪里？</view>
+      <view class="pa-fine">这份记录只进本设备。需要送达维护者时，之后用「生成提交包」或「导出」。</view>
+      <view class="pa-button" bindtap="saveWizard">{{saving ? "保存中…" : "保存到本设备"}}</view>
+    </block>
+
+    <view class="pa-actions-row">
+      <view class="pa-button-plain" bindtap="prevStep">{{step === 1 ? "" : "上一步"}}</view>
+      <view wx:if="{{step < 4}}" class="pa-button-plain" bindtap="nextStep">下一步</view>
+    </view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">本设备的私人观察</view>
     <view class="pa-row" wx:for="{{observations}}" wx:key="id">
       <view class="pa-row-main">{{item.text}}</view>
       <view class="pa-meta">{{item.place}} · {{item.note}}</view>
@@ -28,7 +68,13 @@
     <picker mode="selector" range="{{draftKinds}}" value="{{draftKindIndex}}" bindchange="onDraftKindChange">
       <view class="pa-input">类别：{{draftKinds[draftKindIndex]}}</view>
     </picker>
-    <input class="pa-input" style="margin-top:8px" placeholder="事实摘要" value="{{draftNote}}" bindinput="onDraftNoteInput" />
+    <input
+      class="pa-input"
+      style="margin-top:8px"
+      placeholder="事实摘要"
+      value="{{draftNote}}"
+      bindinput="onDraftNoteInput"
+    />
     <view class="pa-button" bindtap="addDraft">保存草稿</view>
     <view class="pa-row" wx:for="{{drafts}}" wx:key="id">
       <view class="pa-row-main">{{item.text}}</view>

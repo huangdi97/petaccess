@@ -1,83 +1,26 @@
 <script setup lang="ts">
-/** 记录：公开已核验事实 / 本设备私人观察 / 贡献草稿，三者严格分区。 */
-import { computed, onMounted, ref } from "vue";
-import {
-  addDraft,
-  addObservation,
-  deleteDraft,
-  deleteObservation,
-  exportContribution,
-  notify,
-  state,
-} from "../store";
+/**
+ * 贡献：公开已核验事实 / 本设备私人观察 / 贡献草稿，三者严格分区。
+ * New entries go through the four-step wizard; this page keeps the lists and the
+ * consent gate, and no longer carries the two long forms it used to duplicate.
+ */
+import { computed, ref } from "vue";
+import { deleteDraft, deleteObservation, exportContribution, state } from "../store";
 import { formatTimestamp, draftKindLabel, draftStateLabel } from "../labels";
 import ObservationCard from "../components/ObservationCard.vue";
-import { polishSummary } from "../polish";
-import { readTermsAcceptance } from "../terms";
 import ConsentGate from "../components/ConsentGate.vue";
+import PublicRecordList from "../components/PublicRecordList.vue";
+import ContributionWizard from "../components/ContributionWizard.vue";
+import { readTermsAcceptance } from "../terms";
 
-const factType = ref("observed_animal_present");
-const observedAt = ref(new Date().toISOString().slice(0, 16));
-const note = ref("");
 const termsAccepted = ref(readTermsAcceptance() !== null);
-const placeId = ref("");
-const draftKind = ref("animal_observation");
-const draftNote = ref("");
-const sourceUrl = ref("");
-
-const bundle = computed(() => state.bundle);
-const publicReality = computed(() => bundle.value?.reality ?? []);
-
-onMounted(() => {
-  if (bundle.value) placeId.value = bundle.value.place.place_id;
-});
-
-/** Polish is rewriting, not inventing: the guard refuses added content. */
-function polishNote(): void {
-  const result = polishSummary(note.value);
-  if (result.addedTokens.length > 0) {
-    notify("润色被拒绝：结果包含原文没有的内容");
-    return;
-  }
-  note.value = result.text;
-  notify(result.changed ? "已整理标点与空格，未添加任何内容" : "无需改动");
-}
-
-async function saveObservation(): Promise<void> {
-  try {
-    await addObservation({
-      placeId: placeId.value || undefined,
-      factType: factType.value,
-      observedAt: observedAt.value,
-      note: note.value || null,
-    });
-    note.value = "";
-  } catch (error) {
-    notify(error instanceof Error ? error.message : String(error));
-  }
-}
-
-async function saveDraft(): Promise<void> {
-  try {
-    await addDraft({
-      kind: draftKind.value as never,
-      fields: { note: draftNote.value, fact_type: factType.value },
-      sourceUrl: sourceUrl.value || null,
-      observedAt: observedAt.value,
-      placeId: placeId.value || undefined,
-    });
-    draftNote.value = "";
-    sourceUrl.value = "";
-  } catch (error) {
-    notify(error instanceof Error ? error.message : String(error));
-  }
-}
+const publicReality = computed(() => state.bundle?.reality ?? []);
 </script>
 
 <template>
   <section class="pa-page">
     <header class="pa-page-head">
-      <h1>记录</h1>
+      <h1>贡献</h1>
       <p class="pa-lede">
         公开已核验事实、你自己的本地观察、以及尚未提交的贡献草稿，是三种不同的东西。
       </p>
@@ -90,32 +33,7 @@ async function saveDraft(): Promise<void> {
     <section class="pa-block">
       <h2>本设备私人观察</h2>
       <p class="pa-fine">只保存在这台设备上，不会上传，也不会自动变成公开记录。</p>
-      <div class="pa-form">
-        <label class="pa-field"
-          ><span>场所</span
-          ><input v-model="placeId" type="text" placeholder="先打开一个场所会自动填入"
-        /></label>
-        <label class="pa-field"
-          ><span>事实类型</span>
-          <select v-model="factType">
-            <option value="observed_animal_present">看到动物出现</option>
-            <option value="observed_rule_change">规则发生变化</option>
-            <option value="observed_staff_response">工作人员响应</option>
-            <option value="observed_facility">设施情况</option>
-          </select>
-        </label>
-        <label class="pa-field"
-          ><span>观察时间</span><input v-model="observedAt" type="datetime-local"
-        /></label>
-        <label class="pa-field"
-          ><span>备注</span><input v-model="note" type="text" placeholder="只写你实际看到的事实"
-        /></label>
-        <ConsentGate :accepted="termsAccepted" @accept="termsAccepted = true" />
-        <button type="button" class="pa-secondary" @click="polishNote">
-          润色说明（只整理标点，不添加内容）
-        </button>
-        <button type="button" class="pa-primary" @click="saveObservation">保存本地观察</button>
-      </div>
+      <ConsentGate :accepted="termsAccepted" @accept="termsAccepted = true" />
 
       <ul class="pa-list">
         <li v-for="item in state.observations" :key="item.id">
@@ -133,28 +51,6 @@ async function saveDraft(): Promise<void> {
       <p class="pa-fine">
         草稿保存在本设备。导出只是把文件交给你，**不代表已经送达维护者，更不代表已发布**。
       </p>
-      <div class="pa-form">
-        <label class="pa-field"
-          ><span>类别</span>
-          <select v-model="draftKind">
-            <option value="new_place">发现新场所</option>
-            <option value="place_correction">场所资料纠错</option>
-            <option value="new_rule">新规则</option>
-            <option value="rule_change">规则变化</option>
-            <option value="animal_observation">动物现场观察</option>
-            <option value="staff_response">工作人员响应</option>
-            <option value="facility">设施信息</option>
-            <option value="evidence">证据来源补充</option>
-          </select>
-        </label>
-        <label class="pa-field"
-          ><span>事实摘要</span><input v-model="draftNote" type="text"
-        /></label>
-        <label class="pa-field"
-          ><span>来源链接（可选）</span><input v-model="sourceUrl" type="url"
-        /></label>
-        <button type="button" class="pa-primary" @click="saveDraft">保存草稿</button>
-      </div>
 
       <ul class="pa-list">
         <li v-for="draft in state.drafts" :key="draft.id">

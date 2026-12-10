@@ -105,6 +105,7 @@ Page({
             video: item.media_type === "video",
             caption: item.caption,
             captured: item.captured_at ? labels.shortTime(item.captured_at) : null,
+            reviewed: item.reviewed_at ? labels.shortTime(item.reviewed_at) : null,
             rights: item.rights,
 
             credit: item.attribution,
