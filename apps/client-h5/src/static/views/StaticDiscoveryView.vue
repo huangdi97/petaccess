@@ -6,6 +6,7 @@ import { state, runSearch, setAction, setCity, setQueryRole } from "../store";
 import SearchFilters from "../components/SearchFilters.vue";
 import HomeHero from "../components/HomeHero.vue";
 import SearchResults from "../components/SearchResults.vue";
+import SearchPreview from "../components/SearchPreview.vue";
 import DiscoveryTail from "../components/DiscoveryTail.vue";
 import QuickEntries from "../components/QuickEntries.vue";
 
@@ -155,14 +156,23 @@ onMounted(() => {
       @category="pickCategory"
     />
 
-    <SearchResults
-      :empty-copy="emptyCopy"
-      :has-query="hasQuery"
-      :results="visibleResults.slice(0, 3)"
-      :suggestions="suggestions"
-      :stats="state.placeStats"
-      @open="openPlace"
-    />
+    <div class="pa-search-pane">
+      <SearchResults
+        :empty-copy="emptyCopy"
+        :has-query="hasQuery"
+        :results="visibleResults.slice(0, 3)"
+        :suggestions="suggestions"
+        :stats="state.placeStats"
+        @open="openPlace"
+      />
+
+      <SearchPreview
+        :place="visibleResults[0] ?? null"
+        :stats="state.placeStats"
+        :counts="state.contextSummary"
+        :action="state.action"
+      />
+    </div>
 
     <SearchFilters
       :areas="areas"
@@ -172,12 +182,6 @@ onMounted(() => {
       @area="pickArea"
       @conclusion="pickConclusion"
     />
-
-    <div class="pa-actions">
-      <button type="button" class="pa-secondary" @click="router.push('/spaces')">
-        浏览全部场所
-      </button>
-    </div>
 
     <DiscoveryTail
       :history="state.history"

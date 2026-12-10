@@ -1204,3 +1204,41 @@ details.pa-more {
 .pa-wizard-actions .pa-secondary {
   flex: none;
 }
+
+/* ---- Search: list left, preview right (desktop only) -------------------- */
+.pa-search-pane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@media (min-width: 1024px) {
+  .pa-search-pane {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+  .pa-preview {
+    position: sticky;
+    top: 16px;
+  }
+}
+.pa-preview {
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--pa-color-bg-surface);
+}
+.pa-preview-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-preview-name {
+  margin: 2px 0 8px;
+  font-size: 18px;
+}
+.pa-preview .pa-pairs {
+  margin: 10px 0 12px;
+}
+.pa-preview .pa-primary {
+  width: 100%;
+}
