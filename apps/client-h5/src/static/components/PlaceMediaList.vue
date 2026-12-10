@@ -45,6 +45,22 @@ function sourceOf(sourceId: string) {
       </p>
       <details class="pa-more pa-evidence-more">
         <summary>来源与核验</summary>
+        <ul class="pa-chain">
+          <li data-ok="true">照片存在</li>
+          <li :data-ok="String(Boolean(item.captured_at))">
+            {{
+              item.captured_at ? `拍摄时间 ${formatTimestamp(item.captured_at)}` : "拍摄时间 未记录"
+            }}
+          </li>
+          <li :data-ok="String(Boolean(sourceOf(item.source_id)))">
+            {{ sourceOf(item.source_id) ? "来源已登记" : "来源未收录" }}
+          </li>
+          <li :data-ok="String(Boolean(item.reviewed_at))">
+            {{
+              item.reviewed_at ? `人工核验 ${formatTimestamp(item.reviewed_at)}` : "人工核验 未记录"
+            }}
+          </li>
+        </ul>
         <p class="pa-evidence-meta">
           <template v-if="item.attribution">图片：{{ item.attribution }} · </template>
           <template v-if="item.captured_at"

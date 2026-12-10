@@ -83,6 +83,8 @@ async function saveDraft(): Promise<void> {
       </p>
     </header>
 
+    <ContributionWizard />
+
     <PublicRecordList :records="publicReality" />
 
     <section class="pa-block">

@@ -1077,3 +1077,130 @@ details.pa-more {
   font-size: 12px;
   color: var(--pa-color-text-muted);
 }
+
+/* ---- P3: content left, facts right ------------------------------------- */
+.pa-place-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .pa-place-grid {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+  }
+  .pa-place-side {
+    position: sticky;
+    top: 16px;
+  }
+}
+.pa-place-side {
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--pa-color-bg-surface);
+}
+.pa-place-side > h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.pa-place-side .pa-pairs {
+  margin: 0 0 12px;
+}
+.pa-place-side .pa-secondary {
+  width: 100%;
+}
+
+/* ---- P3: the evidence chain, one line per link -------------------------- */
+.pa-chain {
+  list-style: none;
+  margin: 8px 0 6px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-chain li::before {
+  content: "○ ";
+}
+.pa-chain li[data-ok="true"]::before {
+  content: "● ";
+  color: var(--pa-color-status-allowed);
+}
+.pa-chain li[data-ok="false"] {
+  color: var(--pa-color-status-conditional);
+}
+
+/* ---- P3: the observation timeline -------------------------------------- */
+.pa-day + .pa-day {
+  margin-top: 16px;
+}
+.pa-day-head {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ---- P4: the four-step contribution flow -------------------------------- */
+.pa-wizard {
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: var(--pa-color-bg-surface);
+}
+.pa-steps {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.pa-steps li {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+  border: 1px solid var(--pa-color-border-subtle);
+}
+.pa-steps li.is-on {
+  background: var(--pa-color-accent);
+  border-color: var(--pa-color-accent);
+  color: var(--pa-color-bg-surface);
+}
+.pa-steps li.is-done {
+  background: var(--pa-color-accent-weak);
+  border-color: var(--pa-color-accent-weak);
+  color: var(--pa-color-accent);
+}
+.pa-wizard-q {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.pa-wizard-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.pa-wizard-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.pa-wizard-actions .pa-primary {
+  flex: 1;
+}
+.pa-wizard-actions .pa-secondary {
+  flex: none;
+}

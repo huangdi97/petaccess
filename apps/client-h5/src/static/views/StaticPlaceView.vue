@@ -12,6 +12,7 @@ import PlaceCover from "../components/PlaceCover.vue";
 import ClaimRequest from "../components/ClaimRequest.vue";
 import PlaceActions from "../components/PlaceActions.vue";
 import PlaceAnchorNav from "../components/PlaceAnchorNav.vue";
+import PlaceInfoAside from "../components/PlaceInfoAside.vue";
 import PlaceDetailsSections from "../components/PlaceDetailsSections.vue";
 import PlaceRealitySection from "../components/PlaceRealitySection.vue";
 import {
@@ -137,56 +138,61 @@ watch(
         />
       </header>
 
-      <section id="q-verdict" class="pa-question">
-        <h2>能不能进</h2>
-        <PlaceAnswerSection />
-      </section>
+      <div class="pa-place-grid">
+        <div class="pa-place-main">
+          <section id="q-verdict" class="pa-question">
+            <h2>能不能进</h2>
+            <PlaceAnswerSection />
+          </section>
 
-      <section id="q-context" class="pa-block">
-        <h2>你的情况</h2>
-        <div class="pa-controls">
-          <label class="pa-field">
-            <span>我的角色</span>
-            <select
-              :value="state.queryRole"
-              @change="setQueryRole(($event.target as HTMLSelectElement).value as QueryRole)"
-            >
-              <option v-for="role in roles" :key="role" :value="role">
-                {{ ROLE_LABELS[role] }}
-              </option>
-            </select>
-          </label>
-          <label class="pa-field">
-            <span>打算做什么</span>
-            <select
-              :value="state.action"
-              @change="setAction(($event.target as HTMLSelectElement).value as RuleAction)"
-            >
-              <option v-for="entry in actions" :key="entry.value" :value="entry.value">
-                {{ entry.label }}
-              </option>
-            </select>
-          </label>
-          <label class="pa-field">
-            <span>区域</span>
-            <select
-              :value="state.zoneId ?? ''"
-              @change="setZone(($event.target as HTMLSelectElement).value || null)"
-            >
-              <option value="">整个场所</option>
-              <option v-for="zone in bundle.zones" :key="zone.zone_id" :value="zone.zone_id">
-                {{ zone.display_name }}
-              </option>
-            </select>
-          </label>
+          <section id="q-context" class="pa-block">
+            <h2>你的情况</h2>
+            <div class="pa-controls">
+              <label class="pa-field">
+                <span>我的角色</span>
+                <select
+                  :value="state.queryRole"
+                  @change="setQueryRole(($event.target as HTMLSelectElement).value as QueryRole)"
+                >
+                  <option v-for="role in roles" :key="role" :value="role">
+                    {{ ROLE_LABELS[role] }}
+                  </option>
+                </select>
+              </label>
+              <label class="pa-field">
+                <span>打算做什么</span>
+                <select
+                  :value="state.action"
+                  @change="setAction(($event.target as HTMLSelectElement).value as RuleAction)"
+                >
+                  <option v-for="entry in actions" :key="entry.value" :value="entry.value">
+                    {{ entry.label }}
+                  </option>
+                </select>
+              </label>
+              <label class="pa-field">
+                <span>区域</span>
+                <select
+                  :value="state.zoneId ?? ''"
+                  @change="setZone(($event.target as HTMLSelectElement).value || null)"
+                >
+                  <option value="">整个场所</option>
+                  <option v-for="zone in bundle.zones" :key="zone.zone_id" :value="zone.zone_id">
+                    {{ zone.display_name }}
+                  </option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <PlaceRealitySection :bundle="bundle" />
+
+          <PlaceDetailsSections :bundle="bundle" />
+
+          <ClaimRequest :place-id="bundle.place.place_id" />
         </div>
-      </section>
-
-      <PlaceRealitySection :bundle="bundle" />
-
-      <PlaceDetailsSections :bundle="bundle" />
-
-      <ClaimRequest :place-id="bundle.place.place_id" />
+        <PlaceInfoAside :bundle="bundle" @map="router.push('/map')" />
+      </div>
     </template>
   </section>
 </template>

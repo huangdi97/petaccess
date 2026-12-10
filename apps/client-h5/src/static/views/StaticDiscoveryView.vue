@@ -3,17 +3,14 @@
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { state, runSearch, setAction, setCity, setQueryRole } from "../store";
-import { CATEGORY_LABELS } from "../labels";
 import SearchFilters from "../components/SearchFilters.vue";
-import SearchContext from "../components/SearchContext.vue";
+import HomeHero from "../components/HomeHero.vue";
 import SearchResults from "../components/SearchResults.vue";
 import DiscoveryTail from "../components/DiscoveryTail.vue";
-import CityCard from "../components/CityCard.vue";
 import QuickEntries from "../components/QuickEntries.vue";
 
 const router = useRouter();
 
-const categories = Object.entries(CATEGORY_LABELS);
 const coverage = computed(() => state.manifest?.coverage_statistics ?? null);
 /** 没有查询就没有结果：这页负责回答，不负责陈列。 */
 const hasQuery = computed(
@@ -141,11 +138,22 @@ onMounted(() => {
       @all="router.push('/spaces')"
     />
 
-    <div v-if="state.searching" class="pa-skeleton" aria-hidden="true">
-      <span class="pa-skeleton-row"></span>
-      <span class="pa-skeleton-row"></span>
-      <span class="pa-skeleton-row"></span>
-    </div>
+    <HomeHero
+      :cities="state.cities"
+      :city-id="state.cityId"
+      :query-role="state.queryRole"
+      :action="state.action"
+      :areas="state.placeAreas"
+      :place-count="coverage?.places ?? 0"
+      :rule-count="coverage?.rules ?? 0"
+      :source-count="coverage?.sources ?? 0"
+      :is-fixture="state.manifest?.publication_status === 'development_fixture'"
+      :category="state.searchCategory"
+      @city="setCity"
+      @role="setQueryRole"
+      @action="setAction"
+      @category="pickCategory"
+    />
 
     <SearchResults
       :empty-copy="emptyCopy"
