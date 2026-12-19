@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="分类示意图">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2c8"/><stop offset="1" stop-color="#d8a875"/></linearGradient></defs>
+  <rect width="480" height="320" fill="url(#g)"/>
+  <rect x="0" y="0" width="480" height="86" fill="#8c4a35"/>
+  <g fill="#c96a4a"><rect x="0" y="86" width="60" height="22"/><rect x="120" y="86" width="60" height="22"/><rect x="240" y="86" width="60" height="22"/><rect x="360" y="86" width="60" height="22"/></g>
+  <rect x="52" y="130" width="180" height="128" rx="6" fill="#f2c98f" opacity="0.9"/>
+  <rect x="64" y="142" width="156" height="104" rx="4" fill="#fbe6bf"/>
+  <g fill="#6d4a33"><rect x="252" y="196" width="150" height="10" rx="4"/><rect x="266" y="206" width="10" height="58"/><rect x="378" y="206" width="10" height="58"/></g>
+  <g fill="#5c3b28"><rect x="424" y="150" width="8" height="70"/><circle cx="428" cy="140" r="26"/><circle cx="404" cy="160" r="16"/></g>
+  <circle cx="300" cy="176" r="16" fill="#fff6e2"/><rect x="292" y="190" width="16" height="8" rx="3" fill="#fff6e2"/>
+</svg>

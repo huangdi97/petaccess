@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="分类示意图">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5ecec"/><stop offset="1" stop-color="#6fb3b5"/></linearGradient></defs>
+  <rect width="480" height="320" fill="url(#g)"/>
+  <rect x="0" y="150" width="480" height="10" rx="5" fill="#e8f4f4"/>
+  <g fill="#3f7f83"><rect x="86" y="160" width="14" height="112"/><rect x="330" y="160" width="14" height="112"/><rect x="60" y="272" width="320" height="12" rx="6"/></g>
+  <rect x="110" y="112" width="210" height="44" rx="6" fill="#2f6a6e"/>
+  <g fill="#cfeaea"><rect x="124" y="124" width="40" height="20" rx="3"/><rect x="172" y="124" width="40" height="20" rx="3"/><rect x="220" y="124" width="40" height="20" rx="3"/><rect x="268" y="124" width="38" height="20" rx="3"/></g>
+  <rect x="356" y="188" width="96" height="58" rx="8" fill="#f4fbfb"/>
+  <g fill="#8fc3c4"><rect x="366" y="200" width="76" height="8" rx="4"/><rect x="366" y="216" width="52" height="8" rx="4"/></g>
+  <circle cx="380" cy="262" r="14" fill="#2f6a6e"/><circle cx="428" cy="262" r="14" fill="#2f6a6e"/>
+  <path d="M0 288 Q120 268 240 288 T480 282 V320 H0 Z" fill="#3f7f83" opacity="0.5"/>
+</svg>

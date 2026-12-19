@@ -66,6 +66,18 @@ CC0 / 公有领域 / CC BY / CC BY-SA 的图片，输出：
 自动填一个没人看过的图等于伪造审核；选哪张是判断，不是程序的决定。
 人工挑好后，按 `PlaceMediaRecord` 写进对应候选的 `media`，再 `pnpm data:build`。
 
+## 分类占位图（没照片时显示什么）
+
+没有实拍头图/照片的场所，卡片与头图使用**分类占位图**，并固定带「示意图」角标。
+
+- 放图位置：`apps/client-h5/public-static/media/placeholders/`
+- 文件名：`<类别>.jpg`（也支持 jpeg / png / webp / svg），例如 `park.jpg`、`restaurant.jpg`、`mall.jpg`、`transit.jpg`
+- 已有别名：`cafe/coffee/dining → restaurant`，`metro/bus/station → transit`
+- 查找顺序：该类别 → 退回 `park` → 都没有则显示图标块。**任何情况下都不会出现裂图**
+- 仓库自带的 `park.svg / restaurant.svg / mall.svg / transit.svg` 只是占位底图，删掉换成自己的照片即可，不用改代码
+
+换图只需重新 `pnpm build:web:static`。
+
 ## 验证
 
 ```

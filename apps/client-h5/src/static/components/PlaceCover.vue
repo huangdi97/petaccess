@@ -6,6 +6,9 @@ import PlaceTypeGlyph from "../../components/domain/PlaceTypeGlyph.vue";
 import { datasetFileUrl, type PlaceBundle } from "../runtime";
 import { categoryLabel } from "../labels";
 
+import { PLACEHOLDER_LABEL } from "../placeholders";
+import PlaceholderImage from "./PlaceholderImage.vue";
+
 const props = defineProps<{ bundle: PlaceBundle }>();
 const router = useRouter();
 const failed = ref<string[]>([]);
@@ -73,8 +76,22 @@ function back() {
       </figcaption>
     </figure>
     <div v-else class="pa-cover-empty">
-      <PlaceTypeGlyph :place-type="bundle.place.category" size="sm" />
-      {{ categoryLabel(bundle.place.category) }} · 暂无头图
+      <div class="pa-cover-placeholder">
+        <PlaceholderImage :category="bundle.place.category">
+          <template #badge>
+            <span class="pa-cover-placeholder-label">{{ PLACEHOLDER_LABEL }}</span>
+          </template>
+          <template #fallback>
+            <span class="pa-cover-placeholder-icon">
+              <PlaceTypeGlyph :place-type="bundle.place.category" size="sm" />
+              {{ categoryLabel(bundle.place.category) }}
+            </span>
+          </template>
+        </PlaceholderImage>
+      </div>
+      <p class="pa-cover-empty-line">
+        {{ categoryLabel(bundle.place.category) }} · 暂无实拍头图，上图为同类{{ PLACEHOLDER_LABEL }}
+      </p>
     </div>
   </div>
 </template>
