@@ -83,6 +83,12 @@ test("every shenzhen source URL is http(s) and registered to S1..S30", () => {
     // A source cited by more than one place is published once per place with a
     // place suffix, because the registry gate resolves sources per candidate
     // while the bundle gate forbids duplicate source_id in one city.
+    if (/^sz-src-osm-nominatim(?:-[a-z0-9-]+)?$/.test(source.source_id)) {
+      // OSM is an extra, openly licensed reference outside the S1..S30 pack.
+      assert.equal(source.rights, "open_license", `${source.source_id} must carry its open licence`);
+      assert.match(source.url ?? "", /^https?:\/\//, `${source.source_id} needs a URL`);
+      continue;
+    }
     const match = /^sz-src-s(\d{1,2})(?:-[a-z0-9-]+)?$/.exec(source.source_id);
     assert.ok(match, `unexpected shenzhen source id ${source.source_id}`);
     const packRef = Number(match[1]);
@@ -214,8 +220,11 @@ test("no shenzhen place publishes a coordinate it cannot source", () => {
       `${place.display_name} cites unknown coordinate source ${place.coordinate_source}`,
     );
   }
-  // Only 景田北六街's POI coordinate is printed in the pack; the rest publish null.
-  assert.equal(withCoordinate, 1);
+  // One coordinate comes from the pack, seven more were matched by exact name against
+  // OpenStreetMap; both carry a coordinate_source. The rest publish null on purpose.
+  assert.ok(withCoordinate >= 8, `expected at least 8 sourced coordinates, got ${withCoordinate}`);
+  const fromOsm = places.filter((place) => (place.coordinate_source ?? "").startsWith("sz-src-osm-nominatim"));
+  assert.ok(fromOsm.length >= 7, "OSM-matched coordinates must name their source");
 });
 
 test("shenzhen reality records are dated, sourced and publishable", () => {

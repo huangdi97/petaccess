@@ -1,0 +1,346 @@
+{
+  "city": "shenzhen",
+  "generated_at": "2026-12-19T17:31:54",
+  "note": "候选清单：人工挑选、确认授权与署名的照片，才写进 media.json。",
+  "source_proposal": {
+    "source_id": "sz-src-wikimedia-commons",
+    "source_type": "external_web_reference",
+    "title": "Wikimedia Commons（自由许可）",
+    "url": "https://commons.wikimedia.org/",
+    "issuer": "Wikimedia Commons contributors",
+    "rights": "open_license"
+  },
+  "places": [
+    {
+      "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
+      "display_name": "深圳湾公园",
+      "search_error": null,
+      "candidates": [
+        {
+          "title": "File:Shenzhen Metro Line 9 Shenzhen Bay Park Sta Platform.jpg",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Shenzhen_Metro_Line_9_Shenzhen_Bay_Park_Sta_Platform.jpg/960px-Shenzhen_Metro_Line_9_Shenzhen_Bay_Park_Sta_Platform.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Shenzhen_Metro_Line_9_Shenzhen_Bay_Park_Sta_Platform.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Shenzhen_Metro_Line_9_Shenzhen_Bay_Park_Sta_Platform.jpg",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "artist": "Wahsaw",
+          "credit": "Own work"
+        },
+        {
+          "title": "File:全景图 深圳湾公园 远看香港 - By 科技小辛 - panoramio.jpg",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/%E5%85%A8%E6%99%AF%E5%9B%BE_%E6%B7%B1%E5%9C%B3%E6%B9%BE%E5%85%AC%E5%9B%AD_%E8%BF%9C%E7%9C%8B%E9%A6%99%E6%B8%AF_-_By_%E7%A7%91%E6%8A%80%E5%B0%8F%E8%BE%9B_-_panoramio.jpg/960px-%E5%85%A8%E6%99%AF%E5%9B%BE_%E6%B7%B1%E5%9C%B3%E6%B9%BE%E5%85%AC%E5%9B%AD_%E8%BF%9C%E7%9C%8B%E9%A6%99%E6%B8%AF_-_By_%E7%A7%91%E6%8A%80%E5%B0%8F%E8%BE%9B_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/%E5%85%A8%E6%99%AF%E5%9B%BE_%E6%B7%B1%E5%9C%B3%E6%B9%BE%E5%85%AC%E5%9B%AD_%E8%BF%9C%E7%9C%8B%E9%A6%99%E6%B8%AF_-_By_%E7%A7%91%E6%8A%80%E5%B0%8F%E8%BE%9B_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E5%85%A8%E6%99%AF%E5%9B%BE_%E6%B7%B1%E5%9C%B3%E6%B9%BE%E5%85%AC%E5%9B%AD_%E8%BF%9C%E7%9C%8B%E9%A6%99%E6%B8%AF_-_By_%E7%A7%91%E6%8A%80%E5%B0%8F%E8%BE%9B_-_panoramio.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "artist": "科技小辛",
+          "credit": "https://web.archive.org/web/20161027071022/http://www.panoramio.com/photo/82479616"
+        },
+        {
+          "title": "File:深圳湾公园 - panoramio.jpg",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/%E6%B7%B1%E5%9C%B3%E6%B9%BE%E5%85%AC%E5%9B%AD_-_panoramio.jpg/960px-%E6%B7%B1%E5%9C%B3%E6%B9%BE%E5%85%AC%E5%9B%AD_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/%E6%B7%B1%E5%9C%B3%E6%B9%BE%E5%85%AC%E5%9B%AD_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E6%B9%BE%E5%85%AC%E5%9B%AD_-_panoramio.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "artist": "wanghongliu",
+          "credit": "https://web.archive.org/web/20161029142506/http://www.panoramio.com/photo/92722732"
+        }
+      ]
+    },
+    {
+      "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
+      "display_name": "福田红树林生态公园",
+      "search_error": null,
+      "candidates": [
+        {
+          "title": "File:深圳市国土空间总体规划（2021－2035年）.pdf",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E6%80%BB%E4%BD%93%E8%A7%84%E5%88%92%EF%BC%882021%EF%BC%8D2035%E5%B9%B4%EF%BC%89.pdf/page1-960px-%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E6%80%BB%E4%BD%93%E8%A7%84%E5%88%92%EF%BC%882021%EF%BC%8D2035%E5%B9%B4%EF%BC%89.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E6%80%BB%E4%BD%93%E8%A7%84%E5%88%92%EF%BC%882021%EF%BC%8D2035%E5%B9%B4%EF%BC%89.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E6%80%BB%E4%BD%93%E8%A7%84%E5%88%92%EF%BC%882021%EF%BC%8D2035%E5%B9%B4%EF%BC%89.pdf",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "深圳市人民政府",
+          "credit": "https://qh.sz.gov.cn/attachment/1/1578/1578578/12160063.pdf"
+        }
+      ]
+    },
+    {
+      "place_id": "a7e6506b-14bb-4310-8809-08af7675251b",
+      "display_name": "梅林公园",
+      "search_error": null,
+      "candidates": [
+        {
+          "title": "File:靖州苗族侗族自治县生态环境保护条例.pdf",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/%E9%9D%96%E5%B7%9E%E8%8B%97%E6%97%8F%E4%BE%97%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E6%9D%A1%E4%BE%8B.pdf/page1-960px-%E9%9D%96%E5%B7%9E%E8%8B%97%E6%97%8F%E4%BE%97%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E6%9D%A1%E4%BE%8B.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/%E9%9D%96%E5%B7%9E%E8%8B%97%E6%97%8F%E4%BE%97%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E6%9D%A1%E4%BE%8B.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E9%9D%96%E5%B7%9E%E8%8B%97%E6%97%8F%E4%BE%97%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E6%9D%A1%E4%BE%8B.pdf",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "Q106032711",
+          "credit": "The file is from National Database of Laws and Regulations maintained by General Office of the Standing Committee of the National People's Congress of People's Republic of China. The file ID is NDAyOGFiY2M2MTI3Nzc5MzAxNjEyODBiZjM4YzRjYTM%3D."
+        },
+        {
+          "title": "File:深圳市蓝线优化调整方案图纸.pdf",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%93%9D%E7%BA%BF%E4%BC%98%E5%8C%96%E8%B0%83%E6%95%B4%E6%96%B9%E6%A1%88%E5%9B%BE%E7%BA%B8.pdf/page1-960px-%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%93%9D%E7%BA%BF%E4%BC%98%E5%8C%96%E8%B0%83%E6%95%B4%E6%96%B9%E6%A1%88%E5%9B%BE%E7%BA%B8.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%93%9D%E7%BA%BF%E4%BC%98%E5%8C%96%E8%B0%83%E6%95%B4%E6%96%B9%E6%A1%88%E5%9B%BE%E7%BA%B8.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%93%9D%E7%BA%BF%E4%BC%98%E5%8C%96%E8%B0%83%E6%95%B4%E6%96%B9%E6%A1%88%E5%9B%BE%E7%BA%B8.pdf",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "深圳市规划和自然资源局、深圳市水务局",
+          "credit": "深圳市规划和自然资源局 (2020-07-23). 深圳市蓝线优化调整方案."
+        },
+        {
+          "title": "File:深圳市轨道交通线网规划(2016-2035).pdf",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E7%BA%BF%E7%BD%91%E8%A7%84%E5%88%92%282016-2035%29.pdf/page1-960px-%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E7%BA%BF%E7%BD%91%E8%A7%84%E5%88%92%282016-2035%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E7%BA%BF%E7%BD%91%E8%A7%84%E5%88%92%282016-2035%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E5%B8%82%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A%E7%BA%BF%E7%BD%91%E8%A7%84%E5%88%92(2016-2035).pdf",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "深圳市规划和国土资源委员会(市海洋局)",
+          "credit": "深圳市规划和国土资源委员会(市海洋局) (November 2017)       深圳市轨道交通线网规划(2016-2035)"
+        }
+      ]
+    },
+    {
+      "place_id": "d5bf37bb-9daa-4d74-a098-7b76270000ba",
+      "display_name": "莲花山公园",
+      "search_error": null,
+      "candidates": [
+        {
+          "title": "File:2014年春节的莲花山公园 - panoramio.jpg",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/2014%E5%B9%B4%E6%98%A5%E8%8A%82%E7%9A%84%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD_-_panoramio.jpg/960px-2014%E5%B9%B4%E6%98%A5%E8%8A%82%E7%9A%84%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/2014%E5%B9%B4%E6%98%A5%E8%8A%82%E7%9A%84%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:2014%E5%B9%B4%E6%98%A5%E8%8A%82%E7%9A%84%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD_-_panoramio.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "artist": "wanghongliu",
+          "credit": "https://web.archive.org/web/20161029171314/http://www.panoramio.com/photo/102814631"
+        },
+        {
+          "title": "File:2014年春节莲花山公园 - panoramio.jpg",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/2014%E5%B9%B4%E6%98%A5%E8%8A%82%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD_-_panoramio.jpg/960px-2014%E5%B9%B4%E6%98%A5%E8%8A%82%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/2014%E5%B9%B4%E6%98%A5%E8%8A%82%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:2014%E5%B9%B4%E6%98%A5%E8%8A%82%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD_-_panoramio.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "artist": "wanghongliu",
+          "credit": "https://web.archive.org/web/20161030010947/http://www.panoramio.com/photo/102814640"
+        },
+        {
+          "title": "File:莲花山公园（深圳）.jpg",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD%EF%BC%88%E6%B7%B1%E5%9C%B3%EF%BC%89.jpg/960px-%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD%EF%BC%88%E6%B7%B1%E5%9C%B3%EF%BC%89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD%EF%BC%88%E6%B7%B1%E5%9C%B3%EF%BC%89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E8%8E%B2%E8%8A%B1%E5%B1%B1%E5%85%AC%E5%9B%AD%EF%BC%88%E6%B7%B1%E5%9C%B3%EF%BC%89.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "artist": "X-SHLIED",
+          "credit": "Own work"
+        }
+      ]
+    },
+    {
+      "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
+      "display_name": "景田北六街宠物主题公园",
+      "search_error": null,
+      "candidates": []
+    },
+    {
+      "place_id": "58ce0198-22e1-4591-9231-254c5e2ca392",
+      "display_name": "大雁山森林公园",
+      "search_error": null,
+      "candidates": [
+        {
+          "title": "File:江门市国土空间总体规划（2021—2035年）.pdf",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%E6%B1%9F%E9%97%A8%E5%B8%82%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E6%80%BB%E4%BD%93%E8%A7%84%E5%88%92%EF%BC%882021%E2%80%942035%E5%B9%B4%EF%BC%89.pdf/page1-960px-%E6%B1%9F%E9%97%A8%E5%B8%82%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E6%80%BB%E4%BD%93%E8%A7%84%E5%88%92%EF%BC%882021%E2%80%942035%E5%B9%B4%EF%BC%89.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/%E6%B1%9F%E9%97%A8%E5%B8%82%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E6%80%BB%E4%BD%93%E8%A7%84%E5%88%92%EF%BC%882021%E2%80%942035%E5%B9%B4%EF%BC%89.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B1%9F%E9%97%A8%E5%B8%82%E5%9B%BD%E5%9C%9F%E7%A9%BA%E9%97%B4%E6%80%BB%E4%BD%93%E8%A7%84%E5%88%92%EF%BC%882021%E2%80%942035%E5%B9%B4%EF%BC%89.pdf",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "江门市人民政府",
+          "credit": "http://www.jiangmen.gov.cn/attachment/0/334/334211/3274232.pdf"
+        },
+        {
+          "title": "File:江门市国民经济和社会发展第十四个五年规划和2035年远景目标纲要.pdf",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/%E6%B1%9F%E9%97%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%AC%AC%E5%8D%81%E5%9B%9B%E4%B8%AA%E4%BA%94%E5%B9%B4%E8%A7%84%E5%88%92%E5%92%8C2035%E5%B9%B4%E8%BF%9C%E6%99%AF%E7%9B%AE%E6%A0%87%E7%BA%B2%E8%A6%81.pdf/page1-960px-%E6%B1%9F%E9%97%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%AC%AC%E5%8D%81%E5%9B%9B%E4%B8%AA%E4%BA%94%E5%B9%B4%E8%A7%84%E5%88%92%E5%92%8C2035%E5%B9%B4%E8%BF%9C%E6%99%AF%E7%9B%AE%E6%A0%87%E7%BA%B2%E8%A6%81.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/%E6%B1%9F%E9%97%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%AC%AC%E5%8D%81%E5%9B%9B%E4%B8%AA%E4%BA%94%E5%B9%B4%E8%A7%84%E5%88%92%E5%92%8C2035%E5%B9%B4%E8%BF%9C%E6%99%AF%E7%9B%AE%E6%A0%87%E7%BA%B2%E8%A6%81.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B1%9F%E9%97%A8%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%AC%AC%E5%8D%81%E5%9B%9B%E4%B8%AA%E4%BA%94%E5%B9%B4%E8%A7%84%E5%88%92%E5%92%8C2035%E5%B9%B4%E8%BF%9C%E6%99%AF%E7%9B%AE%E6%A0%87%E7%BA%B2%E8%A6%81.pdf",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "江门市人民政府",
+          "credit": "http://www.jiangmen.gov.cn/attachment/0/242/242836/2332974.pdf"
+        }
+      ]
+    },
+    {
+      "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
+      "display_name": "泥岗东路宠物友好口袋公园",
+      "search_error": null,
+      "candidates": []
+    },
+    {
+      "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
+      "display_name": "四海公园宠物乐园",
+      "search_error": null,
+      "candidates": []
+    },
+    {
+      "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
+      "display_name": "云曦萌宠绿地小游园",
+      "search_error": null,
+      "candidates": [
+        {
+          "title": "File:CADAL06210311 皇清經解：四書考異.djvu",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/CADAL06210311_%E7%9A%87%E6%B8%85%E7%B6%93%E8%A7%A3%EF%BC%9A%E5%9B%9B%E6%9B%B8%E8%80%83%E7%95%B0.djvu/page1-960px-CADAL06210311_%E7%9A%87%E6%B8%85%E7%B6%93%E8%A7%A3%EF%BC%9A%E5%9B%9B%E6%9B%B8%E8%80%83%E7%95%B0.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/CADAL06210311_%E7%9A%87%E6%B8%85%E7%B6%93%E8%A7%A3%EF%BC%9A%E5%9B%9B%E6%9B%B8%E8%80%83%E7%95%B0.djvu?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:CADAL06210311_%E7%9A%87%E6%B8%85%E7%B6%93%E8%A7%A3%EF%BC%9A%E5%9B%9B%E6%9B%B8%E8%80%83%E7%95%B0.djvu",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "翟灝（著）",
+          "credit": "Zhejiang University"
+        },
+        {
+          "title": "File:CADAL13030273 繡像福壽大紅袍（卷八）.djvu",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/CADAL13030273_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%85%AB%EF%BC%89.djvu/page1-960px-CADAL13030273_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%85%AB%EF%BC%89.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/CADAL13030273_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%85%AB%EF%BC%89.djvu?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:CADAL13030273_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%85%AB%EF%BC%89.djvu",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "（清）廢閑主人",
+          "credit": "Beijing Normal University"
+        },
+        {
+          "title": "File:CADAL11107826 新目錄學的一角落.djvu",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/CADAL11107826_%E6%96%B0%E7%9B%AE%E9%8C%84%E5%AD%B8%E7%9A%84%E4%B8%80%E8%A7%92%E8%90%BD.djvu/page1-960px-CADAL11107826_%E6%96%B0%E7%9B%AE%E9%8C%84%E5%AD%B8%E7%9A%84%E4%B8%80%E8%A7%92%E8%90%BD.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/CADAL11107826_%E6%96%B0%E7%9B%AE%E9%8C%84%E5%AD%B8%E7%9A%84%E4%B8%80%E8%A7%92%E8%90%BD.djvu?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:CADAL11107826_%E6%96%B0%E7%9B%AE%E9%8C%84%E5%AD%B8%E7%9A%84%E4%B8%80%E8%A7%92%E8%90%BD.djvu",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "王云五",
+          "credit": "Sichuan University"
+        }
+      ]
+    },
+    {
+      "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
+      "display_name": "洪湖东宠物乐园",
+      "search_error": null,
+      "candidates": []
+    },
+    {
+      "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
+      "display_name": "莲花北社区公园",
+      "search_error": null,
+      "candidates": [
+        {
+          "title": "File:重庆市人民政府关于公布第二批重庆市文物保护单位的通知（渝府发〔2009〕118号）.pdf",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/%E9%87%8D%E5%BA%86%E5%B8%82%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C%E5%85%B3%E4%BA%8E%E5%85%AC%E5%B8%83%E7%AC%AC%E4%BA%8C%E6%89%B9%E9%87%8D%E5%BA%86%E5%B8%82%E6%96%87%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%8D%95%E4%BD%8D%E7%9A%84%E9%80%9A%E7%9F%A5%EF%BC%88%E6%B8%9D%E5%BA%9C%E5%8F%91%E3%80%942009%E3%80%95118%E5%8F%B7%EF%BC%89.pdf/page1-960px-%E9%87%8D%E5%BA%86%E5%B8%82%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C%E5%85%B3%E4%BA%8E%E5%85%AC%E5%B8%83%E7%AC%AC%E4%BA%8C%E6%89%B9%E9%87%8D%E5%BA%86%E5%B8%82%E6%96%87%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%8D%95%E4%BD%8D%E7%9A%84%E9%80%9A%E7%9F%A5%EF%BC%88%E6%B8%9D%E5%BA%9C%E5%8F%91%E3%80%942009%E3%80%95118%E5%8F%B7%EF%BC%89.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/%E9%87%8D%E5%BA%86%E5%B8%82%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C%E5%85%B3%E4%BA%8E%E5%85%AC%E5%B8%83%E7%AC%AC%E4%BA%8C%E6%89%B9%E9%87%8D%E5%BA%86%E5%B8%82%E6%96%87%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%8D%95%E4%BD%8D%E7%9A%84%E9%80%9A%E7%9F%A5%EF%BC%88%E6%B8%9D%E5%BA%9C%E5%8F%91%E3%80%942009%E3%80%95118%E5%8F%B7%EF%BC%89.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E5%B8%82%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C%E5%85%B3%E4%BA%8E%E5%85%AC%E5%B8%83%E7%AC%AC%E4%BA%8C%E6%89%B9%E9%87%8D%E5%BA%86%E5%B8%82%E6%96%87%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%8D%95%E4%BD%8D%E7%9A%84%E9%80%9A%E7%9F%A5%EF%BC%88%E6%B8%9D%E5%BA%9C%E5%8F%91%E3%80%942009%E3%80%95118%E5%8F%B7%EF%BC%89.pdf",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "重庆市人民政府",
+          "credit": "\"重庆市人民政府关于公布第二批重庆市文物保护单位的通知\". 重庆市人民政府公报 2010 (1): 12-17. Template:CNKI."
+        },
+        {
+          "title": "File:广东省历史文化街区广州市传统中轴线（近代）历史文化街区保护规划（2021-2035年）.pdf",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%E5%B9%BF%E5%B7%9E%E5%B8%82%E4%BC%A0%E7%BB%9F%E4%B8%AD%E8%BD%B4%E7%BA%BF%EF%BC%88%E8%BF%91%E4%BB%A3%EF%BC%89%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%E4%BF%9D%E6%8A%A4%E8%A7%84%E5%88%92%EF%BC%882021-2035%E5%B9%B4%EF%BC%89.pdf/page1-960px-%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%E5%B9%BF%E5%B7%9E%E5%B8%82%E4%BC%A0%E7%BB%9F%E4%B8%AD%E8%BD%B4%E7%BA%BF%EF%BC%88%E8%BF%91%E4%BB%A3%EF%BC%89%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%E4%BF%9D%E6%8A%A4%E8%A7%84%E5%88%92%EF%BC%882021-2035%E5%B9%B4%EF%BC%89.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%E5%B9%BF%E5%B7%9E%E5%B8%82%E4%BC%A0%E7%BB%9F%E4%B8%AD%E8%BD%B4%E7%BA%BF%EF%BC%88%E8%BF%91%E4%BB%A3%EF%BC%89%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%E4%BF%9D%E6%8A%A4%E8%A7%84%E5%88%92%EF%BC%882021-2035%E5%B9%B4%EF%BC%89.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E5%B9%BF%E4%B8%9C%E7%9C%81%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%E5%B9%BF%E5%B7%9E%E5%B8%82%E4%BC%A0%E7%BB%9F%E4%B8%AD%E8%BD%B4%E7%BA%BF%EF%BC%88%E8%BF%91%E4%BB%A3%EF%BC%89%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E8%A1%97%E5%8C%BA%E4%BF%9D%E6%8A%A4%E8%A7%84%E5%88%92%EF%BC%882021-2035%E5%B9%B4%EF%BC%89.pdf",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "广州市规划和自然资源局",
+          "credit": "https://ghzyj.gz.gov.cn/zwgk/ztzl/fjxzcjgxsdgzghzyzxd/tdsxlcsxhlsgxcc/content/post_9233717.html"
+        },
+        {
+          "title": "File:韶关市国民经济和社会发展第十四个五年规划和二〇三五年远景目标纲要.pdf",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%E9%9F%B6%E5%85%B3%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%AC%AC%E5%8D%81%E5%9B%9B%E4%B8%AA%E4%BA%94%E5%B9%B4%E8%A7%84%E5%88%92%E5%92%8C%E4%BA%8C%E3%80%87%E4%B8%89%E4%BA%94%E5%B9%B4%E8%BF%9C%E6%99%AF%E7%9B%AE%E6%A0%87%E7%BA%B2%E8%A6%81.pdf/page1-960px-%E9%9F%B6%E5%85%B3%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%AC%AC%E5%8D%81%E5%9B%9B%E4%B8%AA%E4%BA%94%E5%B9%B4%E8%A7%84%E5%88%92%E5%92%8C%E4%BA%8C%E3%80%87%E4%B8%89%E4%BA%94%E5%B9%B4%E8%BF%9C%E6%99%AF%E7%9B%AE%E6%A0%87%E7%BA%B2%E8%A6%81.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/%E9%9F%B6%E5%85%B3%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%AC%AC%E5%8D%81%E5%9B%9B%E4%B8%AA%E4%BA%94%E5%B9%B4%E8%A7%84%E5%88%92%E5%92%8C%E4%BA%8C%E3%80%87%E4%B8%89%E4%BA%94%E5%B9%B4%E8%BF%9C%E6%99%AF%E7%9B%AE%E6%A0%87%E7%BA%B2%E8%A6%81.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E9%9F%B6%E5%85%B3%E5%B8%82%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%AC%AC%E5%8D%81%E5%9B%9B%E4%B8%AA%E4%BA%94%E5%B9%B4%E8%A7%84%E5%88%92%E5%92%8C%E4%BA%8C%E3%80%87%E4%B8%89%E4%BA%94%E5%B9%B4%E8%BF%9C%E6%99%AF%E7%9B%AE%E6%A0%87%E7%BA%B2%E8%A6%81.pdf",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "韶关市人民政府",
+          "credit": "https://www.sg.gov.cn/attachment/0/212/212464/2354459.pdf"
+        }
+      ]
+    },
+    {
+      "place_id": "56f0b713-b6ba-4bac-9f04-d4336688d489",
+      "display_name": "灵芝公园宠物区",
+      "search_error": null,
+      "candidates": []
+    },
+    {
+      "place_id": "97708364-89e3-4135-a5ce-95df10a85907",
+      "display_name": "龙岗河干流宠物游乐场",
+      "search_error": null,
+      "candidates": []
+    },
+    {
+      "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
+      "display_name": "罗芳公园郊野径",
+      "search_error": null,
+      "candidates": []
+    },
+    {
+      "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
+      "display_name": "南油社区宠物公园",
+      "search_error": null,
+      "candidates": [
+        {
+          "title": "File:云南省峨山彝族自治县城市管理条例.pdf",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%E4%BA%91%E5%8D%97%E7%9C%81%E5%B3%A8%E5%B1%B1%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF%E5%9F%8E%E5%B8%82%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B.pdf/page1-960px-%E4%BA%91%E5%8D%97%E7%9C%81%E5%B3%A8%E5%B1%B1%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF%E5%9F%8E%E5%B8%82%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/%E4%BA%91%E5%8D%97%E7%9C%81%E5%B3%A8%E5%B1%B1%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF%E5%9F%8E%E5%B8%82%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97%E7%9C%81%E5%B3%A8%E5%B1%B1%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF%E5%9F%8E%E5%B8%82%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B.pdf",
+          "license": "Public domain",
+          "license_url": null,
+          "artist": "Q106032350",
+          "credit": "The file is from National Database of Laws and Regulations maintained by General Office of the Standing Committee of the National People's Congress of People's Republic of China. The file ID is ZmY4MDgwODE3MmE3N2EzMTAxNzJiNWQ1NWEyMTAzZGM%3D."
+        }
+      ]
+    },
+    {
+      "place_id": "56a50d6e-4f6a-4a73-af13-341af9431849",
+      "display_name": "虹桥公园",
+      "search_error": null,
+      "candidates": [
+        {
+          "title": "File:虹桥公园A.jpg",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%ADA.jpg/960px-%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%ADA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%ADA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%ADA.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "artist": "重庆轨交18",
+          "credit": "Own work"
+        },
+        {
+          "title": "File:虹桥公园站站厅.jpg",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%AD%E7%AB%99%E7%AB%99%E5%8E%85.jpg/960px-%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%AD%E7%AB%99%E7%AB%99%E5%8E%85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%AD%E7%AB%99%E7%AB%99%E5%8E%85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%AD%E7%AB%99%E7%AB%99%E5%8E%85.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "artist": "Lhzss8",
+          "credit": "Own work"
+        },
+        {
+          "title": "File:虹桥公园站A出口.jpg",
+          "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%AD%E7%AB%99A%E5%87%BA%E5%8F%A3.jpg/960px-%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%AD%E7%AB%99A%E5%87%BA%E5%8F%A3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%AD%E7%AB%99A%E5%87%BA%E5%8F%A3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E8%99%B9%E6%A1%A5%E5%85%AC%E5%9B%AD%E7%AB%99A%E5%87%BA%E5%8F%A3.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "artist": "Lhzss8",
+          "credit": "Own work"
+        }
+      ]
+    },
+    {
+      "place_id": "379ef22a-1f67-42cd-b783-e27357345e44",
+      "display_name": "宠物友好巴士 H239 线",
+      "search_error": null,
+      "candidates": []
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>点图取坐标 · PetAccess 数据工具</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, "Microsoft YaHei", sans-serif;
+      }
+      body {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        height: 100vh;
+      }
+      aside {
+        overflow: auto;
+        padding: 14px;
+        border-right: 1px solid #ddd;
+        background: #fafafa;
+      }
+      #map {
+        height: 100%;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      p,
+      li {
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        margin: 8px 0 2px;
+      }
+      input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 12px;
+        padding: 4px 6px;
+      }
+      button {
+        font-size: 12px;
+        padding: 6px 10px;
+        margin: 6px 6px 0 0;
+        cursor: pointer;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        padding: 4px 6px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      li:hover {
+        background: #eef2ef;
+      }
+      li[aria-current="true"] {
+        background: #315c49;
+        color: #fff;
+      }
+      li.done::after {
+        content: " ✓";
+        color: #2e7d32;
+      }
+      li.done[aria-current="true"]::after {
+        color: #fff;
+      }
+      textarea {
+        width: 100%;
+        height: 120px;
+        font-family: ui-monospace, monospace;
+        font-size: 11px;
+      }
+      .hint {
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h1>点图取坐标</h1>
+      <p class="hint">
+        选一个场所 → 在地图上点它真实的位置 → 点「确定这张」。最后导出补丁，交给
+        <code>tools/datasets/apply-coords.mjs</code>。坐标只存在本页，保存后的 JSON 才是产出。
+      </p>
+
+      <label for="key">高德 Web端(JS API) Key</label>
+      <input id="key" type="text" autocomplete="off" />
+      <label for="code">安全密钥（jscode）</label>
+      <input id="code" type="text" autocomplete="off" />
+      <button type="button" id="load">载入地图与场所</button>
+
+      <label for="file">或者手动选择 places.json</label>
+      <input id="file" type="file" accept=".json" />
+
+      <p class="hint" id="status"></p>
+      <ul id="list"></ul>
+
+      <p>
+        <button type="button" id="confirm" disabled>确定这张（当前选中场所）</button>
+        <button type="button" id="export" disabled>导出补丁 JSON</button>
+      </p>
+      <textarea id="out" readonly placeholder="导出后出现在这里"></textarea>
+    </aside>
+    <div id="map"></div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const state = { places: [], picked: new Map(), current: null, marker: null, map: null };
+
+      $("key").value = localStorage.getItem("petaccess.geopick.key") ?? "";
+      $("code").value = localStorage.getItem("petaccess.geopick.code") ?? "";
+
+      function setStatus(text) {
+        $("status").textContent = text;
+      }
+
+      function renderList() {
+        const list = $("list");
+        list.innerHTML = "";
+        for (const place of state.places) {
+          const item = document.createElement("li");
+          const done = state.picked.has(place.place_id) || place.location != null;
+          item.textContent = `${place.display_name} · ${place.administrative_area_name ?? ""}`;
+          if (done) item.classList.add("done");
+          item.setAttribute("aria-current", String(state.current === place.place_id));
+          item.onclick = () => {
+            state.current = place.place_id;
+            renderList();
+            const coords = state.picked.get(place.place_id) ?? place.location;
+            if (coords && state.map) state.map.setCenter([coords.lng, coords.lat]);
+          };
+          list.appendChild(item);
+        }
+      }
+
+      async function loadMap() {
+        const key = $("key").value.trim();
+        const code = $("code").value.trim();
+        if (!key) return setStatus("先填 Key。");
+        localStorage.setItem("petaccess.geopick.key", key);
+        localStorage.setItem("petaccess.geopick.code", code);
+        window._AMapSecurityConfig = { securityJsCode: code };
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = `https://webapi.amap.com/maps?v=2.0&key=${encodeURIComponent(key)}`;
+          script.onload = resolve;
+          script.onerror = () => reject(new Error("高德加载失败：检查 Key 与白名单"));
+          document.head.appendChild(script);
+        });
+        state.map = new window.AMap.Map("map", { zoom: 11, center: [114.06, 22.54] });
+        state.map.on("click", (event) => {
+          state.marker?.setPosition(event.lnglat);
+          if (!state.marker) {
+            state.marker = new window.AMap.Marker({ position: event.lnglat, anchor: "bottom-center" });
+            state.map.add(state.marker);
+          }
+          $("confirm").disabled = state.current == null;
+          setStatus(`已取点 ${event.lnglat.getLat().toFixed(6)}, ${event.lnglat.getLng().toFixed(6)}`);
+        });
+        setStatus(state.places.length ? "地图就绪，选左侧场所后点地图。" : "地图就绪，再载入场所。");
+      }
+
+      function loadPlaces(text) {
+        const raw = JSON.parse(text);
+        const list = Array.isArray(raw) ? raw : (raw.places ?? Object.values(raw.places ?? {}));
+        state.places = list;
+        renderList();
+      }
+
+      async function fetchDefaultPlaces() {
+        for (const path of [
+          "../../datasets/public-data/cities/shenzhen/places.json",
+          "./places.json",
+        ]) {
+          try {
+            const response = await fetch(path);
+            if (response.ok) {
+              loadPlaces(await response.text());
+              setStatus(`已载入 ${state.places.length} 个场所（${path}）`);
+              return;
+            }
+          } catch {
+            /* try the next path */
+          }
+        }
+        setStatus("没找到 places.json，请用上面的文件选择框手动选。");
+      }
+
+      $("load").onclick = async () => {
+        try {
+          await loadMap();
+          await fetchDefaultPlaces();
+        } catch (error) {
+          setStatus(error.message);
+        }
+      };
+
+      $("file").onchange = async (event) => {
+        const file = event.target.files[0];
+        if (file) loadPlaces(await file.text());
+      };
+
+      $("confirm").onclick = () => {
+        if (!state.current || !state.marker) return;
+        const position = state.marker.getPosition();
+        state.picked.set(state.current, { lat: position.getLat(), lng: position.getLng() });
+        renderList();
+        $("export").disabled = state.picked.size === 0;
+        setStatus(`已记录 ${state.picked.size} 个坐标`);
+      };
+
+      $("export").onclick = () => {
+        const now = new Date().toISOString().slice(0, 19);
+        const byId = new Map(state.places.map((place) => [place.place_id, place]));
+        const patch = {
+          city: "shenzhen",
+          generated_at: now,
+          method: "tools/geo-pick 人工在地图上点选",
+          source: {
+            source_id: "sz-src-manual-pick",
+            source_type: "external_web_reference",
+            title: "人工在地图上点选（编辑判断）",
+            url: "https://www.amap.com/",
+            issuer: "PetAccess 编辑",
+            directness: "direct",
+            scope: "深圳",
+            issued_at: now,
+            retrieved_at: now,
+            rights: "open_license",
+            issuer_verification: "not_verified_by_this_import",
+            evidence_strength: "editorial_judgement",
+          },
+          places: {},
+        };
+        for (const [place_id, coords] of state.picked) {
+          patch.places[place_id] = {
+            display_name: byId.get(place_id)?.display_name ?? place_id,
+            lat: Number(coords.lat.toFixed(6)),
+            lng: Number(coords.lng.toFixed(6)),
+            matched_name: byId.get(place_id)?.display_name ?? place_id,
+            matched_display_name: "人工点选",
+          };
+        }
+        $("out").value = JSON.stringify(patch, null, 2);
+        setStatus(`导出 ${state.picked.size} 个坐标，复制进 datasets/registry/shenzhen-coords-manual.json`);
+      };
+    </script>
+  </body>
+</html>

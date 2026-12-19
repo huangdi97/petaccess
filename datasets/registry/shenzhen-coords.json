@@ -1,0 +1,84 @@
+{
+  "city": "shenzhen",
+  "generated_at": "2026-12-20T00:00:00",
+  "method": "tools/datasets/geocode-osm.mjs（Nominatim 查询：名字完全相同且在深圳）",
+  "source": {
+    "source_id": "sz-src-osm-nominatim",
+    "source_type": "external_web_reference",
+    "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+    "url": "https://www.openstreetmap.org/copyright",
+    "issuer": "OpenStreetMap contributors",
+    "directness": "direct",
+    "scope": "深圳",
+    "issued_at": "2026-12-20T00:00:00",
+    "retrieved_at": "2026-12-20T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "not_verified_by_this_import",
+    "evidence_strength": "external_reference"
+  },
+  "places": {
+    "84cecf24-c534-48f3-9f68-5834f5773636": {
+      "display_name": "深圳湾公园",
+      "lat": 22.524489,
+      "lng": 113.987998,
+      "osm_type": "node",
+      "osm_id": 9062301243,
+      "matched_name": "深圳湾公园",
+      "matched_display_name": "深圳湾公园, 滨海大道, 金城社区, 沙头街道, 福田区, 深圳市, 广东省, 518000, 中国"
+    },
+    "985825b0-618e-42e8-8f5f-5593256528f2": {
+      "display_name": "福田红树林生态公园",
+      "lat": 22.511818,
+      "lng": 114.034732,
+      "osm_type": "way",
+      "osm_id": 545246937,
+      "matched_name": "福田红树林生态公园",
+      "matched_display_name": "福田红树林生态公园, 沙头街道, 福田区, 深圳市, 广东省, 518000, 中国"
+    },
+    "a7e6506b-14bb-4310-8809-08af7675251b": {
+      "display_name": "梅林公园",
+      "lat": 22.572111,
+      "lng": 114.03769,
+      "osm_type": "node",
+      "osm_id": 8624031074,
+      "matched_name": "梅林公园",
+      "matched_display_name": "梅林公园, 龙尾路, 龙尾社区, 梅林街道, 福田区, 深圳市, 广东省, 518000, 中国"
+    },
+    "d5bf37bb-9daa-4d74-a098-7b76270000ba": {
+      "display_name": "莲花山公园",
+      "lat": 22.556628,
+      "lng": 114.053239,
+      "osm_type": "way",
+      "osm_id": 41281446,
+      "matched_name": "莲花山公园",
+      "matched_display_name": "莲花山公园, 6030, 莲花街道, 福田区, 深圳市, 广东省, 518000, 中国"
+    },
+    "09827bd0-1c1f-4a51-83f9-2af070ac9b98": {
+      "display_name": "云曦萌宠绿地小游园",
+      "lat": 22.596016,
+      "lng": 113.899424,
+      "osm_type": "way",
+      "osm_id": 1425616099,
+      "matched_name": "云曦萌宠绿地小游园",
+      "matched_display_name": "云曦萌宠绿地小游园, 尖岗山大道, 布心社区, 新安街道, 宝安区, 深圳市, 广东省, 518100, 中国"
+    },
+    "876be62d-0a5f-47c2-be59-b4357ecab4d5": {
+      "display_name": "罗芳公园郊野径",
+      "lat": 22.55026,
+      "lng": 114.147953,
+      "osm_type": "way",
+      "osm_id": 390446116,
+      "matched_name": "罗芳公园郊野径",
+      "matched_display_name": "罗芳公园郊野径, 新兴社区, 黄贝街道, 罗湖区, 深圳市, 广东省, 518100, 中国"
+    },
+    "56a50d6e-4f6a-4a73-af13-341af9431849": {
+      "display_name": "虹桥公园",
+      "lat": 22.748204,
+      "lng": 113.953299,
+      "osm_type": "relation",
+      "osm_id": 17497367,
+      "matched_name": "虹桥公园",
+      "matched_display_name": "虹桥公园, 茶林路, 碧眼旧村, 光明街道, 光明区, 深圳市, 广东省, 518107, 中国"
+    }
+  }
+}

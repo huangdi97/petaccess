@@ -8,8 +8,13 @@
       "place": {
         "place_id": "11111111-1111-4111-8111-111111111111",
         "display_name": "示例滨江公园（虚构）",
-        "aliases": ["演示公园", "Demo Riverside Park"],
-        "pinyin": ["shilibinjiangongyuan"],
+        "aliases": [
+          "演示公园",
+          "Demo Riverside Park"
+        ],
+        "pinyin": [
+          "shilibinjiangongyuan"
+        ],
         "brand_id": null,
         "brand_name": null,
         "city_id": "demo",
@@ -17,7 +22,10 @@
         "administrative_area_name": "演示甲区",
         "category": "park",
         "address": "演示甲区示例路 1 号（虚构地址）",
-        "location": { "lat": 31.2304, "lng": 121.4737 },
+        "location": {
+          "lat": 31.2304,
+          "lng": 121.4737
+        },
         "coordinate_source": "development_fixture",
         "lifecycle_status": "open",
         "updated_at": "2026-11-01T00:00:00"
@@ -47,7 +55,12 @@
           "status": "current",
           "place_id": "11111111-1111-4111-8111-111111111111",
           "zone_id": "22222222-2222-4222-8222-222222222222",
-          "conditions": [{ "condition_type": "leash_required", "value_flag": true }],
+          "conditions": [
+            {
+              "condition_type": "leash_required",
+              "value_flag": true
+            }
+          ],
           "rule_layer": "OPERATOR",
           "mandatory_level": "MANDATORY",
           "normative_effect": "permission_required",
@@ -108,9 +121,26 @@
           "conditions": [
             {
               "condition_type": "time_windows",
-              "value_json": [{ "days": [0, 1, 2, 3, 4, 5, 6], "start": "06:00", "end": "09:00" }]
+              "value_json": [
+                {
+                  "days": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "start": "06:00",
+                  "end": "09:00"
+                }
+              ]
             },
-            { "condition_type": "max_weight_kg", "value_numeric": 15 }
+            {
+              "condition_type": "max_weight_kg",
+              "value_numeric": 15
+            }
           ],
           "rule_layer": "OPERATOR",
           "mandatory_level": "RECOMMENDED",
@@ -404,8 +434,12 @@
       "place": {
         "place_id": "11111111-1111-4111-8111-111111111112",
         "display_name": "示例城市广场（虚构）",
-        "aliases": ["演示商场"],
-        "pinyin": ["shilichengshiguangchang"],
+        "aliases": [
+          "演示商场"
+        ],
+        "pinyin": [
+          "shilichengshiguangchang"
+        ],
         "brand_id": "brand-demo-01",
         "brand_name": "示例品牌（虚构）",
         "city_id": "demo",
@@ -444,8 +478,14 @@
           "place_id": "11111111-1111-4111-8111-111111111112",
           "zone_id": "22222222-2222-4222-8222-222222222232",
           "conditions": [
-            { "condition_type": "carrier_required", "value_flag": true },
-            { "condition_type": "max_shoulder_height_cm", "value_numeric": 40 }
+            {
+              "condition_type": "carrier_required",
+              "value_flag": true
+            },
+            {
+              "condition_type": "max_shoulder_height_cm",
+              "value_numeric": 40
+            }
           ],
           "rule_layer": "OPERATOR",
           "mandatory_level": "MANDATORY",
@@ -592,8 +632,13 @@
       "place": {
         "place_id": "11111111-1111-4111-8111-111111111113",
         "display_name": "示例社区咖啡馆（虚构）",
-        "aliases": ["演示咖啡馆", "Demo Cafe"],
-        "pinyin": ["shilishequkafeiguan"],
+        "aliases": [
+          "演示咖啡馆",
+          "Demo Cafe"
+        ],
+        "pinyin": [
+          "shilishequkafeiguan"
+        ],
         "brand_id": null,
         "brand_name": null,
         "city_id": "demo",
@@ -601,7 +646,10 @@
         "administrative_area_name": "演示甲区",
         "category": "restaurant",
         "address": "演示甲区示例路 27 号（虚构地址）",
-        "location": { "lat": 31.2355, "lng": 121.4792 },
+        "location": {
+          "lat": 31.2355,
+          "lng": 121.4792
+        },
         "coordinate_source": "development_fixture",
         "lifecycle_status": "open",
         "updated_at": "2026-11-20T00:00:00"
@@ -631,7 +679,12 @@
           "status": "current",
           "place_id": "11111111-1111-4111-8111-111111111113",
           "zone_id": "22222222-2222-4222-8222-222222222251",
-          "conditions": [{ "condition_type": "leash_required", "value_flag": true }],
+          "conditions": [
+            {
+              "condition_type": "leash_required",
+              "value_flag": true
+            }
+          ],
           "rule_layer": "OPERATOR",
           "mandatory_level": "MANDATORY",
           "source_id": "44444444-4444-4444-8444-444444444452",
@@ -722,8 +775,12 @@
       "place": {
         "place_id": "11111111-1111-4111-8111-111111111114",
         "display_name": "示例城市广场·滨江店（虚构）",
-        "aliases": ["演示商场滨江店"],
-        "pinyin": ["shilichengshiguangchangbinjiang"],
+        "aliases": [
+          "演示商场滨江店"
+        ],
+        "pinyin": [
+          "shilichengshiguangchangbinjiang"
+        ],
         "brand_id": "brand-demo-01",
         "brand_name": "示例品牌（虚构）",
         "city_id": "demo",
@@ -731,7 +788,10 @@
         "administrative_area_name": "演示丙区",
         "category": "mall",
         "address": "演示丙区滨江路 5 号（虚构地址）",
-        "location": { "lat": 31.2262, "lng": 121.4661 },
+        "location": {
+          "lat": 31.2262,
+          "lng": 121.4661
+        },
         "coordinate_source": "development_fixture",
         "lifecycle_status": "open",
         "updated_at": "2026-11-20T00:00:00"
@@ -754,7 +814,12 @@
           "status": "current",
           "place_id": "11111111-1111-4111-8111-111111111114",
           "zone_id": "22222222-2222-4222-8222-222222222261",
-          "conditions": [{ "condition_type": "carrier_required", "value_flag": true }],
+          "conditions": [
+            {
+              "condition_type": "carrier_required",
+              "value_flag": true
+            }
+          ],
           "rule_layer": "OPERATOR",
           "mandatory_level": "MANDATORY",
           "source_id": "44444444-4444-4444-8444-444444444453",
@@ -826,8 +891,12 @@
       "place": {
         "place_id": "11111111-1111-4111-8111-111111111115",
         "display_name": "示例地铁站（虚构）",
-        "aliases": ["演示地铁站"],
-        "pinyin": ["shiliditiezhan"],
+        "aliases": [
+          "演示地铁站"
+        ],
+        "pinyin": [
+          "shiliditiezhan"
+        ],
         "brand_id": null,
         "brand_name": null,
         "city_id": "demo",
@@ -835,7 +904,10 @@
         "administrative_area_name": "演示乙区",
         "category": "transit",
         "address": "演示乙区示例大道与示例路口（虚构）",
-        "location": { "lat": 31.2402, "lng": 121.4705 },
+        "location": {
+          "lat": 31.2402,
+          "lng": 121.4705
+        },
         "coordinate_source": "development_fixture",
         "lifecycle_status": "open",
         "updated_at": "2026-11-20T00:00:00"
@@ -942,7 +1014,10 @@
       "place": {
         "place_id": "84cecf24-c534-48f3-9f68-5834f5773636",
         "display_name": "深圳湾公园",
-        "aliases": ["深圳湾公园滨海长廊", "滨海休闲带"],
+        "aliases": [
+          "深圳湾公园滨海长廊",
+          "滨海休闲带"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -951,8 +1026,11 @@
         "administrative_area_name": "南山区",
         "category": "park",
         "address": null,
-        "location": null,
-        "coordinate_source": null,
+        "location": {
+          "lat": 22.524489,
+          "lng": 113.987998
+        },
+        "coordinate_source": "sz-src-osm-nominatim-bay-park",
         "lifecycle_status": "open",
         "updated_at": "2026-12-09T00:00:00"
       },
@@ -1190,6 +1268,20 @@
           "rights": "public_statement",
           "issuer_verification": "not_verified_by_this_import",
           "evidence_strength": "ugc_listing"
+        },
+        {
+          "source_id": "sz-src-osm-nominatim-bay-park",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
         }
       ],
       "evidence": [
@@ -1252,7 +1344,9 @@
       "place": {
         "place_id": "985825b0-618e-42e8-8f5f-5593256528f2",
         "display_name": "福田红树林生态公园",
-        "aliases": ["福田红树林生态公园"],
+        "aliases": [
+          "福田红树林生态公园"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -1261,8 +1355,11 @@
         "administrative_area_name": "福田区",
         "category": "park",
         "address": null,
-        "location": null,
-        "coordinate_source": null,
+        "location": {
+          "lat": 22.511818,
+          "lng": 114.034732
+        },
+        "coordinate_source": "sz-src-osm-nominatim-mangrove-park",
         "lifecycle_status": "open",
         "updated_at": "2026-12-09T00:00:00"
       },
@@ -1374,6 +1471,20 @@
           "rights": "public_statement",
           "issuer_verification": "not_verified_by_this_import",
           "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "sz-src-osm-nominatim-mangrove-park",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
         }
       ],
       "evidence": [
@@ -1404,7 +1515,9 @@
       "place": {
         "place_id": "a7e6506b-14bb-4310-8809-08af7675251b",
         "display_name": "梅林公园",
-        "aliases": ["梅林公园（福田）"],
+        "aliases": [
+          "梅林公园（福田）"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -1413,8 +1526,11 @@
         "administrative_area_name": "福田区",
         "category": "park",
         "address": null,
-        "location": null,
-        "coordinate_source": null,
+        "location": {
+          "lat": 22.572111,
+          "lng": 114.03769
+        },
+        "coordinate_source": "sz-src-osm-nominatim-meilin-park",
         "lifecycle_status": "open",
         "updated_at": "2026-12-09T00:00:00"
       },
@@ -1497,6 +1613,20 @@
           "rights": "public_statement",
           "issuer_verification": "not_verified_by_this_import",
           "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "sz-src-osm-nominatim-meilin-park",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
         }
       ],
       "evidence": [
@@ -1519,7 +1649,9 @@
       "place": {
         "place_id": "d5bf37bb-9daa-4d74-a098-7b76270000ba",
         "display_name": "莲花山公园",
-        "aliases": ["莲花山公园（福田）"],
+        "aliases": [
+          "莲花山公园（福田）"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -1528,8 +1660,11 @@
         "administrative_area_name": "福田区",
         "category": "park",
         "address": null,
-        "location": null,
-        "coordinate_source": null,
+        "location": {
+          "lat": 22.556628,
+          "lng": 114.053239
+        },
+        "coordinate_source": "sz-src-osm-nominatim-lianhuashan-park",
         "lifecycle_status": "open",
         "updated_at": "2026-12-09T00:00:00"
       },
@@ -1660,6 +1795,20 @@
           "rights": "public_statement",
           "issuer_verification": "not_verified_by_this_import",
           "evidence_strength": "official_statement"
+        },
+        {
+          "source_id": "sz-src-osm-nominatim-lianhuashan-park",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
         }
       ],
       "evidence": [
@@ -1690,7 +1839,10 @@
       "place": {
         "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
         "display_name": "景田北六街宠物主题公园",
-        "aliases": ["景田北六街宠物公园", "景田北六街宠物主题园"],
+        "aliases": [
+          "景田北六街宠物公园",
+          "景田北六街宠物主题园"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -1699,7 +1851,10 @@
         "administrative_area_name": "福田区",
         "category": "park",
         "address": null,
-        "location": { "lat": 22.558213, "lng": 114.035704 },
+        "location": {
+          "lat": 22.558213,
+          "lng": 114.035704
+        },
         "coordinate_source": "sz-src-s30",
         "lifecycle_status": "open",
         "updated_at": "2026-12-09T00:00:00"
@@ -1759,9 +1914,18 @@
           "place_id": "ed0d311d-2bd0-4c2f-8d25-ab5a2337ee27",
           "zone_id": null,
           "conditions": [
-            { "condition_type": "registration_required", "value_flag": true },
-            { "condition_type": "vaccination_required", "value_flag": true },
-            { "condition_type": "leash_required", "value_flag": true }
+            {
+              "condition_type": "registration_required",
+              "value_flag": true
+            },
+            {
+              "condition_type": "vaccination_required",
+              "value_flag": true
+            },
+            {
+              "condition_type": "leash_required",
+              "value_flag": true
+            }
           ],
           "source_id": "sz-src-s16",
           "effective_from": null,
@@ -2145,7 +2309,10 @@
       "place": {
         "place_id": "9629b897-76e9-4ec8-aa61-e66fd7f3ab9a",
         "display_name": "泥岗东路宠物友好口袋公园",
-        "aliases": ["泥岗东路宠物友好口袋公园", "罗湖泥岗东路环岛公园"],
+        "aliases": [
+          "泥岗东路宠物友好口袋公园",
+          "罗湖泥岗东路环岛公园"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -2278,7 +2445,9 @@
       "place": {
         "place_id": "c954b081-3c15-4eff-a561-ea4e5817d421",
         "display_name": "四海公园宠物乐园",
-        "aliases": ["四海公园宠物乐园（东门旁）"],
+        "aliases": [
+          "四海公园宠物乐园（东门旁）"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -2342,7 +2511,21 @@
           "conditions": [
             {
               "condition_type": "time_windows",
-              "value_json": [{ "days": [0, 1, 2, 3, 4, 5, 6], "start": "06:00", "end": "22:00" }]
+              "value_json": [
+                {
+                  "days": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ],
+                  "start": "06:00",
+                  "end": "22:00"
+                }
+              ]
             }
           ],
           "source_id": "sz-src-s20-sihai-pet-playground",
@@ -2437,7 +2620,9 @@
       "place": {
         "place_id": "09827bd0-1c1f-4a51-83f9-2af070ac9b98",
         "display_name": "云曦萌宠绿地小游园",
-        "aliases": ["云曦萌宠绿地小游园"],
+        "aliases": [
+          "云曦萌宠绿地小游园"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -2446,8 +2631,11 @@
         "administrative_area_name": "宝安区",
         "category": "park",
         "address": null,
-        "location": null,
-        "coordinate_source": null,
+        "location": {
+          "lat": 22.596016,
+          "lng": 113.899424
+        },
+        "coordinate_source": "sz-src-osm-nominatim-yunxi-pet-green",
         "lifecycle_status": "open",
         "updated_at": "2026-12-09T00:00:00"
       },
@@ -2546,6 +2734,20 @@
           "rights": "public_statement",
           "issuer_verification": "not_verified_by_this_import",
           "evidence_strength": "ugc_listing"
+        },
+        {
+          "source_id": "sz-src-osm-nominatim-yunxi-pet-green",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
         }
       ],
       "evidence": [
@@ -2568,7 +2770,9 @@
       "place": {
         "place_id": "dce233e0-d074-4847-aba8-8b9553e1825a",
         "display_name": "洪湖东宠物乐园",
-        "aliases": ["洪湖东宠物乐园"],
+        "aliases": [
+          "洪湖东宠物乐园"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -2677,7 +2881,9 @@
       "place": {
         "place_id": "6b7cd123-a1c4-4ba4-811e-283d81eed02f",
         "display_name": "莲花北社区公园",
-        "aliases": ["莲花北社区公园"],
+        "aliases": [
+          "莲花北社区公园"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -2786,7 +2992,9 @@
       "place": {
         "place_id": "56f0b713-b6ba-4bac-9f04-d4336688d489",
         "display_name": "灵芝公园宠物区",
-        "aliases": ["灵芝公园宠物区"],
+        "aliases": [
+          "灵芝公园宠物区"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -2887,7 +3095,9 @@
       "place": {
         "place_id": "97708364-89e3-4135-a5ce-95df10a85907",
         "display_name": "龙岗河干流宠物游乐场",
-        "aliases": ["龙岗河干流宠物游乐场"],
+        "aliases": [
+          "龙岗河干流宠物游乐场"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -2988,7 +3198,9 @@
       "place": {
         "place_id": "876be62d-0a5f-47c2-be59-b4357ecab4d5",
         "display_name": "罗芳公园郊野径",
-        "aliases": ["罗芳公园郊野径"],
+        "aliases": [
+          "罗芳公园郊野径"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -2997,8 +3209,11 @@
         "administrative_area_name": "罗湖区",
         "category": "park",
         "address": null,
-        "location": null,
-        "coordinate_source": null,
+        "location": {
+          "lat": 22.55026,
+          "lng": 114.147953
+        },
+        "coordinate_source": "sz-src-osm-nominatim-luofang-country-trail",
         "lifecycle_status": "open",
         "updated_at": "2026-12-09T00:00:00"
       },
@@ -3075,6 +3290,20 @@
           "rights": "public_statement",
           "issuer_verification": "not_verified_by_this_import",
           "evidence_strength": "news_report"
+        },
+        {
+          "source_id": "sz-src-osm-nominatim-luofang-country-trail",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
         }
       ],
       "evidence": [
@@ -3097,7 +3326,9 @@
       "place": {
         "place_id": "33de729f-5f6b-4c95-b35f-a0cf655ef1f2",
         "display_name": "南油社区宠物公园",
-        "aliases": ["南油社区宠物公园"],
+        "aliases": [
+          "南油社区宠物公园"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -3222,7 +3453,9 @@
       "place": {
         "place_id": "56a50d6e-4f6a-4a73-af13-341af9431849",
         "display_name": "虹桥公园",
-        "aliases": ["光明虹桥公园"],
+        "aliases": [
+          "光明虹桥公园"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -3231,8 +3464,11 @@
         "administrative_area_name": "光明区",
         "category": "park",
         "address": null,
-        "location": null,
-        "coordinate_source": null,
+        "location": {
+          "lat": 22.748204,
+          "lng": 113.953299
+        },
+        "coordinate_source": "sz-src-osm-nominatim-hongqiao-park",
         "lifecycle_status": "open",
         "updated_at": "2026-12-09T00:00:00"
       },
@@ -3285,6 +3521,20 @@
           "rights": "public_statement",
           "issuer_verification": "not_verified_by_this_import",
           "evidence_strength": "news_report"
+        },
+        {
+          "source_id": "sz-src-osm-nominatim-hongqiao-park",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
         }
       ],
       "evidence": [
@@ -3307,7 +3557,10 @@
       "place": {
         "place_id": "379ef22a-1f67-42cd-b783-e27357345e44",
         "display_name": "宠物友好巴士 H239 线",
-        "aliases": ["H239", "宠物友好巴士"],
+        "aliases": [
+          "H239",
+          "宠物友好巴士"
+        ],
         "pinyin": [],
         "brand_id": null,
         "brand_name": null,
@@ -3332,10 +3585,22 @@
           "place_id": "379ef22a-1f67-42cd-b783-e27357345e44",
           "zone_id": null,
           "conditions": [
-            { "condition_type": "reservation_required", "value_flag": true },
+            {
+              "condition_type": "reservation_required",
+              "value_flag": true
+            },
             {
               "condition_type": "time_windows",
-              "value_json": [{ "days": [0, 6], "start": "00:00", "end": "23:59" }]
+              "value_json": [
+                {
+                  "days": [
+                    0,
+                    6
+                  ],
+                  "start": "00:00",
+                  "end": "23:59"
+                }
+              ]
             }
           ],
           "source_id": "sz-src-s27",

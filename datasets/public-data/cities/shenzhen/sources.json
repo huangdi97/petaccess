@@ -70,6 +70,20 @@
     "evidence_strength": "ugc_listing"
   },
   {
+    "source_id": "sz-src-osm-nominatim-bay-park",
+    "source_type": "external_web_reference",
+    "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+    "url": "https://www.openstreetmap.org/copyright",
+    "issuer": "OpenStreetMap contributors",
+    "directness": "direct",
+    "scope": "深圳",
+    "issued_at": "2026-12-20T00:00:00",
+    "retrieved_at": "2026-12-20T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "not_verified_by_this_import",
+    "evidence_strength": "external_reference"
+  },
+  {
     "source_id": "sz-src-s13",
     "source_type": "government_service",
     "title": "福田政府在线《福田红树林生态公园宠物狗入园情况咨询和反映》（2025-04-13）",
@@ -84,6 +98,20 @@
     "evidence_strength": "official_statement"
   },
   {
+    "source_id": "sz-src-osm-nominatim-mangrove-park",
+    "source_type": "external_web_reference",
+    "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+    "url": "https://www.openstreetmap.org/copyright",
+    "issuer": "OpenStreetMap contributors",
+    "directness": "direct",
+    "scope": "深圳",
+    "issued_at": "2026-12-20T00:00:00",
+    "retrieved_at": "2026-12-20T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "not_verified_by_this_import",
+    "evidence_strength": "external_reference"
+  },
+  {
     "source_id": "sz-src-s12",
     "source_type": "government_service",
     "title": "福田政府在线《梅林公园是否能带宠物进入》（2024-11-08）",
@@ -96,6 +124,20 @@
     "rights": "public_statement",
     "issuer_verification": "not_verified_by_this_import",
     "evidence_strength": "official_statement"
+  },
+  {
+    "source_id": "sz-src-osm-nominatim-meilin-park",
+    "source_type": "external_web_reference",
+    "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+    "url": "https://www.openstreetmap.org/copyright",
+    "issuer": "OpenStreetMap contributors",
+    "directness": "direct",
+    "scope": "深圳",
+    "issued_at": "2026-12-20T00:00:00",
+    "retrieved_at": "2026-12-20T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "not_verified_by_this_import",
+    "evidence_strength": "external_reference"
   },
   {
     "source_id": "sz-src-s1-lianhuashan-park",
@@ -138,6 +180,20 @@
     "rights": "public_statement",
     "issuer_verification": "not_verified_by_this_import",
     "evidence_strength": "official_statement"
+  },
+  {
+    "source_id": "sz-src-osm-nominatim-lianhuashan-park",
+    "source_type": "external_web_reference",
+    "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+    "url": "https://www.openstreetmap.org/copyright",
+    "issuer": "OpenStreetMap contributors",
+    "directness": "direct",
+    "scope": "深圳",
+    "issued_at": "2026-12-20T00:00:00",
+    "retrieved_at": "2026-12-20T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "not_verified_by_this_import",
+    "evidence_strength": "external_reference"
   },
   {
     "source_id": "sz-src-s2",
@@ -280,6 +336,20 @@
     "evidence_strength": "ugc_listing"
   },
   {
+    "source_id": "sz-src-osm-nominatim-yunxi-pet-green",
+    "source_type": "external_web_reference",
+    "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+    "url": "https://www.openstreetmap.org/copyright",
+    "issuer": "OpenStreetMap contributors",
+    "directness": "direct",
+    "scope": "深圳",
+    "issued_at": "2026-12-20T00:00:00",
+    "retrieved_at": "2026-12-20T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "not_verified_by_this_import",
+    "evidence_strength": "external_reference"
+  },
+  {
     "source_id": "sz-src-s20-honghu-east-pet-playground",
     "source_type": "external_web_reference",
     "title": "深圳本地宝《深圳宠物公园名单（截至2026年7月29日整理）》",
@@ -350,6 +420,20 @@
     "evidence_strength": "news_report"
   },
   {
+    "source_id": "sz-src-osm-nominatim-luofang-country-trail",
+    "source_type": "external_web_reference",
+    "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+    "url": "https://www.openstreetmap.org/copyright",
+    "issuer": "OpenStreetMap contributors",
+    "directness": "direct",
+    "scope": "深圳",
+    "issued_at": "2026-12-20T00:00:00",
+    "retrieved_at": "2026-12-20T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "not_verified_by_this_import",
+    "evidence_strength": "external_reference"
+  },
+  {
     "source_id": "sz-src-s20-nanyou-community-pet-park",
     "source_type": "external_web_reference",
     "title": "深圳本地宝《深圳宠物公园名单（截至2026年7月29日整理）》",
@@ -376,6 +460,20 @@
     "rights": "public_statement",
     "issuer_verification": "not_verified_by_this_import",
     "evidence_strength": "news_report"
+  },
+  {
+    "source_id": "sz-src-osm-nominatim-hongqiao-park",
+    "source_type": "external_web_reference",
+    "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+    "url": "https://www.openstreetmap.org/copyright",
+    "issuer": "OpenStreetMap contributors",
+    "directness": "direct",
+    "scope": "深圳",
+    "issued_at": "2026-12-20T00:00:00",
+    "retrieved_at": "2026-12-20T00:00:00",
+    "rights": "open_license",
+    "issuer_verification": "not_verified_by_this_import",
+    "evidence_strength": "external_reference"
   },
   {
     "source_id": "sz-src-s27",
