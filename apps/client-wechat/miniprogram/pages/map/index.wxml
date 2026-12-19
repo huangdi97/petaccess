@@ -1,27 +1,61 @@
-<view class="pa-page">
+<view class="pa-page map-page">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
-  <view class="pa-title">{{city}}</view>
-  <view class="pa-lede">{{total}} 个场所 · {{groups.length}} 个区域</view>
-  <view class="pa-chips">
-    <view wx:for="{{groups}}" wx:key="name" class="pa-chip {{item.name===active.name?'is-on':''}}" data-index="{{index}}" bindtap="selectArea">{{item.name}} · {{item.places.length}}</view>
+  <view class="pa-map-head">
+    <view class="pa-search-row">
+      <icon type="search" color="#174b3e" size="17"></icon>
+      <input placeholder="搜索地点、商场或餐厅…" confirm-type="search" value="{{text}}" bindinput="onInput" bindconfirm="onSearch" />
+      <view wx:if="{{text}}" class="pa-clear" bindtap="clearInput" aria-label="清空"><icon type="clear" size="17" color="#687973"></icon></view>
+      <view class="pa-submit" bindtap="onSearch" aria-role="button">搜索</view>
+    </view>
+    <view class="pa-pill">
+      <picker wx:if="{{canFilter}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange">
+        <view class="pa-pill-part">{{animals[animalIndex].label}}</view>
+      </picker>
+      <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
+      <picker wx:if="{{canFilter}}" range="{{actions}}" range-key="label" value="{{actionIndex}}" bindchange="onActionChange">
+        <view class="pa-pill-part">{{actions[actionIndex].label}}</view>
+      </picker>
+      <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
+      <picker range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
+        <view class="pa-pill-part">{{areas[areaIndex].name}}</view>
+      </picker>
+    </view>
   </view>
+
+  <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
+    <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}</view>
+  </scroll-view>
+  <view class="pa-fine">共 {{places.length}} 个场所{{city ? ' · ' + city : ''}}</view>
+
   <view wx:if="{{markers.length}}" class="pa-map-wrap">
     <map class="pa-map" latitude="{{mapCenter.latitude}}" longitude="{{mapCenter.longitude}}" scale="12" markers="{{markers}}" bindmarkertap="onMarkerTap"></map>
     <view class="pa-fine">{{markers.length}} 个场所有坐标 · 底图为微信内置地图 · 缺坐标的只在下方列表显示</view>
   </view>
   <view wx:if="{{mapNote}}" class="pa-fine">{{mapNote}}</view>
-  <view class="pa-section" wx:if="{{active}}">
-    <view class="pa-section-title">{{active.name}}</view>
-    <view class="pa-row pa-place-card" wx:for="{{active.places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
-      <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
-        <image wx:else class="pa-thumb" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
-      <view class="pa-row-body">
-        <view class="pa-row-main">{{item.name}}</view>
-        <view class="pa-meta">{{item.category}} · {{item.facts}} 条现行规则</view>
-        <view wx:if="{{item.latest}}" class="pa-observed">最近现场 · {{item.latest}}</view>
+
+  <view class="pa-grid">
+    <view class="pa-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
+      <view class="pa-card-pic">
+        <image wx:if="{{item.cover}}" class="pa-card-img" src="{{item.cover}}" mode="aspectFill"></image>
+        <image wx:else class="pa-card-img" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
+      </view>
+      <view class="pa-card-body">
+        <view class="pa-card-name">{{item.name}}</view>
+        <view class="pa-card-meta">{{item.area}} · {{item.category}}</view>
+        <view wx:if="{{item.verdict}}" class="pa-verdict" data-effect="{{item.verdict.status}}">{{item.verdict.name}} · {{item.verdict.label}}</view>
       </view>
     </view>
   </view>
-  <view wx:else class="pa-empty">当前城市暂无收录。</view>
-  <view class="pa-button-plain" bindtap="switchCity">返回首页</view>
+  <view wx:if="{{!places.length}}" class="pa-empty">当前筛选下没有场所。</view>
+
+  <view wx:if="{{chosen}}" class="pa-sheet">
+    <view class="pa-sheet-close" bindtap="closeSheet" aria-label="关闭">×</view>
+    <image class="pa-sheet-pic" src="{{chosen.cover || chosen.placeholder}}" mode="aspectFill"></image>
+    <view class="pa-sheet-body">
+      <view class="pa-sheet-name">{{chosen.name}}</view>
+      <view class="pa-meta">{{chosen.area}} · {{chosen.category}}</view>
+      <view wx:if="{{chosen.verdict}}" class="pa-verdict" data-effect="{{chosen.verdict.status}}">{{chosen.verdict.name}} · {{chosen.verdict.label}}</view>
+      <view class="pa-button" bindtap="openChosen">查看详情</view>
+    </view>
+  </view>
 </view>

@@ -51,14 +51,11 @@ test("placeholder images ship inside the package and resolve per category", () =
 });
 
 test("cards fall back to the category placeholder when there is no cover", () => {
-  for (const page of ["map", "spaces"]) {
-    const wxml = read(`apps/client-wechat/src/pages/${page}/index.wxml`);
-    assert.match(
-      wxml,
-      /wx:else class="pa-thumb" src="\{\{item\.placeholder\}\}"/,
-      `${page} card placeholder`,
-    );
-  }
+  const spaces = read("apps/client-wechat/src/pages/spaces/index.wxml");
+  assert.match(spaces, /wx:else class="pa-thumb" src="\{\{item\.placeholder\}\}"/);
+  // 地图页也换成两列卡片了
+  const mapWxml = read("apps/client-wechat/src/pages/map/index.wxml");
+  assert.match(mapWxml, /wx:else class="pa-card-img" src="\{\{item\.placeholder\}\}"/);
   // 探索页改成两列卡片后，占位图的 class 跟着变了
   const discovery = read("apps/client-wechat/src/pages/discovery/index.wxml");
   assert.match(discovery, /wx:else class="pa-card-img" src="\{\{item\.placeholder\}\}"/);

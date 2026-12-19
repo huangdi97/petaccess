@@ -27,13 +27,14 @@ Page({
     actions: core.ACTION_LIST,
     answers: [],
     animals: [],
-    anchors: [
-      { id: "q-answer", label: "概览" },
-      { id: "q-facilities", label: "空间" },
-      { id: "q-rules", label: "规则" },
-      { id: "q-reality", label: "现场" },
-      { id: "q-sources", label: "证据" },
+    tabs: [
+      { key: "overview", label: "概览" },
+      { key: "space", label: "空间" },
+      { key: "rules", label: "规则" },
+      { key: "reality", label: "现场" },
+      { key: "evidence", label: "证据" },
     ],
+    tab: "overview",
     sourcesOpen: false,
     answer: null,
     answerStatus: null,
@@ -134,10 +135,12 @@ Page({
       animalIndex: core.optionIndex(animals, state.queryAnimal),
       actionIndex: core.optionIndex(core.ACTION_LIST, state.action),
       sourceTitle: source?.title || "",
-      anchors: this.data.anchors.filter(
-        ({ id }) =>
-          (id !== "q-operator" || bundle.operatorStatements.length) &&
-          (id !== "q-facilities" || bundle.facilities.length),
+      tabs: this.data.tabs.filter(
+        ({ key }) =>
+          (key !== "space" ||
+            bundle.facilities.length > 0 ||
+            bundle.operatorStatements.length > 0) &&
+          (key !== "reality" || bundle.reality.length > 0),
       ),
       loading: false,
       missing: false,
@@ -302,6 +305,10 @@ Page({
   },
 
   /** Jump to a section by id, opening the fold when the target is inside one. */
+  onTabTap(event) {
+    const key = event.currentTarget.dataset.key;
+    if (key) this.setData({ tab: key });
+  },
   onAnchorTap(event) {
     const target = event.currentTarget.dataset.target;
     const scroll = () => wx.pageScrollTo({ selector: `#${target}`, duration: 260, fail: () => {} });

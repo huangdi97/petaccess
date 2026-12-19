@@ -33,11 +33,19 @@
       </view>
       <view class="pa-fine" wx:if="{{isAvoid}}">明示限制无法保证现场没有动物。服务犬另有适用规则。</view>
       <view class="pa-fine" wx:elif="{{!canFilter}}">当前浏览全部公开资料，选择需求后可按准入结论筛选。</view>
-      <view class="pa-chips picker-row">
-        <picker range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange"><view class="pa-chip">{{areas[areaIndex].name}}</view></picker>
-        <picker wx:if="{{canFilter}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange"><view class="pa-chip">{{animals[animalIndex].label}}</view></picker>
-        <picker wx:if="{{canFilter}}" range="{{actions}}" range-key="label" value="{{actionIndex}}" bindchange="onActionChange"><view class="pa-chip">{{actions[actionIndex].label}}</view></picker>
-        <view wx:if="{{canFilter}}" class="pa-reset" bindtap="chooseMode" data-role="browse_public_facts">仅浏览</view>
+      <view class="pa-pill">
+        <picker wx:if="{{canFilter}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange">
+          <view class="pa-pill-part">{{animals[animalIndex].label}}</view>
+        </picker>
+        <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
+        <picker wx:if="{{canFilter}}" range="{{actions}}" range-key="label" value="{{actionIndex}}" bindchange="onActionChange">
+          <view class="pa-pill-part">{{actions[actionIndex].label}}</view>
+        </picker>
+        <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
+        <picker range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
+          <view class="pa-pill-part">{{areas[areaIndex].name}}</view>
+        </picker>
+        <view wx:if="{{canFilter}}" class="pa-pill-reset" bindtap="chooseMode" data-role="browse_public_facts">仅浏览</view>
       </view>
       <scroll-view wx:if="{{canFilter}}" class="pa-status-list" scroll-x enhanced show-scrollbar="{{false}}">
         <view class="pa-chip {{conclusion===conclusionCodes[index]?'is-on':''}}" wx:for="{{conclusionLabels}}" wx:key="*this" data-index="{{index}}" bindtap="onConclusion">{{item}}</view>

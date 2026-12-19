@@ -28,9 +28,9 @@
         <view wx:if="{{cover.sourceUrl}}" class="pa-button-plain" data-url="{{cover.sourceUrl}}" bindtap="openSource">复制图片来源链接</view>
       </block>
     </view>
-    <scroll-view scroll-x class="pa-anchor-nav" enhanced show-scrollbar="{{false}}">
-      <view wx:for="{{anchors}}" wx:key="id" class="pa-anchor" data-target="{{item.id}}" bindtap="onAnchorTap">{{item.label}}</view>
-    </scroll-view>
+    <view class="pa-tabs">
+      <view wx:for="{{tabs}}" wx:key="key" class="pa-tab {{tab===item.key?'is-on':''}}" data-key="{{item.key}}" bindtap="onTabTap">{{item.label}}</view>
+    </view>
 
     <view class="pa-chips">
       <picker mode="selector" range="{{roleLabels}}" value="{{roleIndex}}" bindchange="onRoleChange">
@@ -43,7 +43,8 @@
         <view class="pa-chip">{{actions[actionIndex].label}}</view>
       </picker>
     </view>
-    <include src="./partials/answer.wxml" />
+    <block wx:if="{{tab==='overview'}}">
+      <include src="./partials/answer.wxml" />
     <view class="pa-section" wx:if="{{dining.length}}">
       <view class="pa-section-title">到店用餐 · 分区核对</view>
       <view wx:for="{{dining}}" wx:key="id" class="pa-row">
@@ -53,11 +54,20 @@
       </view>
       <view class="pa-fine">共用入口和必经路线尚未核实，请向门店确认。</view>
     </view>
-    <include src="./partials/reality.wxml" />
-    <include src="./partials/rules.wxml" />
-    <include src="./partials/operator.wxml" />
-    <include src="./partials/facilities.wxml" />
-    <include src="./partials/sources.wxml" />
+    </block>
+    <block wx:elif="{{tab==='space'}}">
+      <include src="./partials/facilities.wxml" />
+      <include src="./partials/operator.wxml" />
+    </block>
+    <block wx:elif="{{tab==='rules'}}">
+      <include src="./partials/rules.wxml" />
+    </block>
+    <block wx:elif="{{tab==='reality'}}">
+      <include src="./partials/reality.wxml" />
+    </block>
+    <block wx:else>
+      <include src="./partials/sources.wxml" />
+    </block>
     <view class="pa-section">
       <view class="pa-fine">更新于 {{meta.updated}} · 数据版本 {{version}}</view>
       <view wx:if="{{meta.aliases}}" class="pa-meta">别名：{{meta.aliases}}</view>

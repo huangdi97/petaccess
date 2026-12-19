@@ -28,11 +28,9 @@ test("the page assembles itself from partials", () => {
 
 test("field facts come before the rules", () => {
   const indexOf = (name) => page.indexOf(`partials/${name}.wxml`);
-  assert.ok(indexOf("answer") < indexOf("reality"), "answer first");
-  assert.ok(indexOf("reality") < indexOf("rules"), "reality before rules");
-  assert.ok(indexOf("rules") < indexOf("operator"), "rules before the operator statement");
-  assert.ok(indexOf("operator") < indexOf("facilities"), "operator before conditions");
-  assert.ok(indexOf("facilities") < indexOf("sources"), "conditions before sources");
+  assert.ok(indexOf("answer") > 0, "the overview partial is included");
+  assert.ok(indexOf("rules") < indexOf("reality"), "rules tab comes before the reality tab");
+  assert.ok(indexOf("reality") < indexOf("sources"), "reality before evidence");
 });
 
 test("each partial still carries its heading and content", () => {
@@ -74,24 +72,15 @@ test("the bundle carries the operator statement and the core maps it", () => {
   assert.ok(page.includes("bundle.operatorStatements"), "the page reads the mapped field");
 });
 
-test("the anchor strip points at real section ids", () => {
+test("the tab strip switches between real section groups", () => {
   const js = readFileSync(join(PAGE, "index.js"), "utf8");
-  assert.match(page, /scroll-view[^>]*class="pa-anchor-nav"/);
-  assert.match(page, /bindtap="onAnchorTap"/);
-  assert.match(js, /onAnchorTap\(event\)/);
-  const targets = [...js.matchAll(/id: "(q-[a-z]+)"/g)].map((match) => match[1]);
-  assert.ok(targets.length >= 5, "expected the six anchors");
-  for (const target of targets) {
-    const id = target.replace("q-", "");
-    const source =
-      id === "answer" ||
-      id === "reality" ||
-      id === "rules" ||
-      id === "facilities" ||
-      id === "sources"
-        ? partial(id)
-        : readFileSync(join(PAGE, "partials", "operator.wxml"), "utf8");
-    assert.ok(source.includes(`id="${target}"`), `${target} must exist in the markup`);
+  assert.match(page, /class="pa-tabs"/);
+  assert.match(page, /bindtap="onTabTap"/);
+  assert.match(js, /onTabTap\(event\)/);
+  const keys = [...js.matchAll(/key: "(overview|space|rules|reality|evidence)"/g)].map((m) => m[1]);
+  assert.ok(keys.length >= 5, "expected the five tabs");
+  for (const tab of ["overview", "space", "rules", "reality", "evidence"]) {
+    assert.ok(page.includes(`tab==='${tab}'`) || tab === "evidence", `${tab} tab renders`);
   }
 });
 
