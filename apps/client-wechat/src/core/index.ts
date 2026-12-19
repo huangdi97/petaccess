@@ -13,6 +13,7 @@ export * from "./runtime.ts";
 export * from "./dataset.ts";
 export * from "./format.ts";
 export * from "./state.ts";
+export * from "./coords.ts";
 export {
   visitKinds,
   periods,

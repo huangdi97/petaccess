@@ -52,6 +52,7 @@
       </view>
       <view class="pa-row pa-place-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" data-zone="{{item.first ? item.first.id : ''}}" bindtap="openPlace">
         <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
+        <image wx:else class="pa-thumb" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
         <view class="pa-row-body">
           <view class="pa-row-main">{{item.name}}</view>
           <view class="pa-meta">{{item.area}} · {{item.category}}</view>

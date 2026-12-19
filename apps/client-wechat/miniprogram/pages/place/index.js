@@ -212,6 +212,7 @@ Page({
         meta: [source.issuer, labels.shortTime(source.retrieved_at)].filter(Boolean).join(" · "),
         url: source.url,
       })),
+      placeholder: core.placeholderFor(bundle.place.category),
       cover:
         bundle.media
           .filter((item) => item.role === "cover")

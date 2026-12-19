@@ -1,0 +1,65 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { outOfChina, wgs84ToGcj02 } from "../../apps/client-wechat/src/core/coords.ts";
+
+const REPO = join(import.meta.dirname, "..", "..");
+const read = (path) => readFileSync(join(REPO, path), "utf8");
+
+test("the mini program map converts WGS-84 to GCJ-02 before drawing", () => {
+  assert.equal(outOfChina({ lat: 22.54, lng: 114.06 }), false);
+  const gcj = wgs84ToGcj02({ lat: 22.524489, lng: 113.987998 });
+  assert.notDeepEqual(
+    gcj,
+    { lat: 22.524489, lng: 113.987998 },
+    "inside China the point must shift",
+  );
+  const metres = Math.hypot((gcj.lat - 22.524489) * 111_000, (gcj.lng - 113.987998) * 102_000);
+  assert.ok(metres > 300 && metres < 700, `offset stays in the known band: ${metres}`);
+});
+
+test("a fictional city never draws on the real basemap", () => {
+  const js = read("apps/client-wechat/src/pages/map/index.js");
+  assert.match(js, /state\.cityId === "demo"/, "the demo city is excluded explicitly");
+  assert.match(js, /iconPath: "\/placeholders\/marker\.png"/);
+});
+
+test("the map page uses the built-in map component and opens a place on tap", () => {
+  const wxml = read("apps/client-wechat/src/pages/map/index.wxml");
+  assert.match(wxml, /<map class="pa-map"/);
+  assert.match(wxml, /bindmarkertap="onMarkerTap"/);
+  assert.match(wxml, /wx:if="\{\{markers\.length\}\}"/, "no markers means no map box");
+  const js = read("apps/client-wechat/src/pages/map/index.js");
+  assert.match(js, /onMarkerTap\(event\)/);
+  assert.match(js, /wx\.navigateTo\(\{ url: "\/pages\/place\/index\?place_id=" \+ row\.id \}\)/);
+});
+
+test("placeholder images ship inside the package and resolve per category", () => {
+  for (const name of ["park", "restaurant", "mall", "transit", "marker"]) {
+    assert.ok(
+      existsSync(join(REPO, "apps/client-wechat/src/assets/placeholders", `${name}.png`)),
+      `assets/placeholders/${name}.png must exist`,
+    );
+  }
+  const state = read("apps/client-wechat/src/core/state.ts");
+  assert.match(state, /export function placeholderFor/);
+  assert.match(state, /placeholder: placeholderFor\(place\.category\)/);
+  assert.match(state, /latitude: place\.location \? wgs84ToGcj02\(place\.location\)\.lat : null/);
+  const build = read("tools/wechat/build.mjs");
+  assert.match(build, /src\/assets\/placeholders/);
+});
+
+test("cards fall back to the category placeholder when there is no cover", () => {
+  for (const page of ["discovery", "map", "spaces"]) {
+    const wxml = read(`apps/client-wechat/src/pages/${page}/index.wxml`);
+    assert.match(
+      wxml,
+      /wx:else class="pa-thumb" src="\{\{item\.placeholder\}\}"/,
+      `${page} card placeholder`,
+    );
+  }
+  const place = read("apps/client-wechat/src/pages/place/index.wxml");
+  assert.match(place, /wx:else class="pa-media-img" src="\{\{placeholder\}\}"/);
+  assert.match(place, /示意图 · 暂无实拍头图/);
+});

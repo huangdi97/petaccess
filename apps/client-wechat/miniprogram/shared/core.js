@@ -90,9 +90,11 @@ __export(index_exports, {
   openPlace: () => openPlace,
   optionIndex: () => optionIndex,
   origins: () => origins,
+  outOfChina: () => outOfChina,
   outcome: () => outcome,
   packageVisit: () => packageVisit,
   periods: () => periods,
+  placeholderFor: () => placeholderFor,
   privateOnly: () => privateOnly,
   queryAnimals: () => queryAnimals,
   queryRoleLabel: () => queryRoleLabel,
@@ -118,6 +120,7 @@ __export(index_exports, {
   toggleFavorite: () => toggleFavorite,
   visitKinds: () => visitKinds,
   wechatStorageFromGlobal: () => wechatStorageFromGlobal,
+  wgs84ToGcj02: () => wgs84ToGcj02,
   zoneAnswers: () => zoneAnswers
 });
 module.exports = __toCommonJS(index_exports);
@@ -2108,6 +2111,40 @@ function randomId() {
   return "pa-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
 }
 
+// apps/client-wechat/src/core/coords.ts
+var A = 6378245;
+var EE = 0.006693421622965943;
+function outOfChina({ lat, lng }) {
+  return lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271;
+}
+function transformLat(x, y) {
+  let ret = -100 + 2 * x + 3 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
+  ret += (20 * Math.sin(6 * x * Math.PI) + 20 * Math.sin(2 * x * Math.PI)) * 2 / 3;
+  ret += (20 * Math.sin(y * Math.PI) + 40 * Math.sin(y / 3 * Math.PI)) * 2 / 3;
+  ret += (160 * Math.sin(y / 12 * Math.PI) + 320 * Math.sin(y * Math.PI / 30)) * 2 / 3;
+  return ret;
+}
+function transformLng(x, y) {
+  let ret = 300 + x + 2 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
+  ret += (20 * Math.sin(6 * x * Math.PI) + 20 * Math.sin(2 * x * Math.PI)) * 2 / 3;
+  ret += (20 * Math.sin(x * Math.PI) + 40 * Math.sin(x / 3 * Math.PI)) * 2 / 3;
+  ret += (150 * Math.sin(x / 12 * Math.PI) + 300 * Math.sin(x / 30 * Math.PI)) * 2 / 3;
+  return ret;
+}
+function wgs84ToGcj02(point) {
+  if (outOfChina(point)) return { lat: point.lat, lng: point.lng };
+  const dLat = transformLat(point.lng - 105, point.lat - 35);
+  const dLng = transformLng(point.lng - 105, point.lat - 35);
+  const radLat = point.lat / 180 * Math.PI;
+  let magic = Math.sin(radLat);
+  magic = 1 - EE * magic * magic;
+  const sqrtMagic = Math.sqrt(magic);
+  return {
+    lat: point.lat + dLat * 180 / (A * (1 - EE) / (magic * sqrtMagic) * Math.PI),
+    lng: point.lng + dLng * 180 / (A / sqrtMagic * Math.cos(radLat) * Math.PI)
+  };
+}
+
 // apps/client-wechat/src/core/state.ts
 var EMPTY_SUMMARY = {
   total: 0,
@@ -2524,6 +2561,20 @@ async function discoveryRows(allCity = false) {
   if (!city) return [];
   return (allCity ? city.places : state.places).map((place) => directoryRow(city, place));
 }
+function placeholderFor(category) {
+  const raw = String(category ?? "").toLowerCase();
+  const map = {
+    cafe: "restaurant",
+    coffee: "restaurant",
+    dining: "restaurant",
+    metro: "transit",
+    bus: "transit",
+    station: "transit"
+  };
+  const key = map[raw] ?? raw;
+  const known = ["park", "restaurant", "mall", "transit"].includes(key) ? key : "park";
+  return `/placeholders/${known}.png`;
+}
 function directoryRow(city, place) {
   const id = place.place_id;
   const rules = city.rules.filter((rule) => rule.place_id === id);
@@ -2541,6 +2592,9 @@ function directoryRow(city, place) {
     category: categoryLabel(place.category),
     answers,
     cover: cover ? "/" + cover.url : null,
+    placeholder: placeholderFor(place.category),
+    latitude: place.location ? wgs84ToGcj02(place.location).lat : null,
+    longitude: place.location ? wgs84ToGcj02(place.location).lng : null,
     facts: rules.filter((rule) => (rule.status ?? "current") === "current").length,
     latest: latest?.slice(0, 10) ?? null
   };

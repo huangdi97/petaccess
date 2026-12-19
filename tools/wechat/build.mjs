@@ -85,6 +85,9 @@ for (const file of manifest.files) {
 cpSync(join(APP, "src/app"), OUT, { recursive: true });
 cpSync(join(APP, "src/pages"), join(OUT, "pages"), { recursive: true });
 
+// Category placeholders: shown wherever a place has no cover photo.
+cpSync(join(APP, "src/assets/placeholders"), join(OUT, "placeholders"), { recursive: true });
+
 // Shared decorative skyline. It is not evidence about any individual place.
 cpSync(join(REPO, "apps/client-h5/src/static/assets/city-park.jpg"), join(OUT, "city-park.jpg"));
 

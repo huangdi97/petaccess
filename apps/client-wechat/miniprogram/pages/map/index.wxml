@@ -5,10 +5,16 @@
   <view class="pa-chips">
     <view wx:for="{{groups}}" wx:key="name" class="pa-chip {{item.name===active.name?'is-on':''}}" data-index="{{index}}" bindtap="selectArea">{{item.name}} · {{item.places.length}}</view>
   </view>
+  <view wx:if="{{markers.length}}" class="pa-map-wrap">
+    <map class="pa-map" latitude="{{mapCenter.latitude}}" longitude="{{mapCenter.longitude}}" scale="12" markers="{{markers}}" bindmarkertap="onMarkerTap"></map>
+    <view class="pa-fine">{{markers.length}} 个场所有坐标 · 底图为微信内置地图 · 缺坐标的只在下方列表显示</view>
+  </view>
+  <view wx:if="{{mapNote}}" class="pa-fine">{{mapNote}}</view>
   <view class="pa-section" wx:if="{{active}}">
     <view class="pa-section-title">{{active.name}}</view>
     <view class="pa-row pa-place-card" wx:for="{{active.places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
       <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
+        <image wx:else class="pa-thumb" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
       <view class="pa-row-body">
         <view class="pa-row-main">{{item.name}}</view>
         <view class="pa-meta">{{item.category}} · {{item.facts}} 条现行规则</view>

@@ -42,6 +42,7 @@ import {
 } from "./runtime.ts";
 import { FIXTURE_BANNER, type BundledDataset } from "./dataset.ts";
 import { randomId, statusLabel, categoryLabel, formatCondition } from "./format.ts";
+import { wgs84ToGcj02 } from "./coords.ts";
 
 export type QueryRole = UserPreferences["query_role"];
 
@@ -592,6 +593,22 @@ export async function discoveryRows(allCity = false) {
   return (allCity ? city.places : state.places).map((place) => directoryRow(city, place));
 }
 
+/** 没有实拍照片时卡片与头图用的分类占位图（打包在 miniprogram/placeholders/）。 */
+export function placeholderFor(category: string | null | undefined): string {
+  const raw = String(category ?? "").toLowerCase();
+  const map: Record<string, string> = {
+    cafe: "restaurant",
+    coffee: "restaurant",
+    dining: "restaurant",
+    metro: "transit",
+    bus: "transit",
+    station: "transit",
+  };
+  const key = map[raw] ?? raw;
+  const known = ["park", "restaurant", "mall", "transit"].includes(key) ? key : "park";
+  return `/placeholders/${known}.png`;
+}
+
 function directoryRow(city: CityDataset, place: PlaceRecord) {
   const id = place.place_id;
   const rules = city.rules.filter((rule) => rule.place_id === id);
@@ -613,6 +630,9 @@ function directoryRow(city: CityDataset, place: PlaceRecord) {
     category: categoryLabel(place.category),
     answers,
     cover: cover ? "/" + cover.url : null,
+    placeholder: placeholderFor(place.category),
+    latitude: place.location ? wgs84ToGcj02(place.location).lat : null,
+    longitude: place.location ? wgs84ToGcj02(place.location).lng : null,
     facts: rules.filter((rule) => (rule.status ?? "current") === "current").length,
     latest: latest?.slice(0, 10) ?? null,
   };

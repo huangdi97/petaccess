@@ -204,3 +204,14 @@ page {
   background: #eee6ff;
   color: #684294;
 }
+
+/* 原生地图：底图由微信内置（腾讯）提供，不需要 key。 */
+.pa-map-wrap {
+  margin: 10px 0 6px;
+}
+.pa-map {
+  width: 100%;
+  height: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+}

@@ -5,6 +5,7 @@
   <view wx:if="{{places.length === 0}}" class="pa-empty">当前城市尚未收录场所。</view>
   <view class="pa-row pa-place-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
     <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
+        <image wx:else class="pa-thumb" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
     <view class="pa-row-body">
       <view class="pa-row-main">{{item.name}}</view>
       <view class="pa-meta">{{item.category}} · {{item.area}} · {{item.facts}} 条现行规则</view>

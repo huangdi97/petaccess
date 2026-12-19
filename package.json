@@ -28,7 +28,7 @@
     "test:domain-parity": "node --experimental-strip-types --test tests/domain-parity/",
     "test:local-first": "node --experimental-strip-types --test tests/local-first/ tests/static-data/",
     "build:wechat:static": "node tools/wechat/build.mjs",
-    "test:wechat": "node --experimental-strip-types --test tests/wechat/core.test.mjs tests/wechat/place-fold.test.mjs tests/wechat/deliver.test.mjs tests/wechat/search-filters.test.mjs tests/wechat/place-order.test.mjs tests/wechat/navigation.test.mjs tests/wechat/access-flow.test.mjs",
+    "test:wechat": "node --experimental-strip-types --test tests/wechat/core.test.mjs tests/wechat/place-fold.test.mjs tests/wechat/deliver.test.mjs tests/wechat/search-filters.test.mjs tests/wechat/place-order.test.mjs tests/wechat/navigation.test.mjs tests/wechat/access-flow.test.mjs tests/wechat/map-placeholder.test.mjs",
     "accept:web:static": "node tools/static-web/acceptance.mjs",
     "maintainer": "node --experimental-strip-types tools/maintainer/cli.mjs",
     "test:maintainer": "node --experimental-strip-types --test tests/maintainer/cli.test.mjs tests/maintainer/review.test.mjs",
