@@ -2202,6 +2202,7 @@ var state = {
   answerStatus: null,
   favorites: [],
   watches: [],
+  history: [],
   observations: [],
   drafts: [],
   preferences: { ...DEFAULT_PREFERENCES },
@@ -2238,6 +2239,7 @@ async function boot(dataset, storageOverride) {
     state.ruleSummary = null;
     state.favorites = snapshot.favorites;
     state.watches = snapshot.watches ?? [];
+    state.history = snapshot.history ?? [];
     state.observations = snapshot.observations;
     state.drafts = snapshot.drafts;
     state.activePetId = snapshot.settings.selected_pet_id && snapshot.pets.some((pet) => pet.id === snapshot.settings.selected_pet_id) ? snapshot.settings.selected_pet_id : snapshot.pets[0]?.id ?? null;
@@ -2336,6 +2338,7 @@ async function openPlace(placeId) {
   state.zoneId = null;
   state.ruleSummary = summarizeRules(bundle.rules);
   await runtime.personal.recordVisit(placeId, bundle.place.city_id);
+  state.history = await runtime.personal.listHistory();
   recomputeAnswer();
 }
 function recomputeAnswer() {
@@ -2508,6 +2511,7 @@ async function clearPersonalData() {
   state.pets = snapshot.pets;
   state.favorites = snapshot.favorites;
   state.watches = snapshot.watches ?? [];
+  state.history = snapshot.history ?? [];
   state.observations = snapshot.observations;
   state.drafts = snapshot.drafts;
   state.activePetId = null;

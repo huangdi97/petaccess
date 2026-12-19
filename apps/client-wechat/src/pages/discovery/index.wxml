@@ -10,13 +10,34 @@
       </view>
       <view class="pa-headline">去哪里？</view>
       <view class="pa-subtitle">去之前，先看规则与现场。</view>
-      <view class="pa-search-row">
-        <icon type="search" color="#174b3e" size="17"></icon>
-        <input placeholder="搜索地点、商场、餐厅…" confirm-type="search" value="{{text}}" bindinput="onInput" bindconfirm="onSearch" />
-        <view wx:if="{{text}}" class="pa-clear" bindtap="clearInput" aria-label="清空"><icon type="clear" size="17" color="#687973"></icon></view>
-        <view class="pa-submit" bindtap="onSearch" aria-role="button">搜索</view>
-      </view>
     </view>
+  </view>
+  <view class="pa-sticky">
+    <view class="pa-search-row">
+      <icon type="search" color="#174b3e" size="17"></icon>
+      <input placeholder="搜索地点、商场、餐厅…" confirm-type="search" value="{{text}}" bindinput="onInput" bindconfirm="onSearch" />
+      <view wx:if="{{text}}" class="pa-clear" bindtap="clearInput" aria-label="清空"><icon type="clear" size="17" color="#687973"></icon></view>
+      <view class="pa-submit" bindtap="onSearch" aria-role="button">搜索</view>
+    </view>
+    <block wx:if="{{ready}}">
+        <view class="pa-pill">
+          <picker wx:if="{{canFilter}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange">
+            <view class="pa-pill-part">{{animals[animalIndex].label}}</view>
+          </picker>
+          <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
+          <picker wx:if="{{canFilter}}" range="{{actions}}" range-key="label" value="{{actionIndex}}" bindchange="onActionChange">
+            <view class="pa-pill-part">{{actions[actionIndex].label}}</view>
+          </picker>
+          <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
+          <picker range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
+            <view class="pa-pill-part">{{areas[areaIndex].name}}</view>
+          </picker>
+          <view wx:if="{{canFilter}}" class="pa-pill-reset" bindtap="chooseMode" data-role="browse_public_facts">仅浏览</view>
+        </view>
+          <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
+          <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}</view>
+        </scroll-view>
+      </block>
   </view>
   <view class="pa-sheet">
     <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
@@ -29,30 +50,19 @@
       </view>
       <view class="pa-fine" wx:if="{{isAvoid}}">明示限制无法保证现场没有动物。服务犬另有适用规则。</view>
       <view class="pa-fine" wx:elif="{{!canFilter}}">当前浏览全部公开资料，选择需求后可按准入结论筛选。</view>
-      <view class="pa-pill">
-        <picker wx:if="{{canFilter}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange">
-          <view class="pa-pill-part">{{animals[animalIndex].label}}</view>
-        </picker>
-        <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
-        <picker wx:if="{{canFilter}}" range="{{actions}}" range-key="label" value="{{actionIndex}}" bindchange="onActionChange">
-          <view class="pa-pill-part">{{actions[actionIndex].label}}</view>
-        </picker>
-        <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
-        <picker range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
-          <view class="pa-pill-part">{{areas[areaIndex].name}}</view>
-        </picker>
-        <view wx:if="{{canFilter}}" class="pa-pill-reset" bindtap="chooseMode" data-role="browse_public_facts">仅浏览</view>
-      </view>
       <scroll-view wx:if="{{canFilter}}" class="pa-status-list" scroll-x enhanced show-scrollbar="{{false}}">
         <view class="pa-chip {{conclusion===conclusionCodes[index]?'is-on':''}}" wx:for="{{conclusionLabels}}" wx:key="*this" data-index="{{index}}" bindtap="onConclusion">{{item}}</view>
       </scroll-view>
+      <view wx:if="{{recent.length}}" class="pa-recent">
+        <view class="pa-fine">最近看过</view>
+        <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
+          <view class="pa-chip" wx:for="{{recent}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">{{item.label}}</view>
+        </scroll-view>
+      </view>
       <view class="pa-flex pa-list-heading">
         <view class="pa-section-title">附近场所</view>
         <view class="pa-reset" bindtap="goSpaces">查看全部</view>
       </view>
-      <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
-        <view class="pa-chip {{cat===item.key?'is-on':''}} {{item.key!=='all' && item.count===0 ? 'is-off' : ''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}{{item.key==='all' ? '' : ' ' + item.count}}</view>
-      </scroll-view>
       <view wx:if="{{!places.length}}" class="pa-empty">
         {{reason || '没有符合当前条件的记录，仍有信息待核实。'}}
         <view class="pa-button" bindtap="resetFilters">清空搜索和筛选</view>

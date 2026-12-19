@@ -52,7 +52,7 @@ test("shenzhen is a declared city with the expected place count", () => {
   assert.equal(summary.place_count, places.length);
   assert.equal(summary.rule_count, rules.length);
   assert.equal(summary.reality_count, reality.length);
-  assert.equal(places.length, 17, "the imported city ships 17 places");
+  assert.equal(places.length, 22, "the imported city ships 22 places (17 from the pack + 5 malls from OpenStreetMap)");
   assert.ok(summary.place_count > 0);
   assert.ok(
     cityIndex.cities.some((city) => city.city_id === CITY),

@@ -1,7 +1,15 @@
 const core = require("../../shared/core.js");
 
+const CATS = [
+  { key: "all", label: "全部" },
+  { key: "restaurant", label: "餐饮" },
+  { key: "mall", label: "商场" },
+  { key: "park", label: "公园" },
+  { key: "transit", label: "公共交通" },
+];
+
 Page({
-  data: { places: [], cityName: "", banner: null, ready: false, version: null },
+  data: { places: [], all: [], cat: "all", cats: CATS, cityName: "", banner: null, ready: false, version: null },
 
   async onShow() {
     await getApp().globalData.ready;
@@ -13,7 +21,16 @@ Page({
       banner: state.banner,
       ready: state.ready,
       version: core.datasetInfo().version,
-      places: rows,
+      all: rows,
+      places: rows.filter((row) => this.data.cat === "all" || row.categoryKey === this.data.cat),
+    });
+  },
+
+  pickCat(event) {
+    const cat = event.currentTarget.dataset.key || "all";
+    this.setData({
+      cat,
+      places: (this.data.all || []).filter((row) => cat === "all" || row.categoryKey === cat),
     });
   },
 

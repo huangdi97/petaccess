@@ -124,13 +124,7 @@ Page({
   },
 
   pickCat(event) {
-    const key = event.currentTarget.dataset.key || "all";
-    const chosen = this.data.cats.find((item) => item.key === key);
-    if (key !== "all" && (chosen?.count ?? 0) === 0) {
-      wx.showToast({ title: "该分类暂无收录", icon: "none" });
-      return;
-    }
-    this.setData({ cat: key });
+    this.setData({ cat: event.currentTarget.dataset.key || "all" });
     this.applyView();
   },
   onInput(event) {

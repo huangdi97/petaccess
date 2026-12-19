@@ -2,7 +2,10 @@
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
   <view class="pa-title">空间</view>
   <view class="pa-lede">{{cityName}} · 已收录场所按名称与相关度排列，不按动物出现情况，也不产出评分。</view>
-  <view wx:if="{{places.length === 0}}" class="pa-empty">当前城市尚未收录场所。</view>
+  <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
+    <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}</view>
+  </scroll-view>
+  <view wx:if="{{places.length === 0}}" class="pa-empty">该分类暂无收录，换一个分类看看。</view>
   <view class="pa-row pa-place-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
     <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
         <image wx:else class="pa-thumb" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>

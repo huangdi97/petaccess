@@ -375,6 +375,7 @@ Page({
     return {
       title: `${this.data.name || "PetAccess"} · 动物准入与共处信息`,
       path: `/pages/place/index?place_id=${this.data.placeId}&dataset_version=${this.data.version}`,
+      imageUrl: this.data.cover?.hasImage ? this.data.cover.src : this.data.placeholder,
     };
   },
 });

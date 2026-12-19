@@ -1,7 +1,7 @@
 {
   "schema_version": "petaccess-public/1",
   "dataset_version": "2026.12.19",
-  "published_at": "2026-12-19T17:27:51Z",
+  "published_at": "2026-12-19T20:04:55Z",
   "minimum_client_version": "0.3.0",
   "publication_status": "development_fixture",
   "source_commit": null,
@@ -17,19 +17,19 @@
     {
       "city_id": "shenzhen",
       "display_name": "深圳",
-      "place_count": 17,
+      "place_count": 22,
       "rule_count": 23,
       "reality_count": 9,
-      "updated_at": "2026-12-09T00:00:00"
+      "updated_at": "2026-12-20T00:00:00"
     }
   ],
   "coverage_statistics": {
     "cities": 2,
-    "places": 22,
+    "places": 27,
     "rules": 35,
     "reality_records": 11,
-    "sources": 49,
-    "places_with_coordinates": 12,
+    "sources": 54,
+    "places_with_coordinates": 17,
     "places_without_coordinates": 10
   },
   "files": [
@@ -102,8 +102,8 @@
     {
       "path": "cities/shenzhen/places.json",
       "city_id": "shenzhen",
-      "bytes": 9748,
-      "sha256": "a96137a64e2e31a84ac8c2d2c99070e00b9f5532fbbf8a8f312d727ede9a506b"
+      "bytes": 12602,
+      "sha256": "07e64a9f04efff70af59781dd4a6b279cf1c97587cb2b2878717ed56178ae685"
     },
     {
       "path": "cities/shenzhen/zones.json",
@@ -132,8 +132,8 @@
     {
       "path": "cities/shenzhen/sources.json",
       "city_id": "shenzhen",
-      "bytes": 19577,
-      "sha256": "99078b87834385ce2f47a31e9ef1540b3832cc6f495e8591f0b39eabca1eb545"
+      "bytes": 22218,
+      "sha256": "ff0c6f7c6d395014d6a107658a27a011d78ff978115de9da284ea150f0c23829"
     },
     {
       "path": "cities/shenzhen/evidence.json",
@@ -162,8 +162,8 @@
     {
       "path": "cities/shenzhen/search-index.json",
       "city_id": "shenzhen",
-      "bytes": 6049,
-      "sha256": "1e988da3b20170e527ab7af5df7f3c28627f934f5928c4824898c9d42f666910"
+      "bytes": 7665,
+      "sha256": "64a3a417547112a4dbdbb9bd0b288fd1ad22403f36704348155cde8eacd8fd01"
     },
     {
       "path": "media/demo-park-cover.jpg",
@@ -211,7 +211,7 @@
       "path": "cities/index.json",
       "city_id": "",
       "bytes": 493,
-      "sha256": "f3b8ea93ac9b32eb70a3535b514efc716cf296500e3eaf47bc616a7befb64b0e"
+      "sha256": "dcfd832fb25f12aec01c4f7b850c1af89c93dd2386055cc527d82f1615f233e3"
     }
   ],
   "redirects": {},

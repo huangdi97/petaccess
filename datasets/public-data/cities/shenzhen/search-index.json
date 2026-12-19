@@ -219,6 +219,69 @@
       ],
       "name": "宠物友好巴士h239线",
       "brand_name": null
+    },
+    {
+      "place_id": "27c5d335-2c6f-413c-9895-8febd36d76b5",
+      "city_id": "shenzhen",
+      "category": "mall",
+      "administrative_area_id": "sz-luohu",
+      "terms": [
+        "深圳万象城",
+        "华润万象城",
+        "罗湖区"
+      ],
+      "name": "深圳万象城",
+      "brand_name": null
+    },
+    {
+      "place_id": "61ef5204-45e7-44f3-b3c0-01b1326221e6",
+      "city_id": "shenzhen",
+      "category": "mall",
+      "administrative_area_id": "sz-nanshan",
+      "terms": [
+        "海岸城购物中心",
+        "海岸城",
+        "南山区"
+      ],
+      "name": "海岸城购物中心",
+      "brand_name": null
+    },
+    {
+      "place_id": "85f1e85c-87ba-4b63-b4b5-b50d262c984e",
+      "city_id": "shenzhen",
+      "category": "mall",
+      "administrative_area_id": "sz-nanshan",
+      "terms": [
+        "益田假日广场",
+        "南山区"
+      ],
+      "name": "益田假日广场",
+      "brand_name": null
+    },
+    {
+      "place_id": "a7d181c5-bc97-4c86-9557-e10ec92af1a5",
+      "city_id": "shenzhen",
+      "category": "mall",
+      "administrative_area_id": "sz-nanshan",
+      "terms": [
+        "深圳来福士广场",
+        "来福士广场",
+        "南山区"
+      ],
+      "name": "深圳来福士广场",
+      "brand_name": null
+    },
+    {
+      "place_id": "58ea2ff6-6d36-40e2-9958-dd0e531adb79",
+      "city_id": "shenzhen",
+      "category": "mall",
+      "administrative_area_id": "sz-luohu",
+      "terms": [
+        "金光华广场",
+        "罗湖区"
+      ],
+      "name": "金光华广场",
+      "brand_name": null
     }
   ]
 }

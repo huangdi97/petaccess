@@ -3655,6 +3655,252 @@
       "media": [],
       "disputes": [],
       "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-mixc",
+      "note": "Added from OpenStreetMap (Nominatim, ODbL) as a real place with coordinates and no published rules yet — UNKNOWN, not allowed.",
+      "place": {
+        "place_id": "27c5d335-2c6f-413c-9895-8febd36d76b5",
+        "display_name": "深圳万象城",
+        "aliases": [
+          "华润万象城"
+        ],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-luohu",
+        "administrative_area_name": "罗湖区",
+        "category": "mall",
+        "address": null,
+        "location": {
+          "lat": 22.54243,
+          "lng": 114.105728
+        },
+        "coordinate_source": "sz-src-osm-nominatim-mixc",
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-20T00:00:00"
+      },
+      "zones": [],
+      "rules": [],
+      "reality": [],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "sz-src-osm-nominatim-mixc",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
+        }
+      ],
+      "evidence": [],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-coastal-city",
+      "note": "Added from OpenStreetMap (Nominatim, ODbL) as a real place with coordinates and no published rules yet — UNKNOWN, not allowed.",
+      "place": {
+        "place_id": "61ef5204-45e7-44f3-b3c0-01b1326221e6",
+        "display_name": "海岸城购物中心",
+        "aliases": [
+          "海岸城"
+        ],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-nanshan",
+        "administrative_area_name": "南山区",
+        "category": "mall",
+        "address": null,
+        "location": {
+          "lat": 22.520192,
+          "lng": 113.93017
+        },
+        "coordinate_source": "sz-src-osm-nominatim-coastal-city",
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-20T00:00:00"
+      },
+      "zones": [],
+      "rules": [],
+      "reality": [],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "sz-src-osm-nominatim-coastal-city",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
+        }
+      ],
+      "evidence": [],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-yitian-holiday",
+      "note": "Added from OpenStreetMap (Nominatim, ODbL) as a real place with coordinates and no published rules yet — UNKNOWN, not allowed.",
+      "place": {
+        "place_id": "85f1e85c-87ba-4b63-b4b5-b50d262c984e",
+        "display_name": "益田假日广场",
+        "aliases": [],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-nanshan",
+        "administrative_area_name": "南山区",
+        "category": "mall",
+        "address": null,
+        "location": {
+          "lat": 22.54042,
+          "lng": 113.97058
+        },
+        "coordinate_source": "sz-src-osm-nominatim-yitian-holiday",
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-20T00:00:00"
+      },
+      "zones": [],
+      "rules": [],
+      "reality": [],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "sz-src-osm-nominatim-yitian-holiday",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
+        }
+      ],
+      "evidence": [],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-raffles-city",
+      "note": "Added from OpenStreetMap (Nominatim, ODbL) as a real place with coordinates and no published rules yet — UNKNOWN, not allowed.",
+      "place": {
+        "place_id": "a7d181c5-bc97-4c86-9557-e10ec92af1a5",
+        "display_name": "深圳来福士广场",
+        "aliases": [
+          "来福士广场"
+        ],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-nanshan",
+        "administrative_area_name": "南山区",
+        "category": "mall",
+        "address": null,
+        "location": {
+          "lat": 22.514823,
+          "lng": 113.920724
+        },
+        "coordinate_source": "sz-src-osm-nominatim-raffles-city",
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-20T00:00:00"
+      },
+      "zones": [],
+      "rules": [],
+      "reality": [],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "sz-src-osm-nominatim-raffles-city",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
+        }
+      ],
+      "evidence": [],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
+    },
+    {
+      "candidate_id": "sz-candidate-kingglory",
+      "note": "Added from OpenStreetMap (Nominatim, ODbL) as a real place with coordinates and no published rules yet — UNKNOWN, not allowed.",
+      "place": {
+        "place_id": "58ea2ff6-6d36-40e2-9958-dd0e531adb79",
+        "display_name": "金光华广场",
+        "aliases": [],
+        "pinyin": [],
+        "brand_id": null,
+        "brand_name": null,
+        "city_id": "shenzhen",
+        "administrative_area_id": "sz-luohu",
+        "administrative_area_name": "罗湖区",
+        "category": "mall",
+        "address": null,
+        "location": {
+          "lat": 22.542268,
+          "lng": 114.115189
+        },
+        "coordinate_source": "sz-src-osm-nominatim-kingglory",
+        "lifecycle_status": "open",
+        "updated_at": "2026-12-20T00:00:00"
+      },
+      "zones": [],
+      "rules": [],
+      "reality": [],
+      "facilities": [],
+      "sources": [
+        {
+          "source_id": "sz-src-osm-nominatim-kingglory",
+          "source_type": "external_web_reference",
+          "title": "OpenStreetMap / Nominatim（ODbL 1.0）",
+          "url": "https://www.openstreetmap.org/copyright",
+          "issuer": "OpenStreetMap contributors",
+          "directness": "direct",
+          "scope": "深圳",
+          "issued_at": "2026-12-20T00:00:00",
+          "retrieved_at": "2026-12-20T00:00:00",
+          "rights": "open_license",
+          "issuer_verification": "not_verified_by_this_import",
+          "evidence_strength": "external_reference"
+        }
+      ],
+      "evidence": [],
+      "media": [],
+      "disputes": [],
+      "operator_statements": []
     }
   ]
 }

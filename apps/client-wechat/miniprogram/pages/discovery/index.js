@@ -29,6 +29,7 @@ Page({
     conclusion: "all",
     conclusionCodes: CONCLUSIONS,
     cat: "all",
+    recent: [],
     cats: [
       { key: "all", label: "全部" },
       { key: "restaurant", label: "餐饮" },
@@ -87,6 +88,11 @@ Page({
         ...item,
         count: item.key === "all" ? all.length : all.filter((row) => row.categoryKey === item.key).length,
       })),
+      recent: (state.history ?? [])
+        .slice(-5)
+        .reverse()
+        .filter((entry) => state.placeNames[entry.place_id])
+        .map((entry) => ({ id: entry.place_id, label: state.placeNames[entry.place_id] })),
       reason: core.searchReasonText(state.searchReason, state.searchText),
       version: core.datasetInfo().version,
       coverage: city,
@@ -144,13 +150,7 @@ Page({
     core.setSearchArea(area.id || null).then(() => this.refresh());
   },
   pickCat(event) {
-    const key = event.currentTarget.dataset.key || "all";
-    const chosen = this.data.cats.find((item) => item.key === key);
-    if (key !== "all" && (chosen?.count ?? 0) === 0) {
-      wx.showToast({ title: "该分类暂无收录", icon: "none" });
-      return;
-    }
-    this.setData({ cat: key });
+    this.setData({ cat: event.currentTarget.dataset.key || "all" });
     this.applyFilter();
   },
   async toggleFav(event) {
@@ -185,7 +185,11 @@ Page({
     wx.navigateTo({ url: "/pages/spaces/index" });
   },
   onShareAppMessage() {
-    return { title: "去之前，先看规则与现场。", path: "/pages/discovery/index" };
+    return {
+      title: "去之前，先看规则与现场。",
+      path: "/pages/discovery/index",
+      imageUrl: "/city-park.jpg",
+    };
   },
   onShareTimeline() {
     return { title: "去之前，先看规则与现场。" };

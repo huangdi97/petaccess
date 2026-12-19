@@ -13,10 +13,10 @@
     {
       "city_id": "shenzhen",
       "display_name": "深圳",
-      "place_count": 17,
+      "place_count": 22,
       "rule_count": 23,
       "reality_count": 9,
-      "updated_at": "2026-12-09T00:00:00"
+      "updated_at": "2026-12-20T00:00:00"
     }
   ]
 }
