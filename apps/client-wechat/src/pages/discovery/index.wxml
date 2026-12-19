@@ -76,7 +76,7 @@
           </view>
           <view class="pa-card-body">
             <view class="pa-card-name">{{item.name}}</view>
-            <view class="pa-card-meta">{{item.area}} · {{item.category}}</view>
+            <view class="pa-card-meta">{{item.area}} · {{item.category}}{{item.updated ? ' · 更新 ' + item.updated : ''}}</view>
             <view wx:if="{{item.first}}" class="pa-verdict" data-effect="{{item.first.status}}">{{item.first.name}} · {{item.first.label}}</view>
             <view wx:if="{{item.additional}}" class="pa-verdict" data-effect="{{item.additional.status}}">{{item.additional.name}} · {{item.additional.label}}</view>
             <view wx:if="{{!item.first}}" class="pa-tag">{{item.facts}} 条现行规则</view>

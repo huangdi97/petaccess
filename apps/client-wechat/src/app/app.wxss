@@ -431,3 +431,11 @@ page {
 .pa-dot-conditional { background: #b5772b; }
 .pa-dot-prohibited { background: #a13a2f; }
 .pa-dot-unknown { background: #6b7d75; }
+
+.pa-import {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 96px;
+  margin-top: 6px;
+  font-size: 12px;
+}

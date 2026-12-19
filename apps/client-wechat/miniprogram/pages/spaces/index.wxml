@@ -11,7 +11,7 @@
         <image wx:else class="pa-thumb" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
     <view class="pa-row-body">
       <view class="pa-row-main">{{item.name}}</view>
-      <view class="pa-meta">{{item.category}} · {{item.area}} · {{item.facts}} 条现行规则</view>
+      <view class="pa-meta">{{item.category}} · {{item.area}} · {{item.facts}} 条现行规则{{item.updated ? ' · 更新 ' + item.updated : ''}}</view>
     </view>
   </view>
   <view class="pa-fine">数据版本 {{version}}。只显示本市收录的场所。</view>

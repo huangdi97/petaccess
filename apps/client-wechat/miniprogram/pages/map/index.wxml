@@ -47,7 +47,7 @@
       </view>
       <view class="pa-card-body">
         <view class="pa-card-name">{{item.name}}</view>
-        <view class="pa-card-meta">{{item.area}} · {{item.category}}</view>
+        <view class="pa-card-meta">{{item.area}} · {{item.category}}{{item.updated ? ' · 更新 ' + item.updated : ''}}</view>
         <view wx:if="{{item.verdict}}" class="pa-verdict" data-effect="{{item.verdict.status}}">{{item.verdict.name}} · {{item.verdict.label}}</view>
       </view>
     </view>

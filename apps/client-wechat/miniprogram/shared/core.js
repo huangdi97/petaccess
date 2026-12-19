@@ -80,6 +80,7 @@ __export(index_exports, {
   formatDateTime: () => formatDateTime,
   getRuntimeOrNull: () => getRuntimeOrNull,
   getState: () => getState,
+  importPersonal: () => importPersonal,
   isFavorite: () => isFavorite2,
   isWatched: () => isWatched,
   issue: () => issue,
@@ -2504,6 +2505,23 @@ async function exportPersonalDocument() {
   if (!runtime) throw new Error("runtime not ready");
   return runtime.personal.exportAll();
 }
+async function importPersonal(raw) {
+  if (!runtime) throw new Error("runtime not ready");
+  const result = await runtime.personal.importAll(raw);
+  const snapshot = await runtime.personal.snapshot();
+  state.pets = snapshot.pets;
+  state.favorites = snapshot.favorites;
+  state.watches = snapshot.watches ?? [];
+  state.history = snapshot.history ?? [];
+  state.observations = snapshot.observations;
+  state.drafts = snapshot.drafts;
+  state.preferences = snapshot.preferences;
+  if (state.activePetId && !state.pets.some((pet) => pet.id === state.activePetId)) {
+    state.activePetId = state.pets[0]?.id ?? null;
+  }
+  recomputeAnswer();
+  return result;
+}
 async function clearPersonalData() {
   if (!runtime) return;
   await runtime.personal.clearAll();
@@ -2626,6 +2644,7 @@ function directoryRow(city, place) {
     area: place.administrative_area_name || "\u533A\u57DF\u5F85\u6838\u5B9E",
     category: categoryLabel(place.category),
     categoryKey: place.category,
+    updated: place.updated_at ? place.updated_at.slice(0, 10) : null,
     answers,
     cover: cover ? "/" + cover.url : null,
     placeholder: placeholderFor(place.category),

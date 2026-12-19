@@ -10,7 +10,9 @@
     "pages/pets/index",
     "pages/mine/index",
     "pages/data/index",
-    "pages/about/index"
+    "pages/about/index",
+    "pages/privacy/index",
+    "pages/terms/index"
   ],
   "window": {
     "navigationBarTitleText": "PetAccess",

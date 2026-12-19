@@ -20,6 +20,7 @@ Page({
   data: {
     banner: null,
     favorites: [],
+    importText: "",
     watches: [],
     role: "browse_public_facts",
     storageKind: "",
@@ -80,6 +81,37 @@ Page({
   },
   goAbout() {
     wx.navigateTo({ url: "/pages/about/index" });
+  },
+
+  goPrivacy() {
+    wx.navigateTo({ url: "/pages/privacy/index" });
+  },
+
+  goTerms() {
+    wx.navigateTo({ url: "/pages/terms/index" });
+  },
+
+  onImportInput(event) {
+    this.setData({ importText: event.detail.value });
+  },
+
+  async importAll() {
+    const raw = this.data.importText || "";
+    if (!raw.trim()) {
+      wx.showToast({ title: "请先粘贴 JSON", icon: "none" });
+      return;
+    }
+    try {
+      const result = await core.importPersonal(raw);
+      this.setData({ importText: "" });
+      await this.onShow();
+      wx.showToast({ title: `已导入 ${result.imported} 条`, icon: "none" });
+    } catch (error) {
+      wx.showToast({
+        title: error instanceof Error ? error.message.slice(0, 18) : "导入失败",
+        icon: "none",
+      });
+    }
   },
 
   clearAll() {

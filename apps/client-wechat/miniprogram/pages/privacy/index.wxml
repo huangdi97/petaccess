@@ -1,0 +1,26 @@
+<view class="pa-page">
+  <view class="pa-title">隐私政策</view>
+  <view class="pa-lede">本小程序不设账号、不收集手机号，个人数据只保存在本设备。数据版本 {{version}}。</view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">我们保存什么</view>
+    <view class="pa-meta">只在本设备保存：宠物档案、收藏、关注、最近查看、个人观察、贡献草稿、查询偏好。存储位置：{{storageKind}}。</view>
+    <view class="pa-fine">这些内容不上传，也没有服务器可以同步；删除小程序或清理微信缓存即丢失。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">我们不收集什么</view>
+    <view class="pa-meta">不要求登录、不收集手机号、不采集微信身份标识、不申请定位权限、不接入统计 SDK。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">第三方</view>
+    <view class="pa-meta">地图底图由微信内置地图组件提供（腾讯地图），打开地图页时会向腾讯请求瓦片与设备信息；小程序本身不向任何第三方发送你的个人数据。</view>
+    <view class="pa-meta">公开数据集中的部分座标来自 OpenStreetMap（ODbL 1.0，署名：OpenStreetMap contributors）。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">你的控制</view>
+    <view class="pa-meta">可在「我的 → 本设备数据」导出为 JSON、导入或一键清除；清除后无法恢复。</view>
+  </view>
+</view>

@@ -498,6 +498,26 @@ export async function exportPersonalDocument(): Promise<string> {
   return runtime.personal.exportAll();
 }
 
+export async function importPersonal(
+  raw: string,
+): Promise<{ imported: number; replaced: boolean }> {
+  if (!runtime) throw new Error("runtime not ready");
+  const result = await runtime.personal.importAll(raw);
+  const snapshot = await runtime.personal.snapshot();
+  state.pets = snapshot.pets;
+  state.favorites = snapshot.favorites;
+  state.watches = snapshot.watches ?? [];
+  state.history = snapshot.history ?? [];
+  state.observations = snapshot.observations;
+  state.drafts = snapshot.drafts;
+  state.preferences = snapshot.preferences;
+  if (state.activePetId && !state.pets.some((pet) => pet.id === state.activePetId)) {
+    state.activePetId = state.pets[0]?.id ?? null;
+  }
+  recomputeAnswer();
+  return result;
+}
+
 export async function clearPersonalData(): Promise<void> {
   if (!runtime) return;
   await runtime.personal.clearAll();
@@ -651,6 +671,7 @@ function directoryRow(city: CityDataset, place: PlaceRecord) {
     area: place.administrative_area_name || "区域待核实",
     category: categoryLabel(place.category),
     categoryKey: place.category,
+    updated: place.updated_at ? place.updated_at.slice(0, 10) : null,
     answers,
     cover: cover ? "/" + cover.url : null,
     placeholder: placeholderFor(place.category),

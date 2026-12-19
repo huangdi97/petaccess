@@ -47,5 +47,7 @@
     <view class="pa-section-title">关于</view>
     <view class="pa-button-plain" bindtap="goData">数据版本与覆盖</view>
     <view class="pa-button-plain" bindtap="goAbout">方法说明</view>
+    <view class="pa-button-plain" bindtap="goPrivacy">隐私政策</view>
+    <view class="pa-button-plain" bindtap="goTerms">用户协议</view>
   </view>
 </view>

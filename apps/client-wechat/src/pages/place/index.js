@@ -341,6 +341,9 @@ Page({
     wx.setClipboardData({ data: url });
   },
 
+  fileDisputePlace() {
+    wx.navigateTo({ url: "/pages/dispute/index?place_id=" + this.data.placeId });
+  },
   fileClaim() {
     wx.navigateTo({ url: `/pages/claim/index?place_id=${this.data.placeId}` });
   },

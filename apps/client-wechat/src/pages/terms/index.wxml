@@ -1,0 +1,24 @@
+<view class="pa-page">
+  <view class="pa-title">用户协议</view>
+  <view class="pa-lede">PetAccess 提供城市公共空间的动物准入规则与现场事实的整理结果，用于出行前参考。</view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">信息不等于保证</view>
+    <view class="pa-meta">结论来自已发布的规则与来源；现场公示、工作人员指示与临时措施优先。请以现场为准。</view>
+    <view class="pa-fine">没有记录不等于没有动物出现；信息不足不等于允许，也不等于禁止。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">不做评价</view>
+    <view class="pa-meta">不提供场所评分、排名或黑名单，也不对任何场所作质量判断。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">纠错与异议</view>
+    <view class="pa-meta">若发现规则或事实不符，可在场所页提出异议；管理方可申请认领并补充管理方声明。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-fine">数据版本 {{version}}。本协议随版本更新。</view>
+  </view>
+</view>
