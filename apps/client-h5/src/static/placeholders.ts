@@ -3,11 +3,14 @@
  *
  * 换图不用改代码：把文件放进
  *   apps/client-h5/public-static/media/placeholders/<类别>.jpg
- * 构建后自动生效。查找顺序：该类别 → 退回 park → 都没有则退成图标块，绝不出现裂图。
+ * 构建时 tools/static-web/placeholders-manifest.mjs 会扫描该目录，生成
+ * placeholders.generated.ts（类别 → 文件名）。因此运行时零请求、零 404。
  *
- * 目录里已有的 park.svg / restaurant.svg / mall.svg / transit.svg 只是仓库自带的
- * 占位底图，随时可以删掉换成你自己的照片。
+ * 目录里自带的 park.svg / restaurant.svg / mall.svg / transit.svg 只是占位底图，
+ * 随时可以删掉换成自己的照片。
  */
+import { PLACEHOLDER_FILES } from "./placeholders.generated";
+
 const ALIAS: Record<string, string> = {
   cafe: "restaurant",
   coffee: "restaurant",
@@ -17,23 +20,16 @@ const ALIAS: Record<string, string> = {
   station: "transit",
 };
 
-/** 想支持的格式按优先级排列；用户放哪个就用哪个。 */
-const EXTENSIONS = ["jpg", "jpeg", "png", "webp", "svg"];
-
 export const PLACEHOLDER_LABEL = "示意图";
 
 function assetUrl(path: string): string {
   return new URL(`${import.meta.env.BASE_URL}${path}`, window.location.href).href;
 }
 
-/** 候选地址列表：组件按顺序试，全失败就退回图标块。 */
-export function placeholderCandidates(category: string | null | undefined): string[] {
+/** 该类别对应的占位图 URL；没有则退回 park，再没有则为 null（交给图标块）。 */
+export function placeholderUrlFor(category: string | null | undefined): string | null {
   const raw = (category ?? "").toLowerCase().trim();
   const key = ALIAS[raw] ?? raw;
-  const names = [...new Set([key, "park"].filter(Boolean))];
-  const out: string[] = [];
-  for (const name of names) {
-    for (const ext of EXTENSIONS) out.push(assetUrl(`media/placeholders/${name}.${ext}`));
-  }
-  return out;
+  const file = PLACEHOLDER_FILES[key] ?? PLACEHOLDER_FILES.park;
+  return file ? assetUrl(`media/placeholders/${file}`) : null;
 }

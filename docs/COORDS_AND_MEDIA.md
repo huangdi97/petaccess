@@ -73,7 +73,9 @@ CC0 / 公有领域 / CC BY / CC BY-SA 的图片，输出：
 - 放图位置：`apps/client-h5/public-static/media/placeholders/`
 - 文件名：`<类别>.jpg`（也支持 jpeg / png / webp / svg），例如 `park.jpg`、`restaurant.jpg`、`mall.jpg`、`transit.jpg`
 - 已有别名：`cafe/coffee/dining → restaurant`，`metro/bus/station → transit`
+- 构建时自动扫描该目录，生成 `apps/client-h5/src/static/placeholders.generated.ts`（类别 → 文件），运行时零请求、零 404
 - 查找顺序：该类别 → 退回 `park` → 都没有则显示图标块。**任何情况下都不会出现裂图**
+- 用到它的地方：首页/搜索卡片（`ListingPhoto`）、场所页头图（`PlaceCover`）、搜索行、地图卡片与底部弹层（都经 `ListingPhoto`）
 - 仓库自带的 `park.svg / restaurant.svg / mall.svg / transit.svg` 只是占位底图，删掉换成自己的照片即可，不用改代码
 
 换图只需重新 `pnpm build:web:static`。
