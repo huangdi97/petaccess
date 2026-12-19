@@ -2,9 +2,8 @@ import type { RouteRecordRaw } from "vue-router";
 import type { IconName } from "@petaccess/design-tokens";
 
 /**
- * Static-mode routes. The IA is 发现 / 空间 / 记录 / 宠物 / 我的, authorised for the
- * R1 static channel by ADR-036 (see docs/architecture/STATIC_LOCAL_MVP_R1.md);
- * the Connected consumer keeps its frozen 首页 / 地图 / 贡献 / 我的 shell.
+ * The mobile shell links to 首页 / 地图 / 贡献 / 我的. The desktop sidebar
+ * also has a search entry. See ADR-037 for the scope of the demo map.
  *
  * Hash history on purpose: a static host configured without rewrite rules still
  * serves deep links, and subpath deployments keep working.
@@ -37,8 +36,14 @@ export const staticRoutes: RouteRecordRaw[] = [
   {
     path: "/contribute",
     name: "contribute",
-    component: () => import("./views/StaticRecordsView.vue"),
+    component: () => import("./views/VisitView.vue"),
     meta: { title: "贡献" },
+  },
+  {
+    path: "/archive",
+    name: "archive",
+    component: () => import("./views/StaticRecordsView.vue"),
+    meta: { title: "旧版记录" },
   },
   // The old address keeps working: bookmarks and shared links outlive a rename.
   { path: "/records", redirect: { name: "contribute" } },
@@ -87,9 +92,7 @@ export const staticRoutes: RouteRecordRaw[] = [
 ];
 
 /**
- * Four tabs, not five, and each names what it holds: 搜索 finds one place, 场所 browses
- * them all, 我的记录 keeps what you saw yourself. A pet profile is configured once, so it lives inside 我的; recording
- * on site is a thing you do at the door, so it keeps its own tab.
+ * The pet profile is available under 我的. Both contribution routes use one view.
  */
 export const primaryTabs = [
   { name: "discovery", path: "/", label: "首页", icon: "home" },

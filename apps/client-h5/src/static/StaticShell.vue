@@ -12,6 +12,11 @@ import { primaryTabs } from "./router-static";
 import PaIcon from "../components/ui/PaIcon.vue";
 import { state, notify } from "./store";
 
+const desktopTabs = [
+  primaryTabs[0],
+  { name: "spaces", path: "/spaces", label: "搜索", icon: "search" as const },
+  ...primaryTabs.slice(1),
+];
 const route = useRoute();
 const router = useRouter();
 
@@ -20,6 +25,7 @@ const datasetLabel = computed(() => {
   return `数据版本 ${state.manifest.dataset_version}`;
 });
 const isFixture = computed(() => state.manifest?.publication_status === "development_fixture");
+const demo = computed(() => isFixture.value && state.cityId === "demo");
 const cityName = computed(
   () => state.cities.find((city) => city.city_id === state.cityId)?.display_name ?? "未选择城市",
 );
@@ -30,18 +36,17 @@ function go(path: string): void {
 </script>
 
 <template>
-  <div class="pa-static-shell">
+  <div :class="['pa-static-shell', { 'on-home': route.name === 'discovery' }]">
     <aside class="pa-static-side" aria-label="侧栏">
-      <div class="pa-static-brand" @click="go('/')">
-        <span class="pa-static-brand-mark" aria-hidden="true">PA</span>
+      <button type="button" class="pa-static-brand" @click="go('/')">
+        <PaIcon name="location" :size="27" />
         <span class="pa-static-brand-text">
           <strong>PetAccess</strong>
-          <small>城市动物准入与共处信息</small>
         </span>
-      </div>
+      </button>
       <nav class="pa-static-side-nav" aria-label="主导航（桌面）">
         <button
-          v-for="tab in primaryTabs"
+          v-for="tab in desktopTabs"
           :key="tab.name"
           type="button"
           class="pa-static-side-link"
@@ -49,11 +54,12 @@ function go(path: string): void {
           :aria-current="route.path === tab.path ? 'page' : undefined"
           @click="go(tab.path)"
         >
-          <PaIcon :name="tab.icon" size="sm" />
+          <PaIcon :name="tab.icon" :size="20" />
           {{ tab.label }}
         </button>
       </nav>
       <div class="pa-static-side-meta">
+        <button type="button" class="pa-link" @click="go('/data')">数据与更新</button>
         <button type="button" class="pa-link" @click="go('/terms')">用户协议</button>
         <span>{{ cityName }}</span>
         <span :data-fixture="isFixture"
@@ -63,26 +69,30 @@ function go(path: string): void {
     </aside>
 
     <header class="pa-static-header">
-      <div class="pa-static-brand" @click="go('/')">
-        <span class="pa-static-brand-mark" aria-hidden="true">PA</span>
+      <button type="button" class="pa-static-brand" @click="go('/')">
+        <PaIcon name="location" :size="27" />
         <span class="pa-static-brand-text">
           <strong>PetAccess</strong>
-          <small>城市动物准入与共处信息</small>
         </span>
-      </div>
-      <div class="pa-static-header-meta">
-        <span class="pa-static-city">{{ cityName }}</span>
-        <span class="pa-static-dataset" :data-fixture="isFixture">
-          {{ datasetLabel }}<template v-if="isFixture"> · 测试数据</template>
-        </span>
-      </div>
+      </button>
+      <button class="pa-static-header-meta" type="button" @click="go('/data')">
+        <span class="pa-static-dataset" :data-fixture="isFixture">{{
+          demo ? "虚构测试数据" : isFixture ? cityName + " · 测试数据" : cityName
+        }}</span>
+        <span>{{ datasetLabel }}</span>
+      </button>
     </header>
 
-    <div v-if="isFixture" class="pa-static-fixture-banner" role="status">
-      当前展示的是虚构测试数据（development fixture），不代表任何真实场所。真实公共数据尚未发布。
-    </div>
+    <button v-if="isFixture" type="button" class="pa-static-fixture-banner" @click="go('/data')">
+      <PaIcon name="info" :size="15" />{{
+        demo ? "虚构测试数据，仅供体验" : "测试数据，尚未正式发布"
+      }}<span>查看数据版本</span>
+    </button>
 
-    <main class="pa-static-main">
+    <main
+      class="pa-static-main"
+      :class="{ 'is-wide': ['discovery', 'spaces', 'map', 'place'].includes(String(route.name)) }"
+    >
       <div v-if="state.booting" class="pa-static-boot">正在加载本地数据…</div>
       <div v-else-if="state.fatalError" class="pa-static-boot pa-static-boot-error">
         <strong>数据包加载失败</strong>
@@ -105,7 +115,7 @@ function go(path: string): void {
         :aria-current="route.path === tab.path ? 'page' : undefined"
         @click="go(tab.path)"
       >
-        <PaIcon :name="tab.icon" size="sm" />
+        <PaIcon :name="tab.icon" :size="20" />
         <span>{{ tab.label }}</span>
       </button>
     </nav>

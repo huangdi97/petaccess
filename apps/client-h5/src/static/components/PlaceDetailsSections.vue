@@ -10,10 +10,11 @@ import PaIcon from "../../components/ui/PaIcon.vue";
 import PlaceFacilities from "./PlaceFacilities.vue";
 import RuleCard from "./RuleCard.vue";
 import PlaceSourceList from "./PlaceSourceList.vue";
+import PlaceMediaList from "./PlaceMediaList.vue";
 import type { PlaceBundle } from "../runtime";
 import { formatTimestamp } from "../labels";
 
-const props = defineProps<{ bundle: PlaceBundle }>();
+const props = defineProps<{ bundle: PlaceBundle; section: string }>();
 
 const placeRules = computed(() => props.bundle.rules.filter((rule) => rule.zone_id == null));
 const zoneGroups = computed(() => {
@@ -43,6 +44,8 @@ const citedSources = computed(() => {
   for (const rule of props.bundle.rules) push(rule.source_id);
   for (const record of props.bundle.reality) push(record.source_id);
   for (const media of props.bundle.media) push(media.source_id);
+  for (const evidence of props.bundle.evidence) push(evidence.source_id);
+  for (const source of props.bundle.sources) push(source.source_id);
   return ids.map((id) => ({ id, source: sourceOf(id) }));
 });
 
@@ -82,7 +85,7 @@ function zoneName(zoneId: string | null): string {
 
 <template>
   <div class="place-sections">
-    <section id="q-rules" class="pa-block">
+    <section v-show="section === 'rules'" id="q-rules" class="pa-block">
       <h2><PaIcon :name="'shield'" size="sm" />怎么规定的</h2>
       <p v-if="bundle.rules.length === 0" class="pa-empty">
         该场所尚无已发布规则。没有规则不等于允许进入。
@@ -117,7 +120,12 @@ function zoneName(zoneId: string | null): string {
       </div>
     </section>
 
-    <section v-if="bundle.operatorStatements.length" id="q-operator" class="pa-block pa-operator">
+    <section
+      v-if="bundle.operatorStatements.length"
+      v-show="section === 'rules'"
+      id="q-operator"
+      class="pa-block pa-operator"
+    >
       <h2>管理方怎么说</h2>
       <div
         v-for="statement in bundle.operatorStatements"
@@ -132,20 +140,26 @@ function zoneName(zoneId: string | null): string {
       </div>
     </section>
 
-    <details class="pa-fold">
-      <summary>
-        设施与来源（{{ bundle.facilities.length }} 项设施 · {{ citedSources.length }} 个来源）
-      </summary>
-      <section v-if="(bundle?.facilities ?? []).length" id="q-facilities" class="pa-block">
-        <h2><PaIcon :name="'check-circle'" size="sm" />还需要什么条件</h2>
-        <PlaceFacilities :items="bundle.facilities" :zone-name="zoneName" />
-      </section>
+    <section v-show="section === 'spaces'" id="q-facilities" class="pa-block">
+      <h2><PaIcon :name="'check-circle'" size="sm" />还需要什么条件</h2>
+      <PlaceFacilities
+        v-if="bundle.facilities.length"
+        :items="bundle.facilities"
+        :zone-name="zoneName"
+      />
+      <p v-else class="pa-empty">尚未收录相关设施。</p>
+    </section>
 
-      <section id="q-sources" class="pa-block">
-        <h2><PaIcon :name="'document'" size="sm" />依据从哪来</h2>
-        <PlaceSourceList :entries="citedSources" :evidence="bundle.evidence" />
-      </section>
-    </details>
+    <section v-show="section === 'evidence'" id="q-sources" class="pa-block">
+      <h2><PaIcon :name="'document'" size="sm" />依据从哪来</h2>
+      <p v-if="!citedSources.length" class="pa-empty">该场所暂无已登记的来源。</p>
+      <PlaceMediaList
+        v-if="section === 'evidence'"
+        :items="bundle.media.filter((item) => item.role === 'evidence')"
+        :sources="bundle.sources"
+      />
+      <PlaceSourceList :entries="citedSources" :evidence="bundle.evidence" />
+    </section>
   </div>
 </template>
 

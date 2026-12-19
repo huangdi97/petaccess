@@ -60,6 +60,14 @@ export function isFavorite(placeId: string): boolean {
   return state.favorites.some((favorite) => favorite.place_id === placeId);
 }
 
+// A contribution can target a different place than the last one visited.
+function contributionLocation(placeId: string) {
+  const selected = state.bundle?.place;
+  return selected?.place_id === placeId
+    ? { city_id: selected.city_id, zone_id: state.zoneId }
+    : { city_id: state.cityId ?? "", zone_id: null };
+}
+
 export async function addObservation(input: {
   placeId?: string;
   factType: string;
@@ -71,8 +79,7 @@ export async function addObservation(input: {
   const observation: PersonalObservation = {
     id: randomId(),
     place_id: placeId,
-    city_id: state.bundle?.place.city_id ?? state.cityId ?? "",
-    zone_id: state.zoneId,
+    ...contributionLocation(placeId),
     fact_type: input.factType,
     observed_at: input.observedAt,
     note: input.note,
@@ -95,11 +102,12 @@ export async function addDraft(input: {
   observedAt: string | null;
   placeId?: string;
 }): Promise<ContributionDraft> {
+  const placeId = input.placeId ?? state.bundle?.place.place_id ?? "";
   const draft: ContributionDraft = {
     id: randomId(),
     kind: input.kind,
-    place_id: input.placeId ?? state.bundle?.place.place_id ?? "",
-    city_id: state.bundle?.place.city_id ?? state.cityId ?? "",
+    place_id: placeId,
+    city_id: contributionLocation(placeId).city_id,
     fields: input.fields,
     source_url: input.sourceUrl,
     observed_at: input.observedAt,
@@ -154,7 +162,9 @@ export async function exportObservationPackage(
 }
 
 export async function exportContribution(draftId: string): Promise<void> {
-  const { document } = await getRuntime().personal.exportContribution(draftId);
+  const terms = readTermsAcceptance();
+  if (!terms) throw Error("请先确认条款");
+  const { document } = await getRuntime().personal.exportContribution(draftId, terms);
   downloadText(`petaccess-contribution-${draftId.slice(0, 8)}.json`, document);
   state.drafts = await getRuntime().personal.listDrafts();
   notify("已导出贡献草稿（尚未送达维护者）");
@@ -167,7 +177,14 @@ export async function importPersonal(text: string): Promise<void> {
 }
 
 export async function clearPersonal(): Promise<void> {
+  const { clearVisits } = await import("./visits");
+  if (
+    Object.keys(localStorage).some((k) => k.startsWith("pa.visit.")) &&
+    !confirm("清除后将失去回执凭据。已送达的记录仍在收件端，请先到我的记录撤回。仍要清除吗？")
+  )
+    return;
   await getRuntime().personal.clearAll();
+  clearVisits();
   applySnapshot(await getRuntime().personal.snapshot());
   state.pets = [];
   state.favorites = [];

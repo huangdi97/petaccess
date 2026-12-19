@@ -20,61 +20,317 @@ const DRAFT_KIND_LABELS = {
   facility: "设施情况",
   new_place: "发现新场所",
 };
-const DRAFT_STATE_LABELS = { draft: "草稿", exported: "已导出", submitted: "已提交" };
+const DRAFT_STATE_LABELS = {
+  SAVED_LOCAL: "已存在本机",
+  EXPORTED: "已导出",
+  draft: "草稿",
+  exported: "已导出",
+};
+const TERMS_VERSION = "2026-12-07";
 const labelOf = (map, value, fallback) => (value ? (map[value] ?? value) : fallback);
 
-const DRAFT_KINDS = [
-  "animal_observation",
-  "place_correction",
-  "new_rule",
-  "rule_change",
-  "staff_response",
-  "facility",
-];
-
-const FACT_TYPES = [
-  "observed_animal_present",
-  "observed_rule_change",
-  "observed_staff_response",
-  "observed_facility",
-];
-
+function toast(title) {
+  wx.showToast({ title, icon: "none" });
+}
+function newItem(key = "presence") {
+  const f = core.fact(core.randomId(), key);
+  if (key === "presence") f.origin = "亲眼看到";
+  return f;
+}
 Page({
   data: {
+    step: 1,
     banner: null,
+    v: null,
     placeId: "",
-    factIndex: 0,
-    factTypes: FACT_TYPES.map((code) => FACT_TYPE_LABELS[code] ?? code),
-    observedAt: "",
-    note: "",
+    places: [],
+    placeIndex: -1,
+    items: [],
+    periods: core.periods,
+    origins: core.origins,
+    animals: core.seenAnimals,
+    kinds: core.visitKinds,
+    leads: [],
+    saving: false,
+    allow: false,
+    records: [],
     observations: [],
     drafts: [],
-    step: 1,
-    mode: "observe",
-    sourceUrl: "",
-    saving: false,
-    draftKindIndex: 0,
-    draftKinds: DRAFT_KINDS.map((code) => DRAFT_KIND_LABELS[code] ?? code),
-    draftNote: "",
+    paste: "",
   },
-
-  onLoad() {
-    const now = new Date();
-    const pad = (value) => String(value).padStart(2, "0");
+  onLoad() {},
+  async onShow() {
+    await getApp().globalData.ready;
+    const s = core.getState(),
+      requested = getApp().globalData.recordTarget;
+    if (!this.data.v || this.data.v.city !== s.cityId || requested) {
+      if (requested) delete getApp().globalData.recordTarget;
+      await this.init(requested || { place: s.bundle?.place.place_id, zone: s.zoneId });
+    }
+    this.render();
+  },
+  async init(target = {}) {
+    const s = core.getState(),
+      city = s.cityId;
+    this.city = await core.getRuntimeOrNull().publicRepository.loadCity(city);
+    const places = this.city.places.map((p) => ({ id: p.place_id, name: p.display_name }));
+    places.push({ id: "", name: "未收录或待匹配" });
+    const v = core.newVisit(core.randomId(), city, s.manifest.dataset_version);
+    v.place = places.find((p) => p.id === target.place)?.id || "";
+    const f = newItem(target.kind || "presence");
+    f.zone =
+      this.city.zones.find((z) => z.place_id === v.place && z.zone_id === target.zone)?.zone_id ||
+      "";
+    f.target = target.target || "";
+    v.facts.push(f);
+    this.setData({ places, leads: city === "shenzhen" ? core.leads : [] });
+    this.apply(v);
+  },
+  apply(v) {
+    const zones = [
+      { zone_id: "", display_name: "不确定或另填" },
+      ...this.city.zones.filter((z) => z.place_id === v.place),
+    ];
+    const rules = this.city.rules
+      .filter((r) => r.place_id === v.place)
+      .map((r) => ({
+        id: r.id,
+        name:
+          (zones.find((z) => z.zone_id === r.zone_id)?.display_name || "全场") +
+          " · " +
+          r.id.slice(-6),
+      }));
+    const items = v.facts.map((f) => ({
+      ...f,
+      label: core.labelOfKind(f.kind),
+      answerOptions: core.visitKinds.find((k) => k.key === f.kind).choices,
+      zoneLabel: zones.find((z) => z.zone_id === f.zone)?.display_name || "未指定",
+      privateOnly: core.privateOnly(f),
+    }));
+    const placeIndex = this.data.places.findIndex((p) => p.id === v.place);
     this.setData({
-      observedAt: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
-      banner: core.getState().banner,
+      v,
+      items,
+      placeIndex,
+      placeId: v.place,
+      placeName: v.place ? this.data.places[placeIndex]?.name : v.name,
+      zones,
+      rules,
+      step: 1,
+      allow: false,
+      month: v.date.slice(0, 7),
     });
   },
-
-  onShow() {
+  onPlaceChange(event) {
+    const v = this.data.v;
+    v.place = this.data.places[+event.detail.value].id;
+    v.facts = [newItem(v.place ? "presence" : "new")];
+    v.name = "";
+    this.apply(v);
+  },
+  chooseLead(e) {
+    const l = this.data.leads[+e.detail.value],
+      v = this.data.v;
+    v.name = l.name + " · " + l.site;
+    v.place = "";
+    v.facts = [{ ...newItem("new"), answer: "餐厅", source: l.url, origin: "公开公告" }];
+    this.apply(v);
+  },
+  copyPlace() {
+    wx.setClipboardData({
+      data: "深圳 " + this.data.placeName,
+      success: () => toast("已复制，可到地图应用搜索"),
+    });
+  },
+  change(e) {
+    const v = this.data.v,
+      { field, index, list } = e.currentTarget.dataset;
+    const f = v.facts[+index];
+    let val = e.detail.value;
+    if (list)
+      val = list === "choices" ? this.data.items[index].answerOptions[+val] : this.data[list][+val];
+    if (field === "kind") v.facts[index] = { ...newItem(val.key), zone: f.zone, area: f.area };
+    else if (field === "zone") {
+      f.zone = val.zone_id;
+      f.area = "";
+    } else if (field === "target") f.target = val.id;
+    else if (field === "date") v.date = val.length === 7 ? val + "-01" : val;
+    else (f || v)[field] = val;
+    this.apply(v);
+  },
+  append() {
+    const v = this.data.v;
+    if (v.facts.length < 12) {
+      v.facts.push(newItem());
+      this.apply(v);
+    }
+  },
+  remove(e) {
+    const v = this.data.v;
+    v.facts.splice(+e.currentTarget.dataset.index, 1);
+    this.apply(v);
+  },
+  nextStep() {
+    const issue = core.issue(this.data.v, true);
+    if (issue) {
+      toast(issue);
+      return;
+    }
+    this.setData({ step: 2, allow: false });
+  },
+  prevStep() {
+    this.setData({ step: 1, allow: false });
+  },
+  permit(e) {
+    this.setData({ allow: e.detail.value });
+  },
+  async saveVisit() {
+    const draft = core.draftFor(this.data.v);
+    await this.persist(draft);
     this.render();
+  },
+  async persist(draft) {
+    const store = core.getRuntimeOrNull().personal;
+    await store.saveDraft(draft);
+    core.getState().drafts = await store.listDrafts();
+  },
+  async saveLocal() {
+    try {
+      await this.saveVisit();
+      toast("已存本机");
+      await this.init();
+    } catch {
+      toast("保存失败，请检查本机空间");
+    }
+  },
+  async deliver() {
+    if (this.data.saving) return;
+    this.setData({ saving: true });
+    try {
+      const { confirm } = await wx.showModal({
+        title: "确认送审范围",
+        content:
+          "我授权维护者核查所选内容并保留到撤回，已去除他人身份信息。" +
+          (this.data.allow ? "允许展示脱敏现场或设施摘要。" : "不公开。") +
+          "转交后撤回需联系收件人。复制到系统剪贴板后请尽快清理。条款 2026-12-15。",
+        confirmText: "同意复制",
+      });
+      if (!confirm) return;
+      const packet = core.packageVisit(this.data.v, this.data.allow);
+      await this.saveVisit();
+      await new Promise((resolve, reject) =>
+        wx.setClipboardData({ data: JSON.stringify(packet), success: resolve, fail: reject }),
+      );
+      toast("已复制，未送达");
+      await this.init();
+    } catch {
+      toast("未完成，请检查草稿后重试");
+    } finally {
+      this.setData({ saving: false });
+    }
+  },
+  async edit(e) {
+    const d = this.find(e),
+      v = JSON.parse(JSON.stringify(d.visit));
+    if (v.city !== core.getState().cityId) {
+      toast("请先切换到原城市");
+      return;
+    }
+    v.revision++;
+    this.apply(v);
+    wx.pageScrollTo({ scrollTop: 0 });
+  },
+  find(e) {
+    return core.getState().drafts.find((d) => d.id === e.currentTarget.dataset.id);
+  },
+  onPaste(e) {
+    this.setData({ paste: e.detail.value });
+  },
+  async importReceipt(e) {
+    try {
+      const d = this.find(e),
+        r = core.readReceipt(this.data.paste, d.visit);
+      await this.persist({ ...d, fields: { ...d.fields, receipt: JSON.stringify(r) } });
+      this.setData({ paste: "" });
+      this.render();
+      toast("已导入，未验真");
+    } catch {
+      toast("请核对回执编号和版本");
+    }
+  },
+  async requestWithdrawal(e) {
+    const d = this.find(e);
+    const { confirm } = await wx.showModal({
+      title: "向维护者申请撤回",
+      content: "复制申请并发给收件人，由对方核验。删除本机副本不会撤回。",
+    });
+    if (confirm)
+      wx.setClipboardData({
+        data: "请核实并撤回记录 " + d.id + " 第 " + d.visit.revision + " 版",
+        success: () => toast("申请已复制，需转交"),
+      });
+  },
+  render() {
+    const state = core.getState();
+    const records = state.drafts
+      .filter((d) => d.visit)
+      .map((d) => {
+        const v = d.visit;
+        let receipt = "";
+        try {
+          if (d.fields.receipt)
+            receipt = core
+              .readReceipt(d.fields.receipt, v)
+              .items.map(
+                (i) => core.labelOfKind(i.kind) + " · " + core.outcome[i.status] + " " + i.reason,
+              )
+              .join(" / ");
+        } catch {
+          receipt = "回执待核对";
+        }
+        return {
+          id: d.id,
+          receipt,
+          place: state.placeNames[v.place] || v.name || v.place,
+          date: v.period === core.periods[6] ? v.date.slice(0, 7) : v.date,
+          revision: v.revision,
+          summary: v.facts.map((f) => core.labelOfKind(f.kind) + " " + f.answer).join(" / "),
+        };
+      });
+    this.setData({
+      records,
+      banner: state.banner,
+      observations: state.observations.map((item) => ({
+        id: item.id,
+        text: `${labelOf(FACT_TYPE_LABELS, item.fact_type, "类型未填")} · ${item.observed_at.slice(0, 10)}`,
+        note: item.note || "",
+        place: state.placeNames[item.place_id] ?? "未关联场所",
+      })),
+      drafts: state.drafts
+        .filter((d) => !d.visit)
+        .map((draft) => ({
+          id: draft.id,
+          text: `${labelOf(DRAFT_KIND_LABELS, draft.kind, "类别未填")} · ${labelOf(DRAFT_STATE_LABELS, draft.state, "状态未记录")}`,
+          place: state.placeNames[draft.place_id] ?? "未关联场所",
+        })),
+    });
   },
 
   async exportPackage(event) {
     const observationId = event.currentTarget.dataset.id;
+    const { confirm } = await wx.showModal({
+      title: "确认贡献条款",
+      content:
+        "我确认这是本人亲历，授权维护者审核并展示已脱敏的内容，不含第三人隐私或无权使用的资料。可向维护者撤回授权。复制仅生成提交包，尚未送达。条款版本 " +
+        TERMS_VERSION,
+      confirmText: "同意复制",
+    });
+    if (!confirm) return;
     try {
-      const document = await core.exportObservationPackage(observationId);
+      const document = await core.exportObservationPackage(observationId, {
+        version: TERMS_VERSION,
+        accepted_at: new Date().toISOString(),
+      });
       wx.setClipboardData({
         data: document,
         success: () => wx.showToast({ title: "提交包已复制，请交给维护者", icon: "none" }),
@@ -84,149 +340,33 @@ Page({
     }
   },
 
-  render() {
-    const state = core.getState();
-    this.setData({
-      banner: state.banner,
-      placeId: state.bundle ? state.bundle.place.place_id : this.data.placeId,
-      observations: state.observations.map((item) => ({
-        id: item.id,
-        text: `${labelOf(FACT_TYPE_LABELS, item.fact_type, "类型未填")} · ${item.observed_at.slice(0, 10)}`,
-        note: item.note || "",
-        place: state.placeNames[item.place_id] ?? "未关联场所",
-      })),
-      drafts: state.drafts.map((draft) => ({
-        id: draft.id,
-        text: `${labelOf(DRAFT_KIND_LABELS, draft.kind, "类别未填")} · ${labelOf(DRAFT_STATE_LABELS, draft.state, "状态未记录")}`,
-        place: state.placeNames[draft.place_id] ?? "未关联场所",
-      })),
-    });
-  },
-
-  onModeChange(event) {
-    this.setData({ mode: event.currentTarget.dataset.mode });
-  },
-
-  onSourceInput(event) {
-    this.setData({ sourceUrl: event.detail.value });
-  },
-
-  nextStep() {
-    if (this.data.step === 2) {
-      if (!this.data.placeId) {
-        wx.showToast({ title: "请填写场所 ID", icon: "none" });
-        return;
-      }
-      if (this.data.note.trim().length < 10) {
-        wx.showToast({ title: "说明至少 10 个字", icon: "none" });
-        return;
-      }
-    }
-    if (this.data.step < 4) this.setData({ step: this.data.step + 1 });
-  },
-
-  prevStep() {
-    if (this.data.step > 1) this.setData({ step: this.data.step - 1 });
-  },
-
-  /** 四步流程的最后一步：只写本设备，绝不发送。观察与草稿在这里同路分流。 */
-  saveWizard() {
-    if (!this.data.placeId || this.data.note.trim().length < 10) {
-      wx.showToast({ title: "内容不完整", icon: "none" });
-      return;
-    }
-    this.setData({ saving: true });
-    const done = () => {
-      this.setData({ saving: false, step: 1, note: "", sourceUrl: "" });
-      this.render();
-      wx.showToast({ title: "已保存到本设备", icon: "none" });
-    };
-    const failed = () => this.setData({ saving: false });
-    const request =
-      this.data.mode === "draft"
-        ? core.addDraft({
-            kind: DRAFT_KINDS[this.data.draftKindIndex],
-            placeId: this.data.placeId,
-            fields: { note: this.data.note, fact_type: FACT_TYPES[this.data.factIndex] },
-            sourceUrl: this.data.sourceUrl || null,
-            observedAt: this.data.observedAt,
-          })
-        : core.addObservation({
-            placeId: this.data.placeId,
-            factType: FACT_TYPES[this.data.factIndex],
-            observedAt: this.data.observedAt,
-            note: this.data.note,
-          });
-    request.then(done).catch(failed);
-  },
-
-  onPlaceInput(event) {
-    this.setData({ placeId: event.detail.value });
-  },
-  onFactChange(event) {
-    this.setData({ factIndex: Number(event.detail.value) });
-  },
-  onDateChange(event) {
-    this.setData({ observedAt: event.detail.value });
-  },
-  onNoteInput(event) {
-    this.setData({ note: event.detail.value });
-  },
-  onDraftKindChange(event) {
-    this.setData({ draftKindIndex: Number(event.detail.value) });
-  },
-  onDraftNoteInput(event) {
-    this.setData({ draftNote: event.detail.value });
-  },
-
-  addObservation() {
-    if (!this.data.placeId) {
-      wx.showToast({ title: "请先填写场所 ID", icon: "none" });
-      return;
-    }
-    core
-      .addObservation({
-        placeId: this.data.placeId,
-        factType: FACT_TYPES[this.data.factIndex],
-        observedAt: this.data.observedAt,
-        note: this.data.note || null,
-      })
-      .then(() => {
-        this.setData({ note: "" });
-        this.render();
-        wx.showToast({ title: "已保存到本设备", icon: "none" });
-      });
-  },
-
   removeObservation(event) {
     core.deleteObservation(event.currentTarget.dataset.id).then(() => this.render());
   },
 
-  addDraft() {
-    if (!this.data.placeId) return;
-    core
-      .addDraft({
-        kind: DRAFT_KINDS[this.data.draftKindIndex],
-        placeId: this.data.placeId,
-        fields: { note: this.data.draftNote },
-        sourceUrl: null,
-        observedAt: this.data.observedAt,
-      })
-      .then(() => {
-        this.setData({ draftNote: "" });
-        this.render();
-        wx.showToast({ title: "草稿仅保存在本设备", icon: "none" });
-      });
-  },
-
-  exportDraft(event) {
-    core.exportContributionDocument(event.currentTarget.dataset.id).then((document) => {
-      wx.setClipboardData({ data: document });
-      this.render();
-      wx.showToast({ title: "已复制导出内容（未送达）", icon: "none" });
+  async exportDraft(event) {
+    const { confirm } = await wx.showModal({
+      title: "确认授权",
+      content: "授权人工核查并展示脱敏内容。只复制文件，尚未送达。条款 " + TERMS_VERSION,
     });
+    if (!confirm) return;
+    try {
+      const data = await core.exportContributionDocument(event.currentTarget.dataset.id, {
+        version: TERMS_VERSION,
+        accepted_at: new Date().toISOString(),
+      });
+      wx.setClipboardData({
+        data,
+        success: () => {
+          this.render();
+          toast("已复制，未送达");
+        },
+        fail: () => toast("复制失败"),
+      });
+    } catch {
+      toast("导出失败");
+    }
   },
-
   removeDraft(event) {
     core.deleteDraft(event.currentTarget.dataset.id).then(() => this.render());
   },

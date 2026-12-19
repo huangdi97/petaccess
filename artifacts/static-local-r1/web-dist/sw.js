@@ -6,7 +6,7 @@
  * the Cache API), and a cache-version bump evicts every older cache after the new
  * one activates — an old worker must not be able to keep blocking a new build.
  */
-const CACHE = "pa-static-r1-5";
+const CACHE = "pa-static-r1-7";
 const FALLBACK_SHELL = ["./", "./static.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -55,6 +55,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/community/")) return;
 
   // Documents: network first (so a new build is picked up), cached shell offline.
   if (request.mode === "navigate") {

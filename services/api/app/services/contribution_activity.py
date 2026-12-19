@@ -91,7 +91,15 @@ def _reality_rows(db: Session, user_id: str) -> list[ContributionActivity]:
         if any(candidate.review_status == "REVIEW_PENDING" for candidate in candidates):
             status = "等待人工核验"
         elif candidates:
-            status = _review_status_label(candidates[0].review_status)
+            outcomes = [
+                "已发布现场记录"
+                if c.published_claim_id
+                else "已复核，未发布"
+                if _enum_text(c.review_status) == "REVIEWED"
+                else _review_status_label(c.review_status)
+                for c in candidates
+            ]
+            status = outcomes[0] if len(set(outcomes)) == 1 else "分项处理 · " + "、".join(outcomes)
         else:
             status = "已提交"
         out.append(

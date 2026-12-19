@@ -1,0 +1,243 @@
+.explore {
+  position: relative;
+  background: var(--pa-color-accent) url("../assets/city-park.jpg") center 35% / cover;
+  box-shadow: inset 0 0 0 100vmax var(--pa-photo-shade);
+  border-radius: 20px;
+  min-height: clamp(342px, 28vw, 406px);
+  color: var(--pa-color-text-on-media);
+  padding: 24px 36px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+.explore-top,
+.city-choice,
+.guide,
+.query-box,
+.query-box button,
+.context-select summary {
+  display: flex;
+  align-items: center;
+}
+.explore-top {
+  justify-content: space-between;
+}
+.city-choice,
+.guide {
+  background: var(--pa-color-surface);
+  color: var(--text);
+  border-radius: 24px;
+  height: 42px;
+  padding: 0 15px;
+  gap: 6px;
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 0;
+}
+.city-choice:focus-within,
+.query-box:focus-within {
+  outline: 3px solid var(--pa-color-focus);
+  outline-offset: 2px;
+}
+.city-choice select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.guide {
+  padding: 0;
+  width: 42px;
+  justify-content: center;
+}
+.explore-inner {
+  width: min(610px, 88%);
+  margin-left: 2%;
+  display: grid;
+  gap: 10px;
+}
+.explore-inner h1,
+.explore-inner p {
+  margin: 0;
+  color: inherit;
+  text-shadow: var(--pa-photo-halo);
+  line-height: 1.2;
+}
+.explore-inner h1 {
+  font-size: clamp(38px, 3.5vw, 54px);
+  font-weight: 750;
+}
+.explore-inner p {
+  font-weight: 500;
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.query-box,
+.context-select {
+  border-radius: 14px;
+  background: var(--pa-color-surface);
+  color: var(--text);
+  box-shadow: var(--pa-city-shadow);
+}
+.query-box {
+  padding: 5px;
+  gap: 4px;
+}
+.query-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  padding: 0 14px;
+  height: 46px;
+  outline: none;
+}
+.query-box button {
+  border: none;
+  background: var(--accent);
+  color: var(--pa-color-text-inverse);
+  height: 46px;
+  width: 68px;
+  border-radius: 11px;
+  justify-content: center;
+  cursor: pointer;
+}
+.query-box button:hover {
+  background: var(--pa-color-accent-hover);
+}
+.context-select {
+  position: relative;
+}
+.context-select summary {
+  gap: 9px;
+  list-style: none;
+  padding: 0 17px;
+  font-size: 14px;
+  min-height: 45px;
+  cursor: pointer;
+}
+.context-select summary::-webkit-details-marker {
+  display: none;
+}
+.context-select summary b {
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.context-select summary span {
+  color: var(--accent);
+  margin-left: auto;
+}
+.explore.compact {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  min-height: 0;
+  gap: 12px;
+  flex-direction: row;
+  justify-content: start;
+  align-items: flex-start;
+}
+.compact .explore-inner {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: minmax(220px, 1fr) minmax(220px, 315px);
+  margin: 0;
+}
+.compact .city-choice,
+.compact summary {
+  height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.compact .query-box {
+  border: 1px solid var(--line);
+  padding: 3px;
+  min-height: 54px;
+}
+.query-box {
+  margin: 0;
+}
+.compact .query-box button {
+  padding: 0;
+}
+.city-choice .pa-icon {
+  flex-shrink: 0;
+}
+@media (max-width: 750px) {
+  .explore:not(.compact) {
+    margin: 0 -16px;
+    border-radius: 0;
+    min-height: clamp(280px, 37vh, 340px);
+    padding: 16px 18px 38px;
+    background-position: 56% 44%;
+  }
+  .explore-inner {
+    margin: 0;
+    width: 100%;
+  }
+  .explore-inner p {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .query-box button {
+    width: 52px;
+    height: 42px;
+  }
+  .query-box input {
+    height: 42px;
+    padding: 0 10px;
+  }
+  .explore.compact {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+  }
+  .compact .explore-inner {
+    display: contents;
+  }
+  .compact .context-select {
+    grid-column: 1/-1;
+  }
+  .compact .city-choice {
+    height: 50px;
+    padding: 0 10px;
+    max-width: 126px;
+    font-size: 13px;
+    white-space: normal;
+  }
+  .compact .context-select summary {
+    height: 44px;
+  }
+  .compact .query-box input {
+    font-size: 16px;
+  }
+  .compact .query-box {
+    min-height: 50px;
+  }
+}
+@media (max-width: 400px) {
+  .explore:not(.compact) {
+    gap: 12px;
+    padding-top: 12px;
+  }
+  .compact .query-box input {
+    padding: 0 4px;
+  }
+  .compact .query-box button {
+    width: 38px;
+  }
+  .compact .city-choice {
+    max-width: 100px;
+  }
+}

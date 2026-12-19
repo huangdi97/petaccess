@@ -74,7 +74,7 @@ test("the newest decision wins, and history is kept", () => {
   });
   assert.equal(log.entries.length, 2);
   assert.equal(latestDecision(log, "media", base.subjectId).decision, "REJECTED");
-  assert.equal(approvalFor(log, "media", base.subjectId, "hash-a").decision, "APPROVED");
+  assert.equal(approvalFor(log, "media", base.subjectId, "hash-a"), null);
 });
 
 test("the log survives a round trip through JSON", () => {

@@ -1,64 +1,68 @@
 <view class="pa-page">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
-
   <view wx:if="{{loading}}" class="pa-empty">正在读取场所数据…</view>
-
   <view wx:elif="{{missing}}">
     <view class="pa-title">场所不可用</view>
     <view class="pa-empty">{{notFoundText}}</view>
-    <view class="pa-fine">数据版本 {{version}}。先更新数据包，或返回场所。</view>
-    <view class="pa-button" bindtap="goRecords" hidden>记录</view>
+    <view class="pa-fine">数据版本 {{version}}。请先更新数据包，或返回列表。</view>
+    <view class="pa-button" bindtap="goList">返回场所列表</view>
   </view>
-
   <block wx:else>
-    <view class="pa-title">{{name}}</view>
-    <view class="pa-meta">{{meta.category}} · {{meta.area}} · {{meta.address}}</view>
-    <view class="pa-meta">更新于 {{meta.updated}}</view>
-    <view wx:if="{{meta.aliases}}" class="pa-meta">别名：{{meta.aliases}}</view>
-    <button class="pa-button-plain" style="margin-top:8px" open-type="share">分享给朋友</button>
-
-    <view wx:if="{{cover}}" class="pa-cover">
-      <image wx:if="{{cover.hasImage}}" class="pa-media-img" src="{{cover.src}}" mode="widthFix"></image>
-      <view wx:if="{{cover.formatNote}}" class="pa-fine">{{cover.formatNote}}</view>
-      <view class="pa-meta">{{cover.caption}}</view>
-      <view wx:if="{{cover.credit}}" class="pa-fine">图片：{{cover.credit}}</view>
-      <view wx:if="{{cover.licenseUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{cover.licenseUrl}}" bindtap="openSource">复制许可条款链接（{{cover.license}}）</view>
-      <view class="pa-meta">头图 · 已审核</view>
-      <view wx:if="{{cover.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{cover.sourceUrl}}" bindtap="openSource">复制图片来源链接</view>
+    <image wx:if="{{cover.hasImage}}" class="pa-media-img" src="{{cover.src}}" mode="aspectFill" aria-label="{{cover.caption}}"></image>
+    <view class="pa-flex">
+      <view class="pa-title">{{name}}</view>
+      <button class="pa-button-plain" open-type="share">分享</button>
     </view>
-
-<scroll-view scroll-x class="pa-anchor-nav" enhanced show-scrollbar="{{false}}">
-      <view
-        wx:for="{{anchors}}"
-        wx:key="id"
-        class="pa-anchor"
-        data-target="{{item.id}}"
-        bindtap="onAnchorTap"
-        >{{item.label}}</view
-      >
+    <view class="pa-meta">{{meta.category}} · {{meta.area}} · {{meta.address}}</view>
+    <view wx:if="{{cover}}" class="pa-cover">
+      <view class="pa-fine" wx:if="{{cover.formatNote}}">{{cover.formatNote}}</view>
+      <view class="pa-fold-toggle pa-cover-toggle" bindtap="toggleCover">{{coverOpen ? '收起图片来源' : '查看图片来源'}}</view>
+      <block wx:if="{{coverOpen}}">
+        <view class="pa-meta">{{cover.caption}} · {{cover.sourceTitle}}</view>
+        <view wx:if="{{cover.credit}}" class="pa-fine">图片：{{cover.credit}}</view>
+        <view wx:if="{{cover.licenseUrl}}" class="pa-button-plain" data-url="{{cover.licenseUrl}}" bindtap="openSource">复制许可条款链接（{{cover.license}}）</view>
+        <view wx:if="{{cover.sourceUrl}}" class="pa-button-plain" data-url="{{cover.sourceUrl}}" bindtap="openSource">复制图片来源链接</view>
+      </block>
+    </view>
+    <scroll-view scroll-x class="pa-anchor-nav" enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{anchors}}" wx:key="id" class="pa-anchor" data-target="{{item.id}}" bindtap="onAnchorTap">{{item.label}}</view>
     </scroll-view>
 
-<include src="./partials/answer.wxml" />
-
-<include src="./partials/reality.wxml" />
-
-<include src="./partials/rules.wxml" />
-
-<include src="./partials/operator.wxml" />
-
-<include src="./partials/facilities.wxml" />
-
-<include src="./partials/sources.wxml" />
-
-    <view class="pa-section">
+    <view class="pa-chips">
       <picker mode="selector" range="{{roleLabels}}" value="{{roleIndex}}" bindchange="onRoleChange">
-        <view class="pa-input">我平时怎么看：{{roleLabels[roleIndex]}}</view>
+        <view class="pa-chip">{{roleLabels[roleIndex]}}</view>
       </picker>
-      <view class="pa-button-plain" bindtap="toggleFavorite">{{favorite ? '已收藏' : '收藏'}}</view>
-      <view class="pa-button-plain" bindtap="goRecords">记录现场</view>
-      <button class="pa-button-plain" open-type="share">分享此场所</button>
-      <view class="pa-button-plain" bindtap="fileClaim">我是管理方，申请认领</view>
+      <picker wx:if="{{selected}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange">
+        <view class="pa-chip">{{animals[animalIndex].label}}</view>
+      </picker>
+      <picker wx:if="{{selected}}" range="{{actions}}" range-key="label" value="{{actionIndex}}" bindchange="onActionChange">
+        <view class="pa-chip">{{actions[actionIndex].label}}</view>
+      </picker>
+    </view>
+    <include src="./partials/answer.wxml" />
+    <view class="pa-section" wx:if="{{dining.length}}">
+      <view class="pa-section-title">到店用餐 · 分区核对</view>
+      <view wx:for="{{dining}}" wx:key="id" class="pa-row">
+        <view>{{item.name}}</view>
+        <view class="pa-meta">{{item.description}}</view>
+        <view wx:if="{{item.caution}}" class="pa-fine">{{item.caution}}</view>
+      </view>
+      <view class="pa-fine">共用入口和必经路线尚未核实，请向门店确认。</view>
+    </view>
+    <include src="./partials/reality.wxml" />
+    <include src="./partials/rules.wxml" />
+    <include src="./partials/operator.wxml" />
+    <include src="./partials/facilities.wxml" />
+    <include src="./partials/sources.wxml" />
+    <view class="pa-section">
+      <view class="pa-fine">更新于 {{meta.updated}} · 数据版本 {{version}}</view>
+      <view wx:if="{{meta.aliases}}" class="pa-meta">别名：{{meta.aliases}}</view>
       <view class="pa-button-plain" bindtap="goList">返回场所列表</view>
     </view>
+    <view class="pa-dock">
+      <view class="pa-button-plain" bindtap="toggleFavorite">{{favorite ? '已收藏' : '收藏'}}</view>
+      <view class="pa-button-plain" bindtap="goRecords">记录现场</view>
+    </view>
+    <view class="pa-button-plain" bindtap="fileClaim">我是管理方，申请认领</view>
   </block>
 </view>

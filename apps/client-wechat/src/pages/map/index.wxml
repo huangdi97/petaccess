@@ -1,20 +1,21 @@
 <view class="pa-page">
-  <view class="pa-title">地图</view>
-  <view class="pa-lede">按行政区看已收录场所；需要时再取一次位置算距离。</view>
-
-  <view class="pa-button-plain" bindtap="locate">{{locating ? "定位中…" : "用我的位置排序"}}</view>
-  <view class="pa-meta">{{withCoordinates}} / {{total}} 个场所有坐标</view>
-  <view wx:if="{{note}}" class="pa-fine">{{note}}</view>
-
-  <view class="pa-section" wx:for="{{groups}}" wx:key="area" wx:for-item="group">
-    <view class="pa-section-title">{{group.area}}</view>
-    <view class="pa-row" wx:for="{{group.places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
-      <view class="pa-row-main">{{item.name}}</view>
-      <view class="pa-meta">{{item.meta}}</view>
+  <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view class="pa-title">{{city}} · 区域浏览</view>
+  <view class="pa-lede">{{groups.length}} 个区域，共收录 {{total}} 个场所。可在首页切换城市。</view>
+  <view class="pa-chips">
+    <view wx:for="{{groups}}" wx:key="name" class="pa-chip {{item.name===active.name?'is-on':''}}" data-index="{{index}}" bindtap="selectArea">{{item.name}} · {{item.places.length}}</view>
+  </view>
+  <view class="pa-section" wx:if="{{active}}">
+    <view class="pa-section-title">{{active.name}}</view>
+    <view class="pa-row pa-place-card" wx:for="{{active.places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
+      <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
+      <view class="pa-row-body">
+        <view class="pa-row-main">{{item.name}}</view>
+        <view class="pa-meta">{{item.category}} · {{item.facts}} 条现行规则</view>
+        <view wx:if="{{item.latest}}" class="pa-observed">最近现场 · {{item.latest}}</view>
+      </view>
     </view>
   </view>
-
-  <view class="pa-fine">
-    地图底图尚未接入：这里没有街道与点位，只有行政区。没有坐标的场所不会被画到任何位置。
-  </view>
+  <view wx:else class="pa-empty">当前城市暂无收录。</view>
+  <view class="pa-button-plain" bindtap="switchCity">返回首页</view>
 </view>

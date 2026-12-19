@@ -1,63 +1,34 @@
 const core = require("../../shared/core.js");
 
-/**
- * Map, without a fake map: districts and counts, plus a location request that is
- * used for this screen only. The visitor's position is never stored.
- */
 Page({
-  data: { groups: [], locating: false, note: "", withCoordinates: 0, total: 0 },
-
-  onShow() {
-    this.render();
-  },
-
-  render() {
-    const places = core.getState().places;
+  data: { groups: [], banner: null, city: "", active: null },
+  async onShow() {
+    await getApp().globalData.ready;
+    const state = core.getState();
+    const all = await core.discoveryRows(true);
     const byArea = new Map();
-    for (const place of places) {
-      const key = place.administrative_area_name || "位置未收录";
-      byArea.set(key, [...(byArea.get(key) || []), place]);
+    for (const row of all) {
+      if (!byArea.has(row.area)) byArea.set(row.area, []);
+      byArea.get(row.area).push(row);
     }
+    const groups = [...byArea.entries()].map(([name, places]) => ({ name, places }));
+    const active =
+      groups.find((group) => group.name === this.data.active?.name) || groups[0] || null;
     this.setData({
-      groups: [...byArea.entries()]
-        .map(([area, items]) => ({
-          area,
-          places: items.map((item) => ({
-            id: item.place_id,
-            name: item.display_name,
-            meta: item.administrative_area_name || "",
-          })),
-        }))
-        .sort((a, b) => b.places.length - a.places.length),
-      total: places.length,
-      withCoordinates: places.filter((item) => item.location).length,
+      groups,
+      active,
+      banner: state.banner,
+      city: state.cities.find((item) => item.city_id === state.cityId)?.display_name || "",
+      total: all.length,
     });
   },
-
-  locate() {
-    if (!wx.getLocation) {
-      this.setData({ note: "当前基础库不支持定位。" });
-      return;
-    }
-    this.setData({ locating: true });
-    wx.getLocation({
-      type: "wgs84",
-      success: () => {
-        this.setData({
-          locating: false,
-          note: "已取得位置。距离展示需要场所坐标，当前只有部分场所有坐标。",
-        });
-      },
-      fail: () => {
-        this.setData({
-          locating: false,
-          note: "没有拿到位置权限。小程序定位需要后台开通地理位置接口；未开通时仍可按行政区浏览。",
-        });
-      },
-    });
+  selectArea(event) {
+    this.setData({ active: this.data.groups[Number(event.currentTarget.dataset.index)] });
   },
-
   openPlace(event) {
     wx.navigateTo({ url: "/pages/place/index?place_id=" + event.currentTarget.dataset.id });
+  },
+  switchCity() {
+    wx.switchTab({ url: "/pages/discovery/index" });
   },
 });

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>PetAccess 申请与核验</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font: 15px/1.7 system-ui;
+      background: #f5f6f2;
+      color: #183e33;
+      margin: auto;
+      padding: 24px;
+      max-width: 1140px;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 0 0 10px;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      background: white;
+      border: 1px solid #bdd0c8;
+      border-radius: 9px;
+      padding: 8px 11px;
+      color: inherit;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover,
+    .primary {
+      background: #194d40;
+      color: white;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
+      gap: 22px;
+      margin-top: 22px;
+    }
+    section {
+      padding: 20px;
+      background: white;
+      border: 1px solid #dfe7e2;
+      border-radius: 15px;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+    nav button {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 8px;
+      display: grid;
+    }
+    small {
+      color: #677671;
+    }
+    input,
+    textarea {
+      width: 100%;
+    }
+    label {
+      display: block;
+      margin: 12px 0;
+    }
+    input[type="checkbox"] {
+      width: auto;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    img {
+      max-width: 100%;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    p {
+      margin: 6px 0;
+    }
+    #error {
+      color: #943918;
+    }
+    summary {
+      cursor: pointer;
+    }
+    @media (max-width: 660px) {
+      .grid {
+        display: block;
+      }
+      body {
+        padding: 12px;
+      }
+    }
+  </style>
+  <header>
+    <h1>PetAccess　/　人工核验</h1>
+    <button id="refresh">刷新队列</button>
+  </header>
+  <section>
+    <details>
+      <summary>接收微信或离线投稿</summary>
+      <p>只在获得授权后粘贴 v2 包。导入后可回传分项回执。勿在公共设备操作。</p>
+      <textarea id="packet" rows="4"></textarea><button id="importer">确认收件</button>
+    </details>
+  </section>
+  <div id="error" role="alert"></div>
+  <div class="grid">
+    <nav>
+      <input placeholder="搜索地点或编号" aria-label="搜索" id="query" />
+      <p id="counts"></p>
+      <div id="list"></div>
+    </nav>
+    <main id="detail"></main>
+  </div>
+  <script src="/community/port.js"></script>
+  <script>
+    const key = location.hash.slice(1) || sessionStorage.getItem("pa-review");
+    history.replaceState(null, "", location.pathname);
+    if (key) sessionStorage.setItem("pa-review", key);
+    const $ = (s) => document.getElementById(s);
+    const labels = {
+      hold: "待补充",
+      approved: "采纳待发布",
+      rejected: "未采纳",
+      resolved: "已处理",
+      merged: "已合并",
+      published: "发布摘要",
+      withdrawn: "已撤回",
+      received: "已收到",
+    };
+    const kinds = {
+      photo: "审核附件",
+      presence: "动物观察",
+      staff: "员工回应",
+      sign: "规则候选",
+      experience: "亲历",
+      facility: "设施",
+      new: "新场所",
+      dispute: "争议",
+      operator: "管理方",
+      check: "核验",
+      correction: "纠错",
+      difference: "差异",
+    };
+    let rows = [],
+      active = "",
+      name = "";
+    function el(parent, tag, text) {
+      const node = document.createElement(tag);
+      node.textContent = text || "";
+      parent.append(node);
+      return node;
+    }
+    async function call(body) {
+      $("error").textContent = "";
+      try {
+        return await window.petIntake.request(body, key);
+      } catch (e) {
+        $("error").textContent = e.message;
+        return null;
+      }
+    }
+    async function refresh() {
+      const data = await call({ action: "queue" });
+      if (!data) return;
+      rows = data;
+      render();
+    }
+    function render() {
+      const list = $("list");
+      list.replaceChildren();
+      const current = rows.filter((r) => (r.place + r.id).includes($("query").value));
+      $("counts").textContent =
+        current.length +
+        " 份来件 · " +
+        current.flatMap((r) => r.results).filter((i) => i.status === "received").length +
+        " 项待处理";
+      for (const r of current) {
+        const button = el(list, "button", r.place);
+        el(button, "small", r.results.map((i) => labels[i.status]).join(" · "));
+        if (active === r.id) button.className = "primary";
+        button.onclick = () => {
+          active = r.id;
+          render();
+        };
+      }
+      const box = $("detail");
+      box.replaceChildren();
+      const r = current.find((x) => x.id === active) || current[0];
+      if (!r) {
+        el(box, "section", "暂无来件");
+        return;
+      }
+      const c = r.packet.contribution,
+        info = el(box, "section");
+      el(info, "h2", r.place);
+      el(info, "p", c.observed_at + " · " + c.period + " · " + c.city_id + " · 修订 " + r.revision);
+      el(info, "small", r.id + " · 授权版本 " + r.packet.terms.version);
+      el(
+        info,
+        "p",
+        "核对主体、分店、原始材料和个人信息。告示、管理方及异议仅通过专门程序处理，不能直接改规则。",
+      );
+      if (r.picture)
+        el(info, "button", "仅审核查看脱敏图").onclick = async (e) => {
+          const a = await call({ action: "photo", id: r.id });
+          if (a?.data) {
+            el(info, "img").src = "data:image/jpeg;base64," + a.data;
+            e.target.disabled = true;
+          }
+        };
+      el(info, "button", "复制回执").onclick = async (e) => {
+        await navigator.clipboard.writeText(JSON.stringify(r.receipt));
+        e.target.textContent = "已复制";
+      };
+      el(info, "button", "处理转交包撤回").onclick = async () => {
+        if (
+          confirm("确认已核实申请人，移除这份转交内容？") &&
+          (await call({ action: "remove", id: r.id }))
+        )
+          refresh();
+      };
+      r.results.forEach((x, k) => {
+        const s = el(box, "section");
+        el(s, "h2", k + 1 + "　" + kinds[x.kind] + " · " + labels[x.status]);
+        el(s, "p", x.reason);
+        const picture = x.kind === "photo";
+        const f =
+          c.items[k] || (picture && r.picture ? { answer: "图像仅用于核验，处理后清除" } : null);
+        if (!f) return;
+        el(s, "p", [x.zone, f.origin, f.answer, f.animal, f.target].filter(Boolean).join(" / "));
+        el(s, "p", f.summary);
+        el(s, "small", f.source_url);
+        const canPublish =
+          f.allow_summary &&
+          c.place_id &&
+          ["presence", "staff", "experience", "facility"].includes(f.kind);
+        el(s, "p", canPublish ? "允许审核后仅发布脱敏摘要" : "限内部核对，不可公开原文");
+        const form = el(s, "form");
+        const reviewer = el(el(form, "label", "核验人署名"), "input");
+        reviewer.required = true;
+        reviewer.value = name;
+        const choice = el(el(form, "label", "处理结果　"), "select");
+        for (const state of ["hold", "approved", "resolved", "merged", "rejected", "published"]) {
+          if (picture && !["hold", "resolved", "rejected"].includes(state)) continue;
+          if (state === "published" && (!canPublish || x.status !== "approved")) continue;
+          el(choice, "option", labels[state]).value = state;
+        }
+        const reason = el(el(form, "label", "给投稿人的理由或补充问题"), "input");
+        reason.required = true;
+        const merge = el(form, "input");
+        merge.placeholder = "合并目标来件编号";
+        merge.hidden = true;
+        const pub = el(form, "div");
+        pub.hidden = true;
+        const summary = el(el(pub, "label", "公开摘要，不含身份、电话、原图或推测"), "textarea");
+        const source = el(el(pub, "label", "公开依据，例如现场记录及门口标识"), "input");
+        const check = el(el(pub, "label", "已核实分区、来源与脱敏结果 "), "input");
+        check.type = "checkbox";
+        choice.onchange = () => {
+          merge.hidden = choice.value !== "merged";
+          pub.hidden = choice.value !== "published";
+        };
+        el(form, "button", "保存本项决定").className = "primary";
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          name = reviewer.value;
+          if (
+            !(await call({
+              action: "review",
+              id: r.id,
+              revision: r.revision,
+              item: x.id,
+              mergeInto: merge.value,
+              status: choice.value,
+              reason: reason.value,
+              reviewer: name,
+              summary: summary.value,
+              source: source.value,
+              confirmed: check.checked,
+            }))
+          )
+            return;
+          active = r.id;
+          await refresh();
+        };
+      });
+      const log = el(box, "details");
+      el(log, "summary", "处理历史");
+      for (const a of r.history)
+        el(
+          log,
+          "p",
+          a.at + " · " + a.actor + " · " + (labels[a.event] || a.event) + " · " + a.detail,
+        );
+    }
+    $("query").oninput = render;
+    $("refresh").onclick = refresh;
+    $("importer").onclick = async () => {
+      try {
+        const packet = JSON.parse($("packet").value);
+        if (
+          rows.some((r) => r.id === packet.submission_id) &&
+          !confirm("已核实原提交人和修订来源，允许用新版本替换来件？")
+        )
+          return;
+        const result = await call({ action: "import", packet });
+        if (result) {
+          active = result.id;
+          $("packet").value = "";
+          refresh();
+        }
+      } catch {
+        $("error").textContent = "请粘贴完整投稿包";
+      }
+    };
+    refresh();
+  </script>
+</html>

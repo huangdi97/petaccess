@@ -72,15 +72,16 @@ _THRESHOLD_CONDITIONS = {
 def _animal_scope_matches(rule: Rule, animal: AnimalInput) -> bool:
     """Scope match with service_dog separated from ordinary pet (design #19)."""
     if rule.animal_scope == AnimalScope.SERVICE_DOG:
-        # service dog rules only ever govern a service dog query; a working dog
-        # still counts as a dog for ordinary-pet rules unless the rule is scoped
-        # to ordinary_pet.
-        return animal.service_role in ("working", "in_training", "unknown")
+        return animal.species == "dog" and animal.service_role in (
+            "working",
+            "in_training",
+            "unknown",
+        )
+    if animal.service_role in ("working", "in_training"):
+        return False
     if rule.animal_scope == AnimalScope.ORDINARY_PET:
         # ordinary_pet means the rule speaks about pets generally; a service dog
         # query is NOT governed by an ordinary-pet rule (service dog通行权独立).
-        if animal.service_role in ("working", "in_training"):
-            return False
         return animal.species in ("dog", "cat", "other")
     if rule.animal_scope == AnimalScope.DOG:
         return animal.species == "dog"

@@ -14,14 +14,14 @@
   ],
   "window": {
     "navigationBarTitleText": "PetAccess",
-    "navigationBarBackgroundColor": "#faf8f4",
+    "navigationBarBackgroundColor": "#f8f8f4",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#faf8f4"
+    "backgroundColor": "#f8f8f4"
   },
   "tabBar": {
-    "color": "#6b7b73",
-    "selectedColor": "#23503b",
-    "backgroundColor": "#faf8f4",
+    "color": "#586e64",
+    "selectedColor": "#174b3e",
+    "backgroundColor": "#f8f8f4",
     "borderStyle": "white",
     "list": [
       {
@@ -30,7 +30,7 @@
       },
       {
         "pagePath": "pages/map/index",
-        "text": "地图"
+        "text": "区域"
       },
       {
         "pagePath": "pages/records/index",

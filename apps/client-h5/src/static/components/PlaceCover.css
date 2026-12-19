@@ -1,90 +1,73 @@
-/* Published media: shown only when the dataset carries a rights grant + review. */
-.pa-media {
-  margin: 0;
-  border: 1px solid var(--pa-color-border-subtle);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--pa-color-surface-warm);
-}
-.pa-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.pa-media figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: baseline;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--pa-color-text-muted);
-  padding: 8px 8px;
-  border-top: 1px solid var(--pa-color-border-subtle);
-}
-.pa-media-credit {
-  margin: 0;
-  padding: 0 8px 8px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--pa-color-text-muted);
-}
-.pa-media-credit a {
-  color: var(--pa-color-accent);
-  text-decoration: underline;
-}
-.pa-media-source {
-  margin: 0;
-  padding: 0 8px 8px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--pa-color-text-muted);
-}
-.pa-media-source a {
-  color: var(--pa-color-accent);
-  text-decoration: underline;
-}
-
-.pa-cover-empty {
-  padding: 24px 16px;
-  border: 1px dashed var(--pa-color-border);
-  border-radius: 12px;
-  background: var(--pa-color-surface-warm);
-}
-.pa-cover-empty-title {
-  margin: 0 0 4px;
-  font-size: 16px;
-  font-weight: 600;
-}
-.pa-cover-empty-note {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--pa-color-text-muted);
-}
-
-/* Hero: the image carries the name. The scrim is 65% black at the bottom, so white
-   text clears WCAG AA even over a bright photograph. */
+.place-cover,
 .pa-hero {
   position: relative;
-  border: 0;
-  border-radius: 12px;
-  overflow: hidden;
+  margin: 0;
 }
-.pa-hero > img {
+.place-back {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--pa-color-border-subtle);
+  background: var(--pa-color-bg-surface);
+  color: var(--pa-color-text-primary);
+  z-index: 1;
+  cursor: pointer;
+}
+.pa-hero img {
   display: block;
   width: 100%;
-  aspect-ratio: 21 / 9;
+  height: clamp(176px, 26vw, 280px);
   object-fit: cover;
 }
-.pa-hero-scrim {
+.pa-hero figcaption {
+  background: var(--pa-color-bg-surface);
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
+}
+.pa-hero summary {
+  list-style: none;
+  padding: 0 12px;
+  border-radius: 22px;
+  background: var(--pa-color-scrim);
+  color: var(--pa-color-text-on-media);
   position: absolute;
-  inset: auto 0 0 0;
-  padding: 48px 16px 16px;
-  background: linear-gradient(
-    180deg,
-    var(--pa-color-scrim-clear) 0%,
-    var(--pa-color-scrim) 45%,
-    var(--pa-color-scrim-strong) 100%
-  );
+  right: 12px;
+  top: 12px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.pa-hero summary::-webkit-details-marker {
+  display: none;
+}
+.pa-media-source {
+  padding: 12px 16px 18px;
+  font-size: 14px;
+}
+.pa-media-source p {
+  margin: 0 0 4px;
+}
+.pa-media-source a {
+  text-decoration: underline;
+  color: var(--pa-color-accent);
+}
+.pa-cover-empty {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 28px 72px;
+  color: var(--pa-color-accent);
+  font-size: 14px;
+}
+@media (max-width: 720px) {
+  .pa-hero img {
+    height: clamp(164px, 52vw, 244px);
+  }
 }

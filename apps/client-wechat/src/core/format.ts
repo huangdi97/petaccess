@@ -40,11 +40,12 @@ export const STATUS_LABELS: Record<string, string> = {
   MATCH: "明确允许",
   CONDITIONAL: "有条件允许",
   RESTRICTED: "明确禁止",
-  UNKNOWN: "规则未覆盖",
+  UNKNOWN: "信息不足",
   CONFLICT: "已发布规则冲突",
 };
 
 export const CATEGORY_LABELS: Record<string, string> = {
+  cafe: "咖啡馆",
   restaurant: "餐饮",
   mall: "商场",
   park: "公园",

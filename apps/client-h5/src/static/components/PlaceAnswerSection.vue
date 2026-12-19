@@ -1,83 +1,160 @@
 <script setup lang="ts">
-/**
- * The individual judgement, shaped as the page's lead: one sentence a visitor can
- * stop at, one line of scope, and the reasoning behind a single disclosure. NHS
- * typography guidance allows exactly one lead paragraph per page; this is it.
- */
 import { computed } from "vue";
-import type { IconName } from "@petaccess/design-tokens";
+import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
 import PaIcon from "../../components/ui/PaIcon.vue";
-import { state } from "../store";
-import { conditionLabel } from "../labels";
+import type { PlaceBundle } from "../runtime";
+import { actionLabel } from "../labels";
+import {
+  activePet,
+  setAction,
+  setAnimalChoice,
+  setQueryRole,
+  setZone,
+  state,
+  type AnimalChoice,
+  type QueryRole,
+} from "../store";
+import { animalTitle, usePlaceDecision } from "./placeDecision";
 
-/** Status is icon + text + colour — never colour alone (design spec §3). */
-const statusIcon = computed<IconName>(() => {
-  switch (state.answer?.normative_result.effect) {
-    case "allowed":
-      return "check-circle";
-    case "prohibited":
-      return "x-circle";
-    case "conditional":
-      return "warning";
-    default:
-      return "question-circle";
-  }
+const props = defineProps<{ bundle: PlaceBundle; expanded: boolean }>();
+defineEmits<{ section: [section: string] }>();
+const { selected, zones } = usePlaceDecision(() => props.bundle);
+const zone = computed(() => zones.value.find((item) => item.zoneId === state.zoneId));
+const previewZones = computed(() =>
+  zone.value || (state.answer && selected.value.count)
+    ? []
+    : zones.value.filter((item) => item.count).slice(0, 2),
+);
+const notice = computed(() => {
+  if (selected.value.tone === "conflict") return "当前适用的规则相互矛盾，建议直接向管理方确认。";
+  if (selected.value.missing.length) return "还需确认" + selected.value.missing.join("、");
+  if (selected.value.count > 0) return "";
+  if (previewZones.value.length) return "";
+  return "当前范围没有对应规则，无法判断是否允许。";
 });
 </script>
 
 <template>
-  <section class="pa-answer" :data-effect="state.answer?.normative_result.effect ?? 'neutral'">
-    <!-- The lead always exists: with no animal context it says so, rather than
-         silently rendering nothing where the answer would be. -->
-    <p class="pa-lead" :data-effect="state.answer?.normative_result.effect ?? 'neutral'">
-      <PaIcon :name="statusIcon" size="md" />
-      <span v-if="state.answer">{{ state.answer.normative_result.summary }}</span>
-      <span v-else>未指定动物语境，因此不给出个体结论。</span>
-    </p>
-    <p class="pa-scope">
-      <template v-if="state.answer">
-        判定状态 {{ state.answer.normative_result.status }} · 生效范围
-        {{ state.answer.scope_summary.scope_level }}
-      </template>
-      <template v-else> 未指定动物语境；以下为规则本身。 </template>
-    </p>
-    <template v-if="state.answer">
-      <p v-if="state.answer.condition_evaluation.missing_inputs.length" class="pa-warn">
-        缺少输入：{{ state.answer.condition_evaluation.missing_inputs.join("、") }} ——
-        未知不等于允许。
+  <section id="q-verdict" class="pa-question">
+    <div class="pa-answer" :data-effect="selected.tone" aria-live="polite">
+      <p class="question">
+        <PaIcon :name="selected.icon" :size="20" />{{ animalTitle }} ·
+        {{ actionLabel(state.action) }} ·
+        {{ zone?.name ?? (previewZones.length ? "分区规定" : "场所通则") }}
       </p>
-
-      <details class="pa-more">
-        <summary>判断依据</summary>
-        <ul v-if="state.answer.condition_evaluation.unmet.length" class="pa-list-plain">
-          <li
-            v-for="item in state.answer.condition_evaluation.unmet"
-            :key="`${item.rule_id}-${item.condition_type}`"
-          >
-            未满足：{{ conditionLabel(item.condition_type) }}（规则 {{ item.rule_id.slice(0, 8) }}）
-          </li>
-        </ul>
-        <div class="pa-why">
-          <h3>为什么</h3>
-          <ol>
-            <li v-for="step in state.answer.explanation_items" :key="step.key">
-              <strong>{{ step.title }}</strong
-              >：{{ step.detail }}
-            </li>
-          </ol>
-        </div>
-        <ul v-if="state.answer.next_actions.length" class="pa-list-plain">
-          <li v-for="action in state.answer.next_actions" :key="action">{{ action }}</li>
-        </ul>
-        <p
-          v-for="entry in state.answer.evidence_state.rules"
-          :key="entry.rule_id"
-          class="pa-provenance"
+      <h2 class="pa-lead" :data-effect="selected.tone">
+        {{ previewZones.length ? "请按区域查看" : selected.title }}
+      </h2>
+      <p v-for="area in previewZones" :key="area.zoneId!">
+        <strong>{{ area.name }}</strong> · {{ area.title }}
+        <template v-if="area.conditions"> · {{ area.conditions }}</template>
+        <template v-if="area.disputed"> · 有争议</template>
+      </p>
+      <p v-if="previewZones.length && selected.count">场所通则 · {{ selected.title }}</p>
+      <p v-if="selected.conditions">{{ selected.conditions }}</p>
+      <p v-if="selected.unmet.length">当前未满足{{ selected.unmet.join("、") }}</p>
+      <p v-if="selected.disputed">适用规则存在争议，建议向管理方确认。</p>
+      <p v-if="notice">{{ notice }}</p>
+      <p v-if="!state.answer" class="pa-scope">公开规定 · 未指定个体</p>
+      <p v-if="selected.source && !previewZones.length" class="pa-scope">
+        {{ selected.source }} · {{ selected.date ? selected.date + " 核验" : "核验日期未记录" }}
+        <template v-if="selected.count > 1"> · 共 {{ selected.count }} 条规则</template>
+      </p>
+      <p v-if="state.queryRole === 'personal_coexistence_preference'" class="pa-scope">
+        明示限制无法保证现场没有动物。服务犬另查。
+      </p>
+      <div class="lead-links">
+        <button type="button" @click="$emit('section', 'rules')">查看规则</button>
+        <button type="button" @click="$emit('section', 'evidence')">查看依据</button>
+      </div>
+    </div>
+    <div id="q-context" class="pa-controls" role="group" aria-label="你的情况">
+      <label
+        >查询方式
+        <select
+          :value="state.queryRole"
+          @change="setQueryRole(($event.target as HTMLSelectElement).value as QueryRole)"
         >
-          {{ entry.provenance_statement }}
-        </p>
-      </details>
-    </template>
+          <option value="browse_public_facts">公开规定</option>
+          <option value="personal_coexistence_preference">避开普通犬</option>
+          <option value="with_animal">携宠或服务犬</option>
+        </select>
+      </label>
+      <label v-if="state.queryRole === 'with_animal'"
+        >动物
+        <select
+          :value="state.animalChoice"
+          @change="setAnimalChoice(($event.target as HTMLSelectElement).value as AnimalChoice)"
+        >
+          <option v-if="activePet" value="profile">{{ activePet.name }} · 档案</option>
+          <option v-else-if="state.animalChoice === 'profile'" value="profile">
+            普通犬（默认）
+          </option>
+          <option value="dog">普通犬</option>
+          <option value="cat">猫</option>
+          <option value="service_dog">服务犬</option>
+        </select>
+      </label>
+      <label
+        >行为
+        <select
+          :value="state.action"
+          @change="setAction(($event.target as HTMLSelectElement).value as RuleAction)"
+        >
+          <option v-for="action in RULE_ACTIONS" :key="action" :value="action">
+            {{ actionLabel(action) }}
+          </option>
+        </select>
+      </label>
+      <label
+        >区域
+        <select
+          :value="state.zoneId ?? ''"
+          @change="setZone(($event.target as HTMLSelectElement).value || null)"
+        >
+          <option value="">场所通则</option>
+          <option v-for="item in zones" :key="item.zoneId!" :value="item.zoneId">
+            {{ item.name }}
+          </option>
+        </select>
+      </label>
+    </div>
+
+    <section v-if="zones.length || expanded" class="pa-block">
+      <h2>分区规则</h2>
+      <p v-if="!zones.length" class="pa-scope">暂无已收录分区。</p>
+      <button
+        v-for="item in expanded ? zones : zones.slice(0, 3)"
+        :key="item.zoneId!"
+        type="button"
+        class="zone-row"
+        :aria-pressed="item.zoneId === state.zoneId"
+        @click="setZone(item.zoneId === state.zoneId ? null : item.zoneId)"
+      >
+        <strong>{{ item.name }}</strong>
+        <span class="zone-summary">
+          <span class="zone-effect" :data-effect="item.tone">
+            <PaIcon :name="item.icon" size="sm" />{{ item.title }}
+          </span>
+          <span v-if="item.conditions">{{ item.conditions }}</span>
+          <span v-if="item.unmet.length">当前未满足{{ item.unmet.join("、") }}</span>
+          <span v-if="item.disputed">规则存在争议</span>
+          <span v-if="item.missing.length">还需确认{{ item.missing.join("、") }}</span>
+          <span v-if="expanded && item.source">
+            {{ item.source }} · {{ item.date ? item.date + " 核验" : "核验日期未记录" }}
+          </span>
+        </span>
+        <PaIcon :name="item.zoneId === state.zoneId ? 'check' : 'arrow-right'" size="sm" />
+      </button>
+      <button
+        v-if="!expanded && zones.length > 3"
+        type="button"
+        class="pa-link"
+        @click="$emit('section', 'spaces')"
+      >
+        全部 {{ zones.length }} 个区域
+      </button>
+    </section>
   </section>
 </template>
 

@@ -36,6 +36,37 @@ function walk(dir) {
   });
 }
 
+test("a place cites only its own rules, field records and their evidence", async () => {
+  const { loadPlaceBundle } = await import("../../apps/client-h5/src/static/runtime.ts");
+  const place = { place_id: "cafe" };
+  const city = {
+    zones: [],
+    facilities: [],
+    media: [],
+    rules: [
+      { ...place, id: "indoor", source_id: "notice" },
+      { place_id: "park", id: "lawn", source_id: "park-policy" },
+    ],
+    reality: [{ ...place, reality_id: "sighting", source_id: "observer" }],
+    evidence: [
+      { rule_id: "indoor", source_id: "posted-sign" },
+      { reality_id: "sighting", source_id: "observer" },
+      { rule_id: "lawn", source_id: "park-policy" },
+      { rule_id: "lawn", reality_id: "sighting", source_id: "broken-record" },
+    ],
+    sources: ["notice", "park-policy", "posted-sign", "observer", "broken-record"].map(
+      (source_id) => ({ source_id }),
+    ),
+  };
+  const runtime = { publicRepository: { findPlace: async () => ({ place, city }) } };
+  const bundle = await loadPlaceBundle(runtime, place.place_id);
+  assert.deepEqual(bundle.evidence, city.evidence.slice(0, 2));
+  assert.deepEqual(
+    bundle.sources.map((s) => s.source_id),
+    ["notice", "posted-sign", "observer"],
+  );
+});
+
 test("no static-mode source reaches for the network API layer", () => {
   const files = walk(staticDir).filter((file) => /\.(ts|vue)$/.test(file));
   assert.ok(files.length >= 5, "static mode must have real sources");

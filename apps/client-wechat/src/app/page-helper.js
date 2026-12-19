@@ -73,6 +73,10 @@ const FRESHNESS_LABELS = {
   unknown: "时效未记录",
 };
 const RULE_LAYER_LABELS = {
+  LEGAL: "法律法规",
+  OPERATOR: "运营方规定",
+  HOUSE: "场所规定",
+  GUIDANCE: "指引",
   national_law: "国家法律",
   municipal_regulation: "地方规定",
   venue_policy: "场所规定",

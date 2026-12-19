@@ -64,12 +64,16 @@ __export(index_exports, {
   deleteDraft: () => deleteDraft,
   deleteObservation: () => deleteObservation,
   deletePet: () => deletePet,
+  diningRows: () => diningRows,
+  discoveryRows: () => discoveryRows,
+  draftFor: () => draftFor,
   effectClass: () => effectClass,
   effectLabel: () => effectLabel,
   evaluatePlace: () => evaluatePlace,
   exportContributionDocument: () => exportContributionDocument,
   exportObservationPackage: () => exportObservationPackage,
   exportPersonalDocument: () => exportPersonalDocument,
+  fact: () => fact,
   factTypeLabel: () => factTypeLabel,
   formatCondition: () => formatCondition,
   formatDate: () => formatDate,
@@ -77,21 +81,34 @@ __export(index_exports, {
   getRuntimeOrNull: () => getRuntimeOrNull,
   getState: () => getState,
   isFavorite: () => isFavorite2,
+  issue: () => issue,
+  labelOfKind: () => labelOfKind,
+  leads: () => leads,
   lifecycleLabel: () => lifecycleLabel,
   loadPlaceBundle: () => loadPlaceBundle,
+  newVisit: () => newVisit,
   openPlace: () => openPlace,
   optionIndex: () => optionIndex,
+  origins: () => origins,
+  outcome: () => outcome,
+  packageVisit: () => packageVisit,
+  periods: () => periods,
+  privateOnly: () => privateOnly,
+  queryAnimals: () => queryAnimals,
   queryRoleLabel: () => queryRoleLabel,
   randomId: () => randomId,
+  readReceipt: () => readReceipt,
   recomputeAnswer: () => recomputeAnswer,
   savePet: () => savePet,
   search: () => search,
   searchCity: () => searchCity,
   searchReasonText: () => searchReasonText,
+  seenAnimals: () => seenAnimals,
   selectCity: () => selectCity,
   serviceRoleLabel: () => serviceRoleLabel,
   setAction: () => setAction,
   setActivePet: () => setActivePet,
+  setQueryAnimal: () => setQueryAnimal,
   setQueryRole: () => setQueryRole,
   setSearchArea: () => setSearchArea,
   setZone: () => setZone,
@@ -99,7 +116,9 @@ __export(index_exports, {
   statusLabel: () => statusLabel,
   summarizeRules: () => summarizeRules,
   toggleFavorite: () => toggleFavorite,
-  wechatStorageFromGlobal: () => wechatStorageFromGlobal
+  visitKinds: () => visitKinds,
+  wechatStorageFromGlobal: () => wechatStorageFromGlobal,
+  zoneAnswers: () => zoneAnswers
 });
 module.exports = __toCommonJS(index_exports);
 
@@ -205,10 +224,10 @@ var SERVICE_ROLES_WORKING = /* @__PURE__ */ new Set(["working", "in_training", "
 function animalScopeMatches(rule, animal) {
   const role = animal.service_role ?? "none";
   if (rule.animal_scope === "service_dog") {
-    return SERVICE_ROLES_WORKING.has(role);
+    return animal.species === "dog" && SERVICE_ROLES_WORKING.has(role);
   }
+  if (role === "working" || role === "in_training") return false;
   if (rule.animal_scope === "ordinary_pet") {
-    if (role === "working" || role === "in_training") return false;
     return animal.species === "dog" || animal.species === "cat" || animal.species === "other";
   }
   if (rule.animal_scope === "dog") return animal.species === "dog";
@@ -755,6 +774,38 @@ function assertNoUnbackedFirstPartyClaim(answer) {
   }
 }
 
+// packages/domain-core/src/dining.ts
+var meaning = {
+  UNKNOWN: "\u5F85\u786E\u8BA4",
+  MATCH: "\u5141\u8BB8",
+  CONDITIONAL: "\u6709\u6761\u4EF6",
+  RESTRICTED: "\u660E\u786E\u7981\u6B62",
+  CONFLICT: "\u89C4\u5219\u51B2\u7A81"
+};
+function diningGuide(animal, place, zones, rules, date) {
+  if (!animal) return [];
+  const rows = zones.length ? zones : [{ zone_id: null, display_name: "\u573A\u6240\u901A\u7528" }];
+  return rows.map((z) => {
+    const check = (action) => evaluate(
+      { place_id: place, animal, date_time: date, zone_id: z.zone_id, intended_action: action },
+      rules
+    ).status;
+    const enter = check("enter"), pass = check("pass_through"), stay = check("stay"), dine = check("dine");
+    const obstacle = enter === "RESTRICTED" || pass === "RESTRICTED";
+    return {
+      id: z.zone_id || place,
+      name: z.display_name,
+      enter,
+      pass,
+      stay,
+      dine,
+      obstacle,
+      description: "\u8FDB\u5165" + meaning[enter] + " \xB7 \u901A\u8FC7" + meaning[pass] + " \xB7 \u505C\u7559" + meaning[stay] + " \xB7 \u968F\u884C\u7528\u9910" + meaning[dine],
+      caution: obstacle ? "\u82E5\u6B64\u5904\u662F\u5FC5\u7ECF\u533A\u57DF\uFF0C\u8BF7\u5148\u6838\u5B9E\u66FF\u4EE3\u5165\u53E3\u3002" : ""
+    };
+  });
+}
+
 // packages/static-data/src/types.ts
 var CATEGORIES = [
   "restaurant",
@@ -974,6 +1025,313 @@ function bundledDatasetSource(bundle) {
     }
   };
 }
+
+// packages/storage-adapters/src/visit.ts
+var visitKinds = [
+  { key: "check", label: "\u6838\u5BF9\u539F\u544A\u793A", choices: ["\u4ECD\u7136\u4E00\u81F4", "\u5185\u5BB9\u53D8\u4E86", "\u6CA1\u627E\u5230\u544A\u793A", "\u770B\u4E0D\u6E05"] },
+  { key: "presence", label: "\u770B\u5230\u52A8\u7269", choices: ["\u7ECF\u8FC7", "\u8FDB\u5165", "\u505C\u7559", "\u4E0D\u786E\u5B9A"] },
+  {
+    key: "staff",
+    label: "\u5DE5\u4F5C\u4EBA\u5458\u56DE\u5E94",
+    choices: ["\u660E\u786E\u5141\u8BB8", "\u660E\u786E\u62D2\u7EDD", "\u8981\u6C42\u8C03\u6574", "\u8BF7\u79BB", "\u672A\u89C2\u5BDF\u5230\u4E92\u52A8", "\u4E0D\u6E05\u695A"]
+  },
+  {
+    key: "sign",
+    label: "\u65B0\u544A\u793A\u6216\u89C4\u5219\u53D8\u5316",
+    choices: ["\u65B0\u544A\u793A", "\u89C4\u5B9A\u6709\u53D8", "\u7591\u4F3C\u64A4\u4E0B", "\u4E34\u65F6\u6D3B\u52A8"]
+  },
+  {
+    key: "experience",
+    label: "\u6211\u672C\u4EBA\u7684\u7ECF\u5386",
+    choices: ["\u83B7\u51C6\u8FDB\u5165", "\u88AB\u62D2\u7EDD", "\u6709\u6761\u4EF6\u8FDB\u5165", "\u670D\u52A1\u72AC\u901A\u884C\u56F0\u96BE"]
+  },
+  {
+    key: "difference",
+    label: "\u4E0E\u9875\u9762\u4E0D\u4E00\u81F4",
+    choices: ["\u9002\u7528\u533A\u57DF\u4E0D\u540C", "\u6267\u884C\u6709\u5DEE\u5F02", "\u544A\u793A\u4E0D\u540C", "\u65F6\u95F4\u4E0D\u540C"]
+  },
+  {
+    key: "facility",
+    label: "\u8BBE\u65BD\u4E0E\u901A\u9053",
+    choices: ["\u72EC\u7ACB\u5165\u53E3", "\u5171\u7528\u901A\u9053", "\u9694\u65AD", "\u996E\u6C34\u70B9", "\u63A8\u8F66", "\u4E13\u7528\u7535\u68AF", "\u8BBE\u65BD\u6545\u969C"]
+  },
+  {
+    key: "correction",
+    label: "\u7EA0\u6B63\u573A\u6240\u4FE1\u606F",
+    choices: ["\u95E8\u5E97\u540D\u79F0", "\u5730\u5740\u6216\u697C\u5C42", "\u5DF2\u8FC1\u5740", "\u6B47\u4E1A", "\u91CD\u590D\u5730\u70B9"]
+  },
+  { key: "new", label: "\u8FD9\u91CC\u8FD8\u6CA1\u6536\u5F55", choices: ["\u9910\u5385", "\u5546\u573A", "\u516C\u56ED", "\u5176\u4ED6\u573A\u6240"] },
+  {
+    key: "dispute",
+    label: "\u5F02\u8BAE\u4E0E\u9690\u79C1\u53CD\u9988",
+    choices: ["\u5185\u5BB9\u6D89\u53CA\u6211", "\u4F4D\u7F6E\u9519\u6302", "\u8D44\u6599\u6709\u8BEF", "\u56FE\u7247\u6743\u5229", "\u8BF7\u6C42\u590D\u6838"]
+  },
+  {
+    key: "operator",
+    label: "\u7BA1\u7406\u65B9\u8BA4\u9886\u4E0E\u58F0\u660E",
+    choices: ["\u7533\u8BF7\u8BA4\u9886", "\u66F4\u65B0\u58F0\u660E", "\u4E34\u65F6\u8C03\u6574", "\u56DE\u5E94\u73B0\u573A\u8BB0\u5F55"]
+  }
+];
+var periods = ["\u65F6\u6BB5\u4E0D\u786E\u5B9A", "\u65E9\u95F4", "\u5348\u95F4", "\u4E0B\u5348", "\u665A\u95F4", "\u591C\u95F4", "\u53EA\u8BB0\u5F97\u6708\u4EFD"];
+var seenAnimals = ["\u8EAB\u4EFD\u4E0D\u786E\u5B9A", "\u72AC\uFF08\u8EAB\u4EFD\u672A\u6838\uFF09", "\u732B", "\u5176\u4ED6\u52A8\u7269"];
+var origins = ["\u4EB2\u773C\u770B\u5230", "\u4EB2\u8033\u542C\u5230", "\u672C\u4EBA\u7ECF\u5386", "\u73B0\u573A\u544A\u793A", "\u516C\u5F00\u516C\u544A", "\u4ED6\u4EBA\u8F6C\u8FF0"];
+function fact(id, key = "presence") {
+  return {
+    id,
+    kind: key,
+    answer: "",
+    zone: "",
+    area: "",
+    animal: seenAnimals[0],
+    origin: "",
+    target: "",
+    note: "",
+    source: "",
+    include: true
+  };
+}
+function labelOfKind(key) {
+  return key === "photo" ? "\u5BA1\u6838\u9644\u4EF6" : visitKinds.find((k) => k.key === key)?.label ?? "\u5F85\u6838\u5BF9";
+}
+function today() {
+  const t = /* @__PURE__ */ new Date();
+  return new Date(t.getTime() - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+}
+function newVisit(id, city, dataset) {
+  return {
+    id,
+    city,
+    dataset,
+    revision: 1,
+    place: "",
+    name: "",
+    date: today(),
+    period: periods[0],
+    facts: [],
+    created: (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+function privateOnly(item) {
+  return ["dispute", "operator", "new", "correction", "difference", "check"].includes(item.kind) || item.answer === "\u670D\u52A1\u72AC\u901A\u884C\u56F0\u96BE" || item.origin === "\u4ED6\u4EBA\u8F6C\u8FF0";
+}
+function issue(v, send = false) {
+  if (!v.city || !v.place && !v.name.trim()) return "\u8BF7\u9009\u62E9\u95E8\u5E97\u6216\u586B\u5199\u65B0\u5730\u70B9\u548C\u5730\u5740\u7EBF\u7D22";
+  if (!v.date || !/^\d{4}-\d\d-\d\d$/.test(v.date) || isNaN(Date.parse(v.date)) || new Date(v.date).toISOString().slice(0, 10) !== v.date || v.date > today())
+    return "\u8BF7\u6838\u5BF9\u53D1\u751F\u65E5\u671F";
+  const items = v.facts.filter((f) => !send || f.include);
+  if (items.length > 12) return "\u6BCF\u6B21\u6700\u591A 12 \u9879";
+  if (!items.length) return "\u81F3\u5C11\u9009\u62E9\u4E00\u6761\u8BB0\u5F55";
+  if (!v.place && !items.some((f) => f.kind === "new")) return "\u8BF7\u4FDD\u7559\u65B0\u589E\u573A\u6240\u7EBF\u7D22";
+  for (const f of items) {
+    const def = visitKinds.find((k) => k.key === f.kind);
+    if (!def?.choices.includes(f.answer)) return "\u8BF7\u9009\u62E9\u300C" + labelOfKind(f.kind) + "\u300D\u7684\u5177\u4F53\u60C5\u51B5";
+    if (!origins.includes(f.origin)) return "\u8BF7\u9009\u62E9\u4FE1\u606F\u6765\u6E90";
+    if (["sign", "correction", "difference", "dispute", "operator"].includes(f.kind) && !f.note.trim())
+      return "\u8BF7\u8865\u5145\u539F\u6587\u3001\u5177\u4F53\u5DEE\u5F02\u6216\u6838\u5B9E\u7EBF\u7D22";
+    if (f.kind === "new" && v.place) return "\u8BF7\u5148\u5C06\u573A\u6240\u6539\u4E3A\u672A\u6536\u5F55";
+    if (f.kind === "check" && !f.target) return "\u8BF7\u6307\u5B9A\u6838\u5BF9\u7684\u539F\u89C4\u5219";
+    if (f.source && !/^https:\/\/[\w.-]+(?:\/[^\s]*)?$/i.test(f.source))
+      return "\u8BF7\u586B\u5199\u516C\u5F00 HTTPS \u7F51\u9875\u5730\u5740";
+    if (send && /(?:1[3-9]\d{9}|[\w.+-]+@[\w.-]+\.\w+|\d{17}[\dX]|\d+栋\d+室)/i.test(
+      v.name + f.note + f.area + f.source
+    ))
+      return "\u8BF7\u79FB\u9664\u53EF\u8BC6\u522B\u7684\u4E2A\u4EBA\u4FE1\u606F";
+  }
+  return "";
+}
+function draftFor(v) {
+  return {
+    id: v.id,
+    kind: v.place ? "animal_observation" : "new_place",
+    place_id: v.place || "pending-" + v.id,
+    city_id: v.city,
+    observed_at: v.date,
+    source_url: null,
+    fields: { revision: v.revision },
+    visit: JSON.parse(JSON.stringify(v)),
+    state: "SAVED_LOCAL",
+    created_at: v.created,
+    exported_at: null
+  };
+}
+function packageVisit(v, publicSummary) {
+  const error = issue(v, true);
+  if (error) throw Error(error);
+  const items = v.facts.filter((f) => f.include).map((f) => ({
+    id: f.id,
+    kind: f.kind,
+    zone_id: f.zone || null,
+    area: f.area.trim(),
+    answer: f.answer,
+    origin: f.origin,
+    animal: f.animal,
+    target: f.target,
+    summary: f.note.trim(),
+    source_url: f.source.trim(),
+    allow_summary: publicSummary && !privateOnly(f)
+  }));
+  return {
+    schema: "petaccess-visit/2",
+    submission_id: v.id,
+    revision: v.revision,
+    dataset: v.dataset,
+    terms: {
+      version: "2026-12-15",
+      accepted_at: (/* @__PURE__ */ new Date()).toISOString(),
+      public_summary: publicSummary
+    },
+    contribution: {
+      place_id: v.place || null,
+      place_hint: v.place ? "" : v.name.trim(),
+      city_id: v.city,
+      observed_at: v.period === periods[6] ? v.date.slice(0, 7) : v.date,
+      period: v.period,
+      items
+    }
+  };
+}
+var outcome = {
+  received: "\u5DF2\u6536\u5230",
+  hold: "\u5F85\u8865\u5145",
+  approved: "\u5DF2\u91C7\u7EB3 \xB7 \u5F85\u53D1\u5E03",
+  published: "\u5DF2\u53D1\u5E03",
+  rejected: "\u672A\u91C7\u7EB3",
+  merged: "\u5DF2\u5408\u5E76",
+  resolved: "\u5DF2\u5904\u7406",
+  withdrawn: "\u5DF2\u64A4\u56DE"
+};
+function readReceipt(text, v) {
+  const r = JSON.parse(text);
+  if (r?.id !== v.id || r.revision !== v.revision || typeof r.updated !== "string" || !Array.isArray(r.items) || r.items.length !== v.facts.filter((f) => f.include).length || new Set(r.items.map((i) => i.id)).size !== r.items.length || !r.items.every(
+    (i) => v.facts.some((f) => f.id === i.id && f.kind === i.kind && f.include) && Object.prototype.hasOwnProperty.call(outcome, i.status) && typeof i.reason === "string"
+  ))
+    throw Error("\u56DE\u6267\u4E0E\u6B64\u7248\u672C\u4E0D\u5339\u914D");
+  return r;
+}
+
+// packages/storage-adapters/src/leads.ts
+var leads = [
+  {
+    id: "sz-lead-1",
+    name: "\u81F3\u6B63\u6F6E\u83DC",
+    site: "\u534E\u4FA8\u57CE",
+    url: "https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html"
+  },
+  {
+    id: "sz-lead-2",
+    name: "AVANT",
+    site: "\u534E\u4FA8\u57CE",
+    url: "https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html"
+  },
+  {
+    id: "sz-lead-3",
+    name: "\u5434\xB7\u73B0\u4EE3\u6F6E\u83DC",
+    site: "\u534E\u4FA8\u57CE",
+    url: "https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html"
+  },
+  {
+    id: "sz-lead-4",
+    name: "La Tabl\xE9e",
+    site: "\u534E\u4FA8\u57CE",
+    url: "https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html"
+  },
+  {
+    id: "sz-lead-5",
+    name: "Stone Sal \u8A00\u76D0",
+    site: "\u7CA4\u6D77\u91D1\u5730\u5A01\u65B0",
+    url: "https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html"
+  },
+  {
+    id: "sz-lead-6",
+    name: "\u7CA4\u6D77\u835F",
+    site: "\u6DF1\u5733\u6E7E\u777F\u5370",
+    url: "https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html"
+  },
+  {
+    id: "sz-lead-7",
+    name: "\u9F50\u6B66",
+    site: "\u6D77\u5CB8\u57CE",
+    url: "https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html"
+  },
+  {
+    id: "sz-lead-8",
+    name: "\u6674\u7A7A",
+    site: "\u6DF1\u5733\u6E7E\u4E07\u8C61\u57CE",
+    url: "https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html"
+  },
+  {
+    id: "sz-lead-9",
+    name: "\u6C34\u5CB8\u5341\u91CC",
+    site: "\u4E07\u8C61\u524D\u6D77",
+    url: "https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html"
+  },
+  {
+    id: "sz-lead-10",
+    name: "\u4E91\u749F",
+    site: "\u9E4F\u745E\u83B1\u4F5B\u58EB\u9152\u5E97",
+    url: "https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html"
+  },
+  {
+    id: "sz-lead-11",
+    name: "\u8521\u6F9C\u6E2F\u5F0F\u70B9\u5FC3",
+    site: "\u6D77\u5CB8\u57CE",
+    url: "https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html"
+  },
+  {
+    id: "sz-lead-12",
+    name: "\u5C0F\u5357\u8BB0",
+    site: "\u5357\u5934",
+    url: "https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html"
+  },
+  {
+    id: "sz-lead-13",
+    name: "\u8B7D\u516B\u4ED9",
+    site: "\u4E07\u8C61\u5929\u5730",
+    url: "https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html"
+  },
+  {
+    id: "sz-lead-14",
+    name: "\u5F90\u8BB0\u6D77\u9C9C MASTER",
+    site: "\u4FA8\u57CE\u4E00\u53F7",
+    url: "https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html"
+  },
+  {
+    id: "sz-lead-15",
+    name: "\u7CA4\u6D77\u835F",
+    site: "\u79D1\u6280\u56ED",
+    url: "https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html"
+  },
+  {
+    id: "sz-lead-16",
+    name: "\u8629\u697C",
+    site: "\u534E\u5F3A\u5317",
+    url: "https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html"
+  },
+  {
+    id: "sz-lead-17",
+    name: "\u869D\u95E8\u4E5D\u5F0F",
+    site: "\u83B2\u82B1",
+    url: "https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html"
+  },
+  {
+    id: "sz-lead-18",
+    name: "\u5320\u4F20\u70B9\u5FC3",
+    site: "\u4E0A\u6885\u6797",
+    url: "https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html"
+  },
+  {
+    id: "sz-lead-19",
+    name: "\u9676\u9676\u5C45\xB7\u5EAD\u9662",
+    site: "\u5B9D\u5B89\u58F9\u65B9\u57CE",
+    url: "https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html"
+  },
+  {
+    id: "sz-lead-20",
+    name: "\u5723\u4E30\u57CE\u9152\u5BB6\xB7\u559C\u5BB4",
+    site: "\u5B9D\u5B89\u5927\u4EDF\u91CC",
+    url: "https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html"
+  }
+];
 
 // packages/storage-adapters/src/index.ts
 var PERSONAL_SCHEMA_VERSION = 1;
@@ -1293,6 +1651,8 @@ var LocalPersonalRepository = class {
     const document = {
       schema: "petaccess-contribution/1",
       exported_at: (/* @__PURE__ */ new Date()).toISOString(),
+      submission_id: observation.id,
+      revision: 1,
       contribution,
       delivery_status: "EXPORTED_BY_USER",
       not_delivered: true,
@@ -1300,13 +1660,21 @@ var LocalPersonalRepository = class {
     };
     return { document: JSON.stringify(document, null, 2), contribution };
   }
-  async exportContribution(draftId) {
+  async exportContribution(draftId, terms) {
     const draft = (await this.listDrafts()).find((candidate) => candidate.id === draftId);
     if (!draft) throw new Error(`unknown contribution draft ${draftId}`);
+    if (draft.visit) throw new Error("\u8BF7\u5728\u8BB0\u5F55\u4E2D\u5FC3\u9009\u62E9\u8981\u5206\u4EAB\u7684\u4E8B\u5B9E");
+    if (!terms?.version || !terms.accepted_at || !Number.isFinite(Date.parse(terms.accepted_at))) {
+      throw new Error("a contribution draft needs the submitter's accepted terms");
+    }
     const document = {
       schema: "petaccess-contribution/1",
       exported_at: (/* @__PURE__ */ new Date()).toISOString(),
+      submission_id: draft.id,
+      revision: Number(draft.fields.revision ?? 1),
+      terms,
       contribution: {
+        zone_id: draft.fields.zone_id ?? null,
         kind: draft.kind,
         place_id: draft.place_id,
         city_id: draft.city_id,
@@ -1492,7 +1860,7 @@ function animalFromPet(pet) {
   };
 }
 async function searchCity(runtime2, text, filters) {
-  const outcome = await runtime2.publicRepository.search({
+  const outcome2 = await runtime2.publicRepository.search({
     text,
     cityId: filters.cityId,
     category: filters.category ?? null,
@@ -1501,8 +1869,8 @@ async function searchCity(runtime2, text, filters) {
   const city = await runtime2.publicRepository.loadCity(filters.cityId);
   const byId = new Map((city?.places ?? []).map((place) => [place.place_id, place]));
   return {
-    places: outcome.hits.map((hit) => byId.get(hit.place_id)).filter((place) => place != null),
-    reason: outcome.reason
+    places: outcome2.hits.map((hit) => byId.get(hit.place_id)).filter((place) => place != null),
+    reason: outcome2.reason
   };
 }
 async function loadPlaceBundle(runtime2, placeId) {
@@ -1514,21 +1882,32 @@ async function loadPlaceBundle(runtime2, placeId) {
   }
   if (!found) return null;
   const { place, city } = found;
-  const ruleIds = new Set(city.rules.map((rule) => rule.id));
+  const id = place.place_id;
+  const rules = city.rules.filter((rule) => rule.place_id === id);
+  const reality = city.reality.filter((record) => record.place_id === id);
+  const media = (city.media ?? []).filter((item) => item.place_id === id);
+  const ruleIds = new Set(rules.map((rule) => rule.id));
+  const observations = new Set(reality.map((record) => record.reality_id));
+  const evidence = city.evidence.filter(
+    (record) => record.rule_id != null && ruleIds.has(record.rule_id) || record.reality_id != null && observations.has(record.reality_id)
+  );
+  const sources = new Set(
+    [...rules, ...reality, ...media, ...evidence].map((item) => item.source_id)
+  );
   return {
     place,
     city,
-    zones: city.zones.filter((zone) => zone.place_id === placeId),
-    rules: city.rules.filter((rule) => rule.place_id === placeId),
-    reality: city.reality.filter((record) => record.place_id === placeId),
+    rules,
+    reality,
+    evidence,
+    media,
+    zones: city.zones.filter((zone) => zone.place_id === id),
+    disputes: (city.disputes ?? []).filter((item) => item.place_id === id),
     operatorStatements: (city.operator_statements ?? []).filter(
-      (statement) => statement.place_id === placeId
+      (statement) => statement.place_id === id
     ),
-    facilities: city.facilities.filter((record) => record.place_id === placeId),
-    evidence: city.evidence.filter(
-      (record) => record.rule_id != null && ruleIds.has(record.rule_id) || city.reality.some((r) => r.reality_id === record.reality_id && r.place_id === placeId)
-    ),
-    sources: city.sources
+    facilities: city.facilities.filter((record) => record.place_id === id),
+    sources: city.sources.filter((item) => sources.has(item.source_id))
   };
 }
 
@@ -1560,10 +1939,11 @@ var STATUS_LABELS = {
   MATCH: "\u660E\u786E\u5141\u8BB8",
   CONDITIONAL: "\u6709\u6761\u4EF6\u5141\u8BB8",
   RESTRICTED: "\u660E\u786E\u7981\u6B62",
-  UNKNOWN: "\u89C4\u5219\u672A\u8986\u76D6",
+  UNKNOWN: "\u4FE1\u606F\u4E0D\u8DB3",
   CONFLICT: "\u5DF2\u53D1\u5E03\u89C4\u5219\u51B2\u7A81"
 };
 var CATEGORY_LABELS = {
+  cafe: "\u5496\u5561\u9986",
   restaurant: "\u9910\u996E",
   mall: "\u5546\u573A",
   park: "\u516C\u56ED",
@@ -1752,7 +2132,7 @@ var state = {
   searchAreaId: null,
   placeAreas: [],
   placeNames: {},
-  contextSummary: {},
+  queryAnimal: "profile",
   searchReason: null,
   searching: false,
   bundle: null,
@@ -1790,7 +2170,16 @@ async function boot(dataset, storageOverride) {
     state.storageKind = runtime.storageKind;
     state.pets = snapshot.pets;
     state.preferences = snapshot.preferences;
-    state.queryRole = snapshot.preferences.query_role === "with_animal" ? "with_animal" : "browse_public_facts";
+    state.queryRole = snapshot.preferences.query_role;
+    state.queryAnimal = state.queryRole === "with_animal" ? "profile" : "dog";
+    state.searchAreaId = null;
+    state.error = null;
+    state.bundle = null;
+    state.zoneId = null;
+    state.action = "enter";
+    state.answer = null;
+    state.answerStatus = null;
+    state.ruleSummary = null;
     state.favorites = snapshot.favorites;
     state.observations = snapshot.observations;
     state.drafts = snapshot.drafts;
@@ -1807,19 +2196,22 @@ async function boot(dataset, storageOverride) {
 async function selectCity(cityId) {
   if (!runtime) return;
   state.cityId = cityId;
+  state.searchAreaId = null;
+  state.zoneId = null;
   state.bundle = null;
   state.bundleError = null;
   state.answer = null;
+  state.answerStatus = null;
+  state.ruleSummary = null;
   const settings = await runtime.personal.getSettings();
   await runtime.personal.saveSettings({
     ...settings,
     city_id: cityId,
     dataset_version: runtime.manifest.dataset_version
   });
-  await search(state.searchText);
+  await search("");
 }
 async function search(text, options = {}) {
-  var _a, _b;
   if (options.areaId !== void 0) state.searchAreaId = options.areaId;
   if (!runtime || !state.cityId) {
     state.places = [];
@@ -1829,12 +2221,12 @@ async function search(text, options = {}) {
   state.searchText = text;
   state.searching = true;
   try {
-    const outcome = await searchCity(runtime, text, {
+    const outcome2 = await searchCity(runtime, text, {
       cityId: state.cityId,
       administrativeAreaId: state.searchAreaId
     });
-    state.places = outcome.places;
-    state.searchReason = outcome.reason;
+    state.places = outcome2.places;
+    state.searchReason = outcome2.reason;
     const city = await runtime.publicRepository.loadCity(state.cityId);
     const areaMap = /* @__PURE__ */ new Map();
     for (const place of city?.places ?? []) {
@@ -1851,21 +2243,6 @@ async function search(text, options = {}) {
     state.placeNames = Object.fromEntries(
       (city?.places ?? []).map((place) => [place.place_id, place.display_name])
     );
-    state.contextSummary = {};
-    const scope = state.queryRole === "browse_public_facts" ? null : "ordinary_pet";
-    if (city && scope) {
-      for (const rule of city.rules) {
-        if (rule.animal_scope !== scope || rule.action !== state.action) continue;
-        const entry = (_a = state.contextSummary)[_b = rule.place_id] ?? (_a[_b] = {
-          applicable: 0,
-          conditional: 0,
-          prohibited: 0
-        });
-        entry.applicable += 1;
-        if (rule.effect === "conditional") entry.conditional += 1;
-        if (rule.effect === "prohibited") entry.prohibited += 1;
-      }
-    }
   } finally {
     state.searching = false;
   }
@@ -1880,9 +2257,9 @@ async function cityCovers(cityId) {
     (city?.media ?? []).filter((item) => item.role === "cover").map((item) => [item.place_id, `/${item.url}`])
   );
 }
-async function exportObservationPackage(observationId) {
+async function exportObservationPackage(observationId, terms) {
   if (!runtime) throw new Error("runtime not ready");
-  const { document } = await runtime.personal.exportObservation(observationId, []);
+  const { document } = await runtime.personal.exportObservation(observationId, [], terms);
   return document;
 }
 async function openPlace(placeId) {
@@ -1893,6 +2270,8 @@ async function openPlace(placeId) {
     state.bundle = null;
     state.ruleSummary = null;
     state.answer = null;
+    state.zoneId = null;
+    state.answerStatus = null;
     state.bundleError = "not_in_dataset";
     return;
   }
@@ -1908,8 +2287,7 @@ function recomputeAnswer() {
     state.answerStatus = null;
     return;
   }
-  const pet = state.pets.find((candidate) => candidate.id === state.activePetId) ?? null;
-  const animal = state.queryRole === "with_animal" ? pet ? animalFromPet(pet) : { species: "dog", service_role: "none", count: 1 } : null;
+  const animal = selectedAnimal();
   const evaluated = evaluatePlace(
     state.bundle,
     { animal, action: state.action, zoneId: state.zoneId, declaredRole: null, dateTime: nowIso() },
@@ -1926,15 +2304,17 @@ async function setActivePet(petId) {
   state.activePetId = petId;
   const settings = await runtime.personal.getSettings();
   await runtime.personal.saveSettings({ ...settings, selected_pet_id: petId });
+  state.queryAnimal = "profile";
   if (petId) state.queryRole = "with_animal";
   recomputeAnswer();
 }
 async function setQueryRole(role) {
   if (!runtime) return;
   state.queryRole = role;
+  state.queryAnimal = role === "with_animal" ? "profile" : "dog";
   const preferences = {
     ...state.preferences,
-    query_role: role === "with_animal" ? "with_animal" : "browse_public_facts"
+    query_role: role
   };
   state.preferences = preferences;
   await runtime.personal.savePreferences(preferences);
@@ -1945,7 +2325,7 @@ function setAction(action) {
   recomputeAnswer();
 }
 function setZone(zoneId) {
-  state.zoneId = zoneId;
+  state.zoneId = state.bundle?.zones.some((zone) => zone.zone_id === zoneId) ? zoneId : null;
   recomputeAnswer();
 }
 async function savePet(input) {
@@ -1998,11 +2378,13 @@ function isFavorite2(placeId) {
 }
 async function addObservation(input) {
   if (!runtime) throw new Error("runtime not ready");
+  const found = await runtime.publicRepository.findPlace(input.placeId);
+  if (!found) throw new Error("\u8BF7\u9009\u62E9\u5F53\u524D\u6570\u636E\u5305\u4E2D\u7684\u573A\u6240");
   const observation = {
     id: randomId(),
     place_id: input.placeId,
-    city_id: state.bundle?.place.city_id ?? state.cityId ?? "",
-    zone_id: state.zoneId,
+    city_id: found.place.city_id,
+    zone_id: state.bundle?.place.place_id === input.placeId ? state.zoneId : null,
     fact_type: input.factType,
     observed_at: input.observedAt,
     note: input.note,
@@ -2019,11 +2401,13 @@ async function deleteObservation(id) {
 }
 async function addDraft(input) {
   if (!runtime) throw new Error("runtime not ready");
+  const found = await runtime.publicRepository.findPlace(input.placeId);
+  if (!found) throw new Error("\u8BF7\u9009\u62E9\u5F53\u524D\u6570\u636E\u5305\u4E2D\u7684\u573A\u6240");
   const draft = {
     id: randomId(),
     kind: input.kind,
     place_id: input.placeId,
-    city_id: state.bundle?.place.city_id ?? state.cityId ?? "",
+    city_id: found.place.city_id,
     fields: input.fields,
     source_url: input.sourceUrl,
     observed_at: input.observedAt,
@@ -2040,9 +2424,9 @@ async function deleteDraft(id) {
   await runtime.personal.deleteDraft(id);
   state.drafts = await runtime.personal.listDrafts();
 }
-async function exportContributionDocument(id) {
+async function exportContributionDocument(id, terms) {
   if (!runtime) throw new Error("runtime not ready");
-  const { document } = await runtime.personal.exportContribution(id);
+  const { document } = await runtime.personal.exportContribution(id, terms);
   state.drafts = await runtime.personal.listDrafts();
   return document;
 }
@@ -2059,7 +2443,12 @@ async function clearPersonalData() {
   state.observations = snapshot.observations;
   state.drafts = snapshot.drafts;
   state.activePetId = null;
-  state.answer = null;
+  state.preferences = snapshot.preferences;
+  state.queryRole = snapshot.preferences.query_role;
+  state.queryAnimal = "dog";
+  state.zoneId = null;
+  state.action = "enter";
+  recomputeAnswer();
 }
 function datasetInfo() {
   return {
@@ -2067,5 +2456,92 @@ function datasetInfo() {
     publishedAt: state.manifest?.published_at ?? null,
     status: state.manifest?.publication_status ?? null,
     coverage: state.manifest?.coverage_statistics ?? null
+  };
+}
+function selectedAnimal() {
+  if (state.queryRole === "browse_public_facts") return null;
+  if (state.queryAnimal === "profile" && state.queryRole === "with_animal") {
+    const pet = state.pets.find((item) => item.id === state.activePetId);
+    if (pet) return animalFromPet(pet);
+  }
+  return {
+    species: state.queryAnimal === "cat" ? "cat" : "dog",
+    service_role: state.queryAnimal === "service_dog" ? "working" : "none",
+    count: 1
+  };
+}
+function queryAnimals() {
+  const choices = [
+    { value: "dog", label: "\u666E\u901A\u72AC" },
+    { value: "cat", label: "\u732B" }
+  ];
+  if (state.queryRole === "with_animal") {
+    choices.push({ value: "service_dog", label: "\u670D\u52A1\u72AC\uFF08\u5DE5\u4F5C\u4E2D\uFF09" });
+    const pet = state.pets.find((item) => item.id === state.activePetId);
+    if (pet) choices.push({ value: "profile", label: pet.name });
+  }
+  return choices;
+}
+function setQueryAnimal(value) {
+  if (!queryAnimals().some((choice) => choice.value === value)) return;
+  state.queryAnimal = value;
+  recomputeAnswer();
+}
+function diningRows(bundle) {
+  return bundle.place.category === "restaurant" ? diningGuide(selectedAnimal(), bundle.place.place_id, bundle.zones, bundle.rules, nowIso()) : [];
+}
+function zoneAnswers(bundle) {
+  const animal = selectedAnimal();
+  if (!animal) return [];
+  const date = nowIso();
+  const zones = [{ zone_id: null, display_name: "\u573A\u6240\u901A\u5219" }, ...bundle.zones];
+  return zones.map((zone) => {
+    const result = evaluate(
+      {
+        place_id: bundle.place.place_id,
+        animal,
+        date_time: date,
+        zone_id: zone.zone_id,
+        intended_action: state.action
+      },
+      bundle.rules
+    );
+    const matched = bundle.rules.filter((rule) => result.matched_rules.includes(rule.id));
+    return {
+      id: zone.zone_id ?? "",
+      name: zone.display_name,
+      status: result.status,
+      label: statusLabel(result.status),
+      conditions: matched.flatMap((rule) => (rule.conditions ?? []).map(formatCondition)).join(" \xB7 "),
+      sourceIds: matched.map((rule) => rule.source_id),
+      verified: matched.length && matched.every((rule) => rule.last_verified_at) ? matched.map((rule) => rule.last_verified_at).sort()[0].slice(0, 10) : "\u5F85\u6838\u5B9E"
+    };
+  });
+}
+async function discoveryRows(allCity = false) {
+  if (!runtime || !state.cityId) return [];
+  const city = await runtime.publicRepository.loadCity(state.cityId);
+  if (!city) return [];
+  return (allCity ? city.places : state.places).map((place) => directoryRow(city, place));
+}
+function directoryRow(city, place) {
+  const id = place.place_id;
+  const rules = city.rules.filter((rule) => rule.place_id === id);
+  const zones = city.zones.filter((zone) => zone.place_id === id);
+  const cover = city.media?.find(
+    (item) => item.place_id === id && item.role === "cover" && item.media_type === "image"
+  );
+  const rows = zoneAnswers({ place, zones, rules });
+  const answers = rows.filter((row) => row.id || row.status !== "UNKNOWN" || !zones.length);
+  const latest = city.reality.filter((item) => item.place_id === id).map((item) => item.observed_at).sort().pop();
+  return {
+    id,
+    name: place.display_name,
+    area: place.administrative_area_name || "\u533A\u57DF\u5F85\u6838\u5B9E",
+    category: categoryLabel(place.category),
+    answers,
+    cover: cover ? "/" + cover.url : null,
+    facts: rules.filter((rule) => (rule.status ?? "current") === "current").length,
+    latest: latest?.slice(0, 10) ?? null
   };
 }

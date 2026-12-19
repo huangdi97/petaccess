@@ -6,14 +6,14 @@
   <view class="pa-meta">认领通过后，你可以发布「管理方说明」——它会显示在规则旁边，不能改动规则本身。</view>
 
   <view class="pa-section">
-    <input class="pa-input" value="{{claimant}}" bindinput="onClaimant" placeholder="你的称呼 / 单位" />
+    <input class="pa-input" value="{{claimant}}" bindinput="onClaimant" placeholder="公开展示的单位名称" />
     <input class="pa-input" value="{{role}}" bindinput="onRole" placeholder="身份，例如：管理方 / 店长" />
-    <textarea class="pa-input" maxlength="800" value="{{proof}}" bindinput="onProof" placeholder="证明方式：可核验的页面、联系方式或可回拨的电话（至少 20 个字）"></textarea>
+    <textarea class="pa-input" maxlength="800" value="{{proof}}" bindinput="onProof" placeholder="管理方公开说明与可核验的官网页面（至少 20 个字）"></textarea>
   </view>
 
   <view class="pa-section">
     <view class="pa-button-plain" bindtap="toggleAgreed">{{agreed ? "☑" : "☐"}} 我已阅读并同意《用户协议》（{{'2026-12-07'}}）</view>
-    <view class="pa-fine">证明信息只用于核验身份，不对外展示；认领决定由维护者作出。</view>
+    <view class="pa-fine">经审核后，此处填写的资料可能公开展示。请勿填写私人电话、姓名、证件或内部材料。</view>
     <view class="pa-button-plain" style="margin-top:10px" bindtap="submit">生成认领申请（复制到剪贴板）</view>
   </view>
 </view>

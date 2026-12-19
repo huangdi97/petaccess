@@ -1,7 +1,21 @@
-    <view id="q-answer" class="pa-section">
-      <view class="pa-section-title">能不能进</view>
-      <view wx:if="{{answer}}" class="pa-effect" data-effect="{{answerStatus}}">{{answer}}</view>
-      <view wx:if="{{summary}}" class="pa-meta">已发布规则 {{summary.current}} 条 · 条件 {{summary.conditional}} · 区域级 {{summary.zoneScoped}}</view>
-      <view wx:else class="pa-empty">未指定动物语境；以下是规则本身。</view>
-      <view class="pa-fine">未知不等于允许，也不等于禁止。</view>
+<view id="q-answer" class="pa-answer">
+  <view wx:if="{{selected}}" class="pa-result" data-effect="{{selected.status}}">
+    <view class="pa-question">{{selected.name}} · {{animals[animalIndex].label}}能不能{{actions[actionIndex].label}}？</view>
+    <view class="pa-effect">{{selected.label}}</view>
+    <view wx:if="{{selected.conditions}}">{{selected.conditions}}</view>
+    <view wx:if="{{sourceTitle}}" class="pa-question">{{sourceTitle}} · 核验 {{selected.verified}}</view>
+    <view wx:if="{{selected.status==='UNKNOWN'}}" class="pa-question">未知不等于允许，也不等于禁止。请核对相应区域和条件。</view>
+    <view wx:if="{{role==='personal_coexistence_preference'}}" class="pa-question">明示限制无法保证现场没有动物。</view>
+  </view>
+  <view wx:else class="pa-result">
+    <view class="pa-effect">能不能进？先看分区规则</view>
+    <view class="pa-question">{{summary.current}} 条现行规则，其中 {{summary.zoneScoped}} 条针对指定区域。选择上方查询方式可查看准入结论。</view>
+  </view>
+  <block wx:if="{{answers.length>1}}">
+    <view class="pa-section-title">空间与区域</view>
+    <view class="pa-flex pa-zone {{item.id===selected.id?'pa-active':''}}" wx:for="{{answers}}" wx:key="id" data-zone="{{item.id}}" bindtap="onZone">
+      <view>{{item.name}}{{item.id===selected.id?' · 当前':''}}</view>
+      <view class="pa-verdict" data-effect="{{item.status}}">{{item.label}}</view>
     </view>
+  </block>
+</view>

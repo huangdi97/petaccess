@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-10T13:26:18.214Z",
-  "base": "http://127.0.0.1:4394",
+  "generated_at": "2026-12-19T16:34:55.773Z",
+  "base": "http://127.0.0.1:4409",
   "dataset_version": null,
-  "checks": 73,
+  "checks": 83,
   "failed": 0,
   "cross_origin_requests": 0,
   "network_requests": 0,
@@ -12,14 +12,26 @@
       "ok": true
     },
     {
+      "check": "A:verdict controls wait for an animal context",
+      "ok": true
+    },
+    {
       "check": "A:search filters by area, from the loaded city",
       "ok": true,
       "detail": "4 area options"
     },
     {
-      "check": "A:verdict filter waits for an animal context",
+      "check": "A:five rule states and a reset are available for a scoped query",
+      "ok": true
+    },
+    {
+      "check": "A:avoid shows only confirmed restrictions with their zones",
       "ok": true,
-      "detail": "全部/允许:off/有条件:off/禁止:off"
+      "detail": "室内营业区 明确禁止/室内 明确禁止"
+    },
+    {
+      "check": "A:leaving avoid restores the neutral gallery",
+      "ok": true
     },
     {
       "check": "A:typing searches without pressing a button",
@@ -77,9 +89,13 @@
       "detail": "1 checkbox(es)"
     },
     {
+      "check": "A:local save is free, delivery requires consent, publication is separate",
+      "ok": true
+    },
+    {
       "check": "A:judgement is a lead even without a context",
       "ok": true,
-      "detail": "18px"
+      "detail": "20px"
     },
     {
       "check": "A:judgement leads the page as one sentence",
@@ -102,19 +118,19 @@
       "detail": "0/0"
     },
     {
-      "check": "A:desktop measure stays under 720px",
+      "check": "A:desktop uses the wide detail layout within its content column",
       "ok": true,
-      "detail": "720px"
+      "detail": "1072px"
     },
     {
       "check": "A:desktop content sits in the body column",
       "ok": true,
-      "detail": "412/148"
+      "detail": "208/0"
     },
     {
       "check": "A:desktop navigation is a left sidebar",
       "ok": true,
-      "detail": "264px side, tab bar off"
+      "detail": "208px side, tab bar off"
     },
     {
       "check": "A:mobile navigation is the bottom bar",
@@ -134,17 +150,17 @@
     {
       "check": "A:muted copy clears WCAG AA",
       "ok": true,
-      "detail": "5.30"
+      "detail": "5.33"
     },
     {
       "check": "A:judgement is a distinct card",
       "ok": true,
-      "detail": "rgb(247, 233, 216)"
+      "detail": "rgb(236, 239, 242)"
     },
     {
       "check": "A:buttons clear 44px touch height",
       "ok": true,
-      "detail": "44,44,44,44,44,44,44,44,44,44,44"
+      "detail": "44,44,44"
     },
     {
       "check": "A:place header carries a category band",
@@ -154,12 +170,17 @@
     {
       "check": "A:judgement card carries a colour wash",
       "ok": true,
-      "detail": "gradient"
+      "detail": "rgb(236, 239, 242)"
+    },
+    {
+      "check": "A:changing the action clears a zone's previous verdict",
+      "ok": true,
+      "detail": "conditional → unknown"
     },
     {
       "check": "A:a contradicting observation is stated, not hidden",
       "ok": true,
-      "detail": "与规则不符：现场发现，不是规则本身。"
+      "detail": "与记录关联的规则不符，需单独核实。"
     },
     {
       "check": "A:a disputed rule says so, and can be challenged",
@@ -184,7 +205,7 @@
     {
       "check": "A:place aggregates every cited source",
       "ok": true,
-      "detail": "12 sources"
+      "detail": "10 sources"
     },
     {
       "check": "A:observation-cited source is listed",
@@ -204,7 +225,7 @@
     {
       "check": "A:cover names its origin",
       "ok": true,
-      "detail": "1 link"
+      "detail": "2 link"
     },
     {
       "check": "A:cover image renders from the dataset",
@@ -216,14 +237,14 @@
       "ok": true
     },
     {
-      "check": "A:place title sits on the cover, once",
+      "check": "A:place title and cover share one header",
       "ok": true,
       "detail": "1 h1"
     },
     {
-      "check": "A:hero scrim is a gradient under white text",
+      "check": "A:hero title remains readable below the photograph",
       "ok": true,
-      "detail": "rgb(255, 255, 255)"
+      "detail": "22px"
     },
     {
       "check": "A:rule verdict leads at body size",
@@ -268,7 +289,7 @@
     {
       "check": "A:type scale stays within six steps",
       "ok": true,
-      "detail": "12/14/16/18/20/24"
+      "detail": "12/14/16/18/20/22"
     },
     {
       "check": "A:evidence media is attached to its claim",
@@ -314,14 +335,14 @@
       "detail": "verdict chip"
     },
     {
-      "check": "A:listing rows are text first, with no covers",
+      "check": "A:each demo result includes its cover alongside the text",
       "ok": true,
-      "detail": "0 thumbnails"
+      "detail": "5 thumbnails"
     },
     {
       "check": "A:listing rows stay at text density",
       "ok": true,
-      "detail": "111px row"
+      "detail": "105px row"
     },
     {
       "check": "A:every listed place shows its published cover",
@@ -331,7 +352,27 @@
     {
       "check": "A:rows acknowledge a press in under 200ms",
       "ok": true,
-      "detail": "0.12s, 0.12s, 0.12s"
+      "detail": "0.14s, 0.14s"
+    },
+    {
+      "check": "Map:every venue stays in the list and only fixture coordinates become pins",
+      "ok": true
+    },
+    {
+      "check": "Map:preview belongs to selected pin and clears the tab bar",
+      "ok": true
+    },
+    {
+      "check": "Map:Escape dismisses the preview",
+      "ok": true
+    },
+    {
+      "check": "Map:Shenzhen has no demo pins or stale selection",
+      "ok": true
+    },
+    {
+      "check": "Map:district selection narrows the result set",
+      "ok": true
     },
     {
       "check": "B:pets page is reachable without login",
@@ -356,7 +397,7 @@
     {
       "check": "E:reload while offline still serves the shell",
       "ok": true,
-      "detail": "PA\nPetAccess\n城市动物准入与共处信息\n演示城市（虚构）\n数据版本 2026.12.09 · 测试数据\n当前展示的是虚构测试数据（developmen"
+      "detail": "PetAccess\n虚构测试数据\n数据版本 2026.12.09\n演示城市（虚构）\n演示城市（虚构） · 5 个场所\n深圳 · 17 个场所\n去哪里？\n\n去之前"
     }
   ]
 }

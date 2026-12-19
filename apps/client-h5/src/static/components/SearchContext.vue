@@ -1,59 +1,77 @@
 <script setup lang="ts">
-/** City and query context: the two choices that change every answer below. */
 import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
-import type { QueryRole } from "../store";
-import { ROLE_LABELS, actionLabel } from "../labels";
-
-const props = defineProps<{
-  cities: { city_id: string; display_name: string; place_count: number }[];
-  cityId: string | null;
-  queryRole: QueryRole;
-  action: RuleAction;
-}>();
-
-const emit = defineEmits<{
-  city: [cityId: string];
-  role: [role: QueryRole];
-  action: [action: RuleAction];
-}>();
-
-const roles = ["browse_public_facts", "with_animal", "personal_coexistence_preference"] as const;
-const actions = RULE_ACTIONS.map((value) => ({ value, label: actionLabel(value) }));
+import {
+  activePet,
+  state,
+  setQueryRole,
+  setAction,
+  setAnimalChoice,
+  type AnimalChoice,
+  type QueryRole,
+} from "../store";
+import { actionLabel } from "../labels";
 </script>
-
 <template>
-  <div class="pa-city-row">
-    <label class="pa-field">
-      <span>城市</span>
+  <div class="query-fields">
+    <label
+      >查询方式
       <select
-        :value="props.cityId ?? ''"
-        @change="emit('city', ($event.target as HTMLSelectElement).value)"
+        :value="state.queryRole"
+        @change="setQueryRole(($event.target as HTMLSelectElement).value as QueryRole)"
       >
-        <option v-for="city in props.cities" :key="city.city_id" :value="city.city_id">
-          {{ city.display_name }}（{{ city.place_count }} 个场所）
-        </option>
+        <option value="browse_public_facts">浏览全部规则</option>
+        <option value="personal_coexistence_preference">希望避开普通犬</option>
+        <option value="with_animal">携动物出行</option>
       </select>
     </label>
+    <label v-if="state.queryRole === 'with_animal'"
+      >动物
+      <select
+        :value="state.animalChoice"
+        @change="setAnimalChoice(($event.target as HTMLSelectElement).value as AnimalChoice)"
+      >
+        <option value="profile">{{ activePet?.name ?? "默认（普通犬）" }}</option>
+        <option value="dog">普通犬</option>
+        <option value="cat">猫</option>
+        <option value="service_dog">服务犬</option>
+      </select></label
+    >
+    <label
+      >行为
+      <select
+        :value="state.action"
+        @change="setAction(($event.target as HTMLSelectElement).value as RuleAction)"
+      >
+        <option v-for="action in RULE_ACTIONS" :key="action" :value="action">
+          {{ actionLabel(action) }}
+        </option>
+      </select></label
+    >
   </div>
-
-  <section class="pa-context" aria-label="当前语境">
-    <span class="pa-context-label">当前语境</span>
-    <select
-      :value="props.queryRole"
-      aria-label="我的角色"
-      @change="emit('role', ($event.target as HTMLSelectElement).value as QueryRole)"
-    >
-      <option v-for="role in roles" :key="role" :value="role">{{ ROLE_LABELS[role] }}</option>
-    </select>
-    <select
-      :value="props.action"
-      aria-label="打算做什么"
-      @change="emit('action', ($event.target as HTMLSelectElement).value as RuleAction)"
-    >
-      <option v-for="entry in actions" :key="entry.value" :value="entry.value">
-        {{ entry.label }}
-      </option>
-    </select>
-    <span class="pa-context-note">只影响结论，不改规则。</span>
-  </section>
 </template>
+<style scoped>
+.query-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 16px 14px;
+}
+label {
+  flex: 1;
+  min-width: 125px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--pa-color-bg-surface);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 0 6px;
+  min-height: 44px;
+  font-size: 14px;
+}
+</style>

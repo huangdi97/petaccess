@@ -68,7 +68,7 @@ export function latestDecision(log, subjectType, subjectId) {
   if (matching.length === 0) return null;
   return matching.reduce((newest, entry) => {
     if (!newest) return entry;
-    if (entry.reviewed_at > newest.reviewed_at) return entry;
+    if (entry.reviewed_at >= newest.reviewed_at) return entry;
     return newest;
   }, null);
 }
@@ -78,15 +78,10 @@ export function latestDecision(log, subjectType, subjectId) {
  * different artefact and needs a new decision.
  */
 export function approvalFor(log, subjectType, subjectId, contentSha) {
-  const matching = log.entries.filter(
-    (entry) =>
-      entry.subject_type === subjectType &&
-      entry.subject_id === subjectId &&
-      entry.decision === "APPROVED" &&
-      (entry.content_sha256 ?? null) === (contentSha ?? null),
-  );
-  if (matching.length === 0) return null;
-  return latestDecision({ entries: matching }, subjectType, subjectId);
+  const last = latestDecision(log, subjectType, subjectId);
+  return last?.decision === "APPROVED" && (last.content_sha256 ?? null) === (contentSha ?? null)
+    ? last
+    : null;
 }
 
 /** Every published item whose current bytes carry no approval. */

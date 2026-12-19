@@ -31,7 +31,7 @@ async function clearAll(): Promise<void> {
   <section class="pa-page">
     <header class="pa-page-head">
       <h1>隐私与我的数据</h1>
-      <p class="pa-lede">这里没有账号系统，因此也没有「服务器上的你」。</p>
+      <p class="pa-lede">无需登录。收藏、私密观察和未送审的草稿默认留在本设备。</p>
     </header>
 
     <section class="pa-block">
@@ -49,6 +49,13 @@ async function clearAll(): Promise<void> {
     </section>
 
     <section class="pa-block">
+      <h2>主动送审和外部地图</h2>
+      <p class="pa-line">
+        本机审核版会将选中的事实、日期、区域、来源、授权和确认后的预览图交给本机审核员。原始照片不上传。审核图片在处理完成后移除。公开摘要另行授权。记录会保留至撤回，撤回后保留编号、处理日志和校验摘要。备份、剪贴板和已转交的离线文件需单独处理。
+      </p>
+      <p class="pa-line">
+        打开场所时本机审核版会按场所编号读取摘要。主动点击高德搜索会向高德传递城市和地点关键词。名录链接会打开外部网站。
+      </p>
       <h2>没有收集的内容</h2>
       <ul class="pa-plain">
         <li>不要求注册、登录或手机号，不采集微信身份标识</li>
@@ -61,7 +68,7 @@ async function clearAll(): Promise<void> {
     <section class="pa-block">
       <h2>导出 / 导入 / 清除</h2>
       <p class="pa-fine">
-        导出由你主动触发；文件包含上述全部个人数据，不包含任何凭据（本来就没有）。
+        个人备份包括本机草稿和私人笔记，请勿用作投稿包。回执凭据和关注快照不随备份导出。清除前请先撤回需停止展示的投稿。
       </p>
       <div class="pa-actions">
         <button type="button" class="pa-secondary" @click="exportPersonal">

@@ -112,6 +112,21 @@ const conditions = computed(() =>
     </summary>
 
     <div class="pa-rule-body">
+      <RouterLink
+        :to="{
+          path: '/contribute',
+          query: { place: rule.place_id, zone: rule.zone_id, kind: 'check', target: rule.id },
+        }"
+        >核对这条告示</RouterLink
+      >
+      ·
+      <RouterLink
+        :to="{
+          path: '/contribute',
+          query: { place: rule.place_id, zone: rule.zone_id, kind: 'dispute', target: rule.id },
+        }"
+        >请求复核</RouterLink
+      >
       <p class="pa-scope">
         {{ zoneName }}<template v-if="conditions.length"> · {{ conditions.join(" · ") }}</template>
         <template v-if="rule.last_verified_at">

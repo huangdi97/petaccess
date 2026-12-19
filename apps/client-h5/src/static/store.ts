@@ -7,12 +7,39 @@
  */
 import type { RuleAction } from "@petaccess/domain-core";
 import { loadPlaceBundle, searchCity } from "./runtime.ts";
-import { getRuntime, notify, recomputeAnswer, type QueryRole, state } from "./store-state.ts";
+import {
+  getRuntime,
+  notify,
+  recomputeAnswer,
+  type AnimalChoice,
+  type QueryRole,
+  state,
+} from "./store-state.ts";
 
 export * from "./store-state.ts";
 export * from "./store-personal.ts";
 
+let searchVersion = 0;
+let placeVersion = 0;
+
+export function resetFilters(): void {
+  state.searchCategory = null;
+  state.searchAreaId = null;
+  state.observedOnly = false;
+  state.verdictFilter = "all";
+}
+
 export async function setCity(cityId: string): Promise<void> {
+  if (state.cityId === cityId) return;
+  ++placeVersion;
+  ++searchVersion;
+  resetFilters();
+  state.catalog = null;
+  state.searchResults = [];
+  state.placeAreas = [];
+  state.placeStats = {};
+  state.covers = {};
+  state.placeNames = {};
   state.cityId = cityId;
   state.settings = { ...state.settings, city_id: cityId };
   await getRuntime().personal.saveSettings(state.settings);
@@ -24,7 +51,9 @@ export async function setCity(cityId: string): Promise<void> {
 }
 
 export async function runSearch(text: string, options: { keepText?: boolean } = {}): Promise<void> {
-  if (!state.cityId) {
+  const version = ++searchVersion;
+  const cityId = state.cityId;
+  if (!cityId) {
     state.searchResults = [];
     state.searchReason = "city_not_loaded";
     return;
@@ -33,14 +62,15 @@ export async function runSearch(text: string, options: { keepText?: boolean } = 
   state.searching = true;
   try {
     const outcome = await searchCity(getRuntime(), text, {
-      cityId: state.cityId,
+      cityId,
       category: state.searchCategory,
       administrativeAreaId: state.searchAreaId,
     });
+    const city = await getRuntime().publicRepository.loadCity(cityId);
+    if (version !== searchVersion || state.cityId !== cityId) return;
+    state.catalog = city ?? null;
     state.searchResults = outcome.places;
     state.searchReason = outcome.reason;
-    const city = await getRuntime().publicRepository.loadCity(state.cityId);
-    const scope = state.queryRole === "browse_public_facts" ? null : "ordinary_pet";
     state.placeNames = Object.fromEntries(
       (city?.places ?? []).map((place) => [place.place_id, place.display_name]),
     );
@@ -57,7 +87,6 @@ export async function runSearch(text: string, options: { keepText?: boolean } = 
     }
     // Sorted so the fullest district leads: the card should answer "where is it".
     state.placeAreas = [...areaMap.values()].sort((a, b) => b.count - a.count);
-    state.contextSummary = {};
     const stats: Record<string, { rules: number; reality: number; lastObservedAt: string | null }> =
       {};
     for (const rule of city?.rules ?? []) {
@@ -72,38 +101,31 @@ export async function runSearch(text: string, options: { keepText?: boolean } = 
       }
     }
     state.placeStats = stats;
-    if (city && scope) {
-      for (const rule of city.rules) {
-        if (rule.animal_scope !== scope || rule.action !== state.action) continue;
-        const entry = (state.contextSummary[rule.place_id] ??= {
-          applicable: 0,
-          conditional: 0,
-          prohibited: 0,
-        });
-        entry.applicable += 1;
-        if (rule.effect === "conditional") entry.conditional += 1;
-        if (rule.effect === "prohibited") entry.prohibited += 1;
-      }
-    }
     state.covers = Object.fromEntries(
       (city?.media ?? [])
         .filter((item) => item.role === "cover")
         .map((item) => [item.place_id, item.url]),
     );
   } catch (error) {
+    if (version !== searchVersion) return;
     state.searchResults = [];
     state.searchReason = "city_not_loaded";
     notify(`搜索失败：${error instanceof Error ? error.message : String(error)}`);
   } finally {
-    state.searching = false;
+    if (version === searchVersion) state.searching = false;
   }
 }
 
 export async function openPlace(placeId: string): Promise<void> {
+  const version = ++placeVersion;
   state.bundleLoading = true;
+  state.bundle = null;
+  state.zoneId = null;
+  recomputeAnswer();
   state.bundleError = null;
   try {
     const bundle = await loadPlaceBundle(getRuntime(), placeId);
+    if (version !== placeVersion) return;
     if (!bundle) {
       state.bundle = null;
       state.bundleError = "not_in_dataset";
@@ -115,15 +137,22 @@ export async function openPlace(placeId: string): Promise<void> {
     state.history = await getRuntime().personal.listHistory();
     recomputeAnswer();
   } catch (error) {
+    if (version !== placeVersion) return;
     state.bundleError = error instanceof Error ? error.message : String(error);
   } finally {
-    state.bundleLoading = false;
+    if (version === placeVersion) state.bundleLoading = false;
   }
 }
 
 export function setQueryRole(role: QueryRole): void {
+  if (state.queryRole !== role) state.verdictFilter = "all";
   state.queryRole = role;
   recomputeAnswer();
+}
+
+export function setAnimalChoice(choice: AnimalChoice): void {
+  state.animalChoice = choice;
+  setQueryRole("with_animal");
 }
 
 export function setAction(action: RuleAction): void {

@@ -183,7 +183,10 @@ test("contribution export is whitelisted, marked EXPORTED, and not delivered", a
     sourceUrl: null,
     observedAt: "2026-11-02",
   });
-  const document = await core.exportContributionDocument(draft.id);
+  await assert.rejects(core.exportContributionDocument(draft.id), /terms/);
+  const terms = { version: "2026-12-07", accepted_at: "2026-12-15T04:00:00Z" };
+  const document = await core.exportContributionDocument(draft.id, terms);
+  assert.deepEqual(JSON.parse(document).terms, terms);
   const parsed = JSON.parse(document);
   assert.equal(parsed.delivery_status, "EXPORTED_BY_USER");
   assert.equal(parsed.not_delivered, true);
@@ -207,8 +210,21 @@ test("the fixture bundle announces itself", () => {
 
 test("the compiled bundle contains no network or login API", () => {
   const bundle = readFileSync(join(REPO, "apps/client-wechat/miniprogram/shared/core.js"), "utf8");
-  for (const forbidden of ["wx.request", "wx.login", "getUserProfile", "https://", "/api/v1"]) {
-    assert.ok(!bundle.includes(forbidden), `compiled core must not reference ${forbidden}`);
+  // Only the two public directory citations can appear as data in a draft.
+  const code = bundle
+    .replaceAll("https://www.szns.gov.cn/ztzl/slh/jryw/content/post_11957483.html", "")
+    .replaceAll("https://wtl.sz.gov.cn/gkmlpt/content/10/10447/post_10447718.html", "");
+  for (const forbidden of [
+    "wx.request",
+    "wx.uploadFile",
+    "wx.downloadFile",
+    "wx.connectSocket",
+    "wx.login",
+    "getUserProfile",
+    "https://",
+    "/api/v1",
+  ]) {
+    assert.ok(!code.includes(forbidden), `compiled core must not reference ${forbidden}`);
   }
 });
 

@@ -6,16 +6,22 @@ defineProps<{
   items: PlaceBundle["facilities"];
   zoneName: (zoneId: string | null) => string;
 }>();
+const names: Record<string, string> = {
+  waste_bin: "宠物废弃物收集箱",
+  water_station: "饮水点",
+  pet_toilet: "宠物厕所",
+};
 </script>
 
 <template>
   <ul class="pa-list-plain">
     <li v-for="facility in items" :key="facility.facility_id">
-      {{ facility.facility_type }} · 用途 {{ facility.purpose }} · 区域
+      {{ names[facility.facility_type] ?? facility.facility_type }} ·
       {{ zoneName(facility.zone_id) }}
+      <template v-if="!names[facility.facility_type]"> · {{ facility.purpose }}</template>
       <template v-if="facility.notes"> · {{ facility.notes }}</template>
-
-      <style scoped src="./PlaceFacilities.css"></style>
     </li>
   </ul>
 </template>
+
+<style scoped src="./PlaceFacilities.css"></style>

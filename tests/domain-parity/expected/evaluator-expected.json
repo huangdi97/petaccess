@@ -586,46 +586,34 @@
       ]
     },
     "exception_without_source_never_applies": {
-      "status": "RESTRICTED",
-      "matched_rules": [
-        "r-base"
-      ],
+      "status": "UNKNOWN",
+      "matched_rules": [],
       "unmet_conditions": [],
       "unknown_inputs": [],
       "reason_codes": [
-        "explicit_prohibition"
+        "no_rule_in_scope"
       ],
-      "source_refs": [
-        "source-a"
-      ]
+      "source_refs": []
     },
     "exception_withdrawn_status_ignored": {
-      "status": "RESTRICTED",
-      "matched_rules": [
-        "r-base"
-      ],
+      "status": "UNKNOWN",
+      "matched_rules": [],
       "unmet_conditions": [],
       "unknown_inputs": [],
       "reason_codes": [
-        "explicit_prohibition"
+        "no_rule_in_scope"
       ],
-      "source_refs": [
-        "source-a"
-      ]
+      "source_refs": []
     },
     "exception_expired_ignored": {
-      "status": "RESTRICTED",
-      "matched_rules": [
-        "r-base"
-      ],
+      "status": "UNKNOWN",
+      "matched_rules": [],
       "unmet_conditions": [],
       "unknown_inputs": [],
       "reason_codes": [
-        "explicit_prohibition"
+        "no_rule_in_scope"
       ],
-      "source_refs": [
-        "source-a"
-      ]
+      "source_refs": []
     },
     "conflicting_exceptions_keep_base_rule": {
       "status": "MATCH",

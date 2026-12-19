@@ -25,18 +25,20 @@ test("the search page offers an area picker fed by the city", () => {
   assert.match(js, /core\.setSearchArea\(/);
 });
 
-test("the verdict filter offers four options and is inert without a context", () => {
+test("the verdict filter offers all outcomes and is inert without a context", () => {
   assert.match(wxml, /wx:for="\{\{conclusionLabels\}\}"/);
   for (const [code, label] of [
     ["all", "全部"],
     ["allowed", "允许"],
     ["conditional", "有条件"],
     ["prohibited", "禁止"],
+    ["unknown", "信息不足"],
+    ["conflict", "规则冲突"],
   ]) {
     assert.ok(js.includes(`${code}: "${label}"`), `${code} must be labelled in Chinese`);
   }
   assert.match(js, /if \(!this\.data\.canFilter && CONCLUSIONS\[index\] !== "all"\) return;/);
-  assert.match(wxml, /选「带动物出门」后，才能按结论筛选。/);
+  assert.match(wxml, /选择需求后可按准入结论筛选。/);
 });
 
 test("filtering happens on loaded rows, not with a second query", () => {
@@ -44,18 +46,16 @@ test("filtering happens on loaded rows, not with a second query", () => {
   assert.ok(/this\.data\.all\.filter/.test(js), "verdict filter must run over the loaded rows");
 });
 
-test("the core carries the area through the query and counts verdicts", () => {
+test("the core carries the area through the query and evaluates zone verdicts", () => {
   assert.match(core, /administrativeAreaId: state\.searchAreaId/);
   assert.match(core, /export async function setSearchArea/);
-  assert.match(core, /state\.contextSummary\[rule\.place_id\]/);
+  assert.match(core, /zoneAnswers\(/);
   assert.match(core, /placeAreas: \{ id: string; name: string; count: number \}\[\]/);
 });
 
-test("verdict counts are only computed for an animal context", () => {
-  assert.match(
-    core,
-    /const scope = state\.queryRole === "browse_public_facts" \? null : "ordinary_pet";/,
-  );
+test("each animal query is evaluated by the engine", () => {
+  assert.match(core, /if \(state\.queryRole === "browse_public_facts"\) return null;/);
+  assert.match(core, /const result = evaluate\(/);
 });
 
 test("the role is a choice on both pages, not a toggle", () => {

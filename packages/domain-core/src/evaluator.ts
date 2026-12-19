@@ -65,11 +65,12 @@ function animalScopeMatches(rule: Pick<Rule, "animal_scope">, animal: AnimalInpu
   const role = animal.service_role ?? "none";
   if (rule.animal_scope === "service_dog") {
     // a service-dog rule only ever governs a service-dog query
-    return SERVICE_ROLES_WORKING.has(role);
+    return animal.species === "dog" && SERVICE_ROLES_WORKING.has(role);
   }
+  // A generic species rule cannot establish the rights of a service team.
+  if (role === "working" || role === "in_training") return false;
   if (rule.animal_scope === "ordinary_pet") {
     // service dogs carry their own access right; an ordinary-pet rule is not it
-    if (role === "working" || role === "in_training") return false;
     return animal.species === "dog" || animal.species === "cat" || animal.species === "other";
   }
   if (rule.animal_scope === "dog") return animal.species === "dog";

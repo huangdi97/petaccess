@@ -29,6 +29,7 @@ function workspace() {
 function writeContribution(dir, name, override = {}) {
   const document = {
     schema: "petaccess-contribution/1",
+    terms: { version: "2026-12-07", accepted_at: "2026-12-01T00:00:00Z" },
     exported_at: "2026-12-01T00:00:00Z",
     contribution: {
       kind: "animal_observation",
@@ -64,6 +65,39 @@ test("an imported user export is stored as PENDING_REVIEW and never as a decisio
     assert.equal(entry.status, "PENDING_REVIEW");
     assert.ok(!("decision" in entry), "an imported export must not carry a decision");
   }
+});
+
+test("same-day distinct facts survive retries, hold stays valid and missing consent blocks promotion", () => {
+  const dir = workspace(),
+    inbox = join(dir, "inbox"),
+    registry = join(dir, "registry.json");
+  mkdirSync(inbox);
+  writeContribution(inbox, "one.json", { top: { submission_id: "one" } });
+  writeContribution(inbox, "two.json", {
+    top: { submission_id: "two", terms: null },
+    contribution: { fields: { note: "另一分区" } },
+  });
+  writeContribution(inbox, "retry.json", { top: { submission_id: "one" } });
+  const read = () => JSON.parse(readFileSync(registry, "utf8"));
+  assert.equal(run(["import-contributions", "--in", inbox, "--registry", registry]).status, 0);
+  assert.equal(read().contributions.length, 2);
+  const decide = (id, status) => {
+    const file = join(dir, "decision.json");
+    const row = read().contributions.find((c) => c.submission_id === id);
+    writeFileSync(
+      file,
+      JSON.stringify({
+        reviewer: "fixture",
+        reviewed_at: "2026-12-15T00:00:00Z",
+        decisions: [{ contribution_id: row.contribution_id, final_decision: status }],
+      }),
+    );
+    return run(["review-registry", "--registry", registry, "--decisions", file]);
+  };
+  assert.equal(decide("one", "HOLD").status, 0);
+  assert.equal(run(["validate-candidates", "--registry", registry]).status, 0);
+  assert.match(decide("two", "APPROVED").stderr, /verify consent/);
+  assert.equal(read().candidates?.length ?? 0, 0);
 });
 
 test("re-importing the same export is deduplicated", () => {

@@ -1,65 +1,130 @@
 <script setup lang="ts">
-/**
- * Results, empty states and the "did you mean" links. Extracted from the view so
- * the search page stays under the size gate, and because results are their own
- * concern: the view owns the query, this owns the answer list.
- */
-import { categoryLabel } from "../labels";
+import { computed } from "vue";
 import type { PlaceRecord } from "@petaccess/static-data";
-
-const props = defineProps<{
-  emptyCopy: string;
-  hasQuery: boolean;
-  results: PlaceRecord[];
-  suggestions: { place_id: string; display_name: string }[];
-  stats: Record<string, { rules: number; reality: number; lastObservedAt: string | null }>;
-}>();
-
-const emit = defineEmits<{ open: [placeId: string] }>();
+import { categoryLabel } from "../labels";
+import { visiblePlaces, listings } from "../catalog";
+import { state } from "../store";
+import ListingBadge from "./ListingBadge.vue";
+import ListingPhoto from "./ListingPhoto.vue";
+defineProps<{ selected?: string }>();
+defineEmits<{ choose: [place: PlaceRecord] }>();
+const cards = computed(() =>
+  visiblePlaces.value.map((place) => ({
+    place,
+    entry: listings.value[place.place_id],
+    stats: state.placeStats[place.place_id],
+  })),
+);
 </script>
-
 <template>
-  <p v-if="props.emptyCopy" class="pa-empty">{{ props.emptyCopy }}</p>
-
-  <div v-if="props.suggestions.length" class="pa-suggest">
-    <p class="pa-fine">是不是要找：</p>
-    <button
-      v-for="candidate in props.suggestions"
-      :key="candidate.place_id"
-      type="button"
-      class="pa-link"
-      @click="emit('open', candidate.place_id)"
-    >
-      {{ candidate.display_name }}
-    </button>
-  </div>
-
-  <p v-else-if="!props.hasQuery" class="pa-fine">输入名称查询，或去「场所」浏览。</p>
-
-  <ul v-else class="pa-list">
-    <li v-for="place in props.results" :key="place.place_id">
+  <ul class="pa-list results">
+    <li v-for="{ place, entry, stats } in cards" :key="place.place_id">
       <button
         type="button"
-        class="pa-row"
-        :data-category="place.category"
-        @click="emit('open', place.place_id)"
+        class="pa-row result-item"
+        :class="{ selected: place.place_id === selected }"
+        @click="$emit('choose', place)"
       >
-        <span class="pa-row-title">{{ place.display_name }}</span>
-        <span class="pa-row-meta">
-          <span class="pa-chip" :data-category="place.category">{{
-            categoryLabel(place.category)
-          }}</span>
-          <template v-if="place.administrative_area_name">
-            · {{ place.administrative_area_name }}</template
+        <span class="thumb"><ListingPhoto :place="place" /></span>
+        <span class="summary">
+          <strong>{{ place.display_name }}</strong>
+          <span class="pa-row-meta"
+            ><span class="pa-chip" :data-category="place.category">{{
+              categoryLabel(place.category)
+            }}</span>
+            {{ place.administrative_area_name }} · {{ stats?.rules ?? 0 }} 条规则</span
           >
-          <span v-if="props.stats[place.place_id]" class="pa-row-stats">
-            · {{ props.stats[place.place_id].rules }} 条规则 ·
-            {{ props.stats[place.place_id].reality }} 条现场
-          </span>
+          <ListingBadge
+            v-if="entry.primary"
+            :status="entry.primary.status"
+            :area="entry.primary.id ? entry.primary.name : ''"
+          />
+          <small v-else>{{
+            entry.observed ? "最近现场 · " + stats.lastObservedAt?.slice(0, 10) : "暂无现场记录"
+          }}</small>
         </span>
       </button>
     </li>
   </ul>
 </template>
-
-<style scoped src="./SearchResults.css"></style>
+<style scoped>
+ul.results {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-content: start;
+}
+ul.results li {
+  margin: 0;
+  list-style: none;
+  border: 0;
+}
+ul.results .result-item {
+  transition:
+    background-color 140ms ease-out,
+    transform 140ms ease-out;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--pa-color-surface);
+  padding: 12px;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+  color: var(--text);
+}
+ul.results .result-item:active {
+  background: var(--pa-color-accent-weak);
+  transform: scale(0.99);
+}
+ul.results .selected,
+ul.results .result-item:hover {
+  border-color: var(--accent);
+  background: var(--pa-color-accent-weak);
+}
+.thumb {
+  width: 84px;
+  height: 86px;
+  flex: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+strong {
+  font-size: 16px;
+  line-height: 1.4;
+}
+ul.results .result-item .pa-row-meta,
+small {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: normal;
+}
+small {
+  color: var(--pa-color-category-transit);
+}
+@media (max-width: 420px) {
+  .thumb {
+    width: 68px;
+    height: 80px;
+  }
+  ul.results .result-item {
+    gap: 10px;
+    padding: 10px;
+  }
+  strong {
+    font-size: 15px;
+  }
+}
+</style>

@@ -6,8 +6,20 @@
  * lives here so pages stay thin — a page that decides a verdict would be a second
  * place where the rules get interpreted.
  */
-import { nowIso, type ClientAccessAnswer, type RuleAction } from "@petaccess/domain-core";
-import type { PlaceRecord, PublicManifest, SearchReason } from "@petaccess/static-data";
+import {
+  evaluate,
+  diningGuide,
+  nowIso,
+  type AnimalInput,
+  type ClientAccessAnswer,
+  type RuleAction,
+} from "@petaccess/domain-core";
+import type {
+  CityDataset,
+  PlaceRecord,
+  PublicManifest,
+  SearchReason,
+} from "@petaccess/static-data";
 import type {
   ContributionDraft,
   FavoriteRecord,
@@ -29,9 +41,9 @@ import {
   type StaticRuntime,
 } from "./runtime.ts";
 import { FIXTURE_BANNER, type BundledDataset } from "./dataset.ts";
-import { randomId } from "./format.ts";
+import { randomId, statusLabel, categoryLabel, formatCondition } from "./format.ts";
 
-export type QueryRole = "browse_public_facts" | "with_animal";
+export type QueryRole = UserPreferences["query_role"];
 
 export interface AppState {
   ready: boolean;
@@ -49,8 +61,7 @@ export interface AppState {
   placeAreas: { id: string; name: string; count: number }[];
   /** Public names per place, so local records can name a place instead of an id. */
   placeNames: Record<string, string>;
-  /** Published-rule counts per place, for the verdict filter. */
-  contextSummary: Record<string, { applicable: number; conditional: number; prohibited: number }>;
+  queryAnimal: "dog" | "cat" | "service_dog" | "profile";
   searchReason: SearchReason | null;
   searching: boolean;
   bundle: PlaceBundle | null;
@@ -94,7 +105,7 @@ const state: AppState = {
   searchAreaId: null,
   placeAreas: [],
   placeNames: {},
-  contextSummary: {},
+  queryAnimal: "profile",
   searchReason: null,
   searching: false,
   bundle: null,
@@ -140,8 +151,16 @@ export async function boot(
     state.storageKind = runtime.storageKind;
     state.pets = snapshot.pets;
     state.preferences = snapshot.preferences;
-    state.queryRole =
-      snapshot.preferences.query_role === "with_animal" ? "with_animal" : "browse_public_facts";
+    state.queryRole = snapshot.preferences.query_role;
+    state.queryAnimal = state.queryRole === "with_animal" ? "profile" : "dog";
+    state.searchAreaId = null;
+    state.error = null;
+    state.bundle = null;
+    state.zoneId = null;
+    state.action = "enter";
+    state.answer = null;
+    state.answerStatus = null;
+    state.ruleSummary = null;
     state.favorites = snapshot.favorites;
     state.observations = snapshot.observations;
     state.drafts = snapshot.drafts;
@@ -167,16 +186,20 @@ export async function boot(
 export async function selectCity(cityId: string): Promise<void> {
   if (!runtime) return;
   state.cityId = cityId;
+  state.searchAreaId = null;
+  state.zoneId = null;
   state.bundle = null;
   state.bundleError = null;
   state.answer = null;
+  state.answerStatus = null;
+  state.ruleSummary = null;
   const settings = await runtime.personal.getSettings();
   await runtime.personal.saveSettings({
     ...settings,
     city_id: cityId,
     dataset_version: runtime.manifest.dataset_version,
   });
-  await search(state.searchText);
+  await search("");
 }
 
 export async function search(
@@ -215,23 +238,6 @@ export async function search(
     state.placeNames = Object.fromEntries(
       (city?.places ?? []).map((place) => [place.place_id, place.display_name]),
     );
-
-    // Verdict counts only exist for an animal context, exactly like the web app.
-    state.contextSummary = {};
-    const scope = state.queryRole === "browse_public_facts" ? null : "ordinary_pet";
-    if (city && scope) {
-      for (const rule of city.rules) {
-        if (rule.animal_scope !== scope || rule.action !== state.action) continue;
-        const entry = (state.contextSummary[rule.place_id] ??= {
-          applicable: 0,
-          conditional: 0,
-          prohibited: 0,
-        });
-        entry.applicable += 1;
-        if (rule.effect === "conditional") entry.conditional += 1;
-        if (rule.effect === "prohibited") entry.prohibited += 1;
-      }
-    }
   } finally {
     state.searching = false;
   }
@@ -256,9 +262,12 @@ export async function cityCovers(cityId: string): Promise<Record<string, string>
  * The contribution package for one device observation. Place-level only: the JSON
  * names the place, never a coordinate, and images are not embedded.
  */
-export async function exportObservationPackage(observationId: string): Promise<string> {
+export async function exportObservationPackage(
+  observationId: string,
+  terms: { version: string; accepted_at: string },
+): Promise<string> {
   if (!runtime) throw new Error("runtime not ready");
-  const { document } = await runtime.personal.exportObservation(observationId, []);
+  const { document } = await runtime.personal.exportObservation(observationId, [], terms);
   return document;
 }
 
@@ -270,6 +279,8 @@ export async function openPlace(placeId: string): Promise<void> {
     state.bundle = null;
     state.ruleSummary = null;
     state.answer = null;
+    state.zoneId = null;
+    state.answerStatus = null;
     state.bundleError = "not_in_dataset";
     return;
   }
@@ -286,13 +297,7 @@ export function recomputeAnswer(): void {
     state.answerStatus = null;
     return;
   }
-  const pet = state.pets.find((candidate) => candidate.id === state.activePetId) ?? null;
-  const animal =
-    state.queryRole === "with_animal"
-      ? pet
-        ? animalFromPet(pet)
-        : { species: "dog" as const, service_role: "none" as const, count: 1 }
-      : null;
+  const animal = selectedAnimal();
   const evaluated: EvaluatedPlace | null = evaluatePlace(
     state.bundle,
     { animal, action: state.action, zoneId: state.zoneId, declaredRole: null, dateTime: nowIso() },
@@ -310,6 +315,7 @@ export async function setActivePet(petId: string | null): Promise<void> {
   state.activePetId = petId;
   const settings = await runtime.personal.getSettings();
   await runtime.personal.saveSettings({ ...settings, selected_pet_id: petId });
+  state.queryAnimal = "profile";
   if (petId) state.queryRole = "with_animal";
   recomputeAnswer();
 }
@@ -317,9 +323,10 @@ export async function setActivePet(petId: string | null): Promise<void> {
 export async function setQueryRole(role: QueryRole): Promise<void> {
   if (!runtime) return;
   state.queryRole = role;
+  state.queryAnimal = role === "with_animal" ? "profile" : "dog";
   const preferences: UserPreferences = {
     ...state.preferences,
-    query_role: role === "with_animal" ? "with_animal" : "browse_public_facts",
+    query_role: role,
   };
   state.preferences = preferences;
   await runtime.personal.savePreferences(preferences);
@@ -332,7 +339,7 @@ export function setAction(action: RuleAction): void {
 }
 
 export function setZone(zoneId: string | null): void {
-  state.zoneId = zoneId;
+  state.zoneId = state.bundle?.zones.some((zone) => zone.zone_id === zoneId) ? zoneId : null;
   recomputeAnswer();
 }
 
@@ -399,11 +406,13 @@ export async function addObservation(input: {
   note: string | null;
 }): Promise<PersonalObservation> {
   if (!runtime) throw new Error("runtime not ready");
+  const found = await runtime.publicRepository.findPlace(input.placeId);
+  if (!found) throw new Error("请选择当前数据包中的场所");
   const observation: PersonalObservation = {
     id: randomId(),
     place_id: input.placeId,
-    city_id: state.bundle?.place.city_id ?? state.cityId ?? "",
-    zone_id: state.zoneId,
+    city_id: found.place.city_id,
+    zone_id: state.bundle?.place.place_id === input.placeId ? state.zoneId : null,
     fact_type: input.factType,
     observed_at: input.observedAt,
     note: input.note,
@@ -428,11 +437,13 @@ export async function addDraft(input: {
   observedAt: string | null;
 }): Promise<ContributionDraft> {
   if (!runtime) throw new Error("runtime not ready");
+  const found = await runtime.publicRepository.findPlace(input.placeId);
+  if (!found) throw new Error("请选择当前数据包中的场所");
   const draft: ContributionDraft = {
     id: randomId(),
     kind: input.kind,
     place_id: input.placeId,
-    city_id: state.bundle?.place.city_id ?? state.cityId ?? "",
+    city_id: found.place.city_id,
     fields: input.fields,
     source_url: input.sourceUrl,
     observed_at: input.observedAt,
@@ -451,9 +462,12 @@ export async function deleteDraft(id: string): Promise<void> {
   state.drafts = await runtime.personal.listDrafts();
 }
 
-export async function exportContributionDocument(id: string): Promise<string> {
+export async function exportContributionDocument(
+  id: string,
+  terms?: { version: string; accepted_at: string },
+): Promise<string> {
   if (!runtime) throw new Error("runtime not ready");
-  const { document } = await runtime.personal.exportContribution(id);
+  const { document } = await runtime.personal.exportContribution(id, terms);
   state.drafts = await runtime.personal.listDrafts();
   return document;
 }
@@ -472,7 +486,12 @@ export async function clearPersonalData(): Promise<void> {
   state.observations = snapshot.observations;
   state.drafts = snapshot.drafts;
   state.activePetId = null;
-  state.answer = null;
+  state.preferences = snapshot.preferences;
+  state.queryRole = snapshot.preferences.query_role;
+  state.queryAnimal = "dog";
+  state.zoneId = null;
+  state.action = "enter";
+  recomputeAnswer();
 }
 
 export function datasetInfo(): {
@@ -486,5 +505,115 @@ export function datasetInfo(): {
     publishedAt: state.manifest?.published_at ?? null,
     status: state.manifest?.publication_status ?? null,
     coverage: state.manifest?.coverage_statistics ?? null,
+  };
+}
+
+function selectedAnimal(): AnimalInput | null {
+  if (state.queryRole === "browse_public_facts") return null;
+  if (state.queryAnimal === "profile" && state.queryRole === "with_animal") {
+    const pet = state.pets.find((item) => item.id === state.activePetId);
+    if (pet) return animalFromPet(pet);
+  }
+  return {
+    species: state.queryAnimal === "cat" ? "cat" : "dog",
+    service_role: state.queryAnimal === "service_dog" ? "working" : "none",
+    count: 1,
+  };
+}
+
+export function queryAnimals() {
+  const choices: { value: AppState["queryAnimal"]; label: string }[] = [
+    { value: "dog", label: "普通犬" },
+    { value: "cat", label: "猫" },
+  ];
+  if (state.queryRole === "with_animal") {
+    choices.push({ value: "service_dog", label: "服务犬（工作中）" });
+    const pet = state.pets.find((item) => item.id === state.activePetId);
+    if (pet) choices.push({ value: "profile", label: pet.name });
+  }
+  return choices;
+}
+
+export function setQueryAnimal(value: AppState["queryAnimal"]): void {
+  if (!queryAnimals().some((choice) => choice.value === value)) return;
+  state.queryAnimal = value;
+  recomputeAnswer();
+}
+
+// Each zone is its own question. Counting raw rules would mislabel a conflict or
+// a missing measurement as permission, and mix ordinary pets with service dogs.
+export function diningRows(bundle: Pick<PlaceBundle, "place" | "zones" | "rules">) {
+  return bundle.place.category === "restaurant"
+    ? diningGuide(selectedAnimal(), bundle.place.place_id, bundle.zones, bundle.rules, nowIso())
+    : [];
+}
+
+export function zoneAnswers(bundle: Pick<PlaceBundle, "place" | "zones" | "rules">) {
+  const animal = selectedAnimal();
+  if (!animal) return [];
+  const date = nowIso();
+  const zones = [{ zone_id: null, display_name: "场所通则" }, ...bundle.zones];
+  return zones.map((zone) => {
+    const result = evaluate(
+      {
+        place_id: bundle.place.place_id,
+        animal,
+        date_time: date,
+        zone_id: zone.zone_id,
+        intended_action: state.action,
+      },
+      bundle.rules,
+    );
+    const matched = bundle.rules.filter((rule) => result.matched_rules.includes(rule.id));
+    return {
+      id: zone.zone_id ?? "",
+      name: zone.display_name,
+      status: result.status,
+      label: statusLabel(result.status),
+      conditions: matched
+        .flatMap((rule) => (rule.conditions ?? []).map(formatCondition))
+        .join(" · "),
+      sourceIds: matched.map((rule) => rule.source_id),
+      verified:
+        matched.length && matched.every((rule) => rule.last_verified_at)
+          ? matched
+              .map((rule) => rule.last_verified_at!)
+              .sort()[0]
+              .slice(0, 10)
+          : "待核实",
+    };
+  });
+}
+
+export async function discoveryRows(allCity = false) {
+  if (!runtime || !state.cityId) return [];
+  const city = await runtime.publicRepository.loadCity(state.cityId);
+  if (!city) return [];
+  return (allCity ? city.places : state.places).map((place) => directoryRow(city, place));
+}
+
+function directoryRow(city: CityDataset, place: PlaceRecord) {
+  const id = place.place_id;
+  const rules = city.rules.filter((rule) => rule.place_id === id);
+  const zones = city.zones.filter((zone) => zone.place_id === id);
+  const cover = city.media?.find(
+    (item) => item.place_id === id && item.role === "cover" && item.media_type === "image",
+  );
+  const rows = zoneAnswers({ place, zones, rules });
+  const answers = rows.filter((row) => row.id || row.status !== "UNKNOWN" || !zones.length);
+  const latest = city.reality
+    .filter((item) => item.place_id === id)
+    .map((item) => item.observed_at)
+    .sort()
+    .pop();
+  return {
+    id,
+    name: place.display_name,
+    area: place.administrative_area_name || "区域待核实",
+    category: categoryLabel(place.category),
+    answers,
+    cover: cover ? "/" + cover.url : null,
+    facts: rules.filter((rule) => (rule.status ?? "current") === "current").length,
+    latest: latest?.slice(0, 10) ?? null,
   };
 }

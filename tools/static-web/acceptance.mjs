@@ -65,30 +65,30 @@ const mobile = { width: 390, height: 844 };
   record("A:static shell renders without any API", booted);
   await page.waitForTimeout(400);
   await shot(page, "web-mobile-01-discovery");
-  // The area list fills after the city loads, so wait for it rather than race it.
-  await page
-    .waitForFunction(() => document.querySelectorAll(".pa-filters select option").length >= 2, {
-      timeout: 5000,
-    })
-    .catch(() => {});
-  const filters = await page.evaluate(() => {
-    const row = document.querySelector(".pa-filters");
-    const area = row ? row.querySelector("select") : null;
-    const chips = row ? [...row.querySelectorAll(".pa-chip")] : [];
-    return {
-      areas: area ? area.options.length : 0,
-      chips: chips.map((chip) => ({ label: chip.textContent.trim(), disabled: chip.disabled })),
-    };
-  });
   record(
-    "A:search filters by area, from the loaded city",
-    filters.areas >= 2,
-    `${filters.areas} area options`,
+    "A:verdict controls wait for an animal context",
+    (await page.locator(".scope-options").count()) === 0,
+  );
+  const avoid = page.locator(".intents button").first();
+  await avoid.click();
+  await page.locator(".result-item").first().waitFor();
+  const areas = await page.locator(".scope-filters select option").count();
+  record("A:search filters by area, from the loaded city", areas >= 2, `${areas} area options`);
+  const answers = await page.locator(".result-item .status-tag").allInnerTexts();
+  record(
+    "A:five rule states and a reset are available for a scoped query",
+    (await page.locator(".scope-options button").count()) === 6,
   );
   record(
-    "A:verdict filter waits for an animal context",
-    filters.chips.length === 4 && filters.chips.slice(1).every((chip) => chip.disabled),
-    filters.chips.map((chip) => (chip.disabled ? `${chip.label}:off` : chip.label)).join("/"),
+    "A:avoid shows only confirmed restrictions with their zones",
+    answers.some((t) => t.includes("室内")) && answers.every((t) => t.includes("明确禁止")),
+    answers.join("/"),
+  );
+  await avoid.click();
+  record(
+    "A:leaving avoid restores the neutral gallery",
+    (await page.locator(".scope-options").count()) === 0 &&
+      (await page.locator(".results-head").innerText()).includes("探索场所"),
   );
 
   // Typing must answer without a click.
@@ -110,10 +110,7 @@ const mobile = { width: 390, height: 844 };
     await shot(page, "web-mobile-03-place");
     const text = await page.locator("main").innerText();
     record("A:place detail renders rules", /规则/.test(text));
-    // Sources and their retrieval times live behind the 设施与来源 fold.
-    await page.evaluate(() => {
-      for (const fold of document.querySelectorAll("details.pa-fold")) fold.open = true;
-    });
+    await page.locator('[data-section="evidence"]').click();
     const sourceText = await page.locator("main").innerText();
     record(
       "A:place detail shows a source with its retrieval time",
@@ -167,6 +164,22 @@ const mobile = { width: 390, height: 844 };
       consent.checkbox >= 1 && consent.link,
       `${consent.checkbox} checkbox(es)`,
     );
+    await page.locator(".journal article select").first().selectOption({ index: 1 });
+    await page.getByRole("button", { name: "进入", exact: true }).click();
+    const localAllowed = await page.getByRole("button", { name: "仅存本机" }).isEnabled();
+    await page.getByRole("button", { name: "预览送审内容" }).click();
+    const review = page.getByRole("checkbox", { name: /我已阅读/ });
+    const publication = page.getByRole("checkbox", { name: /允许人工核实/ });
+    const deliver = page.getByRole("button", { name: /导出待转交文件|送到本机审核台/ });
+    const gated =
+      (await deliver.isDisabled()) &&
+      !(await review.isChecked()) &&
+      !(await publication.isChecked());
+    await review.check();
+    record(
+      "A:local save is free, delivery requires consent, publication is separate",
+      localAllowed && gated && (await deliver.isEnabled()) && !(await publication.isChecked()),
+    );
   }
   await context.close();
 }
@@ -195,10 +208,13 @@ const mobile = { width: 390, height: 844 };
     const neutralLead = await readLead();
     record(
       "A:judgement is a lead even without a context",
-      neutralLead !== null && neutralLead.size >= 18 && /未指定/.test(neutralLead.text),
+      neutralLead !== null &&
+        neutralLead.size >= 18 &&
+        neutralLead.effect === "neutral" &&
+        /未指定/.test(await page.locator(".pa-answer").innerText()),
       neutralLead ? `${neutralLead.size}px` : "missing",
     );
-    await page.locator("select").first().selectOption("with_animal");
+    await page.locator("#q-context select").first().selectOption("with_animal");
     await page.waitForTimeout(700);
     const judged = await readLead();
     record(
@@ -208,7 +224,8 @@ const mobile = { width: 390, height: 844 };
     );
     record(
       "A:judgement sits above the sections",
-      judged !== null && judged.top < (await page.locator(".pa-block").first().boundingBox()).y,
+      judged !== null &&
+        judged.top < (await page.locator(".pa-block:visible").first().boundingBox()).y,
       "top",
     );
     const design = await page.evaluate(() => {
@@ -245,9 +262,9 @@ const mobile = { width: 390, height: 844 };
         cardBackground: card ? getComputedStyle(card).backgroundColor : null,
         cardBorder: card ? getComputedStyle(card).borderLeftWidth : null,
         pageBackground: styles.backgroundColor,
-        buttonHeights: [...document.querySelectorAll(".pa-secondary")].map(
-          (el) => el.getBoundingClientRect().height,
-        ),
+        buttonHeights: [...document.querySelectorAll(".pa-secondary")]
+          .filter((el) => el.getClientRects().length)
+          .map((el) => el.getBoundingClientRect().height),
       };
     });
     record(
@@ -267,8 +284,8 @@ const mobile = { width: 390, height: 844 };
       return { width: box.width, left: box.left, right: window.innerWidth - box.right };
     });
     record(
-      "A:desktop measure stays under 720px",
-      desktop.width <= 720,
+      "A:desktop uses the wide detail layout within its content column",
+      desktop.width > 720 && desktop.width <= 1244,
       `${Math.round(desktop.width)}px`,
     );
     record(
@@ -346,20 +363,32 @@ const mobile = { width: 390, height: 844 };
       const style = (el) => (el ? getComputedStyle(el) : null);
       return {
         band: style(band)?.backgroundImage.includes("gradient") ?? false,
-        card: style(card)?.backgroundImage.includes("gradient") ?? false,
+        card:
+          style(card)?.backgroundColor !==
+          style(document.querySelector(".place-surface"))?.backgroundColor,
       };
     });
     record("A:place header carries a category band", depth.band, "gradient");
-    record("A:judgement card carries a colour wash", depth.card, "gradient");
-    // the source list is folded by default; open it the way a reader would
-    await page.locator("details.pa-fold > summary").click();
+    record("A:judgement card carries a colour wash", depth.card, design.cardBackground);
+    const openSection = (name) => page.locator(`[data-section="${name}"]`).click();
+    await openSection("spaces");
+    await page.locator(".zone-row").first().click();
+    const areaLead = await readLead();
+    await page.locator("#q-context select").nth(2).selectOption("dine");
+    const mealLead = await readLead();
+    record(
+      "A:changing the action clears a zone's previous verdict",
+      areaLead?.effect === "conditional" && mealLead?.effect === "unknown",
+      `${areaLead?.effect} → ${mealLead?.effect}`,
+    );
+    await page.locator("#q-context select").nth(2).selectOption("enter");
+    await openSection("reality");
+    const contradiction = await page.locator("#q-reality .pa-contradiction").first().innerText();
+    await openSection("evidence");
     await page.waitForTimeout(200);
     const sourceRows = page.locator(".pa-source");
     const sourceTexts = await sourceRows.allInnerTexts();
-    const contradiction = await page.evaluate(() => {
-      const el = document.querySelector(".pa-contradiction");
-      return el ? el.innerText.trim() : null;
-    });
+    await openSection("rules");
     record(
       "A:a contradicting observation is stated, not hidden",
       contradiction !== null && /不符/.test(contradiction),
@@ -431,6 +460,7 @@ const mobile = { width: 390, height: 844 };
     );
     const sourceLinks = await page.locator(".pa-source a[href^='https://']").count();
     record("A:each source with a page is one click away", sourceLinks >= 1, `${sourceLinks} links`);
+    await page.locator("figure.pa-media summary").click();
     const mediaLinks = await page.locator(".pa-media-source a").count();
     record("A:cover names its origin", mediaLinks >= 1, `${mediaLinks} link`);
     const coverWidth = await page
@@ -444,24 +474,27 @@ const mobile = { width: 390, height: 844 };
     );
     const hero = await page.evaluate(() => {
       const figure = document.querySelector(".pa-hero");
-      const scrim = document.querySelector(".pa-hero-scrim");
       const title = document.querySelector(".pa-hero-title");
       return {
-        present: Boolean(figure && scrim && title),
+        present: Boolean(figure && title && figure.closest(".pa-identity")?.contains(title)),
         headings: document.querySelectorAll("h1").length,
-        gradient: scrim ? getComputedStyle(scrim).backgroundImage.includes("gradient") : false,
-        color: title ? getComputedStyle(title).color : null,
+        titleSize: title ? parseFloat(getComputedStyle(title).fontSize) : 0,
+        below:
+          title &&
+          figure &&
+          title.getBoundingClientRect().top >=
+            figure.querySelector("img").getBoundingClientRect().bottom - 1,
       };
     });
     record(
-      "A:place title sits on the cover, once",
+      "A:place title and cover share one header",
       hero.present && hero.headings === 1,
       `${hero.headings} h1`,
     );
     record(
-      "A:hero scrim is a gradient under white text",
-      hero.gradient && hero.color === "rgb(255, 255, 255)",
-      `${hero.color}`,
+      "A:hero title remains readable below the photograph",
+      hero.below && hero.titleSize >= 20,
+      `${hero.titleSize}px`,
     );
     const typography = await page.evaluate(() => {
       const rule = document.querySelector(".pa-rule");
@@ -517,11 +550,11 @@ const mobile = { width: 390, height: 844 };
       const main = document.querySelector(".pa-static-main") ?? document.body;
       const text = main.textContent ?? "";
       const wanted = [
-        "能不能进",
-        "你的情况",
+        "查询方式",
+        "分区规则",
         "怎么规定的",
         "管理方怎么说",
-        "有人亲眼见过吗",
+        "现场记录",
         "还需要什么条件",
         "依据从哪来",
       ];
@@ -568,7 +601,12 @@ const mobile = { width: 390, height: 844 };
       for (const rule of document.querySelectorAll("details.pa-rule")) rule.open = true;
       for (const more of document.querySelectorAll("details.pa-evidence-more")) more.open = true;
     });
-    const evidenceCards = page.locator("li.pa-evidence-item");
+    await openSection("evidence");
+    await page.evaluate(() => {
+      for (const more of document.querySelectorAll("#q-sources details.pa-evidence-more"))
+        more.open = true;
+    });
+    const evidenceCards = page.locator("#q-sources li.pa-evidence-item");
     const evidenceCount = await evidenceCards.count();
     record(
       "A:evidence media is attached to its claim",
@@ -622,7 +660,7 @@ const mobile = { width: 390, height: 844 };
   const { context, page } = await newPage(mobile, "A3");
   await page.goto(`${base}/static.html#/spaces`, { waitUntil: "networkidle" });
   await page.waitForTimeout(900);
-  const thumbs = page.locator(".pa-row-thumb");
+  const thumbs = page.locator(".result-item img.cover");
   const thumbCount = await thumbs.count();
   const rowLines = await page.evaluate(() => {
     const rows = [...document.querySelectorAll("li .pa-row")];
@@ -660,13 +698,14 @@ const mobile = { width: 390, height: 844 };
   await page.waitForTimeout(900);
   record(
     "A:rows state the verdict for the current context",
-    /允许|有条件|禁止/.test(await page.locator("main").innerText()),
+    /允许|有条件|禁止/.test(
+      (await page.locator(".result-item .status-tag").allInnerTexts()).join(""),
+    ),
     "verdict chip",
   );
-  // Text first: the list carries no cover image, only type and verdict.
   record(
-    "A:listing rows are text first, with no covers",
-    thumbCount === 0,
+    "A:each demo result includes its cover alongside the text",
+    thumbCount === rowLines.rows && thumbCount > 0,
     `${thumbCount} thumbnails`,
   );
   await shot(page, "web-mobile-08-spaces-covers");
@@ -690,6 +729,7 @@ const mobile = { width: 390, height: 844 };
   for (const place of places) {
     await page.goto(`${base}/static.html#/place/${place.place_id}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
+    await page.locator('[data-section="evidence"]').click();
     const width = await page
       .locator("figure.pa-media > img")
       .evaluate((img) => img.complete && img.naturalWidth)
@@ -708,6 +748,50 @@ const mobile = { width: 390, height: 844 };
   );
   await context.close();
 }
+// Verify coordinate provenance, keyboard dismissal and the district fallback.
+{
+  const { context, page } = await newPage(mobile, "Map");
+  await page.goto(`${base}/static.html#/map`, { waitUntil: "networkidle" });
+  const points = page.locator(".point");
+  const rows = page.locator(".place-list .result-item");
+  await points.first().waitFor();
+  const demoPlaces = await (await fetch(`${base}/data/cities/demo/places.json`)).json();
+  record(
+    "Map:every venue stays in the list and only fixture coordinates become pins",
+    (await rows.count()) === demoPlaces.length &&
+      (await points.count()) ===
+        demoPlaces.filter((p) => p.location && p.coordinate_source === "development_fixture")
+          .length,
+  );
+  await points.first().click();
+  const panel = page.locator(".map-sheet");
+  const bounds = await panel.boundingBox();
+  const tabs = await page.locator(".pa-static-tabbar").boundingBox();
+  record(
+    "Map:preview belongs to selected pin and clears the tab bar",
+    bounds &&
+      tabs &&
+      bounds.y + bounds.height <= tabs.y &&
+      (await panel.innerText()).includes(await points.first().innerText()),
+  );
+  await page.keyboard.press("Escape");
+  record("Map:Escape dismisses the preview", (await panel.count()) === 0);
+  await page.locator(".city-choice select").selectOption("shenzhen");
+  await page.locator(".district button").first().waitFor();
+  const total = await rows.count();
+  record(
+    "Map:Shenzhen has no demo pins or stale selection",
+    total > 0 && (await points.count()) === 0 && (await panel.count()) === 0,
+  );
+  await page.locator(".district button").first().click();
+  await rows.first().waitFor();
+  record(
+    "Map:district selection narrows the result set",
+    (await rows.count()) > 0 && (await rows.count()) < total,
+  );
+  await context.close();
+}
+
 // ---- Journey B: owner with a local pet -------------------------------------
 {
   const { context, page } = await newPage(mobile, "B");

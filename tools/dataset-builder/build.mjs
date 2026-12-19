@@ -94,6 +94,23 @@ for (const candidate of registry.candidates) {
     report.rules_published += 1;
   }
 
+  if (publicationStatus === "reviewed") {
+    for (const item of [
+      ...(candidate.facilities ?? []),
+      ...(candidate.reality ?? []).filter((r) => r.publishable),
+    ]) {
+      if (
+        !item.decision?.reviewer?.trim() ||
+        !PUBLISHABLE_DECISIONS.has(item.decision.final_decision) ||
+        !item.decision.reviewed_at ||
+        !item.source_id ||
+        !(candidate.sources ?? []).some((s) => s.source_id === item.source_id)
+      )
+        throw new Error(
+          "Reviewed facility or observation requires an individual decision and matching source",
+        );
+    }
+  }
   for (const reality of candidate.reality ?? []) {
     report.reality_total += 1;
     if (!reality.publishable || !reality.source_id) {

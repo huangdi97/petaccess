@@ -1,86 +1,136 @@
 <script setup lang="ts">
-/**
- * Nearby places as cards: the shape the boards show, minus photographs we do not
- * have. A category block carries the colour, the verdict carries the decision,
- * and distance appears only when both the visitor's position and the place's
- * coordinates are known.
- */
 import { computed } from "vue";
 import { useRouter } from "vue-router";
-import { actionLabel, categoryLabel } from "../labels";
-import { distanceFor, locate, locating, locationNote, origin } from "../geo";
-import type { PlaceRecord } from "@petaccess/static-data";
-
-const props = defineProps<{
-  places: PlaceRecord[];
-  stats: Record<string, { rules: number; reality: number; lastObservedAt: string | null }>;
-  counts: Record<string, { applicable: number; conditional: number; prohibited: number }> | null;
-  action: string;
-}>();
-
+import { state } from "../store";
+import { categoryLabel } from "../labels";
+import { visiblePlaces, listings } from "../catalog";
+import ListingPhoto from "./ListingPhoto.vue";
+import ListingBadge from "./ListingBadge.vue";
+import PaIcon from "../../components/ui/PaIcon.vue";
 const router = useRouter();
-
-function verdictFor(place: PlaceRecord): { effect: string; label: string } | null {
-  const summary = props.counts?.[place.place_id];
-  if (!summary || !summary.applicable) return null;
-  if (summary.prohibited > 0) return { effect: "prohibited", label: "禁止" };
-  if (summary.conditional > 0) return { effect: "conditional", label: "有条件" };
-  return { effect: "allowed", label: "允许" };
-}
-
-/** Nearest first once we have a position; otherwise the dataset order. */
-const cards = computed(() =>
-  [...props.places]
-    .map((place) => ({ place, distance: distanceFor(place) }))
-    .sort((a, b) => (a.distance ?? 1e9) - (b.distance ?? 1e9))
-    .slice(0, 4),
-);
+const cards = computed(() => {
+  const unique = new Map<string, (typeof visiblePlaces.value)[number]>();
+  const rest = [];
+  for (const place of visiblePlaces.value) {
+    if (unique.has(place.category)) rest.push(place);
+    else unique.set(place.category, place);
+  }
+  return [...unique.values(), ...rest].slice(0, 4).map((place) => ({
+    place,
+    stats: state.placeStats[place.place_id],
+    access: listings.value[place.place_id],
+  }));
+});
 </script>
-
 <template>
-  <section class="pa-nearby">
-    <header class="pa-nearby-head">
-      <h2>附近的场所</h2>
-      <button type="button" class="pa-link" :disabled="locating" @click="locate">
-        {{ locating ? "定位中…" : origin ? "重新定位" : "用我的位置排序" }}
-      </button>
-    </header>
-    <p v-if="locationNote" class="pa-fine">{{ locationNote }}</p>
-
-    <ul class="pa-nearby-grid">
-      <li v-for="card in cards" :key="card.place.place_id">
-        <button type="button" class="pa-card" @click="router.push(`/place/${card.place.place_id}`)">
-          <span
-            class="pa-card-media"
-            :data-category="card.place.category"
-            aria-hidden="true"
-          ></span>
-          <span class="pa-card-body">
-            <span class="pa-card-title">{{ card.place.display_name }}</span>
-            <span class="pa-card-meta">
-              {{ categoryLabel(card.place.category) }}
-              <template v-if="card.place.administrative_area_name">
-                · {{ card.place.administrative_area_name }}</template
-              >
-              <template v-if="card.distance !== null"> · {{ card.distance }} km</template>
-            </span>
-            <span class="pa-card-facts">
-              <span
-                v-if="verdictFor(card.place)"
-                class="pa-verdict-chip"
-                :data-effect="verdictFor(card.place)?.effect"
-              >
-                {{ actionLabel(props.action) }}：{{ verdictFor(card.place)?.label }}
-              </span>
-              <span v-else class="pa-fine">未指定语境</span>
-              <span class="pa-fine">
-                {{ props.stats[card.place.place_id]?.rules ?? 0 }} 条规则 ·
-                {{ props.stats[card.place.place_id]?.reality ?? 0 }} 条现场
-              </span>
-            </span>
-          </span>
-        </button>
-      </li>
-    </ul>
-  </section>
+  <div class="gallery">
+    <button
+      v-for="{ place, stats, access } in cards"
+      :key="place.place_id"
+      @click="router.push('/place/' + place.place_id)"
+    >
+      <div class="scene"><ListingPhoto :place="place" /></div>
+      <div class="copy">
+        <strong>{{ place.display_name }}</strong>
+        <span
+          >{{ categoryLabel(place.category) }} ·
+          {{ place.administrative_area_name || "区域待核" }}</span
+        >
+        <ListingBadge
+          v-if="access.primary"
+          :status="access.primary.status"
+          :area="access.primary.id ? access.primary.name : ''"
+        />
+        <small v-else
+          ><PaIcon name="document" :size="15" />{{ stats?.rules ?? 0 }} 条规则<span
+            v-if="stats?.reality"
+          >
+            · {{ stats.reality }} 条现场</span
+          ></small
+        >
+      </div>
+    </button>
+  </div>
 </template>
+<style scoped>
+.gallery {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+button {
+  color: var(--text);
+  border: 1px solid var(--pa-color-border-subtle);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  text-align: left;
+  background: var(--pa-color-surface);
+  box-shadow: var(--pa-city-shadow);
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+}
+button:hover {
+  border-color: var(--accent);
+}
+.scene {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1.74;
+}
+.scene :deep(.cover) {
+  position: absolute;
+  inset: 0;
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 15px 16px;
+  width: 100%;
+  flex: 1;
+  align-items: flex-start;
+}
+strong {
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.copy > span:not(.status-tag) {
+  font-size: 13px;
+  color: var(--muted);
+}
+small {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 13px;
+  margin-top: auto;
+}
+@media (max-width: 820px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .copy {
+    padding: 10px;
+    gap: 4px;
+  }
+  strong {
+    font-size: 15px;
+  }
+  .scene {
+    aspect-ratio: 1.74;
+  }
+  .copy > span:not(.status-tag),
+  small {
+    font-size: 12px;
+  }
+}
+</style>

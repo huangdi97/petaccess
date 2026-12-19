@@ -217,7 +217,10 @@ test("a contribution export is whitelisted and never claims delivery", async () 
     created_at: "2026-11-02T08:05:00",
     exported_at: null,
   });
-  const { document, marked_as } = await repo.exportContribution("draft-1");
+  await assert.rejects(repo.exportContribution("draft-1"), /terms/);
+  const terms = { version: "2026-12-07", accepted_at: "2026-12-15T04:00:00Z" };
+  const { document, marked_as } = await repo.exportContribution("draft-1", terms);
+  assert.deepEqual(JSON.parse(document).terms, terms);
   const parsed = JSON.parse(document);
   assert.equal(marked_as, "EXPORTED");
   assert.equal(parsed.delivery_status, "EXPORTED_BY_USER");

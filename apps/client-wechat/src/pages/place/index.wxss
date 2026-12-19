@@ -1,99 +1,123 @@
-/* 场所页复用 app.wxss */
-.pa-effect {
-  color: #23503b;
+.pa-page {
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
 }
 .pa-media-img {
   display: block;
   width: 100%;
-  margin-bottom: 6px;
-  border-radius: 6px;
+  height: 360rpx;
+  max-height: 300px;
+  border-radius: 18px;
+  margin-bottom: 16px;
 }
-
-.pa-cover {
-  margin-bottom: 10px;
+.pa-flex .pa-title {
+  flex: 1;
+  min-width: 0;
 }
-.pa-evidence {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+.pa-flex button.pa-button-plain {
+  width: auto;
+  margin: 0;
 }
-.pa-evidence-img {
-  display: block;
-  width: 100%;
-  margin-bottom: 6px;
-  border-radius: 6px;
+.pa-cover .pa-fold-toggle {
+  margin: 0;
 }
-/* A fold, not a button: it reveals provenance, it does not submit anything. */
-.pa-fold-toggle {
-  margin-top: 6px;
-  padding: 8px 0;
-  min-height: 40px;
-  font-size: 13px;
-  color: #23503b;
-  text-decoration: underline;
+.pa-result {
+  border-radius: 16px;
+  padding: 16px;
+  margin: 14px 0 20px;
+  line-height: 1.55;
 }
-
-/* The verdict carries its own colour, so it reads before the text does. */
 .pa-effect {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  font-size: 15px;
+  margin: 4px 0;
+  font-size: 21px;
+}
+.pa-question {
+  font-size: 13px;
+}
+.pa-zone {
+  padding: 6px 10px;
+  background: white;
+  border-bottom: 1px solid #e2eae4;
+  font-size: 14px;
+  min-height: 44px;
+}
+.pa-zone .pa-verdict {
+  margin-top: 0;
+}
+.pa-active {
   font-weight: 600;
-  background: rgba(28, 43, 36, 0.06);
+  background: #f1f6ed;
 }
-.pa-effect[data-effect="allowed"] {
-  background: #e7efe4;
-  color: #2f5d46;
-}
-.pa-effect[data-effect="conditional"] {
-  background: #f7e9d8;
-  color: #a5622a;
-}
-.pa-effect[data-effect="prohibited"] {
-  background: #f6e3df;
-  color: #a34d40;
-}
-
-/* Anchor strip: jump to a question, same set as the web. */
 .pa-anchor-nav {
   white-space: nowrap;
-  margin: 10px 0 4px;
+  margin: 4px 0 14px;
+  border-bottom: 1px solid #d6e0da;
 }
 .pa-anchor {
   display: inline-block;
-  margin-right: 8px;
   padding: 0 12px;
-  height: 32px;
-  line-height: 32px;
-  border-radius: 16px;
-  border: 1px solid rgba(28, 43, 36, 0.16);
-  background: #ffffff;
-  font-size: 12px;
-  color: #5c6772;
+  line-height: 44px;
+  color: #174b3e;
+  font-size: 15px;
+  font-weight: 600;
 }
-
-/* Evidence chain and timeline day headings. */
+.pa-dock {
+  position: fixed;
+  display: flex;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 16px calc(12px + env(safe-area-inset-bottom));
+  background: white;
+  border-top: 1px solid #dce6dd;
+  z-index: 2;
+}
+.pa-dock .pa-button-plain {
+  flex: 1;
+  font-size: 15px;
+}
+.pa-dock .pa-button-plain:last-child {
+  flex: 2;
+  background: #174b3e;
+  color: white;
+  margin-right: 0;
+}
+.pa-evidence {
+  margin-top: 10px;
+}
+.pa-evidence-img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+.pa-fold-toggle {
+  min-height: 40px;
+  padding: 4px 0;
+  font-size: 14px;
+  line-height: 40px;
+  color: #174b3e;
+  font-weight: 600;
+}
 .pa-chain {
-  margin: 6px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
 }
-.pa-chain view {
-  font-size: 12px;
-  color: #5c6772;
-}
-.pa-chain view::before {
-  content: "○ ";
-}
-.pa-chain view[data-ok="true"]::before {
-  content: "● ";
-  color: #315c49;
-}
-.pa-chain view[data-ok="false"] {
-  color: #b5772b;
+.pa-chain view[data-ok="false"],
+.pa-warn {
+  color: #925019;
 }
 .pa-day-head {
-  margin: 10px 0 6px;
-  font-size: 12px;
-  color: #5c6772;
+  font-size: 14px;
+  font-weight: 600;
+  color: #265983;
+  margin-bottom: 6px;
+}
+#q-reality .pa-row {
+  border-left: 2px solid #ccdfed;
+  padding: 10px 14px;
+  background: white;
+}
+.pa-section-title {
+  font-size: 18px;
 }

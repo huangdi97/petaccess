@@ -1,9 +1,10 @@
     <view id="q-reality" class="pa-section">
-      <view class="pa-section-title">有人亲眼见过吗</view>
+      <view class="pa-section-title">最近现场 · 有人亲眼见过吗</view>
       <view wx:if="{{reality.length === 0}}" class="pa-empty">暂无现场记录。没有记录不等于没有动物出现。</view>
       <view class="pa-row" wx:for="{{reality}}" wx:key="id">
         <view wx:if="{{index === 0 || item.day !== reality[index - 1].day}}" class="pa-day-head">{{item.day}}</view>
         <view class="pa-row-main">{{item.summary}}</view>
+        <view wx:if="{{item.differs}}" class="pa-observed">现场记录与规则有差异，准入仍以适用规则为准。</view>
         <view class="pa-meta">观察于 {{item.observed}} · {{item.zone}} · {{item.freshness}}</view>
         <view wx:for="{{item.evidence}}" wx:for-item="evidence" wx:key="id" class="pa-evidence">
           <image wx:if="{{evidence.image}}" class="pa-evidence-img" src="{{evidence.image}}" mode="widthFix"></image>
@@ -18,6 +19,7 @@
               <view data-ok="{{evidence.sourceTitle !== '来源未收录' ? 'true' : 'false'}}">{{evidence.sourceTitle !== '来源未收录' ? '来源已登记' : '来源未收录'}}</view>
               <view data-ok="{{evidence.reviewed ? 'true' : 'false'}}">{{evidence.reviewed ? '人工核验 ' + evidence.reviewed : '人工核验 未记录'}}</view>
             </view>
+            <view wx:if="{{evidence.credit}}" class="pa-fine">图片：{{evidence.credit}}</view>
             <view wx:if="{{evidence.captured}}" class="pa-meta">拍摄于 {{evidence.captured}}</view>
             <view wx:if="{{evidence.sourceUrl}}" class="pa-button-plain" style="margin-top:6px" data-url="{{evidence.sourceUrl}}" bindtap="openSource">复制来源链接</view>
           </view>

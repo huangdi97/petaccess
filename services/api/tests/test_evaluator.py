@@ -169,6 +169,16 @@ def test_service_dog_not_governed_by_ordinary_pet_rule():
     assert res.status == ResultStatus.UNKNOWN  # ordinary_pet rule does not govern
 
 
+def test_generic_dog_rule_does_not_resolve_working_or_training_status():
+    for effect in [RuleEffect.PROHIBITED, RuleEffect.ALLOWED]:
+        general = rule("all-dogs", scope=AnimalScope.DOG, effect=effect)
+        for role in ["working", "in_training"]:
+            query = ctx(animal=AnimalInput(species="dog", service_role=role))
+            assert evaluate(query, [general]).status == ResultStatus.UNKNOWN
+        ordinary = ctx(animal=AnimalInput(species="dog", service_role="none"))
+        assert evaluate(ordinary, [general]).status != ResultStatus.UNKNOWN
+
+
 def test_service_dog_rule_applies():
     r = rule("r-sd", scope=AnimalScope.SERVICE_DOG, effect=RuleEffect.ALLOWED)
     res = evaluate(ctx(animal=AnimalInput(species="dog", service_role="working")), [r])

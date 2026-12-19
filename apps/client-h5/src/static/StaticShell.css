@@ -97,7 +97,7 @@
   right: 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--pa-color-border-subtle);
   background: var(--pa-color-bg-app);
   backdrop-filter: blur(8px);
@@ -142,72 +142,78 @@
   border-radius: 8px;
   z-index: 40;
 }
-@media (min-width: 900px) {
-  .pa-static-tabbar {
-    display: none;
-  }
-  .pa-static-main {
-    padding-bottom: 40px;
-  }
-  .pa-static-footer {
-    padding-bottom: 40px;
-  }
-}
-
-/* Desktop navigation: the bottom tabbar is hidden above 900px, so the same five
-   destinations must exist as a horizontal rail — otherwise a wide window can
-   only reach 发现 from the footer links. */
-.pa-static-rail {
-  display: none;
-}
-@media (min-width: 900px) {
-  .pa-static-rail {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding: 8px 16px;
-    border-bottom: 1px solid var(--pa-color-border-subtle);
-    background: var(--pa-color-bg-surface);
-    position: sticky;
-    top: 58px;
-    z-index: 19;
-  }
-  .pa-static-rail-link {
-    appearance: none;
-    border: 0;
-    background: none;
-    padding: 2px 0;
-    font-size: 14px;
-    color: var(--pa-color-text-muted);
-    cursor: pointer;
-    border-bottom: 1px solid transparent;
-  }
-  .pa-static-rail-link.is-active {
-    color: var(--pa-color-accent);
-    border-bottom-color: var(--pa-color-accent);
-  }
-  .pa-static-rail-spacer {
-    flex: 1;
-  }
-}
-
-/* Navigation icons sit above the label on the mobile tabbar, inline on the rail. */
 .pa-static-tab {
   display: flex;
   flex-direction: column;
+  gap: 4px;
   align-items: center;
-  gap: 3px;
+  font-size: 12px;
+  padding: 10px 4px;
 }
-.pa-static-rail-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.pa-static-rail-link.is-active .pa-icon,
-.pa-static-tab.is-active .pa-icon {
+.pa-static-brand {
+  border: none;
+  padding: 0;
+  background: none;
   color: var(--pa-color-accent);
 }
-
+.pa-static-brand-text strong {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.pa-static-footer {
+  margin-top: auto;
+  font-size: 12px;
+  text-align: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--pa-color-text-muted);
+}
+.pa-static-fixture-banner {
+  min-height: 34px;
+  display: flex;
+  border-radius: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  background: var(--pa-color-surface-warm);
+  padding: 6px 14px;
+}
+.pa-static-fixture-banner span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 5px;
+}
+.pa-static-main {
+  min-width: 0;
+  margin: 0 auto;
+  padding-bottom: 16px;
+}
+.pa-static-main.is-wide {
+  max-width: 1244px;
+}
+@media (max-width: 1023px) {
+  .on-home .pa-static-main {
+    padding-top: 0;
+  }
+  .pa-static-header {
+    padding: 5px 16px;
+  }
+  .pa-static-fixture-banner {
+    display: none;
+  }
+  .pa-static-header-meta {
+    padding: 0;
+    border: 0;
+    background: none;
+    justify-content: center;
+    min-height: 44px;
+    cursor: pointer;
+  }
+}
 /* Desktop: a real left sidebar, not a row of links above the content. */
 .pa-static-side {
   display: none;
@@ -256,21 +262,35 @@
 
 @media (min-width: 1024px) {
   .pa-static-shell {
-    display: grid;
-    grid-template-columns: 264px minmax(0, 1fr);
-    grid-template-areas: "side body";
-    align-items: stretch;
+    padding-left: 208px;
   }
   .pa-static-side {
-    grid-area: side;
+    width: 208px;
+    left: 0;
+    overflow: auto;
     display: flex;
     flex-direction: column;
     height: 100vh;
-    position: sticky;
+    position: fixed;
     top: 0;
     padding: 20px 16px 24px;
     border-right: 1px solid var(--pa-color-border-subtle);
     background: var(--pa-color-bg-surface);
+  }
+  .pa-static-footer {
+    padding-bottom: 24px;
+  }
+  .pa-static-side-meta {
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .pa-static-side-link {
+    padding: 13px 16px;
+    gap: 14px;
+  }
+  .pa-static-side-nav {
+    gap: 8px;
+    margin-top: 36px;
   }
   .pa-static-header {
     display: none;
@@ -281,11 +301,11 @@
   .pa-static-fixture-banner,
   .pa-static-main,
   .pa-static-footer {
-    grid-column: 2;
+    min-width: 0;
   }
   .pa-static-main {
     max-width: 720px;
-    padding: 32px 32px 96px;
+    padding: 24px 32px;
     margin: 0 auto;
   }
 }

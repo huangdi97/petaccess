@@ -1,6 +1,6 @@
 page {
-  background: #faf8f4;
-  color: #1c2b24;
+  background: #f8f8f4;
+  color: #162d27;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
   font-size: 16px;
   line-height: 1.6;
@@ -9,15 +9,17 @@ page {
   padding: 16px 18px 90px;
 }
 .pa-title {
-  font-size: 22px;
+  font-size: 24px;
+  font-weight: 650;
   margin-bottom: 6px;
 }
 .pa-lede {
-  color: #6b7b73;
+  color: #586e64;
   font-size: 14px;
   margin-bottom: 14px;
 }
 .pa-banner {
+  border-radius: 10px;
   background: #fbf3e4;
   color: #7a4b12;
   font-size: 12px;
@@ -40,48 +42,61 @@ page {
   border-bottom: 1px solid rgba(28, 43, 36, 0.08);
 }
 .pa-row-main {
+  font-weight: 600;
   font-size: 16px;
   line-height: 1.45;
 }
 .pa-meta {
   font-size: 14px;
   line-height: 1.6;
-  color: #6b7b73;
+  color: #586e64;
 }
 .pa-fine {
   font-size: 13px;
-  color: #6b7b73;
+  color: #586e64;
   line-height: 1.6;
   margin-top: 8px;
 }
 .pa-empty {
   font-size: 13px;
-  color: #6b7b73;
+  color: #586e64;
   padding: 12px 0;
 }
 .pa-input {
   border: 1px solid rgba(28, 43, 36, 0.18);
   background: #fff;
-  padding: 9px 10px;
+  padding: 10px 12px;
+  min-height: 46px;
+  line-height: 1.55;
+  box-sizing: border-box;
+  width: 100%;
   font-size: 14px;
-  border-radius: 3px;
+  border-radius: 10px;
 }
 .pa-button {
-  background: #23503b;
-  color: #faf8f4;
+  font-weight: 600;
+  min-height: 44px;
+  box-sizing: border-box;
+  background: #174b3e;
+  color: #f8f8f4;
   font-size: 14px;
   padding: 10px;
-  border-radius: 3px;
+  border-radius: 10px;
   text-align: center;
   margin-top: 10px;
 }
 .pa-button-plain {
+  box-sizing: border-box;
+  min-height: 44px;
+  line-height: 26px;
+  vertical-align: middle;
+  margin-top: 6px;
   background: #fff;
-  color: #23503b;
+  color: #174b3e;
   border: 1px solid rgba(28, 43, 36, 0.2);
   font-size: 13px;
   padding: 8px 12px;
-  border-radius: 3px;
+  border-radius: 10px;
   display: inline-block;
   margin-right: 8px;
 }
@@ -93,9 +108,9 @@ page {
 .pa-tag {
   display: inline-block;
   font-size: 11px;
-  color: #6b7b73;
+  color: #586e64;
   border: 1px solid rgba(28, 43, 36, 0.2);
-  border-radius: 2px;
+  border-radius: 7px;
   padding: 1px 5px;
   margin-right: 6px;
 }
@@ -108,7 +123,7 @@ page {
 }
 .pa-chip {
   padding: 0 14px;
-  min-height: 40px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   border-radius: 18px;
@@ -118,10 +133,74 @@ page {
   color: #3c4a43;
 }
 .pa-chip.is-on {
-  background: #23503b;
-  border-color: #23503b;
+  background: #174b3e;
+  border-color: #174b3e;
   color: #ffffff;
 }
 .pa-chip.is-off {
   opacity: 0.45;
+}
+
+.pa-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pa-place-card {
+  display: flex;
+  gap: 14px;
+  background: white;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid #e3e9e4;
+  border-radius: 16px;
+  align-items: center;
+}
+.pa-row-body {
+  min-width: 0;
+  flex: 1;
+}
+.pa-thumb {
+  width: 88px;
+  height: 90px;
+  border-radius: 12px;
+  flex: none;
+}
+.pa-verdict {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pa-verdict,
+.pa-result {
+  background: #edf0f1;
+  color: #4a5b66;
+}
+.pa-observed {
+  font-size: 13px;
+  color: #265983;
+  margin-top: 6px;
+}
+.pa-page [data-effect="MATCH"],
+.pa-page [data-effect="allowed"] {
+  background: #e0f0e5;
+  color: #175b36;
+}
+.pa-page [data-effect="CONDITIONAL"],
+.pa-page [data-effect="conditional"] {
+  background: #fcf0dc;
+  color: #89500d;
+}
+.pa-page [data-effect="RESTRICTED"],
+.pa-page [data-effect="prohibited"] {
+  background: #fbe9e3;
+  color: #943927;
+}
+.pa-page [data-effect="CONFLICT"] {
+  background: #eee6ff;
+  color: #684294;
 }

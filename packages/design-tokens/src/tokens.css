@@ -440,3 +440,34 @@
     --pa-line-height-decision: 32px;
   }
 }
+/* Local-first city guide. Keep the connected consumer's palette independent. */
+.pa-static-shell {
+  --pa-color-accent: #174b3e;
+  --pa-color-accent-hover: #123c32;
+  --pa-color-accent-weak: #e5efe9;
+  --pa-color-bg-app: #f8f8f4;
+  --pa-color-text-primary: #162d27;
+  --pa-color-text-secondary: #42554e;
+  --pa-color-text-muted: #586b64;
+  --pa-color-status-allowed: #14563d;
+  --pa-color-status-allowed-bg: #e1f1e6;
+  --pa-color-status-conditional: #89500b;
+  --pa-color-status-conditional-bg: #fff0d8;
+  --pa-color-status-restricted: #a63322;
+  --pa-color-status-restricted-bg: #fce8e2;
+  --pa-color-status-conflict: #64458c;
+  --pa-color-status-unknown: #525f65;
+  --pa-color-status-unknown-bg: #edf0f1;
+  --pa-color-border-subtle: #e2e8e2;
+  --pa-color-border: #dce3dd;
+  --pa-color-focus: #236450;
+  --pa-color-border-focus: #236450;
+  --pa-city-shadow: 0 3px 16px rgba(26, 52, 36, 0.07);
+  --pa-photo-shade: rgba(9, 35, 30, 0.24);
+  --pa-photo-halo: 0 2px 10px rgba(9, 28, 21, 0.65);
+  --bg: var(--pa-color-bg-app);
+  --text: var(--pa-color-text-primary);
+  --muted: var(--pa-color-text-muted);
+  --accent: var(--pa-color-accent);
+  --line: var(--pa-color-border);
+}

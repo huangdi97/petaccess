@@ -9,7 +9,7 @@ App({
   globalData: { booted: false, error: null },
 
   onLaunch() {
-    core
+    this.globalData.ready = core
       .boot(dataset)
       .then(() => {
         this.globalData.booted = true;

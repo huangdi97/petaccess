@@ -42,6 +42,8 @@ export interface PlaceBundle {
   reality: CityDataset["reality"];
   operatorStatements: CityDataset["operator_statements"];
   facilities: CityDataset["facilities"];
+  disputes: CityDataset["disputes"];
+  media: CityDataset["media"];
   evidence: CityDataset["evidence"];
   sources: CityDataset["sources"];
 }
@@ -262,22 +264,33 @@ export async function loadPlaceBundle(
   }
   if (!found) return null;
   const { place, city } = found;
-  const ruleIds = new Set(city.rules.map((rule) => rule.id));
+  const id = place.place_id;
+  const rules = city.rules.filter((rule) => rule.place_id === id);
+  const reality = city.reality.filter((record) => record.place_id === id);
+  const media = (city.media ?? []).filter((item) => item.place_id === id);
+  const ruleIds = new Set(rules.map((rule) => rule.id));
+  const observations = new Set(reality.map((record) => record.reality_id));
+  const evidence = city.evidence.filter(
+    (record) =>
+      (record.rule_id != null && ruleIds.has(record.rule_id)) ||
+      (record.reality_id != null && observations.has(record.reality_id)),
+  );
+  const sources = new Set(
+    [...rules, ...reality, ...media, ...evidence].map((item) => item.source_id),
+  );
   return {
     place,
     city,
-    zones: city.zones.filter((zone) => zone.place_id === placeId),
-    rules: city.rules.filter((rule) => rule.place_id === placeId),
-    reality: city.reality.filter((record) => record.place_id === placeId),
+    rules,
+    reality,
+    evidence,
+    media,
+    zones: city.zones.filter((zone) => zone.place_id === id),
+    disputes: (city.disputes ?? []).filter((item) => item.place_id === id),
     operatorStatements: (city.operator_statements ?? []).filter(
-      (statement) => statement.place_id === placeId,
+      (statement) => statement.place_id === id,
     ),
-    facilities: city.facilities.filter((record) => record.place_id === placeId),
-    evidence: city.evidence.filter(
-      (record) =>
-        (record.rule_id != null && ruleIds.has(record.rule_id)) ||
-        city.reality.some((r) => r.reality_id === record.reality_id && r.place_id === placeId),
-    ),
-    sources: city.sources,
+    facilities: city.facilities.filter((record) => record.place_id === id),
+    sources: city.sources.filter((item) => sources.has(item.source_id)),
   };
 }

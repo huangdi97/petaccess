@@ -217,6 +217,7 @@ export type ContributionState =
   | "REJECTED";
 
 export interface ContributionDraft {
+  visit?: import("./visit.ts").Visit;
   id: string;
   kind:
     | "new_place"
@@ -622,6 +623,8 @@ export class LocalPersonalRepository {
     const document = {
       schema: "petaccess-contribution/1",
       exported_at: new Date().toISOString(),
+      submission_id: observation.id,
+      revision: 1,
       contribution,
       delivery_status: "EXPORTED_BY_USER",
       not_delivered: true,
@@ -632,13 +635,22 @@ export class LocalPersonalRepository {
 
   async exportContribution(
     draftId: string,
+    terms?: { version: string; accepted_at: string },
   ): Promise<{ document: string; marked_as: ContributionState }> {
     const draft = (await this.listDrafts()).find((candidate) => candidate.id === draftId);
     if (!draft) throw new Error(`unknown contribution draft ${draftId}`);
+    if (draft.visit) throw new Error("请在记录中心选择要分享的事实");
+    if (!terms?.version || !terms.accepted_at || !Number.isFinite(Date.parse(terms.accepted_at))) {
+      throw new Error("a contribution draft needs the submitter's accepted terms");
+    }
     const document = {
       schema: "petaccess-contribution/1",
       exported_at: new Date().toISOString(),
+      submission_id: draft.id,
+      revision: Number(draft.fields.revision ?? 1),
+      terms,
       contribution: {
+        zone_id: draft.fields.zone_id ?? null,
         kind: draft.kind,
         place_id: draft.place_id,
         city_id: draft.city_id,
@@ -706,3 +718,5 @@ function isHistory(value: unknown): value is RecentHistoryEntry {
   const entry = value as Partial<RecentHistoryEntry>;
   return isNonEmpty(entry.place_id) && isNonEmpty(entry.visited_at);
 }
+export * from "./visit.ts";
+export * from "./leads.ts";

@@ -35,6 +35,7 @@ async function setRole(role: QueryRole): Promise<void> {
 
 <template>
   <section class="pa-page">
+    <RouterLink to="/contribute?tab=mine">我的记录与审核回执 →</RouterLink>
     <header class="pa-page-head">
       <h1>我的</h1>
       <p class="pa-lede">

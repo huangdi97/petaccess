@@ -23,13 +23,17 @@ Page({
     evidence: [],
     // Provenance is one tap away, per image, not three lines under every thumbnail.
     evidenceOpen: {},
+    coverOpen: false,
+    actions: core.ACTION_LIST,
+    answers: [],
+    animals: [],
     anchors: [
-      { id: "q-answer", label: "能不能进" },
-      { id: "q-reality", label: "亲眼见过吗" },
-      { id: "q-rules", label: "怎么规定的" },
-      { id: "q-operator", label: "管理方怎么说" },
-      { id: "q-facilities", label: "条件" },
-      { id: "q-sources", label: "依据" },
+      { id: "q-answer", label: "分区" },
+      { id: "q-reality", label: "现场" },
+      { id: "q-rules", label: "规则" },
+      { id: "q-operator", label: "声明" },
+      { id: "q-facilities", label: "设施" },
+      { id: "q-sources", label: "证据" },
     ],
     sourcesOpen: false,
     answer: null,
@@ -41,21 +45,24 @@ Page({
     notFoundText: "该场所未包含在当前数据包中。可能已撤回、改名或尚未收录。",
   },
 
-  onLoad(query) {
+  async onLoad(query) {
+    await getApp().globalData.ready;
     const placeId = query.place_id || "";
     this.setData({ placeId, banner: core.getState().banner, version: core.datasetInfo().version });
     // A rejection here used to leave 正在读取场所数据 on screen forever.
     const fail = (error) => {
       this.setData({
         loading: false,
-        missing: false,
+        missing: true,
         banner: `场所数据读取失败：${error instanceof Error ? error.message : String(error)}`,
       });
     };
-    core
+    await core
       .openPlace(placeId)
       .then(() => {
         try {
+          if (core.getState().bundle?.zones.some((zone) => zone.zone_id === query.zone_id))
+            core.setZone(query.zone_id);
           this.render();
         } catch (error) {
           fail(error);
@@ -65,16 +72,10 @@ Page({
       .finally(() => {
         if (this.data.loading) this.setData({ loading: false });
       });
-    // Watchdog: a slow dataset must say so instead of spinning silently.
-    setTimeout(() => {
-      if (this.data.loading) {
-        this.setData({ loading: false, banner: "场所数据读取较慢，请下拉重试或返回列表" });
-      }
-    }, 4000);
   },
 
   onShow() {
-    if (this.data.placeId) this.render();
+    if (this.data.placeId && !this.data.loading) this.render();
   },
 
   render() {
@@ -122,7 +123,23 @@ Page({
         ? (bundle.zones.find((zone) => zone.zone_id === zoneId) || {}).display_name ||
           zoneId.slice(0, 8)
         : "全场所";
+    const animals = core.queryAnimals();
+    const answers = core.zoneAnswers(bundle);
+    const selected = answers.find((row) => row.id === (state.zoneId || ""));
+    const source = selected?.sourceIds.map((id) => sourcesById.get(id)).find(Boolean);
     this.setData({
+      animals,
+      answers,
+      dining: core.diningRows(bundle),
+      selected: selected || null,
+      animalIndex: core.optionIndex(animals, state.queryAnimal),
+      actionIndex: core.optionIndex(core.ACTION_LIST, state.action),
+      sourceTitle: source?.title || "",
+      anchors: this.data.anchors.filter(
+        ({ id }) =>
+          (id !== "q-operator" || bundle.operatorStatements.length) &&
+          (id !== "q-facilities" || bundle.facilities.length),
+      ),
       loading: false,
       missing: false,
       banner: state.banner,
@@ -145,14 +162,12 @@ Page({
         const source = sourcesById.get(rule.source_id);
         return {
           id: rule.id,
-          scope: labels.scopeLabel(rule.animal_scope),
-          action: labels.actionLabel(rule.action),
+          scope: core.animalScopeLabel(rule.animal_scope),
+          action: core.actionLabel(rule.action),
           effect: labels.effectLabel(rule.effect),
           effectKey: rule.effect,
           zone: zoneName(rule.zone_id),
-          conditions: (rule.conditions || [])
-            .map((condition) => labels.conditionLabel(condition.condition_type))
-            .join(" · "),
+          conditions: (rule.conditions || []).map(core.formatCondition).join(" · "),
           layer: labels.ruleLayerLabel(rule.rule_layer),
           valid: `${labels.shortTime(rule.effective_from)} → ${labels.shortTime(rule.effective_to)}`,
           verified: labels.shortTime(rule.last_verified_at),
@@ -170,19 +185,23 @@ Page({
           evidence: evidenceFor("rule", rule.id),
         };
       }),
-      reality: bundle.reality.map((record) => {
-        const source = sourcesById.get(record.source_id);
-        return {
-          id: record.reality_id,
-          summary: record.summary || record.fact_type,
-          observed: labels.shortTime(record.observed_at),
-          zone: zoneName(record.zone_id),
-          freshness: labels.freshnessLabel(record.freshness),
-          sourceTitle: source ? source.title : "来源未收录",
-          sourceUrl: source ? source.url : null,
-          evidence: evidenceFor("observation", record.reality_id),
-        };
-      }),
+      reality: [...bundle.reality]
+        .sort((a, b) => b.observed_at.localeCompare(a.observed_at))
+        .map((record) => {
+          const source = sourcesById.get(record.source_id);
+          return {
+            id: record.reality_id,
+            day: core.formatDate(record.observed_at),
+            differs: Boolean(record.contradicts_rule_id),
+            summary: record.summary || record.fact_type,
+            observed: labels.shortTime(record.observed_at),
+            zone: zoneName(record.zone_id),
+            freshness: labels.freshnessLabel(record.freshness),
+            sourceTitle: source ? source.title : "来源未收录",
+            sourceUrl: source ? source.url : null,
+            evidence: evidenceFor("observation", record.reality_id),
+          };
+        }),
       facilities: bundle.facilities.map(
         (facility) =>
           `${facility.facility_type} · ${facility.purpose} · ${zoneName(facility.zone_id)}`,
@@ -190,14 +209,7 @@ Page({
       sources: bundle.sources.map((source) => ({
         id: source.source_id,
         title: source.title,
-        meta: [
-          source.source_type,
-          source.directness,
-          source.issuer,
-          labels.shortTime(source.retrieved_at),
-        ]
-          .filter(Boolean)
-          .join(" · "),
+        meta: [source.issuer, labels.shortTime(source.retrieved_at)].filter(Boolean).join(" · "),
         url: source.url,
       })),
       cover:
@@ -241,10 +253,20 @@ Page({
     core.setQueryRole(role).then(() => this.render());
   },
 
-  toggleRole() {
-    core
-      .setQueryRole(this.data.role === "with_animal" ? "browse_public_facts" : "with_animal")
-      .then(() => this.render());
+  onZone(event) {
+    core.setZone(event.currentTarget.dataset.zone || null);
+    this.render();
+  },
+  onActionChange(event) {
+    core.setAction(this.data.actions[Number(event.detail.value)].value);
+    this.render();
+  },
+  onAnimalChange(event) {
+    core.setQueryAnimal(this.data.animals[Number(event.detail.value)].value);
+    this.render();
+  },
+  toggleCover() {
+    this.setData({ coverOpen: !this.data.coverOpen });
   },
 
   toggleFavorite() {
@@ -286,6 +308,8 @@ Page({
   },
 
   goRecords() {
+    const s = core.getState();
+    getApp().globalData.recordTarget = { place: s.bundle?.place?.place_id, zone: s.zoneId };
     wx.switchTab({ url: "/pages/records/index" });
   },
 

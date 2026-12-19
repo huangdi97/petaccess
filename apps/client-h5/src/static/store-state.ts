@@ -6,7 +6,7 @@
  */
 import { computed, reactive } from "vue";
 import type { AnimalInput, ClientAccessAnswer, RuleAction } from "@petaccess/domain-core";
-import type { PlaceRecord, PublicManifest } from "@petaccess/static-data";
+import type { CityDataset, PlaceRecord, PublicManifest } from "@petaccess/static-data";
 import type {
   ContributionDraft,
   FavoriteRecord,
@@ -30,6 +30,7 @@ import {
 } from "./runtime";
 
 export type QueryRole = "browse_public_facts" | "with_animal" | "personal_coexistence_preference";
+export type AnimalChoice = "profile" | "dog" | "cat" | "service_dog";
 
 export interface StaticState {
   ready: boolean;
@@ -48,6 +49,7 @@ export interface StaticState {
   drafts: ContributionDraft[];
   settings: LocalSettings;
   queryRole: QueryRole;
+  animalChoice: AnimalChoice;
   action: RuleAction;
   zoneId: string | null;
   searchText: string;
@@ -61,8 +63,9 @@ export interface StaticState {
   placeNames: Record<string, string>;
   /** Administrative areas present in the loaded city, for the search filter. */
   placeAreas: { id: string; name: string; count: number }[];
-  /** How many published rules match the current role/action, per place. */
-  contextSummary: Record<string, { applicable: number; conditional: number; prohibited: number }>;
+  catalog: CityDataset | null;
+  observedOnly: boolean;
+  verdictFilter: "all" | "MATCH" | "CONDITIONAL" | "RESTRICTED" | "UNKNOWN" | "CONFLICT";
   /** Per place: how many published rules and field records, and when it was last seen. */
   placeStats: Record<string, { rules: number; reality: number; lastObservedAt: string | null }>;
   searching: boolean;
@@ -98,6 +101,7 @@ export const state = reactive<StaticState>({
     data_last_checked_at: null,
   },
   queryRole: "browse_public_facts",
+  animalChoice: "profile",
   action: "enter",
   zoneId: null,
   searchText: "",
@@ -108,7 +112,9 @@ export const state = reactive<StaticState>({
   covers: {},
   placeNames: {},
   placeAreas: [],
-  contextSummary: {},
+  catalog: null,
+  observedOnly: false,
+  verdictFilter: "all",
   placeStats: {},
   searching: false,
   bundle: null,
@@ -135,10 +141,13 @@ export const activePet = computed<PetProfile | null>(
 /** The animal the individual judgement is asked about, if any. */
 export const queryAnimal = computed<AnimalInput | null>(() => {
   if (state.queryRole === "browse_public_facts") return null;
-  if (state.queryRole === "personal_coexistence_preference") return null;
-  const pet = activePet.value;
-  if (pet) return animalFromPet(pet);
-  return { species: "dog", service_role: "none", count: 1 };
+  const choice = state.queryRole === "personal_coexistence_preference" ? "dog" : state.animalChoice;
+  if (choice === "profile" && activePet.value) return animalFromPet(activePet.value);
+  return {
+    species: choice === "cat" ? "cat" : "dog",
+    service_role: choice === "service_dog" ? "working" : "none",
+    count: 1,
+  };
 });
 
 export const ruleSummary = computed<RuleSummary>(() =>

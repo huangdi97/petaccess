@@ -27,7 +27,8 @@ Page({
     drafts: 0,
   },
 
-  onShow() {
+  async onShow() {
+    await getApp().globalData.ready;
     const state = core.getState();
     this.setData({
       banner: state.banner,
@@ -40,8 +41,10 @@ Page({
       drafts: state.drafts.length,
       favorites: state.favorites.map((favorite) => ({
         id: favorite.place_id,
-        label: favorite.place_id.slice(0, 8),
-        city: favorite.city_id,
+        label: state.placeNames[favorite.place_id] || "查看已收藏场所",
+        city:
+          state.cities.find((city) => city.city_id === favorite.city_id)?.display_name ||
+          "城市待确认",
       })),
     });
   },

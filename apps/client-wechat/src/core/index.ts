@@ -13,3 +13,19 @@ export * from "./runtime.ts";
 export * from "./dataset.ts";
 export * from "./format.ts";
 export * from "./state.ts";
+export {
+  visitKinds,
+  periods,
+  seenAnimals,
+  origins,
+  issue,
+  newVisit,
+  fact,
+  draftFor,
+  packageVisit,
+  outcome,
+  readReceipt,
+  leads,
+  labelOfKind,
+  privateOnly,
+} from "@petaccess/storage-adapters";

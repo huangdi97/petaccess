@@ -1,0 +1,68 @@
+.pa-block h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.pa-block .pa-link {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 4px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.pa-block.is-preview {
+  margin-top: 20px;
+}
+.pa-scope,
+label {
+  font-size: 14px;
+  color: var(--pa-color-text-muted);
+  line-height: 1.55;
+  margin: 4px 0 0;
+}
+.pa-day-head {
+  font-size: 14px;
+  margin: 12px 0;
+}
+.pa-reality {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr);
+  gap: 8px;
+  line-height: 1.55;
+  font-size: 14px;
+  border-left: 2px solid var(--pa-color-reality-observed-bg);
+  padding: 0 0 14px 12px;
+}
+.pa-reality time {
+  color: var(--pa-color-reality-observed);
+  font-variant-numeric: tabular-nums;
+}
+.pa-reality strong {
+  font-weight: 500;
+  font-size: 16px;
+}
+.pa-contradiction {
+  color: var(--pa-color-reality-observed);
+  margin: 4px 0 0;
+}
+.pa-reality summary,
+select {
+  min-height: 44px;
+  color: var(--pa-color-accent);
+  line-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+select {
+  margin-left: 8px;
+  background: var(--pa-color-bg-surface);
+  border-radius: 8px;
+  border: 1px solid var(--pa-color-border);
+}
+.pa-reality a {
+  color: var(--pa-color-accent);
+  text-decoration: underline;
+}

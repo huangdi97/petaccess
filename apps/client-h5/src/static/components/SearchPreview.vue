@@ -1,70 +1,117 @@
 <script setup lang="ts">
-/**
- * Desktop preview beside the results: enough to decide whether to open the place
- * without another navigation. It shows only what the dataset actually holds.
- */
 import { computed } from "vue";
-import { useRouter } from "vue-router";
-import { actionLabel, categoryLabel } from "../labels";
 import type { PlaceRecord } from "@petaccess/static-data";
-
-const props = defineProps<{
-  place: PlaceRecord | null;
-  stats: Record<string, { rules: number; reality: number; lastObservedAt: string | null }>;
-  counts: Record<string, { applicable: number; conditional: number; prohibited: number }> | null;
-  action: string;
-}>();
-
+import { useRouter } from "vue-router";
+import { state } from "../store";
+import { categoryLabel, actionLabel } from "../labels";
+import { animalTitle, listings } from "../catalog";
+import ListingBadge from "./ListingBadge.vue";
+import ListingPhoto from "./ListingPhoto.vue";
+const props = defineProps<{ place: PlaceRecord; sheet?: boolean }>();
 const router = useRouter();
-
-const verdict = computed(() => {
-  if (!props.place) return null;
-  const summary = props.counts?.[props.place.place_id];
-  if (!summary || !summary.applicable) return null;
-  if (summary.prohibited > 0) return { effect: "prohibited", label: "禁止" };
-  if (summary.conditional > 0) return { effect: "conditional", label: "有条件" };
-  return { effect: "allowed", label: "允许" };
-});
-
-const stat = computed(() => (props.place ? props.stats[props.place.place_id] : null));
+const details = computed(() => listings.value[props.place.place_id]);
+const areas = computed(
+  () => state.catalog?.zones.filter((z) => z.place_id === props.place.place_id) ?? [],
+);
 </script>
-
 <template>
-  <aside v-if="props.place" class="pa-preview">
-    <p class="pa-preview-eyebrow">
-      {{ categoryLabel(props.place.category) }}
-      <template v-if="props.place.administrative_area_name">
-        · {{ props.place.administrative_area_name }}
-      </template>
-    </p>
-    <h2 class="pa-preview-name">{{ props.place.display_name }}</h2>
-
-    <p v-if="verdict" class="pa-verdict-chip" :data-effect="verdict.effect">
-      {{ actionLabel(props.action) }}：{{ verdict.label }}
-    </p>
-    <p v-else class="pa-fine">未指定动物语境，不给出个体结论</p>
-
-    <dl class="pa-pairs">
-      <div>
-        <dt>规则</dt>
-        <dd>{{ stat?.rules ?? 0 }} 条</dd>
+  <aside v-if="details" class="place-peek" :class="{ 'is-sheet': sheet }" aria-label="地点预览">
+    <div class="peek-photo"><ListingPhoto :place="place" /></div>
+    <div class="peek-body">
+      <h2>{{ place.display_name }}</h2>
+      <p>
+        {{ categoryLabel(place.category) }} ·
+        {{ place.address || place.administrative_area_name || "地址待核实" }}
+      </p>
+      <h3>{{ animalTitle }} · {{ actionLabel(state.action) }}</h3>
+      <div v-if="details.sections.length" class="answers">
+        <ListingBadge
+          v-for="area in details.sections"
+          :key="area.id ?? 'general'"
+          :area="area.name"
+          :status="area.status"
+        />
       </div>
-      <div>
-        <dt>现场记录</dt>
-        <dd>{{ stat?.reality ?? 0 }} 条</dd>
-      </div>
-      <div>
-        <dt>最近观察</dt>
-        <dd>{{ stat?.lastObservedAt?.slice(0, 10) ?? "未记录" }}</dd>
-      </div>
-      <div>
-        <dt>坐标</dt>
-        <dd>{{ props.place.location ? "已有坐标" : "未收录" }}</dd>
-      </div>
-    </dl>
-
-    <button type="button" class="pa-primary" @click="router.push(`/place/${props.place.place_id}`)">
-      查看详情
-    </button>
+      <p v-else>
+        {{ state.placeStats[place.place_id]?.rules ?? 0 }} 条规则 ·
+        {{ areas.map((a) => a.display_name).join("、") || "暂未划分区域" }}
+      </p>
+      <p v-if="details.observed" class="observed">
+        最近现场 · {{ state.placeStats[place.place_id].lastObservedAt?.slice(0, 10) }} ·
+        {{ details.observed }} 条记录
+      </p>
+      <button type="button" class="pa-primary" @click="router.push('/place/' + place.place_id)">
+        查看地点详情
+      </button>
+    </div>
   </aside>
 </template>
+<style scoped>
+.place-peek {
+  border-radius: 16px;
+  background: var(--pa-color-surface);
+  overflow: hidden;
+  box-shadow: var(--pa-city-shadow);
+  border: 1px solid var(--line);
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  min-width: 0;
+}
+.peek-photo {
+  height: clamp(160px, 18vw, 250px);
+}
+.peek-body {
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 23px;
+  line-height: 1.35;
+}
+h3 {
+  font-size: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.observed {
+  color: var(--pa-color-category-transit);
+}
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+button.pa-primary {
+  font: inherit;
+  min-height: 45px;
+  background: var(--accent);
+  border: 0;
+  border-radius: 12px;
+  color: var(--pa-color-text-inverse);
+  cursor: pointer;
+}
+.is-sheet .peek-photo {
+  height: 135px;
+}
+.is-sheet .peek-body {
+  padding: 14px 16px;
+  gap: 9px;
+}
+.is-sheet h2 {
+  font-size: 18px;
+}
+.is-sheet h3 {
+  padding-top: 8px;
+}
+</style>

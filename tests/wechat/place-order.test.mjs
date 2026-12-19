@@ -127,10 +127,11 @@ test("the claim entry lives where the other actions are", () => {
 test("the contribution wizard carries both a record and a draft", () => {
   const wxml = readFileSync(join(REPO, "apps/client-wechat/src/pages/records/index.wxml"), "utf8");
   const js = readFileSync(join(REPO, "apps/client-wechat/src/pages/records/index.js"), "utf8");
-  assert.match(wxml, /data-mode="observe"/);
-  assert.match(wxml, /data-mode="draft"/);
-  assert.match(wxml, /range="\{\{draftKinds\}\}"/, "drafts get their own picker in step one");
-  assert.match(js, /mode === "draft"/, "step four branches on the mode");
-  assert.ok(js.includes("core.addDraft("), "drafts are saved through the core");
-  assert.ok(!wxml.includes('bindtap="addDraft"'), "the old draft form is gone");
+  assert.match(wxml, /bindtap="saveLocal"/);
+  assert.match(wxml, /bindtap="deliver"/);
+  assert.match(wxml, /bindtap="importReceipt"/);
+  assert.match(wxml, /data-field="zone"/);
+  assert.match(js, /core\.packageVisit/);
+  assert.match(js, /core\.draftFor/);
+  assert.match(js, /core\.readReceipt/);
 });

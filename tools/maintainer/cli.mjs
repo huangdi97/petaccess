@@ -58,6 +58,14 @@ function sha256File(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
 
+function validTerms(terms) {
+  return (
+    terms?.version === "2026-12-07" &&
+    isIso(terms.accepted_at) &&
+    Number.isFinite(Date.parse(terms.accepted_at))
+  );
+}
+
 function isIso(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value);
 }
@@ -102,12 +110,17 @@ function importContributions() {
       skipped.push({ file, reason: "missing place_id or kind" });
       continue;
     }
-    const key = [
-      contribution.kind,
-      contribution.place_id,
-      contribution.observed_at ?? "",
-      contribution.source_url ?? "",
-    ].join("|");
+    const fingerprint = createHash("sha256").update(JSON.stringify(contribution)).digest("hex");
+    const key = document.submission_id
+      ? JSON.stringify([document.submission_id, document.revision ?? 1])
+      : "legacy:" + fingerprint;
+    const old = [...(registry.contributions ?? []), ...imported].find(
+      (entry) => entry.dedupe_key === key,
+    );
+    if (old && old.fingerprint !== fingerprint) {
+      skipped.push({ file, reason: "revision conflict" });
+      continue;
+    }
     if (existing.has(key)) {
       skipped.push({ file, reason: "duplicate contribution" });
       continue;
@@ -116,6 +129,12 @@ function importContributions() {
     imported.push({
       contribution_id: randomUUID(),
       dedupe_key: key,
+      fingerprint,
+      submission_id: document.submission_id ?? null,
+      revision: document.revision ?? 1,
+      terms: document.terms ?? null,
+      needs_consent: !validTerms(document.terms),
+      needs_files: !!contribution.attachments?.length,
       // Imported is imported: no decision field exists on purpose.
       status: "PENDING_REVIEW",
       imported_at: new Date().toISOString(),
@@ -146,10 +165,8 @@ function validateCandidates() {
     errors.push(`registry_version must be ${REGISTRY_VERSION}`);
   }
   for (const entry of registry.contributions ?? []) {
-    if (entry.status !== "PENDING_REVIEW") {
-      errors.push(
-        `contribution ${entry.contribution_id}: imported contributions must stay PENDING_REVIEW`,
-      );
+    if (!["PENDING_REVIEW", "HOLD", "PROMOTED", "REJECTED"].includes(entry.status)) {
+      errors.push(`contribution ${entry.contribution_id}: invalid contribution status`);
     }
     if ("decision" in entry) {
       errors.push(
@@ -241,6 +258,34 @@ function reviewRegistry() {
       (entry) => entry.contribution_id === (decision.contribution_id ?? decision.candidate_id),
     );
     if (contribution) {
+      contribution.review_history ??= [];
+      contribution.review_history.push({
+        reviewer: packet.reviewer,
+        at: packet.reviewed_at,
+        decision: decision.final_decision,
+        note: decision.review_note ?? null,
+      });
+      const prior = candidates.find((item) => item.promoted_from === contribution.contribution_id);
+      if (["HOLD", "REJECTED"].includes(decision.final_decision)) {
+        contribution.status = decision.final_decision;
+        if (prior)
+          prior.decision = {
+            final_decision: decision.final_decision,
+            reviewer: packet.reviewer,
+            reviewed_at: packet.reviewed_at,
+            review_note: decision.review_note ?? null,
+          };
+        applied.push({ from: contribution.contribution_id, decision: decision.final_decision });
+        continue;
+      }
+      if (
+        !validTerms(contribution.terms) ||
+        contribution.needs_consent ||
+        contribution.needs_files ||
+        contribution.contribution.attachments?.length
+      )
+        fail("verify consent and attachments before promotion");
+      if (prior) fail("review the existing candidate instead");
       // Promote: the contribution becomes a candidate fact, still without a
       // place/rule projection — that projection is written by the reviewer.
       const candidate = {

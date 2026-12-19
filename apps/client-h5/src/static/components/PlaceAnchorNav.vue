@@ -1,43 +1,60 @@
 <script setup lang="ts">
-/**
- * Jump to a question instead of scrolling a long page. Sections further down sit
- * inside a fold, so the fold opens first and the jump runs on the next frame.
- */
+const current = defineModel<string>({ required: true });
 const sections = [
-  { id: "q-verdict", label: "能不能进" },
-  { id: "q-context", label: "你的情况" },
-  { id: "q-reality", label: "亲眼见过吗" },
-  { id: "q-rules", label: "怎么规定的" },
-  { id: "q-operator", label: "管理方怎么说" },
-  { id: "q-facilities", label: "条件" },
-  { id: "q-sources", label: "依据" },
+  { id: "overview", label: "概览" },
+  { id: "spaces", label: "空间" },
+  { id: "rules", label: "规则" },
+  { id: "reality", label: "现场" },
+  { id: "evidence", label: "证据" },
 ];
-
-function scrollTo(id: string): void {
-  const target = document.getElementById(id);
-  if (target) {
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-    return;
-  }
-  for (const fold of document.querySelectorAll("details.pa-fold")) {
-    fold.setAttribute("open", "");
-  }
-  requestAnimationFrame(() => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
 </script>
 
 <template>
-  <nav class="pa-anchor-nav" aria-label="跳到某一段">
+  <nav class="place-tabs" aria-label="场所详情">
     <button
-      v-for="section in sections"
-      :key="section.id"
+      v-for="item in sections"
+      :key="item.id"
       type="button"
-      class="pa-anchor"
-      @click="scrollTo(section.id)"
+      :data-section="item.id"
+      :aria-pressed="current === item.id"
+      @click="current = item.id"
     >
-      {{ section.label }}
+      {{ item.label }}
     </button>
   </nav>
 </template>
+
+<style scoped>
+.place-tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--pa-color-border-subtle);
+}
+.place-tabs button {
+  min-height: 48px;
+  min-width: 44px;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 3px solid transparent;
+  font-size: 16px;
+  color: var(--pa-color-text-muted);
+  cursor: pointer;
+}
+.place-tabs button[aria-pressed="true"] {
+  color: var(--pa-color-accent);
+  border-bottom-color: currentColor;
+  font-weight: 650;
+}
+.place-tabs button:hover {
+  color: var(--pa-color-accent);
+}
+@media (max-width: 640px) {
+  .place-tabs {
+    justify-content: space-between;
+    gap: 0;
+  }
+}
+</style>

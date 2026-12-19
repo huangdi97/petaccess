@@ -223,25 +223,36 @@ export async function loadPlaceBundle(
   const found = await runtime.publicRepository.findPlace(placeId);
   if (!found) return null;
   const { place, city } = found;
-  const ruleIds = new Set(city.rules.map((rule) => rule.id));
+  const rules = city.rules.filter((rule) => rule.place_id === placeId);
+  const reality = city.reality.filter((record) => record.place_id === placeId);
+  const media = city.media.filter((item) => item.place_id === placeId);
+  const ruleIds = new Set(rules.map((rule) => rule.id));
+  const observationIds = new Set(reality.map((record) => record.reality_id));
+  // A broken cross-place reference cannot lend authority to this place.
+  const evidence = city.evidence.filter(
+    (record) =>
+      (record.rule_id != null || record.reality_id != null) &&
+      (record.rule_id == null || ruleIds.has(record.rule_id)) &&
+      (record.reality_id == null || observationIds.has(record.reality_id)),
+  );
+  const sourceIds = new Set(
+    [...rules, ...reality, ...media, ...evidence].map((record) => record.source_id),
+  );
+  if (place.coordinate_source) sourceIds.add(place.coordinate_source);
   return {
     place,
     city,
     zones: city.zones.filter((zone) => zone.place_id === placeId),
-    rules: city.rules.filter((rule) => rule.place_id === placeId),
-    reality: city.reality.filter((record) => record.place_id === placeId),
+    rules,
+    reality,
     facilities: city.facilities.filter((record) => record.place_id === placeId),
-    media: city.media.filter((item) => item.place_id === placeId),
+    media,
     disputes: (city.disputes ?? []).filter((dispute) => dispute.place_id === placeId),
     operatorStatements: (city.operator_statements ?? []).filter(
       (statement) => statement.place_id === placeId,
     ),
-    evidence: city.evidence.filter(
-      (record) =>
-        (record.rule_id != null && ruleIds.has(record.rule_id)) ||
-        city.reality.some((r) => r.reality_id === record.reality_id && r.place_id === placeId),
-    ),
-    sources: city.sources,
+    evidence,
+    sources: city.sources.filter((source) => sourceIds.has(source.source_id)),
   };
 }
 
