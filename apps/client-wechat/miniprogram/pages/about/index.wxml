@@ -22,6 +22,16 @@
   </view>
 
   <view class="pa-section">
+    <view class="pa-section-title">以现场为准</view>
+    <view class="pa-fine">本页结论来自已发布的规则与来源，供出行前参考；现场公示、工作人员指示与临时管理措施优先。发现不符请通过场所页的异议入口反馈。</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">数据与更新</view>
+    <view class="pa-fine">数据集随版本发布，当前版本号见「我的 → 数据版本与覆盖」。座标与部分场所来自 OpenStreetMap（ODbL 1.0，署名：OpenStreetMap contributors）。</view>
+  </view>
+
+  <view class="pa-section">
     <view class="pa-fine">本小程序不请求手机号、微信登录、头像授权或后台定位；个人数据只保存在本设备。</view>
   </view>
 </view>
