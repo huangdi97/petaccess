@@ -76,6 +76,7 @@ export interface AppState {
   answer: ClientAccessAnswer | null;
   answerStatus: string | null;
   favorites: FavoriteRecord[];
+  watches: FavoriteRecord[];
   observations: PersonalObservation[];
   drafts: ContributionDraft[];
   preferences: UserPreferences;
@@ -120,6 +121,7 @@ const state: AppState = {
   answer: null,
   answerStatus: null,
   favorites: [],
+  watches: [],
   observations: [],
   drafts: [],
   preferences: { ...DEFAULT_PREFERENCES },
@@ -163,6 +165,7 @@ export async function boot(
     state.answerStatus = null;
     state.ruleSummary = null;
     state.favorites = snapshot.favorites;
+  state.watches = snapshot.watches ?? [];
     state.observations = snapshot.observations;
     state.drafts = snapshot.drafts;
     state.activePetId =
@@ -400,6 +403,18 @@ export function isFavorite(placeId: string): boolean {
   return state.favorites.some((favorite) => favorite.place_id === placeId);
 }
 
+export async function toggleWatch(placeId: string): Promise<boolean> {
+  if (!runtime) throw new Error("runtime not ready");
+  const cityId = state.bundle?.place.city_id ?? state.cityId ?? "";
+  const added = await runtime.personal.toggleWatch(placeId, cityId);
+  state.watches = await runtime.personal.listWatches();
+  return added;
+}
+
+export function isWatched(placeId: string): boolean {
+  return state.watches.some((watch) => watch.place_id === placeId);
+}
+
 export async function addObservation(input: {
   placeId: string;
   factType: string;
@@ -484,6 +499,7 @@ export async function clearPersonalData(): Promise<void> {
   const snapshot = await runtime.personal.snapshot();
   state.pets = snapshot.pets;
   state.favorites = snapshot.favorites;
+  state.watches = snapshot.watches ?? [];
   state.observations = snapshot.observations;
   state.drafts = snapshot.drafts;
   state.activePetId = null;

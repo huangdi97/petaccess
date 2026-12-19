@@ -81,6 +81,7 @@ __export(index_exports, {
   getRuntimeOrNull: () => getRuntimeOrNull,
   getState: () => getState,
   isFavorite: () => isFavorite2,
+  isWatched: () => isWatched,
   issue: () => issue,
   labelOfKind: () => labelOfKind,
   leads: () => leads,
@@ -118,6 +119,7 @@ __export(index_exports, {
   statusLabel: () => statusLabel,
   summarizeRules: () => summarizeRules,
   toggleFavorite: () => toggleFavorite,
+  toggleWatch: () => toggleWatch,
   visitKinds: () => visitKinds,
   wechatStorageFromGlobal: () => wechatStorageFromGlobal,
   wgs84ToGcj02: () => wgs84ToGcj02,
@@ -1394,6 +1396,7 @@ var KEYS = {
   pets: `${NAMESPACE}pets`,
   preferences: `${NAMESPACE}preferences`,
   favorites: `${NAMESPACE}favorites`,
+  watches: `${NAMESPACE}watches`,
   history: `${NAMESPACE}history`,
   observations: `${NAMESPACE}observations`,
   drafts: `${NAMESPACE}drafts`,
@@ -1497,6 +1500,20 @@ var LocalPersonalRepository = class {
   async isFavorite(placeId) {
     return (await this.listFavorites()).some((favorite) => favorite.place_id === placeId);
   }
+  async listWatches() {
+    return (await __privateMethod(this, _LocalPersonalRepository_instances, readJson_fn).call(this, KEYS.watches, [])).filter(isFavorite);
+  }
+  /** 关注 = 只看这个场所的后续变化，和收藏是两份独立的本机清单。 */
+  async toggleWatch(placeId, cityId) {
+    const watches = await this.listWatches();
+    const exists = watches.some((watch) => watch.place_id === placeId);
+    const next = exists ? watches.filter((watch) => watch.place_id !== placeId) : [...watches, { place_id: placeId, city_id: cityId, added_at: (/* @__PURE__ */ new Date()).toISOString() }];
+    await __privateMethod(this, _LocalPersonalRepository_instances, writeJson_fn).call(this, KEYS.watches, next);
+    return !exists;
+  }
+  async isWatched(placeId) {
+    return (await this.listWatches()).some((watch) => watch.place_id === placeId);
+  }
   async listHistory() {
     return (await __privateMethod(this, _LocalPersonalRepository_instances, readJson_fn).call(this, KEYS.history, [])).filter(isHistory);
   }
@@ -1537,6 +1554,7 @@ var LocalPersonalRepository = class {
       pets: await this.listPets(),
       preferences: await this.getPreferences(),
       favorites: await this.listFavorites(),
+      watches: await this.listWatches(),
       history: await this.listHistory(),
       observations: await this.listObservations(),
       drafts: await this.listDrafts(),
@@ -2183,6 +2201,7 @@ var state = {
   answer: null,
   answerStatus: null,
   favorites: [],
+  watches: [],
   observations: [],
   drafts: [],
   preferences: { ...DEFAULT_PREFERENCES },
@@ -2218,6 +2237,7 @@ async function boot(dataset, storageOverride) {
     state.answerStatus = null;
     state.ruleSummary = null;
     state.favorites = snapshot.favorites;
+    state.watches = snapshot.watches ?? [];
     state.observations = snapshot.observations;
     state.drafts = snapshot.drafts;
     state.activePetId = snapshot.settings.selected_pet_id && snapshot.pets.some((pet) => pet.id === snapshot.settings.selected_pet_id) ? snapshot.settings.selected_pet_id : snapshot.pets[0]?.id ?? null;
@@ -2413,6 +2433,16 @@ async function toggleFavorite(placeId) {
 function isFavorite2(placeId) {
   return state.favorites.some((favorite) => favorite.place_id === placeId);
 }
+async function toggleWatch(placeId) {
+  if (!runtime) throw new Error("runtime not ready");
+  const cityId = state.bundle?.place.city_id ?? state.cityId ?? "";
+  const added = await runtime.personal.toggleWatch(placeId, cityId);
+  state.watches = await runtime.personal.listWatches();
+  return added;
+}
+function isWatched(placeId) {
+  return state.watches.some((watch) => watch.place_id === placeId);
+}
 async function addObservation(input) {
   if (!runtime) throw new Error("runtime not ready");
   const found = await runtime.publicRepository.findPlace(input.placeId);
@@ -2477,6 +2507,7 @@ async function clearPersonalData() {
   const snapshot = await runtime.personal.snapshot();
   state.pets = snapshot.pets;
   state.favorites = snapshot.favorites;
+  state.watches = snapshot.watches ?? [];
   state.observations = snapshot.observations;
   state.drafts = snapshot.drafts;
   state.activePetId = null;

@@ -41,6 +41,7 @@ Page({
     summary: null,
     role: "browse_public_facts",
     favorite: false,
+    follow: false,
     version: null,
     notFoundText: "该场所未包含在当前数据包中。可能已撤回、改名或尚未收录。",
   },
@@ -248,6 +249,7 @@ Page({
       roleLabels: ROLES.map((code) => ROLE_LABELS[code]),
       roleIndex: Math.max(0, ROLES.indexOf(state.queryRole)),
       favorite: core.isFavorite(bundle.place.place_id),
+      follow: core.isWatched(bundle.place.place_id),
     });
   },
 
@@ -275,8 +277,12 @@ Page({
     this.setData({ favorite: added });
     wx.showToast({ title: added ? "已收藏" : "已取消收藏", icon: "none" });
   },
-  goFollow() {
-    wx.navigateTo({ url: "/pages/claim/index?place_id=" + this.data.placeId });
+  async toggleFollow() {
+    const id = this.data.placeId;
+    if (!id) return;
+    const added = await core.toggleWatch(id);
+    this.setData({ follow: added });
+    wx.showToast({ title: added ? "已关注此场所" : "已取消关注", icon: "none" });
   },
   toggleCover() {
     this.setData({ coverOpen: !this.data.coverOpen });

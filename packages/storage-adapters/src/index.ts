@@ -249,6 +249,7 @@ export interface PersonalSnapshot {
   pets: PetProfile[];
   preferences: UserPreferences;
   favorites: FavoriteRecord[];
+  watches: FavoriteRecord[];
   history: RecentHistoryEntry[];
   observations: PersonalObservation[];
   drafts: ContributionDraft[];
@@ -280,6 +281,7 @@ const KEYS = {
   pets: `${NAMESPACE}pets`,
   preferences: `${NAMESPACE}preferences`,
   favorites: `${NAMESPACE}favorites`,
+  watches: `${NAMESPACE}watches`,
   history: `${NAMESPACE}history`,
   observations: `${NAMESPACE}observations`,
   drafts: `${NAMESPACE}drafts`,
@@ -435,6 +437,25 @@ export class LocalPersonalRepository {
     return (await this.listFavorites()).some((favorite) => favorite.place_id === placeId);
   }
 
+  async listWatches(): Promise<FavoriteRecord[]> {
+    return (await this.#readJson<unknown[]>(KEYS.watches, [])).filter(isFavorite);
+  }
+
+  /** 关注 = 只看这个场所的后续变化，和收藏是两份独立的本机清单。 */
+  async toggleWatch(placeId: string, cityId: string): Promise<boolean> {
+    const watches = await this.listWatches();
+    const exists = watches.some((watch) => watch.place_id === placeId);
+    const next = exists
+      ? watches.filter((watch) => watch.place_id !== placeId)
+      : [...watches, { place_id: placeId, city_id: cityId, added_at: new Date().toISOString() }];
+    await this.#writeJson(KEYS.watches, next);
+    return !exists;
+  }
+
+  async isWatched(placeId: string): Promise<boolean> {
+    return (await this.listWatches()).some((watch) => watch.place_id === placeId);
+  }
+
   async listHistory(): Promise<RecentHistoryEntry[]> {
     return (await this.#readJson<unknown[]>(KEYS.history, [])).filter(isHistory);
   }
@@ -493,6 +514,7 @@ export class LocalPersonalRepository {
       pets: await this.listPets(),
       preferences: await this.getPreferences(),
       favorites: await this.listFavorites(),
+      watches: await this.listWatches(),
       history: await this.listHistory(),
       observations: await this.listObservations(),
       drafts: await this.listDrafts(),
