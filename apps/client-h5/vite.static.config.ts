@@ -10,6 +10,8 @@ import vue from "@vitejs/plugin-vue";
  */
 export default defineConfig({
   plugins: [vue()],
+  // The documented place for keys is the repo root .env.local (see .env.example).
+  envDir: "../../",
   base: process.env.VITE_STATIC_BASE ?? "./",
   build: {
     outDir: "dist-static",
