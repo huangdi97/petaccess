@@ -58,6 +58,10 @@ Page({
         0,
         areas.findIndex((item) => item.id === state.searchAreaId),
       ),
+      cats: this.data.cats.map((item) => ({
+        ...item,
+        count: item.key === "all" ? all.length : all.filter((row) => row.categoryKey === item.key).length,
+      })),
     });
     this.applyView();
   },
@@ -76,12 +80,25 @@ Page({
           (row) => typeof row.latitude === "number" && typeof row.longitude === "number",
         );
     this.markerRows = located;
+    const tone = (row) => {
+      const verdict = row.answers.find((item) => item.status !== "UNKNOWN") || row.answers[0];
+      switch (verdict?.status) {
+        case "MATCH":
+          return "allowed";
+        case "CONDITIONAL":
+          return "conditional";
+        case "RESTRICTED":
+          return "prohibited";
+        default:
+          return "unknown";
+      }
+    };
     const markers = located.map((row, index) => ({
       id: index + 1,
       latitude: row.latitude,
       longitude: row.longitude,
       title: row.name,
-      iconPath: "/placeholders/marker.png",
+      iconPath: `/placeholders/marker-${tone(row)}.png`,
       width: 26,
       height: 32,
       callout: { content: row.name, display: "BYCLICK", padding: 6, borderRadius: 6, fontSize: 12 },
@@ -107,7 +124,13 @@ Page({
   },
 
   pickCat(event) {
-    this.setData({ cat: event.currentTarget.dataset.key || "all" });
+    const key = event.currentTarget.dataset.key || "all";
+    const chosen = this.data.cats.find((item) => item.key === key);
+    if (key !== "all" && (chosen?.count ?? 0) === 0) {
+      wx.showToast({ title: "该分类暂无收录", icon: "none" });
+      return;
+    }
+    this.setData({ cat: key });
     this.applyView();
   },
   onInput(event) {

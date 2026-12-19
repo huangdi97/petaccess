@@ -51,7 +51,7 @@
         <view class="pa-reset" bindtap="goSpaces">查看全部</view>
       </view>
       <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
-        <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}</view>
+        <view class="pa-chip {{cat===item.key?'is-on':''}} {{item.key!=='all' && item.count===0 ? 'is-off' : ''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}{{item.key==='all' ? '' : ' ' + item.count}}</view>
       </scroll-view>
       <view wx:if="{{!places.length}}" class="pa-empty">
         {{reason || '没有符合当前条件的记录，仍有信息待核实。'}}

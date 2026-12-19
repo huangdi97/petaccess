@@ -23,12 +23,18 @@
   </view>
 
   <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
-    <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}</view>
+    <view class="pa-chip {{cat===item.key?'is-on':''}} {{item.key!=='all' && item.count===0 ? 'is-off' : ''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}{{item.key==='all' ? '' : ' ' + item.count}}</view>
   </scroll-view>
   <view class="pa-fine">共 {{places.length}} 个场所{{city ? ' · ' + city : ''}}</view>
 
   <view wx:if="{{markers.length}}" class="pa-map-wrap">
     <map class="pa-map" latitude="{{mapCenter.latitude}}" longitude="{{mapCenter.longitude}}" scale="12" markers="{{markers}}" bindmarkertap="onMarkerTap"></map>
+    <view class="pa-legend">
+      <view class="pa-legend-item"><view class="pa-dot pa-dot-allowed"></view>允许</view>
+      <view class="pa-legend-item"><view class="pa-dot pa-dot-conditional"></view>有条件</view>
+      <view class="pa-legend-item"><view class="pa-dot pa-dot-prohibited"></view>禁止</view>
+      <view class="pa-legend-item"><view class="pa-dot pa-dot-unknown"></view>未知</view>
+    </view>
     <view class="pa-fine">{{markers.length}} 个场所有坐标 · 底图为微信内置地图 · 缺坐标的只在下方列表显示</view>
   </view>
   <view wx:if="{{mapNote}}" class="pa-fine">{{mapNote}}</view>

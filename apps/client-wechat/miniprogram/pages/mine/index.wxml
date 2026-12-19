@@ -27,6 +27,15 @@
   </view>
 
   <view class="pa-section">
+    <view class="pa-section-title">我关注的（{{watches.length}}）</view>
+    <view wx:if="{{watches.length === 0}}" class="pa-empty">还没有关注任何场所。在场所页点「关注」即可。</view>
+    <view class="pa-row" wx:for="{{watches}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
+      <view class="pa-row-main">{{item.label}}</view>
+      <view class="pa-meta">{{item.city}}</view>
+    </view>
+  </view>
+
+  <view class="pa-section">
     <view class="pa-section-title">本设备数据</view>
     <view class="pa-meta">宠物 {{pets}} · 私人观察 {{observations}} · 草稿 {{drafts}} · 存储 {{storageKind}}</view>
     <view class="pa-button-plain" style="margin-top:8px" bindtap="exportAll">复制我的数据（JSON）</view>

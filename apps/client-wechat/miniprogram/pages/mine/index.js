@@ -20,6 +20,7 @@ Page({
   data: {
     banner: null,
     favorites: [],
+    watches: [],
     role: "browse_public_facts",
     storageKind: "",
     pets: 0,
@@ -45,6 +46,12 @@ Page({
         city:
           state.cities.find((city) => city.city_id === favorite.city_id)?.display_name ||
           "城市待确认",
+      })),
+      watches: (state.watches ?? []).map((watch) => ({
+        id: watch.place_id,
+        label: state.placeNames[watch.place_id] || "查看已关注场所",
+        city:
+          state.cities.find((city) => city.city_id === watch.city_id)?.display_name || "城市待确认",
       })),
     });
   },

@@ -22,7 +22,7 @@ test("the mini program map converts WGS-84 to GCJ-02 before drawing", () => {
 test("a fictional city never draws on the real basemap", () => {
   const js = read("apps/client-wechat/src/pages/map/index.js");
   assert.match(js, /state\.cityId === "demo"/, "the demo city is excluded explicitly");
-  assert.match(js, /iconPath: "\/placeholders\/marker\.png"/);
+  assert.match(js, /iconPath: `\/placeholders\/marker-\$\{tone\(row\)\}\.png`/, "pins are coloured by verdict");
 });
 
 test("the map page uses the built-in map component and opens a place on tap", () => {

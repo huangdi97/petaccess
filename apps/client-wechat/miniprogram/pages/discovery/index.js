@@ -83,6 +83,10 @@ Page({
       actionIndex: core.optionIndex(core.ACTION_LIST, state.action),
       conclusion: role === this.data.role ? this.data.conclusion : isAvoid ? "prohibited" : "all",
       all,
+      cats: this.data.cats.map((item) => ({
+        ...item,
+        count: item.key === "all" ? all.length : all.filter((row) => row.categoryKey === item.key).length,
+      })),
       reason: core.searchReasonText(state.searchReason, state.searchText),
       version: core.datasetInfo().version,
       coverage: city,
@@ -140,7 +144,13 @@ Page({
     core.setSearchArea(area.id || null).then(() => this.refresh());
   },
   pickCat(event) {
-    this.setData({ cat: event.currentTarget.dataset.key || "all" });
+    const key = event.currentTarget.dataset.key || "all";
+    const chosen = this.data.cats.find((item) => item.key === key);
+    if (key !== "all" && (chosen?.count ?? 0) === 0) {
+      wx.showToast({ title: "该分类暂无收录", icon: "none" });
+      return;
+    }
+    this.setData({ cat: key });
     this.applyFilter();
   },
   async toggleFav(event) {
