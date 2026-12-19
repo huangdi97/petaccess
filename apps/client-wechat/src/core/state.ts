@@ -524,7 +524,7 @@ function selectedAnimal(): AnimalInput | null {
 
 export function queryAnimals() {
   const choices: { value: AppState["queryAnimal"]; label: string }[] = [
-    { value: "dog", label: "普通犬" },
+    { value: "dog", label: "犬" },
     { value: "cat", label: "猫" },
   ];
   if (state.queryRole === "with_animal") {

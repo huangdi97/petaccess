@@ -2509,7 +2509,7 @@ function selectedAnimal() {
 }
 function queryAnimals() {
   const choices = [
-    { value: "dog", label: "\u666E\u901A\u72AC" },
+    { value: "dog", label: "\u72AC" },
     { value: "cat", label: "\u732B" }
   ];
   if (state.queryRole === "with_animal") {
