@@ -28,6 +28,14 @@ Page({
     areaIndex: 0,
     conclusion: "all",
     conclusionCodes: CONCLUSIONS,
+    cat: "all",
+    cats: [
+      { key: "all", label: "全部" },
+      { key: "restaurant", label: "餐饮" },
+      { key: "mall", label: "商场" },
+      { key: "park", label: "公园" },
+      { key: "transit", label: "公共交通" },
+    ],
     conclusionLabels: CONCLUSIONS.map((code) => CONCLUSION_LABELS[code]),
     canFilter: false,
     role: "",
@@ -84,14 +92,18 @@ Page({
 
   applyFilter() {
     const status = STATUSES[this.data.conclusion];
+    const cat = this.data.cat;
     const rows = this.data.all.filter(
-      (place) => !status || place.answers.some((row) => row.status === status),
+      (place) =>
+        (!status || place.answers.some((row) => row.status === status)) &&
+        (cat === "all" || place.categoryKey === cat),
     );
     const places = rows.map((place) => {
       const matches = status ? place.answers.filter((row) => row.status === status) : place.answers;
       const first = matches.find((row) => row.status !== "UNKNOWN") || matches[0];
       return {
         ...place,
+        fav: core.isFavorite(place.id),
         first: first || null,
         additional: matches.find((row) => row.status !== first.status) || null,
       };
@@ -126,6 +138,17 @@ Page({
   onAreaChange(event) {
     const area = this.data.areas[Number(event.detail.value)];
     core.setSearchArea(area.id || null).then(() => this.refresh());
+  },
+  pickCat(event) {
+    this.setData({ cat: event.currentTarget.dataset.key || "all" });
+    this.applyFilter();
+  },
+  async toggleFav(event) {
+    const id = event.currentTarget.dataset.id;
+    if (!id) return;
+    const added = await core.toggleFavorite(id);
+    wx.showToast({ title: added ? "已收藏" : "已取消收藏", icon: "none" });
+    this.applyFilter();
   },
   onConclusion(event) {
     const index = Number(event.currentTarget.dataset.index);

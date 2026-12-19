@@ -85,6 +85,9 @@ for (const file of manifest.files) {
 cpSync(join(APP, "src/app"), OUT, { recursive: true });
 cpSync(join(APP, "src/pages"), join(OUT, "pages"), { recursive: true });
 
+// Tab bar icons.
+cpSync(join(APP, "src/assets/tabs"), join(OUT, "assets/tabs"), { recursive: true });
+
 // Category placeholders: shown wherever a place has no cover photo.
 cpSync(join(APP, "src/assets/placeholders"), join(OUT, "placeholders"), { recursive: true });
 

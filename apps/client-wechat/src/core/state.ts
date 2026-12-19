@@ -628,6 +628,7 @@ function directoryRow(city: CityDataset, place: PlaceRecord) {
     name: place.display_name,
     area: place.administrative_area_name || "区域待核实",
     category: categoryLabel(place.category),
+    categoryKey: place.category,
     answers,
     cover: cover ? "/" + cover.url : null,
     placeholder: placeholderFor(place.category),

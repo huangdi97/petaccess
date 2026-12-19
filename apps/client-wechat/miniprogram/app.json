@@ -26,19 +26,27 @@
     "list": [
       {
         "pagePath": "pages/discovery/index",
-        "text": "首页"
+        "text": "探索",
+        "iconPath": "assets/tabs/home.png",
+        "selectedIconPath": "assets/tabs/home-on.png"
       },
       {
         "pagePath": "pages/map/index",
-        "text": "区域"
+        "text": "地图",
+        "iconPath": "assets/tabs/map.png",
+        "selectedIconPath": "assets/tabs/map-on.png"
       },
       {
         "pagePath": "pages/records/index",
-        "text": "贡献"
+        "text": "贡献",
+        "iconPath": "assets/tabs/add.png",
+        "selectedIconPath": "assets/tabs/add-on.png"
       },
       {
         "pagePath": "pages/mine/index",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/tabs/user.png",
+        "selectedIconPath": "assets/tabs/user-on.png"
       }
     ]
   },

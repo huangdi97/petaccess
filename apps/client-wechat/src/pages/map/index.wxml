@@ -1,7 +1,7 @@
 <view class="pa-page">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
-  <view class="pa-title">{{city}} · 区域浏览</view>
-  <view class="pa-lede">{{groups.length}} 个区域，共收录 {{total}} 个场所。可在首页切换城市。</view>
+  <view class="pa-title">{{city}}</view>
+  <view class="pa-lede">{{total}} 个场所 · {{groups.length}} 个区域</view>
   <view class="pa-chips">
     <view wx:for="{{groups}}" wx:key="name" class="pa-chip {{item.name===active.name?'is-on':''}}" data-index="{{index}}" bindtap="selectArea">{{item.name}} · {{item.places.length}}</view>
   </view>

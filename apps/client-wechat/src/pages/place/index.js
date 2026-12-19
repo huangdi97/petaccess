@@ -28,11 +28,10 @@ Page({
     answers: [],
     animals: [],
     anchors: [
-      { id: "q-answer", label: "分区" },
-      { id: "q-reality", label: "现场" },
+      { id: "q-answer", label: "概览" },
+      { id: "q-facilities", label: "空间" },
       { id: "q-rules", label: "规则" },
-      { id: "q-operator", label: "声明" },
-      { id: "q-facilities", label: "设施" },
+      { id: "q-reality", label: "现场" },
       { id: "q-sources", label: "证据" },
     ],
     sourcesOpen: false,
@@ -265,6 +264,16 @@ Page({
   onAnimalChange(event) {
     core.setQueryAnimal(this.data.animals[Number(event.detail.value)].value);
     this.render();
+  },
+  async toggleFav() {
+    const id = this.data.placeId;
+    if (!id) return;
+    const added = await core.toggleFavorite(id);
+    this.setData({ favorite: added });
+    wx.showToast({ title: added ? "已收藏" : "已取消收藏", icon: "none" });
+  },
+  goFollow() {
+    wx.navigateTo({ url: "/pages/claim/index?place_id=" + this.data.placeId });
   },
   toggleCover() {
     this.setData({ coverOpen: !this.data.coverOpen });

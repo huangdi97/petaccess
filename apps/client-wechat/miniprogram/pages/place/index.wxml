@@ -13,7 +13,9 @@
     <view wx:if="{{!cover.hasImage}}" class="pa-fine">示意图 · 暂无实拍头图（{{meta.category}}）</view>
     <view class="pa-flex">
       <view class="pa-title">{{name}}</view>
+      <button class="pa-button-plain" bindtap="toggleFav">{{favorite ? '已收藏' : '收藏'}}</button>
       <button class="pa-button-plain" open-type="share">分享</button>
+      <button class="pa-button-plain" bindtap="goFollow">关注</button>
     </view>
     <view class="pa-meta">{{meta.category}} · {{meta.area}} · {{meta.address}}</view>
     <view wx:if="{{cover}}" class="pa-cover">

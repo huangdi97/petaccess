@@ -2590,6 +2590,7 @@ function directoryRow(city, place) {
     name: place.display_name,
     area: place.administrative_area_name || "\u533A\u57DF\u5F85\u6838\u5B9E",
     category: categoryLabel(place.category),
+    categoryKey: place.category,
     answers,
     cover: cover ? "/" + cover.url : null,
     placeholder: placeholderFor(place.category),

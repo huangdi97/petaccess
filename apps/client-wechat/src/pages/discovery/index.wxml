@@ -43,23 +43,31 @@
         <view class="pa-chip {{conclusion===conclusionCodes[index]?'is-on':''}}" wx:for="{{conclusionLabels}}" wx:key="*this" data-index="{{index}}" bindtap="onConclusion">{{item}}</view>
       </scroll-view>
       <view class="pa-flex pa-list-heading">
-        <view class="pa-section-title">{{text || areaIndex || canFilter ? '查询结果' : '城市发现'}} · {{places.length}}</view>
-        <view class="pa-reset" bindtap="goSpaces">全部场所</view>
+        <view class="pa-section-title">附近场所</view>
+        <view class="pa-reset" bindtap="goSpaces">查看全部</view>
       </view>
+      <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
+        <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}</view>
+      </scroll-view>
       <view wx:if="{{!places.length}}" class="pa-empty">
         {{reason || '没有符合当前条件的记录，仍有信息待核实。'}}
         <view class="pa-button" bindtap="resetFilters">清空搜索和筛选</view>
       </view>
-      <view class="pa-row pa-place-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" data-zone="{{item.first ? item.first.id : ''}}" bindtap="openPlace">
-        <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
-        <image wx:else class="pa-thumb" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
-        <view class="pa-row-body">
-          <view class="pa-row-main">{{item.name}}</view>
-          <view class="pa-meta">{{item.area}} · {{item.category}}</view>
-          <view wx:if="{{item.first}}" class="pa-verdict" data-effect="{{item.first.status}}">{{item.first.name}} · {{item.first.label}}</view>
-          <view wx:if="{{item.additional}}" class="pa-verdict" data-effect="{{item.additional.status}}">{{item.additional.name}} · {{item.additional.label}}</view>
-          <view wx:if="{{!item.first}}" class="pa-tag">{{item.facts}} 条现行规则</view>
-          <view wx:if="{{item.latest}}" class="pa-observed">最近现场 · {{item.latest}}</view>
+      <view class="pa-grid" wx:else>
+        <view class="pa-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" data-zone="{{item.first ? item.first.id : ''}}" bindtap="openPlace">
+          <view class="pa-card-pic">
+            <image wx:if="{{item.cover}}" class="pa-card-img" src="{{item.cover}}" mode="aspectFill"></image>
+            <image wx:else class="pa-card-img" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
+            <view class="pa-card-fav" catchtap="toggleFav" data-id="{{item.id}}">{{item.fav ? '♥' : '♡'}}</view>
+          </view>
+          <view class="pa-card-body">
+            <view class="pa-card-name">{{item.name}}</view>
+            <view class="pa-card-meta">{{item.area}} · {{item.category}}</view>
+            <view wx:if="{{item.first}}" class="pa-verdict" data-effect="{{item.first.status}}">{{item.first.name}} · {{item.first.label}}</view>
+            <view wx:if="{{item.additional}}" class="pa-verdict" data-effect="{{item.additional.status}}">{{item.additional.name}} · {{item.additional.label}}</view>
+            <view wx:if="{{!item.first}}" class="pa-tag">{{item.facts}} 条现行规则</view>
+            <view wx:if="{{item.latest}}" class="pa-observed">最近现场 · {{item.latest}}</view>
+          </view>
         </view>
       </view>
       <view class="pa-fine">本市收录 {{coverage.place_count}} 个场所，{{coverage.rule_count}} 条规则。快照 {{version}}</view>
