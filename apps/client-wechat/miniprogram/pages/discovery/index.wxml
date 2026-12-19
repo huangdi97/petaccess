@@ -24,12 +24,8 @@
     <view wx:elif="{{!ready}}" class="pa-empty">正在读取场所…</view>
     <block wx:else>
       <view class="pa-modes">
-        <view class="pa-mode {{isAvoid?'selected':''}}" bindtap="chooseMode" data-role="personal_coexistence_preference" aria-role="button">
-          <view>希望避开宠物</view><text>查看明确限制区域</text>
-        </view>
-        <view class="pa-mode {{role==='with_animal'?'selected':''}}" bindtap="chooseMode" data-role="with_animal" aria-role="button">
-          <view>携宠出行</view><text>查询准入条件</text>
-        </view>
+        <view class="pa-mode {{role==='with_animal'?'selected':''}}" bindtap="chooseMode" data-role="with_animal" aria-role="button">携宠出行</view>
+        <view class="pa-mode {{isAvoid?'selected':''}}" bindtap="chooseMode" data-role="personal_coexistence_preference" aria-role="button">希望避开宠物</view>
       </view>
       <view class="pa-fine" wx:if="{{isAvoid}}">明示限制无法保证现场没有动物。服务犬另有适用规则。</view>
       <view class="pa-fine" wx:elif="{{!canFilter}}">当前浏览全部公开资料，选择需求后可按准入结论筛选。</view>

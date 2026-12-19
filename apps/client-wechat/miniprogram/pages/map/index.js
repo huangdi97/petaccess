@@ -68,9 +68,13 @@ Page({
     const rows = (this.rows || []).filter(
       (row) => this.data.cat === "all" || row.categoryKey === this.data.cat,
     );
+    // 地图不随分类筛选消失：只要这个城市有坐标，底图就一直在；
+    // 分类只影响下方列表，没有该类别时列表给空状态。
     const located = fictional
       ? []
-      : rows.filter((row) => typeof row.latitude === "number" && typeof row.longitude === "number");
+      : (this.rows || []).filter(
+          (row) => typeof row.latitude === "number" && typeof row.longitude === "number",
+        );
     this.markerRows = located;
     const markers = located.map((row, index) => ({
       id: index + 1,
@@ -94,7 +98,7 @@ Page({
         ? { latitude: markers[0].latitude, longitude: markers[0].longitude }
         : null,
       mapNote: fictional
-        ? "虚构城市不接真实底图，按区域浏览。"
+        ? "虚构城市不接真实底图，按分类浏览。"
         : markers.length
           ? null
           : "当前城市还没有带坐标的场所。",

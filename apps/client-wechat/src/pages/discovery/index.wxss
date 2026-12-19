@@ -86,7 +86,9 @@
 .pa-mode {
   flex: 1;
   min-width: 0;
-  padding: 13px 12px;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 13px;
   border: 1px solid #d5e0d9;
   background: #fff;
   border-radius: 14px;

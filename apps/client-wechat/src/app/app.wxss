@@ -389,23 +389,22 @@ page {
   border-radius: 11px;
 }
 
-/* 横向筛选条：地图页与探索页共用 */
+
+
+/* 横向筛选条（唯一一份）：字与框对齐 */
 .pa-status-list {
   white-space: nowrap;
+  margin: 6px 0;
 }
 .pa-status-list .pa-chip {
   display: inline-flex;
-  margin-right: 6px;
-}
-.pa-chip {
-  display: inline-flex;
-  margin-right: 6px;
-}
-.pa-status-list {
-  white-space: nowrap;
-  margin: 4px 0;
-}
-.pa-status-list .pa-chip {
-  display: inline-block;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 14px;
   margin-right: 8px;
+  line-height: 1;
+  box-sizing: border-box;
+  vertical-align: middle;
 }
