@@ -70,7 +70,6 @@
         </view>
       </block>
     </view>
-  </view>
 
       <view wx:if="{{!ready && !error}}" class="pa-empty">正在读取场所…</view>
       <block wx:if="{{ready}}">
