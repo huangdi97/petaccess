@@ -1,7 +1,7 @@
 {
   "schema_version": "petaccess-public/1",
-  "dataset_version": "2026.12.19",
-  "published_at": "2026-12-19T20:22:17Z",
+  "dataset_version": "2026.12.20",
+  "published_at": "2026-12-20T04:59:46Z",
   "minimum_client_version": "0.3.0",
   "publication_status": "development_fixture",
   "source_commit": null,
@@ -36,8 +36,8 @@
     {
       "path": "cities/demo/places.json",
       "city_id": "demo",
-      "bytes": 3381,
-      "sha256": "b706340108ca524e12f57274f51b4e56440caa449894c2376ffecc51e92d7d0d"
+      "bytes": 3516,
+      "sha256": "68fb8f39d4968f2bd9963b8ca420260146e6e9f5037b88857aa030fa81212ebd"
     },
     {
       "path": "cities/demo/zones.json",
@@ -102,8 +102,8 @@
     {
       "path": "cities/shenzhen/places.json",
       "city_id": "shenzhen",
-      "bytes": 12602,
-      "sha256": "07e64a9f04efff70af59781dd4a6b279cf1c97587cb2b2878717ed56178ae685"
+      "bytes": 13220,
+      "sha256": "50834302c7f5e867a1eaba31e32d3981ba577b484475356b4def1a58e254023b"
     },
     {
       "path": "cities/shenzhen/zones.json",
@@ -162,8 +162,8 @@
     {
       "path": "cities/shenzhen/search-index.json",
       "city_id": "shenzhen",
-      "bytes": 7665,
-      "sha256": "64a3a417547112a4dbdbb9bd0b288fd1ad22403f36704348155cde8eacd8fd01"
+      "bytes": 7703,
+      "sha256": "58cbe047d4bea266c9668f56f6bbb7917346c6c2234fec3a18722c2f82c6aecb"
     },
     {
       "path": "media/demo-park-cover.jpg",
@@ -211,7 +211,7 @@
       "path": "cities/index.json",
       "city_id": "",
       "bytes": 493,
-      "sha256": "dcfd832fb25f12aec01c4f7b850c1af89c93dd2386055cc527d82f1615f233e3"
+      "sha256": "bf0a55e3a82a2ffd6d285613ee28fd9b7d98d2061576288738b06b5b8cf2d82a"
     }
   ],
   "redirects": {},

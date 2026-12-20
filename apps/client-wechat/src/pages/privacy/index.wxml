@@ -10,7 +10,8 @@
 
   <view class="pa-section">
     <view class="pa-section-title">我们不收集什么</view>
-    <view class="pa-meta">不要求登录、不收集手机号、不采集微信身份标识、不申请定位权限、不接入统计 SDK。</view>
+    <view class="pa-meta">不要求登录、不收集手机号、不采集微信身份标识、不接入统计 SDK、不请求后台定位。</view>
+    <view class="pa-meta">只有你在探索页主动点击「按距离排序」时，才会向你要一次位置：坐标只用于当场算距离，不保存、不上传、不进入导出。</view>
   </view>
 
   <view class="pa-section">

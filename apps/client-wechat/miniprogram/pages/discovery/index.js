@@ -9,6 +9,18 @@ const CONCLUSION_LABELS = {
   conflict: "规则冲突",
 };
 const CONCLUSIONS = Object.keys(CONCLUSION_LABELS);
+
+function distanceText(from, to) {
+  if (!from || !to) return null;
+  const rad = Math.PI / 180;
+  const dLat = (to.lat - from.lat) * rad;
+  const dLng = (to.lng - from.lng) * rad;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(from.lat * rad) * Math.cos(to.lat * rad) * Math.sin(dLng / 2) ** 2;
+  const km = 2 * 6371 * Math.asin(Math.sqrt(a));
+  return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1) + " km";
+}
 const STATUSES = {
   allowed: "MATCH",
   conditional: "CONDITIONAL",
@@ -31,6 +43,7 @@ Page({
     cat: "all",
     recent: [],
     records: [],
+    sortByDistance: false,
     cats: [
       { key: "all", label: "全部" },
       { key: "restaurant", label: "餐饮" },
@@ -110,12 +123,34 @@ Page({
         (!status || place.answers.some((row) => row.status === status)) &&
         (cat === "all" || place.categoryKey === cat),
     );
-    const places = rows.map((place) => {
+    const here = this.here;
+    const ordered =
+      this.data.sortByDistance && here
+        ? [...rows]
+            .map((place) => ({
+              place,
+              away:
+                place.latitude != null
+                  ? distanceText(here, { lat: place.latitude, lng: place.longitude })
+                  : null,
+            }))
+            .filter((entry) => entry.away !== null)
+            .sort((a, b) => {
+              const km = (t) => (t.endsWith("km") ? parseFloat(t) : parseInt(t, 10) / 1000);
+              return km(a.away) - km(b.away);
+            })
+            .map((entry) => entry.place)
+        : rows;
+    const places = ordered.map((place) => {
       const matches = status ? place.answers.filter((row) => row.status === status) : place.answers;
       const first = matches.find((row) => row.status !== "UNKNOWN") || matches[0];
       return {
         ...place,
         fav: core.isFavorite(place.id),
+        distanceText:
+          here && place.latitude != null
+            ? distanceText(here, { lat: place.latitude, lng: place.longitude })
+            : null,
         first: first || null,
         additional: matches.find((row) => row.status !== first.status) || null,
       };
@@ -150,6 +185,24 @@ Page({
   onAreaChange(event) {
     const area = this.data.areas[Number(event.detail.value)];
     core.setSearchArea(area.id || null).then(() => this.refresh());
+  },
+  toggleNearby() {
+    if (this.data.sortByDistance) {
+      this.here = null;
+      this.setData({ sortByDistance: false });
+      this.applyFilter();
+      return;
+    }
+    // 只在用户主动点击时读一次定位，坐标只留在内存，不写入任何存储。
+    wx.getLocation({
+      type: "gcj02",
+      success: (res) => {
+        this.here = { lat: res.latitude, lng: res.longitude };
+        this.setData({ sortByDistance: true });
+        this.applyFilter();
+      },
+      fail: () => wx.showToast({ title: "未授权定位，仍按默认顺序", icon: "none" }),
+    });
   },
   pickCat(event) {
     this.setData({ cat: event.currentTarget.dataset.key || "all" });

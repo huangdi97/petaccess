@@ -1,6 +1,6 @@
 {
   "schema_version": "petaccess-public/1",
-  "dataset_version": "2026.12.19",
+  "dataset_version": "2026.12.20",
   "cities": [
     {
       "city_id": "demo",

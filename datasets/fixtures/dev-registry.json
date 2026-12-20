@@ -3722,14 +3722,15 @@
         "administrative_area_id": "sz-nanshan",
         "administrative_area_name": "南山区",
         "category": "mall",
-        "address": null,
+        "address": "南山区文心五路33号",
         "location": {
           "lat": 22.520192,
           "lng": 113.93017
         },
         "coordinate_source": "sz-src-osm-nominatim-coastal-city",
         "lifecycle_status": "open",
-        "updated_at": "2026-12-20T00:00:00"
+        "updated_at": "2026-12-20T00:00:00",
+        "opening_hours": null
       },
       "zones": [],
       "rules": [],

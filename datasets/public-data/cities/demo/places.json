@@ -16,6 +16,7 @@
     "administrative_area_name": "演示甲区",
     "category": "park",
     "address": "演示甲区示例路 1 号（虚构地址）",
+    "opening_hours": null,
     "location": {
       "lat": 31.2304,
       "lng": 121.4737
@@ -40,6 +41,7 @@
     "administrative_area_name": "演示乙区",
     "category": "mall",
     "address": "演示乙区示例大道 88 号（虚构地址）",
+    "opening_hours": null,
     "location": null,
     "coordinate_source": null,
     "lifecycle_status": "open",
@@ -62,6 +64,7 @@
     "administrative_area_name": "演示甲区",
     "category": "restaurant",
     "address": "演示甲区示例路 27 号（虚构地址）",
+    "opening_hours": null,
     "location": {
       "lat": 31.2355,
       "lng": 121.4792
@@ -86,6 +89,7 @@
     "administrative_area_name": "演示丙区",
     "category": "mall",
     "address": "演示丙区滨江路 5 号（虚构地址）",
+    "opening_hours": null,
     "location": {
       "lat": 31.2262,
       "lng": 121.4661
@@ -110,6 +114,7 @@
     "administrative_area_name": "演示乙区",
     "category": "transit",
     "address": "演示乙区示例大道与示例路口（虚构）",
+    "opening_hours": null,
     "location": {
       "lat": 31.2402,
       "lng": 121.4705

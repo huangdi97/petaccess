@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T04:53:12.922Z",
-  "base": "http://127.0.0.1:4491",
+  "generated_at": "2026-12-20T05:02:42.759Z",
+  "base": "http://127.0.0.1:4495",
   "dataset_version": null,
   "checks": 83,
   "failed": 0,
@@ -397,7 +397,7 @@
     {
       "check": "E:reload while offline still serves the shell",
       "ok": true,
-      "detail": "PetAccess\n虚构测试数据\n数据版本 2026.12.19\n演示城市（虚构）\n演示城市（虚构） · 5 个场所\n深圳 · 22 个场所\n去哪里？\n\n去之前"
+      "detail": "PetAccess\n虚构测试数据\n数据版本 2026.12.20\n演示城市（虚构）\n演示城市（虚构） · 5 个场所\n深圳 · 22 个场所\n去哪里？\n\n去之前"
     }
   ]
 }

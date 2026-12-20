@@ -14,6 +14,7 @@
     "administrative_area_name": "南山区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.524489,
       "lng": 113.987998
@@ -36,6 +37,7 @@
     "administrative_area_name": "福田区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.511818,
       "lng": 114.034732
@@ -58,6 +60,7 @@
     "administrative_area_name": "福田区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.572111,
       "lng": 114.03769
@@ -80,6 +83,7 @@
     "administrative_area_name": "福田区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.556628,
       "lng": 114.053239
@@ -103,6 +107,7 @@
     "administrative_area_name": "福田区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.558213,
       "lng": 114.035704
@@ -123,6 +128,7 @@
     "administrative_area_name": "光明区",
     "category": "park",
     "address": "光明区入口处长圳社区（宠物游乐场位置，S18）",
+    "opening_hours": null,
     "location": null,
     "coordinate_source": null,
     "lifecycle_status": "open",
@@ -143,6 +149,7 @@
     "administrative_area_name": "罗湖区",
     "category": "park",
     "address": "罗湖区泥岗东路（紧邻主干道的下沉式环岛）",
+    "opening_hours": null,
     "location": null,
     "coordinate_source": null,
     "lifecycle_status": "open",
@@ -162,6 +169,7 @@
     "administrative_area_name": "南山区",
     "category": "park",
     "address": "四海公园东门旁（S20）",
+    "opening_hours": null,
     "location": null,
     "coordinate_source": null,
     "lifecycle_status": "open",
@@ -181,6 +189,7 @@
     "administrative_area_name": "宝安区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.596016,
       "lng": 113.899424
@@ -203,6 +212,7 @@
     "administrative_area_name": "罗湖区",
     "category": "park",
     "address": "近地铁 7 号线洪湖站 B 口（S20）",
+    "opening_hours": null,
     "location": null,
     "coordinate_source": null,
     "lifecycle_status": "open",
@@ -222,6 +232,7 @@
     "administrative_area_name": "福田区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": null,
     "coordinate_source": null,
     "lifecycle_status": "open",
@@ -241,6 +252,7 @@
     "administrative_area_name": "宝安区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": null,
     "coordinate_source": null,
     "lifecycle_status": "open",
@@ -260,6 +272,7 @@
     "administrative_area_name": "龙岗区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": null,
     "coordinate_source": null,
     "lifecycle_status": "open",
@@ -279,6 +292,7 @@
     "administrative_area_name": "罗湖区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.55026,
       "lng": 114.147953
@@ -301,6 +315,7 @@
     "administrative_area_name": "南山区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": null,
     "coordinate_source": null,
     "lifecycle_status": "open",
@@ -320,6 +335,7 @@
     "administrative_area_name": "光明区",
     "category": "park",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.748204,
       "lng": 113.953299
@@ -343,6 +359,7 @@
     "administrative_area_name": "深圳市",
     "category": "transit",
     "address": null,
+    "opening_hours": null,
     "location": null,
     "coordinate_source": null,
     "lifecycle_status": "open",
@@ -362,6 +379,7 @@
     "administrative_area_name": "罗湖区",
     "category": "mall",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.54243,
       "lng": 114.105728
@@ -383,7 +401,8 @@
     "administrative_area_id": "sz-nanshan",
     "administrative_area_name": "南山区",
     "category": "mall",
-    "address": null,
+    "address": "南山区文心五路33号",
+    "opening_hours": null,
     "location": {
       "lat": 22.520192,
       "lng": 113.93017
@@ -404,6 +423,7 @@
     "administrative_area_name": "南山区",
     "category": "mall",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.54042,
       "lng": 113.97058
@@ -426,6 +446,7 @@
     "administrative_area_name": "南山区",
     "category": "mall",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.514823,
       "lng": 113.920724
@@ -446,6 +467,7 @@
     "administrative_area_name": "罗湖区",
     "category": "mall",
     "address": null,
+    "opening_hours": null,
     "location": {
       "lat": 22.542268,
       "lng": 114.115189

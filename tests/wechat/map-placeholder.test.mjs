@@ -22,7 +22,11 @@ test("the mini program map converts WGS-84 to GCJ-02 before drawing", () => {
 test("a fictional city never draws on the real basemap", () => {
   const js = read("apps/client-wechat/src/pages/map/index.js");
   assert.match(js, /state\.cityId === "demo"/, "the demo city is excluded explicitly");
-  assert.match(js, /iconPath: `\/placeholders\/marker-\$\{tone\(row\)\}\.png`/, "pins are coloured by verdict");
+  assert.match(
+    js,
+    /iconPath: `\/placeholders\/marker-\$\{tone\(row\)\}\.png`/,
+    "pins are coloured by verdict",
+  );
 });
 
 test("the map page uses the built-in map component and opens a place on tap", () => {
@@ -62,4 +66,18 @@ test("cards fall back to the category placeholder when there is no cover", () =>
   const place = read("apps/client-wechat/src/pages/place/index.wxml");
   assert.match(place, /wx:else class="pa-media-img" src="\{\{placeholder\}\}"/);
   assert.match(place, /示意图 · 暂无实拍头图/);
+});
+
+test("location is read once, on tap, and never on page load", () => {
+  const js = read("apps/client-wechat/src/pages/discovery/index.js");
+  assert.match(js, /toggleNearby\(\)/);
+  assert.match(js, /wx\.getLocation\(/);
+  const onShow = js.slice(js.indexOf("async onShow()"), js.indexOf("async refresh()"));
+  assert.ok(!onShow.includes("getLocation"), "onShow must not read location");
+  assert.ok(!js.includes("setStorageSync"), "coordinates are not stored");
+  const mapJs = read("apps/client-wechat/src/pages/map/index.js");
+  assert.ok(!mapJs.includes("wx.getLocation"), "the map page still never asks for location");
+  const app = JSON.parse(read("apps/client-wechat/src/app/app.json"));
+  assert.ok(app.permission?.["scope.userLocation"]?.desc, "scope.userLocation is declared");
+  assert.ok(app.requiredPrivateInfos?.includes("getLocation"));
 });

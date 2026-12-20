@@ -32,6 +32,6 @@
   </view>
 
   <view class="pa-section">
-    <view class="pa-fine">本小程序不请求手机号、微信登录、头像授权或后台定位；个人数据只保存在本设备。</view>
+    <view class="pa-fine">本小程序不请求手机号、微信登录、头像授权，也不请求后台定位；只有你点「按距离排序」时读取一次位置，用完即弃。个人数据只保存在本设备。</view>
   </view>
 </view>

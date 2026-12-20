@@ -88,6 +88,8 @@ export interface PlaceRecord {
   administrative_area_name: string | null;
   category: PlaceCategory | string;
   address: string | null;
+  /** Free-text opening hours, only when a source states them. */
+  opening_hours?: string | null;
   location: PlaceLocation | null;
   /** Where the coordinate came from. Required whenever `location` is present. */
   coordinate_source: string | null;

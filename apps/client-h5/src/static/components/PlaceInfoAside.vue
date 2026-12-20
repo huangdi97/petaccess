@@ -25,6 +25,10 @@ const lifecycle: Record<string, string> = {
         <dt>地址</dt>
         <dd>{{ bundle.place.address ?? "未收录" }}</dd>
       </div>
+      <div>
+        <dt>营业时间</dt>
+        <dd>{{ bundle.place.opening_hours ?? "未收录" }}</dd>
+      </div>
       <div v-if="bundle.place.aliases.length">
         <dt>别名</dt>
         <dd>{{ bundle.place.aliases.join(" · ") }}</dd>

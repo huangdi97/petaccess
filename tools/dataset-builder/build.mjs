@@ -383,6 +383,7 @@ function projectPlace(place) {
     administrative_area_name: place.administrative_area_name ?? null,
     category: place.category,
     address: place.address ?? null,
+    opening_hours: place.opening_hours ?? null,
     location: place.location ?? null,
     coordinate_source: place.location ? (place.coordinate_source ?? null) : null,
     lifecycle_status: place.lifecycle_status ?? "open",
