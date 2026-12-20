@@ -18,11 +18,11 @@ const wxml = readFileSync(join(PAGE, "index.wxml"), "utf8");
 const js = readFileSync(join(PAGE, "index.js"), "utf8");
 const core = readFileSync(CORE, "utf8");
 
-test("the search page offers an area picker fed by the city", () => {
-  assert.match(wxml, /range="\{\{areas\}\}"/);
-  assert.match(wxml, /range-key="name"/);
-  assert.match(wxml, /bindchange="onAreaChange"/);
-  assert.match(js, /core\.setSearchArea\(/);
+test("the area chip is gone from discovery and the map; the core still supports it", () => {
+  assert.doesNotMatch(wxml, /range="\{\{areas\}\}"/);
+  const mapWxml = readFileSync(join(REPO, "apps/client-wechat/src/pages/map/index.wxml"), "utf8");
+  assert.doesNotMatch(mapWxml, /range="\{\{areas\}\}"/);
+  assert.match(js, /core\.setSearchArea\(/, "the core API stays available");
 });
 
 test("the verdict filter offers all outcomes and is inert without a context", () => {

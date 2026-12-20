@@ -26,15 +26,12 @@
         <view class="pa-modechip {{isAvoid?'is-on':''}}" bindtap="chooseMode" data-role="personal_coexistence_preference" aria-role="button">避开宠物</view>
         <view class="pa-modechip {{!canFilter?'is-on':''}}" bindtap="chooseMode" data-role="browse_public_facts" aria-role="button">仅浏览</view>
       </view>
-      <view class="pa-query">
+      <view wx:if="{{canFilter}}" class="pa-query">
           <picker wx:if="{{canFilter}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange">
             <view class="pa-qchip">{{animals[animalIndex].label}}<text class="pa-qcaret">▾</text></view>
           </picker>
           <picker wx:if="{{canFilter}}" range="{{actions}}" range-key="label" value="{{actionIndex}}" bindchange="onActionChange">
             <view class="pa-qchip">{{actions[actionIndex].label}}<text class="pa-qcaret">▾</text></view>
-          </picker>
-          <picker range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
-            <view class="pa-qchip">{{areas[areaIndex].name}}<text class="pa-qcaret">▾</text></view>
           </picker>
         </view>
     <scroll-view wx:if="{{canFilter}}" class="pa-status-list" scroll-x enhanced show-scrollbar="{{false}}">
