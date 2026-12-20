@@ -42,19 +42,17 @@
     </view>
     <view wx:if="{{mapNote}}" class="pa-fine">{{mapNote}}</view>
 
-    <view class="pa-grid">
-      <view class="pa-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
-        <view class="pa-card-pic">
-          <image wx:if="{{item.cover}}" class="pa-card-img" src="{{item.cover}}" mode="aspectFill"></image>
-          <image wx:else class="pa-card-img" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
-        </view>
-        <view class="pa-card-body">
-          <view class="pa-card-name">{{item.name}}</view>
-          <view class="pa-card-meta">{{item.area}} · {{item.category}}{{item.updated ? ' · 更新 ' + item.updated : ''}}</view>
+    <scroll-view scroll-x class="pa-strip" enhanced show-scrollbar="{{false}}">
+      <view class="pa-strip-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
+        <image wx:if="{{item.cover}}" class="pa-strip-pic" src="{{item.cover}}" mode="aspectFill"></image>
+        <image wx:else class="pa-strip-pic" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
+        <view class="pa-strip-body">
+          <view class="pa-strip-name">{{item.name}}</view>
+          <view class="pa-strip-meta">{{item.area}} · {{item.category}}</view>
           <view wx:if="{{item.verdict}}" class="pa-verdict" data-effect="{{item.verdict.status}}">{{item.verdict.name}} · {{item.verdict.label}}</view>
         </view>
       </view>
-    </view>
+    </scroll-view>
     <view wx:if="{{!places.length}}" class="pa-empty">当前筛选下没有场所。</view>
   </view>
 

@@ -459,3 +459,42 @@ page {
 .map-page .pa-scroll {
   padding: 16px 16px 28px;
 }
+
+/* 地图页底部：横向卡片条，不占纵向空间 */
+.pa-strip {
+  white-space: nowrap;
+  margin: 10px 0 4px;
+}
+.pa-strip-card {
+  display: inline-block;
+  width: 148px;
+  margin-right: 10px;
+  vertical-align: top;
+  white-space: normal;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(23, 75, 62, 0.1);
+}
+.pa-strip-pic {
+  display: block;
+  width: 100%;
+  height: 84px;
+}
+.pa-strip-body {
+  padding: 6px 8px 8px;
+}
+.pa-strip-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1b2a24;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pa-strip-meta {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #6b7d75;
+}
