@@ -65,6 +65,11 @@
       </view>
       <view wx:if="{{!places.length}}" class="pa-empty">
         {{reason || '没有符合当前条件的记录，仍有信息待核实。'}}
+        <view class="pa-chips" style="margin-top:10px;justify-content:center">
+          <block wx:for="{{cats}}" wx:key="key">
+            <view wx:if="{{item.count > 0 && item.key !== cat}}" class="pa-chip" data-key="{{item.key}}" bindtap="pickCat">看看{{item.label}}（{{item.count}}）</view>
+          </block>
+        </view>
         <view class="pa-button" bindtap="resetFilters">清空搜索和筛选</view>
       </view>
       <view class="pa-grid" wx:else>
