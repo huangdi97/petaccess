@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T20:07:43.139Z",
-  "base": "http://127.0.0.1:4481",
+  "generated_at": "2026-12-20T04:53:12.922Z",
+  "base": "http://127.0.0.1:4491",
   "dataset_version": null,
   "checks": 83,
   "failed": 0,
@@ -27,7 +27,7 @@
     {
       "check": "A:avoid shows only confirmed restrictions with their zones",
       "ok": true,
-      "detail": "室内营业区 明确禁止/室内 明确禁止"
+      "detail": "室内营业区 限制进入/室内 限制进入"
     },
     {
       "check": "A:leaving avoid restores the neutral gallery",
@@ -190,7 +190,7 @@
     {
       "check": "A:a superseded rule shows the rule that replaced it",
       "ok": true,
-      "detail": "该规则状态：已被新规则取代 · 现行规则：允许 （原为 禁止）"
+      "detail": "该规则状态：已被新规则取代 · 现行规则：允许进入 （原为 限制进入）"
     },
     {
       "check": "A:an upheld dispute shows its correction, and the venue can claim",

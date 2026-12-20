@@ -28,10 +28,10 @@ export const CONDITION_LABELS: Record<string, string> = {
 };
 
 export const EFFECT_LABELS: Record<string, string> = {
-  allowed: "允许",
-  prohibited: "禁止",
-  conditional: "有条件允许",
-  unknown: "信息不足",
+  allowed: "允许进入",
+  prohibited: "限制进入",
+  conditional: "有条件进入",
+  unknown: "资料不足",
 };
 
 export const ACTION_LABELS: Record<string, string> = {

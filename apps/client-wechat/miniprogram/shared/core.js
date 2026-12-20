@@ -102,6 +102,7 @@ __export(index_exports, {
   queryRoleLabel: () => queryRoleLabel,
   randomId: () => randomId,
   readReceipt: () => readReceipt,
+  recentRecords: () => recentRecords,
   recomputeAnswer: () => recomputeAnswer,
   savePet: () => savePet,
   search: () => search,
@@ -1952,17 +1953,17 @@ var ACTION_LIST = RULE_ACTIONS.map((value) => ({
   label: ACTION_LABELS[value]
 }));
 var EFFECT_LABELS = {
-  allowed: "\u5141\u8BB8",
-  prohibited: "\u7981\u6B62",
-  conditional: "\u6709\u6761\u4EF6\u5141\u8BB8",
-  unknown: "\u672A\u77E5\uFF08\u672A\u8986\u76D6\uFF09"
+  allowed: "\u5141\u8BB8\u8FDB\u5165",
+  prohibited: "\u9650\u5236\u8FDB\u5165",
+  conditional: "\u6709\u6761\u4EF6\u8FDB\u5165",
+  unknown: "\u8D44\u6599\u4E0D\u8DB3"
 };
 var STATUS_LABELS = {
-  MATCH: "\u660E\u786E\u5141\u8BB8",
-  CONDITIONAL: "\u6709\u6761\u4EF6\u5141\u8BB8",
-  RESTRICTED: "\u660E\u786E\u7981\u6B62",
-  UNKNOWN: "\u4FE1\u606F\u4E0D\u8DB3",
-  CONFLICT: "\u5DF2\u53D1\u5E03\u89C4\u5219\u51B2\u7A81"
+  MATCH: "\u5141\u8BB8\u8FDB\u5165",
+  CONDITIONAL: "\u6709\u6761\u4EF6\u8FDB\u5165",
+  RESTRICTED: "\u9650\u5236\u8FDB\u5165",
+  UNKNOWN: "\u8D44\u6599\u4E0D\u8DB3",
+  CONFLICT: "\u89C4\u5219\u51B2\u7A81"
 };
 var CATEGORY_LABELS = {
   cafe: "\u5496\u5561\u9986",
@@ -2607,6 +2608,19 @@ function zoneAnswers(bundle) {
       verified: matched.length && matched.every((rule) => rule.last_verified_at) ? matched.map((rule) => rule.last_verified_at).sort()[0].slice(0, 10) : "\u5F85\u6838\u5B9E"
     };
   });
+}
+async function recentRecords(limit = 6) {
+  if (!runtime || !state.cityId) return [];
+  const city = await runtime.publicRepository.loadCity(state.cityId);
+  if (!city) return [];
+  const names = new Map(city.places.map((place) => [place.place_id, place.display_name]));
+  return [...city.reality].sort((a, b) => a.observed_at < b.observed_at ? 1 : -1).slice(0, limit).map((record) => ({
+    id: record.reality_id,
+    placeId: record.place_id,
+    place: names.get(record.place_id) || "\u672A\u77E5\u573A\u6240",
+    date: record.observed_at.slice(0, 10),
+    summary: record.summary
+  }));
 }
 async function discoveryRows(allCity = false) {
   if (!runtime || !state.cityId) return [];

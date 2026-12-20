@@ -36,6 +36,15 @@
   </view>
 
   <view class="pa-section">
+    <view class="pa-section-title">最近查看（{{viewed.length}}）</view>
+    <view wx:if="{{viewed.length === 0}}" class="pa-empty">还没有查看记录。</view>
+    <view class="pa-row" wx:for="{{viewed}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
+      <view class="pa-row-main">{{item.label}}</view>
+      <view class="pa-meta">{{item.city}}</view>
+    </view>
+  </view>
+
+  <view class="pa-section">
     <view class="pa-section-title">本设备数据</view>
     <view class="pa-meta">宠物 {{pets}} · 私人观察 {{observations}} · 草稿 {{drafts}} · 存储 {{storageKind}}</view>
     <view class="pa-button-plain" style="margin-top:8px" bindtap="exportAll">复制我的数据（JSON）</view>

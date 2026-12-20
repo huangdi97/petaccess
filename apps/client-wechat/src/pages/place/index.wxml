@@ -77,6 +77,7 @@
       <view class="pa-button-plain" bindtap="toggleFavorite">{{favorite ? '已收藏' : '收藏'}}</view>
       <view class="pa-button-plain" bindtap="goRecords">记录现场</view>
     </view>
+    <view class="pa-button-plain" bindtap="goMap">在地图上查看</view>
     <view class="pa-button-plain" bindtap="fileDisputePlace">报告不符 / 提出异议</view>
     <view class="pa-button-plain" bindtap="fileClaim">我是管理方，申请认领</view>
   </block>

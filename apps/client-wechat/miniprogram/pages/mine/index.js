@@ -22,6 +22,7 @@ Page({
     favorites: [],
     importText: "",
     watches: [],
+    viewed: [],
     role: "browse_public_facts",
     storageKind: "",
     pets: 0,
@@ -48,6 +49,14 @@ Page({
           state.cities.find((city) => city.city_id === favorite.city_id)?.display_name ||
           "城市待确认",
       })),
+      viewed: (state.history ?? [])
+        .filter((entry) => state.placeNames[entry.place_id])
+        .slice(0, 5)
+        .map((entry) => ({
+          id: entry.place_id,
+          label: state.placeNames[entry.place_id],
+          city: state.cities.find((city) => city.city_id === entry.city_id)?.display_name || "城市待确认",
+        })),
       watches: (state.watches ?? []).map((watch) => ({
         id: watch.place_id,
         label: state.placeNames[watch.place_id] || "查看已关注场所",

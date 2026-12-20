@@ -628,6 +628,24 @@ export function zoneAnswers(bundle: Pick<PlaceBundle, "place" | "zones" | "rules
   });
 }
 
+/** 全市最近的现场记录（探索页「全部记录」用）。 */
+export async function recentRecords(limit = 6) {
+  if (!runtime || !state.cityId) return [];
+  const city = await runtime.publicRepository.loadCity(state.cityId);
+  if (!city) return [];
+  const names = new Map(city.places.map((place) => [place.place_id, place.display_name]));
+  return [...city.reality]
+    .sort((a, b) => (a.observed_at < b.observed_at ? 1 : -1))
+    .slice(0, limit)
+    .map((record) => ({
+      id: record.reality_id,
+      placeId: record.place_id,
+      place: names.get(record.place_id) || "未知场所",
+      date: record.observed_at.slice(0, 10),
+      summary: record.summary,
+    }));
+}
+
 export async function discoveryRows(allCity = false) {
   if (!runtime || !state.cityId) return [];
   const city = await runtime.publicRepository.loadCity(state.cityId);

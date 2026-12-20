@@ -29,10 +29,10 @@ test("the verdict filter offers all outcomes and is inert without a context", ()
   assert.match(wxml, /wx:for="\{\{conclusionLabels\}\}"/);
   for (const [code, label] of [
     ["all", "全部"],
-    ["allowed", "允许"],
-    ["conditional", "有条件"],
-    ["prohibited", "禁止"],
-    ["unknown", "信息不足"],
+    ["allowed", "允许进入"],
+    ["conditional", "有条件进入"],
+    ["prohibited", "限制进入"],
+    ["unknown", "资料不足"],
     ["conflict", "规则冲突"],
   ]) {
     assert.ok(js.includes(`${code}: "${label}"`), `${code} must be labelled in Chinese`);

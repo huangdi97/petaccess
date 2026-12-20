@@ -2,10 +2,10 @@ const core = require("../../shared/core.js");
 
 const CONCLUSION_LABELS = {
   all: "全部",
-  allowed: "允许",
-  conditional: "有条件",
-  prohibited: "禁止",
-  unknown: "信息不足",
+  allowed: "允许进入",
+  conditional: "有条件进入",
+  prohibited: "限制进入",
+  unknown: "资料不足",
   conflict: "规则冲突",
 };
 const CONCLUSIONS = Object.keys(CONCLUSION_LABELS);
@@ -30,6 +30,7 @@ Page({
     conclusionCodes: CONCLUSIONS,
     cat: "all",
     recent: [],
+    records: [],
     cats: [
       { key: "all", label: "全部" },
       { key: "restaurant", label: "餐饮" },
@@ -93,6 +94,7 @@ Page({
         .reverse()
         .filter((entry) => state.placeNames[entry.place_id])
         .map((entry) => ({ id: entry.place_id, label: state.placeNames[entry.place_id] })),
+      records: await core.recentRecords(5),
       reason: core.searchReasonText(state.searchReason, state.searchText),
       version: core.datasetInfo().version,
       coverage: city,

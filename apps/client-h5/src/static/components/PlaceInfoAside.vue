@@ -50,7 +50,7 @@ const lifecycle: Record<string, string> = {
         <dd>{{ formatTimestamp(bundle.place.updated_at).slice(0, 10) }}</dd>
       </div>
     </dl>
-    <button type="button" class="pa-secondary" @click="emit('map')">按地区浏览场所</button>
+    <button type="button" class="pa-secondary" @click="emit('map')">在地图上查看</button>
   </aside>
 </template>
 

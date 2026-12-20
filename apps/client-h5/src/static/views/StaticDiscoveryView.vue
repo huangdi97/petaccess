@@ -4,6 +4,7 @@ import { useRouter } from "vue-router";
 import { state } from "../store";
 import HomeHero from "../components/HomeHero.vue";
 import HomePane from "../components/HomePane.vue";
+import RecentRecords from "../components/RecentRecords.vue";
 import QuickEntries from "../components/QuickEntries.vue";
 import SearchFilters from "../components/SearchFilters.vue";
 const router = useRouter();
@@ -28,6 +29,7 @@ const recent = computed(() =>
       <QuickEntries :compact="!browsing" />
       <SearchFilters :brief="browsing" />
       <HomePane :gallery="browsing" />
+      <RecentRecords v-if="browsing" />
       <section v-if="recent.length && browsing" class="recent">
         <h2>最近浏览</h2>
         <button

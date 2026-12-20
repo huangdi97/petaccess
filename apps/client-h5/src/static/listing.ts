@@ -2,11 +2,11 @@ import { evaluate, type QueryContext, type ResultStatus, type Rule } from "@peta
 import type { CityDataset } from "@petaccess/static-data";
 
 export const statuses = {
-  MATCH: { label: "允许", icon: "check", tone: "allowed" },
-  CONDITIONAL: { label: "有条件", icon: "sliders", tone: "conditional" },
-  RESTRICTED: { label: "明确禁止", icon: "close", tone: "restricted" },
+  MATCH: { label: "允许进入", icon: "check", tone: "allowed" },
+  CONDITIONAL: { label: "有条件进入", icon: "sliders", tone: "conditional" },
+  RESTRICTED: { label: "限制进入", icon: "close", tone: "restricted" },
   CONFLICT: { label: "规则冲突", icon: "warning", tone: "conflict" },
-  UNKNOWN: { label: "信息不足", icon: "info", tone: "unknown" },
+  UNKNOWN: { label: "资料不足", icon: "info", tone: "unknown" },
 } as const;
 
 export type AreaAnswer = { name: string; id: string | null; status: ResultStatus };

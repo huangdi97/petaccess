@@ -341,6 +341,12 @@ Page({
     wx.setClipboardData({ data: url });
   },
 
+  goMap() {
+    const app = getApp();
+    app.globalData = app.globalData || {};
+    app.globalData.focusPlace = this.data.placeId;
+    wx.switchTab({ url: "/pages/map/index" });
+  },
   fileDisputePlace() {
     wx.navigateTo({ url: "/pages/dispute/index?place_id=" + this.data.placeId });
   },

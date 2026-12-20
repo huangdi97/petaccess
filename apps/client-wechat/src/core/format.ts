@@ -30,18 +30,18 @@ export const ACTION_LIST: OptionItem<RuleAction>[] = RULE_ACTIONS.map((value) =>
 }));
 
 export const EFFECT_LABELS: Record<string, string> = {
-  allowed: "允许",
-  prohibited: "禁止",
-  conditional: "有条件允许",
-  unknown: "未知（未覆盖）",
+  allowed: "允许进入",
+  prohibited: "限制进入",
+  conditional: "有条件进入",
+  unknown: "资料不足",
 };
 
 export const STATUS_LABELS: Record<string, string> = {
-  MATCH: "明确允许",
-  CONDITIONAL: "有条件允许",
-  RESTRICTED: "明确禁止",
-  UNKNOWN: "信息不足",
-  CONFLICT: "已发布规则冲突",
+  MATCH: "允许进入",
+  CONDITIONAL: "有条件进入",
+  RESTRICTED: "限制进入",
+  UNKNOWN: "资料不足",
+  CONFLICT: "规则冲突",
 };
 
 export const CATEGORY_LABELS: Record<string, string> = {

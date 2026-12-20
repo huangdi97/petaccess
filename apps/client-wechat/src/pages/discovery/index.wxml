@@ -89,6 +89,13 @@
           </view>
         </view>
       </view>
+      <view wx:if="{{records.length}}" class="pa-section pa-records">
+        <view class="pa-section-title">全部记录</view>
+        <view class="pa-row" wx:for="{{records}}" wx:key="id" data-id="{{item.placeId}}" bindtap="openPlace">
+          <view class="pa-row-main">{{item.place}}</view>
+          <view class="pa-meta">{{item.date}} · {{item.summary}}</view>
+        </view>
+      </view>
       <view class="pa-fine">本市收录 {{coverage.place_count}} 个场所，{{coverage.rule_count}} 条规则。快照 {{version}}</view>
     </block>
   </view>

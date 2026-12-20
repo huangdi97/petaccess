@@ -34,6 +34,12 @@ Page({
   async onShow() {
     await getApp().globalData.ready;
     await this.refresh();
+    const focus = getApp().globalData.focusPlace;
+    if (focus) {
+      getApp().globalData.focusPlace = null;
+      const row = this.data.places.find((item) => item.id === focus);
+      if (row) this.setData({ chosen: row });
+    }
   },
 
   async refresh() {

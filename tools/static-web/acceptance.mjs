@@ -81,7 +81,7 @@ const mobile = { width: 390, height: 844 };
   );
   record(
     "A:avoid shows only confirmed restrictions with their zones",
-    answers.some((t) => t.includes("室内")) && answers.every((t) => t.includes("明确禁止")),
+    answers.some((t) => t.includes("室内")) && answers.every((t) => t.includes("限制进入")),
     answers.join("/"),
   );
   await avoid.click();
@@ -698,7 +698,7 @@ const mobile = { width: 390, height: 844 };
   await page.waitForTimeout(900);
   record(
     "A:rows state the verdict for the current context",
-    /允许|有条件|禁止/.test(
+    /允许进入|有条件进入|限制进入/.test(
       (await page.locator(".result-item .status-tag").allInnerTexts()).join(""),
     ),
     "verdict chip",
