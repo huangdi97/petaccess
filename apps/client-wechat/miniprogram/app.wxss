@@ -533,3 +533,26 @@ page {
   border: 1px dashed rgba(23, 75, 62, 0.28);
   border-radius: 999px;
 }
+
+/* 模式三选一：常驻固定条，随时能切回来 */
+.pa-modes-row {
+  display: flex;
+  gap: 6px;
+  margin: 2px 0 4px;
+}
+.pa-modechip {
+  height: 28px;
+  line-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 75, 62, 0.16);
+  background: #ffffff;
+  font-size: 12px;
+  color: #3c4a43;
+}
+.pa-modechip.is-on {
+  background: #174b3e;
+  border-color: #174b3e;
+  color: #ffffff;
+  font-weight: 600;
+}

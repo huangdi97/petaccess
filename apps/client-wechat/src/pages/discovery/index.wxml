@@ -21,7 +21,12 @@
         <view class="pa-submit" bindtap="onSearch" aria-role="button">搜索</view>
       </view>
       <block wx:if="{{ready}}">
-        <view class="pa-query">
+        <view wx:if="{{ready}}" class="pa-modes-row">
+        <view class="pa-modechip {{role==='with_animal'?'is-on':''}}" bindtap="chooseMode" data-role="with_animal" aria-role="button">携宠出行</view>
+        <view class="pa-modechip {{isAvoid?'is-on':''}}" bindtap="chooseMode" data-role="personal_coexistence_preference" aria-role="button">避开宠物</view>
+        <view class="pa-modechip {{!canFilter?'is-on':''}}" bindtap="chooseMode" data-role="browse_public_facts" aria-role="button">仅浏览</view>
+      </view>
+      <view class="pa-query">
           <picker wx:if="{{canFilter}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange">
             <view class="pa-qchip">{{animals[animalIndex].label}}<text class="pa-qcaret">▾</text></view>
           </picker>
@@ -31,7 +36,6 @@
           <picker range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
             <view class="pa-qchip">{{areas[areaIndex].name}}<text class="pa-qcaret">▾</text></view>
           </picker>
-          <view wx:if="{{canFilter}}" class="pa-qreset" bindtap="chooseMode" data-role="browse_public_facts">仅浏览</view>
         </view>
         <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
           <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat" aria-role="button">{{item.label}}</view>
@@ -46,10 +50,6 @@
       <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
       <view wx:if="{{error}}" class="pa-empty">数据加载失败，请重新打开小程序。</view>
       <block wx:elif="{{ready}}">
-        <view class="pa-modes">
-          <view class="pa-mode {{role==='with_animal'?'selected':''}}" bindtap="chooseMode" data-role="with_animal" aria-role="button">携宠出行</view>
-          <view class="pa-mode {{isAvoid?'selected':''}}" bindtap="chooseMode" data-role="personal_coexistence_preference" aria-role="button">避开宠物</view>
-        </view>
         <view class="pa-fine" wx:if="{{isAvoid}}">明示限制无法保证现场没有动物。服务犬另有适用规则。</view>
         <view class="pa-fine" wx:elif="{{!canFilter}}">当前浏览全部公开资料，选择需求后可按准入结论筛选。</view>
         <scroll-view wx:if="{{canFilter}}" class="pa-status-list" scroll-x enhanced show-scrollbar="{{false}}">
