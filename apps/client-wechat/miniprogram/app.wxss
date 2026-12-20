@@ -443,3 +443,21 @@ page {
   margin-top: 6px;
   font-size: 12px;
 }
+
+/* 地图页：顶部（搜索/胶囊/分类/地图）固定，只有下面的场所列表滚动 */
+.pa-page.map-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+.map-page .pa-fixed {
+  flex: none;
+  padding: 0 16px 6px;
+}
+.map-page .pa-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 16px 28px;
+}

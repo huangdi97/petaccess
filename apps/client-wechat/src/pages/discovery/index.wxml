@@ -1,25 +1,27 @@
 <view class="pa-page discovery">
-  <view class="pa-hero">
-    <image class="pa-photo" src="/city-park.jpg" mode="aspectFill" aria-hidden="true"></image>
-    <view class="pa-hero-inner">
-      <view class="pa-flex">
-        <picker range="{{cities}}" value="{{cityIndex}}" bindchange="onCityChange">
-          <view class="pa-frost">{{cityName || '选择城市'}}</view>
-        </picker>
-        <view class="pa-frost" bindtap="goFavorites" aria-role="button">我的收藏</view>
+  <view class="pa-fixed">
+    <view class="pa-hero">
+      <image class="pa-photo" src="/city-park.jpg" mode="aspectFill" aria-hidden="true"></image>
+      <view class="pa-hero-inner">
+        <view class="pa-flex">
+          <picker range="{{cities}}" value="{{cityIndex}}" bindchange="onCityChange">
+            <view class="pa-frost">{{cityName || '选择城市'}}</view>
+          </picker>
+          <view class="pa-frost" bindtap="goFavorites" aria-role="button">我的收藏</view>
+        </view>
+        <view class="pa-headline">去哪里？</view>
+        <view class="pa-subtitle">去之前，先看规则与现场。</view>
       </view>
-      <view class="pa-headline">去哪里？</view>
-      <view class="pa-subtitle">去之前，先看规则与现场。</view>
     </view>
-  </view>
-  <view class="pa-sticky">
-    <view class="pa-search-row">
-      <icon type="search" color="#174b3e" size="17"></icon>
-      <input placeholder="搜索地点、商场、餐厅…" confirm-type="search" value="{{text}}" bindinput="onInput" bindconfirm="onSearch" />
-      <view wx:if="{{text}}" class="pa-clear" bindtap="clearInput" aria-label="清空"><icon type="clear" size="17" color="#687973"></icon></view>
-      <view class="pa-submit" bindtap="onSearch" aria-role="button">搜索</view>
-    </view>
-    <block wx:if="{{ready}}">
+
+    <view class="pa-sticky">
+      <view class="pa-search-row">
+        <icon type="search" color="#174b3e" size="17"></icon>
+        <input placeholder="搜索地点、商场、餐厅…" confirm-type="search" value="{{text}}" bindinput="onInput" bindconfirm="onSearch" />
+        <view wx:if="{{text}}" class="pa-clear" bindtap="clearInput" aria-label="清空"><icon type="clear" size="17" color="#687973"></icon></view>
+        <view class="pa-submit" bindtap="onSearch" aria-role="button">搜索</view>
+      </view>
+      <block wx:if="{{ready}}">
         <view class="pa-pill">
           <picker wx:if="{{canFilter}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange">
             <view class="pa-pill-part">{{animals[animalIndex].label}}</view>
@@ -34,70 +36,79 @@
           </picker>
           <view wx:if="{{canFilter}}" class="pa-pill-reset" bindtap="chooseMode" data-role="browse_public_facts">仅浏览</view>
         </view>
-          <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
+        <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
           <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat" aria-role="button">{{item.label}}</view>
         </scroll-view>
       </block>
-  </view>
-  <view class="pa-sheet">
-    <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
-    <view wx:if="{{error}}" class="pa-empty">数据加载失败，请重新打开小程序。</view>
-    <view wx:elif="{{!ready}}" class="pa-empty">正在读取场所…</view>
-    <block wx:else>
-      <view class="pa-modes">
-        <view class="pa-mode {{role==='with_animal'?'selected':''}}" bindtap="chooseMode" data-role="with_animal" aria-role="button">携宠出行</view>
-        <view class="pa-mode {{isAvoid?'selected':''}}" bindtap="chooseMode" data-role="personal_coexistence_preference" aria-role="button">避开宠物</view>
-      </view>
-      <view class="pa-fine" wx:if="{{isAvoid}}">明示限制无法保证现场没有动物。服务犬另有适用规则。</view>
-      <view class="pa-fine" wx:elif="{{!canFilter}}">当前浏览全部公开资料，选择需求后可按准入结论筛选。</view>
-      <scroll-view wx:if="{{canFilter}}" class="pa-status-list" scroll-x enhanced show-scrollbar="{{false}}">
-        <view class="pa-chip {{conclusion===conclusionCodes[index]?'is-on':''}}" wx:for="{{conclusionLabels}}" wx:key="*this" data-index="{{index}}" bindtap="onConclusion">{{item}}</view>
-      </scroll-view>
-      <view wx:if="{{recent.length}}" class="pa-recent">
-        <view class="pa-fine">最近看过</view>
-        <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
-          <view class="pa-chip" wx:for="{{recent}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">{{item.label}}</view>
+    </view>
+
+    <view class="pa-sheet pa-sheet-head">
+      <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+      <view wx:if="{{error}}" class="pa-empty">数据加载失败，请重新打开小程序。</view>
+      <block wx:elif="{{ready}}">
+        <view class="pa-modes">
+          <view class="pa-mode {{role==='with_animal'?'selected':''}}" bindtap="chooseMode" data-role="with_animal" aria-role="button">携宠出行</view>
+          <view class="pa-mode {{isAvoid?'selected':''}}" bindtap="chooseMode" data-role="personal_coexistence_preference" aria-role="button">避开宠物</view>
+        </view>
+        <view class="pa-fine" wx:if="{{isAvoid}}">明示限制无法保证现场没有动物。服务犬另有适用规则。</view>
+        <view class="pa-fine" wx:elif="{{!canFilter}}">当前浏览全部公开资料，选择需求后可按准入结论筛选。</view>
+        <scroll-view wx:if="{{canFilter}}" class="pa-status-list" scroll-x enhanced show-scrollbar="{{false}}">
+          <view class="pa-chip {{conclusion===conclusionCodes[index]?'is-on':''}}" wx:for="{{conclusionLabels}}" wx:key="*this" data-index="{{index}}" bindtap="onConclusion">{{item}}</view>
         </scroll-view>
-      </view>
-      <view class="pa-flex pa-list-heading">
-        <view class="pa-section-title">附近场所{{sortByDistance ? ' · 距离优先' : ''}}</view>
-        <view class="pa-reset" bindtap="toggleNearby" aria-role="button">{{sortByDistance ? '取消距离' : '按距离排序'}}</view>
-        <view class="pa-reset" bindtap="goSpaces" aria-role="button">查看全部</view>
-      </view>
-      <view wx:if="{{!places.length}}" class="pa-empty">
-        {{reason || '没有符合当前条件的记录，仍有信息待核实。'}}
-        <view class="pa-chips" style="margin-top:10px;justify-content:center">
-          <block wx:for="{{cats}}" wx:key="key">
-            <view wx:if="{{item.count > 0 && item.key !== cat}}" class="pa-chip" data-key="{{item.key}}" bindtap="pickCat">看看{{item.label}}（{{item.count}}）</view>
-          </block>
+        <view wx:if="{{recent.length}}" class="pa-recent">
+          <view class="pa-fine">最近看过</view>
+          <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
+            <view class="pa-chip" wx:for="{{recent}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">{{item.label}}</view>
+          </scroll-view>
         </view>
-        <view class="pa-button" bindtap="resetFilters">清空搜索和筛选</view>
-      </view>
-      <view class="pa-grid" wx:else>
-        <view class="pa-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" data-zone="{{item.first ? item.first.id : ''}}" bindtap="openPlace">
-          <view class="pa-card-pic">
-            <image wx:if="{{item.cover}}" class="pa-card-img" src="{{item.cover}}" mode="aspectFill"></image>
-            <image wx:else class="pa-card-img" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
-            <view class="pa-card-fav" catchtap="toggleFav" data-id="{{item.id}}" aria-role="button" aria-label="收藏">{{item.fav ? '♥' : '♡'}}</view>
-          </view>
-          <view class="pa-card-body">
-            <view class="pa-card-name">{{item.name}}</view>
-            <view class="pa-card-meta">{{item.area}} · {{item.category}}{{item.distanceText ? ' · ' + item.distanceText : ''}}{{item.updated ? ' · 更新 ' + item.updated : ''}}</view>
-            <view wx:if="{{item.first}}" class="pa-verdict" data-effect="{{item.first.status}}">{{item.first.name}} · {{item.first.label}}</view>
-            <view wx:if="{{item.additional}}" class="pa-verdict" data-effect="{{item.additional.status}}">{{item.additional.name}} · {{item.additional.label}}</view>
-            <view wx:if="{{!item.first}}" class="pa-tag">{{item.facts}} 条现行规则</view>
-            <view wx:if="{{item.latest}}" class="pa-observed">最近现场 · {{item.latest}}</view>
-          </view>
+        <view class="pa-flex pa-list-heading">
+          <view class="pa-section-title">附近场所{{sortByDistance ? ' · 距离优先' : ''}}</view>
+          <view class="pa-reset" bindtap="toggleNearby" aria-role="button">{{sortByDistance ? '取消距离' : '按距离排序'}}</view>
+          <view class="pa-reset" bindtap="goSpaces" aria-role="button">查看全部</view>
         </view>
-      </view>
-      <view wx:if="{{records.length}}" class="pa-section pa-records">
-        <view class="pa-section-title">全部记录</view>
-        <view class="pa-row" wx:for="{{records}}" wx:key="id" data-id="{{item.placeId}}" bindtap="openPlace">
-          <view class="pa-row-main">{{item.place}}</view>
-          <view class="pa-meta">{{item.date}} · {{item.summary}}</view>
-        </view>
-      </view>
-      <view class="pa-fine">本市收录 {{coverage.place_count}} 个场所，{{coverage.rule_count}} 条规则。快照 {{version}}</view>
-    </block>
+      </block>
+    </view>
   </view>
+
+  <scroll-view scroll-y class="pa-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="pa-sheet pa-sheet-list">
+      <view wx:if="{{!ready && !error}}" class="pa-empty">正在读取场所…</view>
+      <block wx:if="{{ready}}">
+        <view wx:if="{{!places.length}}" class="pa-empty">
+          {{reason || '没有符合当前条件的记录，仍有信息待核实。'}}
+          <view class="pa-chips" style="margin-top:10px;justify-content:center">
+            <block wx:for="{{cats}}" wx:key="key">
+              <view wx:if="{{item.count > 0 && item.key !== cat}}" class="pa-chip" data-key="{{item.key}}" bindtap="pickCat">看看{{item.label}}（{{item.count}}）</view>
+            </block>
+          </view>
+          <view class="pa-button" bindtap="resetFilters">清空搜索和筛选</view>
+        </view>
+        <view class="pa-grid" wx:else>
+          <view class="pa-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" data-zone="{{item.first ? item.first.id : ''}}" bindtap="openPlace">
+            <view class="pa-card-pic">
+              <image wx:if="{{item.cover}}" class="pa-card-img" src="{{item.cover}}" mode="aspectFill"></image>
+              <image wx:else class="pa-card-img" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
+              <view class="pa-card-fav" catchtap="toggleFav" data-id="{{item.id}}" aria-role="button" aria-label="收藏">{{item.fav ? '♥' : '♡'}}</view>
+            </view>
+            <view class="pa-card-body">
+              <view class="pa-card-name">{{item.name}}</view>
+              <view class="pa-card-meta">{{item.area}} · {{item.category}}{{item.distanceText ? ' · ' + item.distanceText : ''}}{{item.updated ? ' · 更新 ' + item.updated : ''}}</view>
+              <view wx:if="{{item.first}}" class="pa-verdict" data-effect="{{item.first.status}}">{{item.first.name}} · {{item.first.label}}</view>
+              <view wx:if="{{item.additional}}" class="pa-verdict" data-effect="{{item.additional.status}}">{{item.additional.name}} · {{item.additional.label}}</view>
+              <view wx:if="{{!item.first}}" class="pa-tag">{{item.facts}} 条现行规则</view>
+              <view wx:if="{{item.latest}}" class="pa-observed">最近现场 · {{item.latest}}</view>
+            </view>
+          </view>
+        </view>
+        <view wx:if="{{records.length}}" class="pa-section pa-records">
+          <view class="pa-section-title">全部记录</view>
+          <view class="pa-row" wx:for="{{records}}" wx:key="id" data-id="{{item.placeId}}" bindtap="openPlace">
+            <view class="pa-row-main">{{item.place}}</view>
+            <view class="pa-meta">{{item.date}} · {{item.summary}}</view>
+          </view>
+        </view>
+        <view class="pa-fine">本市收录 {{coverage.place_count}} 个场所，{{coverage.rule_count}} 条规则。快照 {{version}}</view>
+      </block>
+    </view>
+  </scroll-view>
 </view>
