@@ -25,6 +25,7 @@ Page({
     areas: [],
     areaIndex: 0,
     markers: [],
+    showMap: false,
     mapCenter: null,
     mapNote: null,
     chosen: null,
@@ -78,13 +79,13 @@ Page({
     const rows = (this.rows || []).filter(
       (row) => this.data.cat === "all" || row.categoryKey === this.data.cat,
     );
-    // 地图不随分类筛选消失：只要这个城市有坐标，底图就一直在；
-    // 分类只影响下方列表，没有该类别时列表给空状态。
+    // 底图不随筛选消失，但点位跟着筛选走：点「餐饮」就只看到餐厅的点。
+    const anyLocated = (this.rows || []).some(
+      (row) => typeof row.latitude === "number" && typeof row.longitude === "number",
+    );
     const located = fictional
       ? []
-      : (this.rows || []).filter(
-          (row) => typeof row.latitude === "number" && typeof row.longitude === "number",
-        );
+      : rows.filter((row) => typeof row.latitude === "number" && typeof row.longitude === "number");
     this.markerRows = located;
     const tone = (row) => {
       const verdict = row.answers.find((item) => item.status !== "UNKNOWN") || row.answers[0];
@@ -120,11 +121,14 @@ Page({
       mapCenter: markers[0]
         ? { latitude: markers[0].latitude, longitude: markers[0].longitude }
         : null,
+      showMap: !fictional && anyLocated,
       mapNote: fictional
         ? "虚构城市不接真实底图，按分类浏览。"
         : markers.length
           ? null
-          : "当前城市还没有带坐标的场所。",
+          : anyLocated
+            ? "该筛选下没有带坐标的场所，换个分类试试。"
+            : "当前城市还没有带坐标的场所。",
       chosen: chosenId ? (places.find((item) => item.id === chosenId) ?? null) : null,
     });
   },

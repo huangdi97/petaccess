@@ -21,19 +21,17 @@
         <view class="pa-submit" bindtap="onSearch" aria-role="button">搜索</view>
       </view>
       <block wx:if="{{ready}}">
-        <view class="pa-pill">
+        <view class="pa-query">
           <picker wx:if="{{canFilter}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange">
-            <view class="pa-pill-part">{{animals[animalIndex].label}}</view>
+            <view class="pa-qchip">{{animals[animalIndex].label}}<text class="pa-qcaret">▾</text></view>
           </picker>
-          <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
           <picker wx:if="{{canFilter}}" range="{{actions}}" range-key="label" value="{{actionIndex}}" bindchange="onActionChange">
-            <view class="pa-pill-part">{{actions[actionIndex].label}}</view>
+            <view class="pa-qchip">{{actions[actionIndex].label}}<text class="pa-qcaret">▾</text></view>
           </picker>
-          <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
           <picker range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
-            <view class="pa-pill-part">{{areas[areaIndex].name}}</view>
+            <view class="pa-qchip">{{areas[areaIndex].name}}<text class="pa-qcaret">▾</text></view>
           </picker>
-          <view wx:if="{{canFilter}}" class="pa-pill-reset" bindtap="chooseMode" data-role="browse_public_facts">仅浏览</view>
+          <view wx:if="{{canFilter}}" class="pa-qreset" bindtap="chooseMode" data-role="browse_public_facts">仅浏览</view>
         </view>
         <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
           <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat" aria-role="button">{{item.label}}</view>

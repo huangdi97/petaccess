@@ -33,7 +33,9 @@ test("the map page uses the built-in map component and opens a place on tap", ()
   const wxml = read("apps/client-wechat/src/pages/map/index.wxml");
   assert.match(wxml, /<map class="pa-map"/);
   assert.match(wxml, /bindmarkertap="onMarkerTap"/);
-  assert.match(wxml, /wx:if="\{\{markers\.length\}\}"/, "no markers means no map box");
+  // 地图本身常驻（showMap 看的是整座城市有没有坐标），点位随筛选变化
+  assert.match(wxml, /wx:if="\{\{showMap\}\}"/, "the map shows whenever the city has coordinates");
+  assert.match(read("apps/client-wechat/src/pages/map/index.js"), /该筛选下没有带坐标的场所/);
   const js = read("apps/client-wechat/src/pages/map/index.js");
   assert.match(js, /onMarkerTap\(event\)/);
   assert.match(js, /wx\.navigateTo\(\{ url: "\/pages\/place\/index\?place_id=" \+ row\.id \}\)/);

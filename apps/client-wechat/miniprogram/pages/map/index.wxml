@@ -8,17 +8,15 @@
         <view wx:if="{{text}}" class="pa-clear" bindtap="clearInput" aria-label="清空"><icon type="clear" size="17" color="#687973"></icon></view>
         <view class="pa-submit" bindtap="onSearch" aria-role="button">搜索</view>
       </view>
-      <view class="pa-pill">
+      <view class="pa-query">
         <picker wx:if="{{canFilter}}" range="{{animals}}" range-key="label" value="{{animalIndex}}" bindchange="onAnimalChange">
-          <view class="pa-pill-part">{{animals[animalIndex].label}}</view>
+          <view class="pa-qchip">{{animals[animalIndex].label}}<text class="pa-qcaret">▾</text></view>
         </picker>
-        <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
         <picker wx:if="{{canFilter}}" range="{{actions}}" range-key="label" value="{{actionIndex}}" bindchange="onActionChange">
-          <view class="pa-pill-part">{{actions[actionIndex].label}}</view>
+          <view class="pa-qchip">{{actions[actionIndex].label}}<text class="pa-qcaret">▾</text></view>
         </picker>
-        <text wx:if="{{canFilter}}" class="pa-pill-dot">·</text>
         <picker range="{{areas}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
-          <view class="pa-pill-part">{{areas[areaIndex].name}}</view>
+          <view class="pa-qchip">{{areas[areaIndex].name}}<text class="pa-qcaret">▾</text></view>
         </picker>
       </view>
     </view>
@@ -30,7 +28,7 @@
     </scroll-view>
     <view class="pa-fine">共 {{places.length}} 个场所{{city ? ' · ' + city : ''}}</view>
 
-    <view wx:if="{{markers.length}}" class="pa-map-wrap">
+    <view wx:if="{{showMap}}" class="pa-map-wrap">
       <map class="pa-map" latitude="{{mapCenter.latitude}}" longitude="{{mapCenter.longitude}}" scale="12" markers="{{markers}}" bindmarkertap="onMarkerTap"></map>
       <view class="pa-legend">
         <view class="pa-legend-item"><view class="pa-dot pa-dot-allowed"></view>允许</view>

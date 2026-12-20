@@ -498,3 +498,38 @@ page {
   font-size: 11px;
   color: #6b7d75;
 }
+
+/* 查询条：三个带箭头的下拉胶囊，比一条长胶囊更清楚哪一段能点 */
+.pa-query {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 2px;
+}
+.pa-qchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(23, 75, 62, 0.14);
+  font-size: 12px;
+  color: #1b2a24;
+}
+.pa-qcaret {
+  font-size: 10px;
+  color: #8aa39a;
+  margin-left: 2px;
+}
+.pa-qreset {
+  height: 30px;
+  line-height: 30px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: #174b3e;
+  border: 1px dashed rgba(23, 75, 62, 0.28);
+  border-radius: 999px;
+}
