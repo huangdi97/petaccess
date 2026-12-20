@@ -23,7 +23,7 @@
   </view>
 
   <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
-    <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}</view>
+    <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat" aria-role="button">{{item.label}}</view>
   </scroll-view>
   <view class="pa-fine">共 {{places.length}} 个场所{{city ? ' · ' + city : ''}}</view>
 
@@ -54,11 +54,11 @@
   </view>
   <view wx:if="{{!places.length}}" class="pa-empty">当前筛选下没有场所。</view>
 
-  <view wx:if="{{chosen}}" class="pa-sheet">
-    <view class="pa-sheet-close" bindtap="closeSheet" aria-label="关闭">×</view>
-    <image class="pa-sheet-pic" src="{{chosen.cover || chosen.placeholder}}" mode="aspectFill"></image>
-    <view class="pa-sheet-body">
-      <view class="pa-sheet-name">{{chosen.name}}</view>
+  <view wx:if="{{chosen}}" class="pa-pick">
+    <view class="pa-pick-close" bindtap="closeSheet" aria-label="关闭">×</view>
+    <image class="pa-pick-pic" src="{{chosen.cover || chosen.placeholder}}" mode="aspectFill"></image>
+    <view class="pa-pick-body">
+      <view class="pa-pick-name">{{chosen.name}}</view>
       <view class="pa-meta">{{chosen.area}} · {{chosen.category}}</view>
       <view wx:if="{{chosen.verdict}}" class="pa-verdict" data-effect="{{chosen.verdict.status}}">{{chosen.verdict.name}} · {{chosen.verdict.label}}</view>
       <view class="pa-button" bindtap="openChosen">查看详情</view>

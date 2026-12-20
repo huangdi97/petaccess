@@ -35,7 +35,7 @@
           <view wx:if="{{canFilter}}" class="pa-pill-reset" bindtap="chooseMode" data-role="browse_public_facts">仅浏览</view>
         </view>
           <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
-          <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}</view>
+          <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat" aria-role="button">{{item.label}}</view>
         </scroll-view>
       </block>
   </view>
@@ -46,7 +46,7 @@
     <block wx:else>
       <view class="pa-modes">
         <view class="pa-mode {{role==='with_animal'?'selected':''}}" bindtap="chooseMode" data-role="with_animal" aria-role="button">携宠出行</view>
-        <view class="pa-mode {{isAvoid?'selected':''}}" bindtap="chooseMode" data-role="personal_coexistence_preference" aria-role="button">希望避开宠物</view>
+        <view class="pa-mode {{isAvoid?'selected':''}}" bindtap="chooseMode" data-role="personal_coexistence_preference" aria-role="button">避开宠物</view>
       </view>
       <view class="pa-fine" wx:if="{{isAvoid}}">明示限制无法保证现场没有动物。服务犬另有适用规则。</view>
       <view class="pa-fine" wx:elif="{{!canFilter}}">当前浏览全部公开资料，选择需求后可按准入结论筛选。</view>
@@ -61,8 +61,8 @@
       </view>
       <view class="pa-flex pa-list-heading">
         <view class="pa-section-title">附近场所{{sortByDistance ? ' · 距离优先' : ''}}</view>
-        <view class="pa-reset" bindtap="toggleNearby">{{sortByDistance ? '取消距离' : '按距离排序'}}</view>
-        <view class="pa-reset" bindtap="goSpaces">查看全部</view>
+        <view class="pa-reset" bindtap="toggleNearby" aria-role="button">{{sortByDistance ? '取消距离' : '按距离排序'}}</view>
+        <view class="pa-reset" bindtap="goSpaces" aria-role="button">查看全部</view>
       </view>
       <view wx:if="{{!places.length}}" class="pa-empty">
         {{reason || '没有符合当前条件的记录，仍有信息待核实。'}}
@@ -78,7 +78,7 @@
           <view class="pa-card-pic">
             <image wx:if="{{item.cover}}" class="pa-card-img" src="{{item.cover}}" mode="aspectFill"></image>
             <image wx:else class="pa-card-img" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>
-            <view class="pa-card-fav" catchtap="toggleFav" data-id="{{item.id}}">{{item.fav ? '♥' : '♡'}}</view>
+            <view class="pa-card-fav" catchtap="toggleFav" data-id="{{item.id}}" aria-role="button" aria-label="收藏">{{item.fav ? '♥' : '♡'}}</view>
           </view>
           <view class="pa-card-body">
             <view class="pa-card-name">{{item.name}}</view>

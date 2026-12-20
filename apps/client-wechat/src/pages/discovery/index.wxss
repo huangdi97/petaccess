@@ -108,8 +108,9 @@
   margin: 12px 0 8px;
 }
 .pa-reset {
-  font-size: 14px;
-  line-height: 44px;
+  font-size: 13px;
+  line-height: 30px;
+  padding: 0 2px;
   color: #174b3e;
   font-weight: 600;
 }
@@ -132,7 +133,7 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: 8px 16px 10px;
+  padding: 8px 16px 12px;
   background: #f8f8f4;
   border-bottom: 1px solid rgba(23, 75, 62, 0.08);
 }
@@ -154,4 +155,8 @@
 .pa-sheet {
   margin-top: 0;
   padding-top: 14px;
+}
+
+.pa-recent {
+  margin: 4px 0 2px;
 }
