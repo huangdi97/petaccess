@@ -76,3 +76,6 @@ coverage.json
 apps/client-h5/src-tauri/tauri.phone-preview.generated.json
 !artifacts/static-local-r1/
 apps/client-h5/dist-static/
+
+# 旧资料归档（设计母版 / 展板 / 旧 zip 包）：只留在本机，不进版本库
+archive/
