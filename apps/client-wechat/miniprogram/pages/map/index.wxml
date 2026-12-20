@@ -22,14 +22,15 @@
         </picker>
       </view>
     </view>
+  </view>
 
+  <view class="pa-scroll">
     <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
       <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat" aria-role="button">{{item.label}}</view>
     </scroll-view>
-<view class="pa-fine">共 {{places.length}} 个场所{{city ? ' · ' + city : ''}}</view>
+    <view class="pa-fine">共 {{places.length}} 个场所{{city ? ' · ' + city : ''}}</view>
 
-    <view wx:if="{{markers.length}}" class="pa-map-wrap {{mapCollapsed ? 'is-small' : ''}}">
-    <view class="pa-map-toggle" bindtap="toggleMap" aria-role="button">{{mapCollapsed ? '展开地图' : '收起地图'}}</view>
+    <view wx:if="{{markers.length}}" class="pa-map-wrap">
       <map class="pa-map" latitude="{{mapCenter.latitude}}" longitude="{{mapCenter.longitude}}" scale="12" markers="{{markers}}" bindmarkertap="onMarkerTap"></map>
       <view class="pa-legend">
         <view class="pa-legend-item"><view class="pa-dot pa-dot-allowed"></view>允许</view>
@@ -41,8 +42,6 @@
     </view>
     <view wx:if="{{mapNote}}" class="pa-fine">{{mapNote}}</view>
 
-  </view>
-  <view class="pa-scroll">
     <view class="pa-grid">
       <view class="pa-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
         <view class="pa-card-pic">
@@ -57,8 +56,8 @@
       </view>
     </view>
     <view wx:if="{{!places.length}}" class="pa-empty">当前筛选下没有场所。</view>
-
   </view>
+
   <view wx:if="{{chosen}}" class="pa-pick">
     <view class="pa-pick-close" bindtap="closeSheet" aria-label="关闭">×</view>
     <image class="pa-pick-pic" src="{{chosen.cover || chosen.placeholder}}" mode="aspectFill"></image>

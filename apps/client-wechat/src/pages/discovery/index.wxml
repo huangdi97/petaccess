@@ -1,19 +1,18 @@
 <view class="pa-page discovery">
-  <view class="pa-fixed">
-    <view class="pa-hero">
-      <image class="pa-photo" src="/city-park.jpg" mode="aspectFill" aria-hidden="true"></image>
-      <view class="pa-hero-inner">
-        <view class="pa-flex">
-          <picker range="{{cities}}" value="{{cityIndex}}" bindchange="onCityChange">
-            <view class="pa-frost">{{cityName || '选择城市'}}</view>
-          </picker>
-          <view class="pa-frost" bindtap="goFavorites" aria-role="button">我的收藏</view>
-        </view>
-        <view class="pa-headline">去哪里？</view>
-        <view class="pa-subtitle">去之前，先看规则与现场。</view>
+  <view class="pa-hero">
+    <image class="pa-photo" src="/city-park.jpg" mode="aspectFill" aria-hidden="true"></image>
+    <view class="pa-hero-inner">
+      <view class="pa-flex">
+        <picker range="{{cities}}" value="{{cityIndex}}" bindchange="onCityChange">
+          <view class="pa-frost">{{cityName || '选择城市'}}</view>
+        </picker>
+        <view class="pa-frost" bindtap="goFavorites" aria-role="button">我的收藏</view>
       </view>
+      <view class="pa-headline">去哪里？</view>
+      <view class="pa-subtitle">去之前，先看规则与现场。</view>
     </view>
-
+  </view>
+  <view class="pa-fixed">
     <view class="pa-sticky">
       <view class="pa-search-row">
         <icon type="search" color="#174b3e" size="17"></icon>
@@ -41,7 +40,10 @@
         </scroll-view>
       </block>
     </view>
+  </view>
 
+  <view class="pa-scroll">
+    <view class="pa-sheet pa-sheet-list">
     <view class="pa-sheet pa-sheet-head">
       <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
       <view wx:if="{{error}}" class="pa-empty">数据加载失败，请重新打开小程序。</view>
@@ -70,8 +72,6 @@
     </view>
   </view>
 
-  <view class="pa-scroll">
-    <view class="pa-sheet pa-sheet-list">
       <view wx:if="{{!ready && !error}}" class="pa-empty">正在读取场所…</view>
       <block wx:if="{{ready}}">
         <view wx:if="{{!places.length}}" class="pa-empty">

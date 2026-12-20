@@ -404,8 +404,8 @@ page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
-  min-height: 34px;
+  height: 32px;
+  min-height: 32px;
   padding: 0 14px;
   margin-right: 8px;
   line-height: 1;
@@ -452,19 +452,10 @@ page {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: 0 16px 6px;
+  padding: 6px 16px 6px;
   background: #f8f8f4;
+  box-shadow: 0 1px 0 rgba(23, 75, 62, 0.08);
 }
 .map-page .pa-scroll {
-  padding: 0 16px 28px;
-}
-/* 上滑后地图收成一条，点「展开地图」再放大 */
-.pa-map-wrap.is-small .pa-map {
-  height: 96px;
-}
-.pa-map-toggle {
-  margin: 4px 0 2px;
-  font-size: 12px;
-  color: #174b3e;
-  text-align: right;
+  padding: 16px 16px 28px;
 }
