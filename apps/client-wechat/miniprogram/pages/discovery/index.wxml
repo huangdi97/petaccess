@@ -70,7 +70,7 @@
     </view>
   </view>
 
-  <scroll-view scroll-y class="pa-scroll" enhanced show-scrollbar="{{false}}">
+  <view class="pa-scroll">
     <view class="pa-sheet pa-sheet-list">
       <view wx:if="{{!ready && !error}}" class="pa-empty">正在读取场所…</view>
       <block wx:if="{{ready}}">
@@ -110,5 +110,5 @@
         <view class="pa-fine">本市收录 {{coverage.place_count}} 个场所，{{coverage.rule_count}} 条规则。快照 {{version}}</view>
       </block>
     </view>
-  </scroll-view>
+  </view>
 </view>

@@ -28,6 +28,7 @@ Page({
     mapCenter: null,
     mapNote: null,
     chosen: null,
+    mapCollapsed: false,
     places: [],
   },
 
@@ -129,6 +130,16 @@ Page({
     });
   },
 
+  onPageScroll(event) {
+    const collapsed = event.scrollTop > 60;
+    if (collapsed !== this.data.mapCollapsed && !this.manualToggle) {
+      this.setData({ mapCollapsed: collapsed });
+    }
+  },
+  toggleMap() {
+    this.manualToggle = true;
+    this.setData({ mapCollapsed: !this.data.mapCollapsed });
+  },
   pickCat(event) {
     this.setData({ cat: event.currentTarget.dataset.key || "all" });
     this.applyView();

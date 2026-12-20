@@ -1,9 +1,5 @@
 .pa-page.discovery {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 0;
+  padding: 0 0 28px;
 }
 .pa-hero {
   position: relative;
@@ -165,13 +161,15 @@
   margin: 4px 0 2px;
 }
 
-/* 顶部固定，只有下面的列表滚动 */
+/* 顶部先随页面滚上去，到顶后粘住；只有下面的列表继续滚 */
 .pa-fixed {
-  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f8f8f4;
 }
 .pa-scroll {
-  flex: 1;
-  min-height: 0;
+  display: block;
 }
 .pa-sheet-head {
   margin-top: 0;

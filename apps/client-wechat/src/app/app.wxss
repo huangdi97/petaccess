@@ -446,18 +446,25 @@ page {
 
 /* 地图页：顶部（搜索/胶囊/分类/地图）固定，只有下面的场所列表滚动 */
 .pa-page.map-page {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 0;
+  padding: 0 0 28px;
 }
 .map-page .pa-fixed {
-  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
   padding: 0 16px 6px;
+  background: #f8f8f4;
 }
 .map-page .pa-scroll {
-  flex: 1;
-  min-height: 0;
   padding: 0 16px 28px;
+}
+/* 上滑后地图收成一条，点「展开地图」再放大 */
+.pa-map-wrap.is-small .pa-map {
+  height: 96px;
+}
+.pa-map-toggle {
+  margin: 4px 0 2px;
+  font-size: 12px;
+  color: #174b3e;
+  text-align: right;
 }
