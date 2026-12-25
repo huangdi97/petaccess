@@ -97,3 +97,28 @@
   color: var(--pa-color-accent);
   z-index: 3;
 }
+
+/* Prototype's three named phases at the top of 记录一次到访. */
+.pa-steps {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--pa-color-text-muted);
+}
+.pa-steps li {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+.pa-steps li.active {
+  border-color: var(--pa-color-accent);
+  background: var(--pa-color-accent-weak);
+  color: var(--pa-color-accent);
+  font-weight: 600;
+}

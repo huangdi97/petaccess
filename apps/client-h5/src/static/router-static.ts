@@ -70,6 +70,18 @@ export const staticRoutes: RouteRecordRaw[] = [
     meta: { title: "消息" },
   },
   {
+    path: "/review",
+    name: "review",
+    component: () => import("./views/StaticReviewView.vue"),
+    meta: { title: "模拟审核台" },
+  },
+  {
+    path: "/claim",
+    name: "claim",
+    component: () => import("./views/StaticClaimView.vue"),
+    meta: { title: "管理方认领与声明" },
+  },
+  {
     path: "/data",
     name: "data",
     component: () => import("./views/StaticDataView.vue"),

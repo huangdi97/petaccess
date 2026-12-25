@@ -133,3 +133,7 @@
   - 参与共建（场所信息侧栏底部）：`我要贡献`（/contribute?place=）、`纠正场所信息`（+kind=correction）、`管理方认领与声明`（切到规则页的认领区）。
   - 锚点 5 项（概览/空间/规则/现场/证据）原本已与原型一致；规则/现场/证据各分区内容沿用现有实现，原型里的「空间四行动矩阵（进入/随行用餐/停留/通过）」尚未补，记为下一步。
 - **回归实测**：`pnpm build:web:static` ok；`pnpm test:static-local` 233 / 0；`acceptance` 114 / 0。
+- **第 4 步尾巴（空间四行动矩阵）—— 本轮完成**：`PlaceAnswerSection.vue` 在「空间」页新增「各区域准入情况」——每个分区一行，按 进入 / 随行用餐 / 停留 / 通过 四项行动分别调用 `evaluate()`；没有动物上下文时全部显示「待确认」（不替用户编造结论）；每区有「查看本区规定」跳到规则页并选中该区。
+- **第 5 步（贡献）—— 部分完成**：`VisitView.vue` 顶部新增原型的三步条 `1 填写记录 / 2 确认送审 / 3 查看回执`（与既有 4 小步并存，`1 / 4` 仍在 `pa-step-progress`）。**未做**：原型 10 种记录类型（现为 5 种：sign / presence / staff / facility / correction）与「经过 / 信息来源 / 公开来源链接」等字段——这些类型受 `@petaccess/storage-adapters` 的 Visit 校验与 `labelOfKind` 枚举约束，扩展需要改存储契约与校验器，未在本次强行扩。
+- **第 6 步（我的空间）—— 本轮完成**：`StaticMineView.vue` 重写为「我的空间 + 本机访客 · 数据仅保留在当前浏览器」；四入口（收藏 / 关注 / 最近查看 / 宠物档案）+ 菜单（我的记录与回执 · 消息与关注更新 · 查询偏好（打开 `QueryDialog`）· 管理方认领与声明 · 模拟审核台 · 用户协议与隐私 · 原型体验说明 · 导出本机个人备份 · 清空体验数据）；新增 `/review`（模拟审核台，`StaticReviewView.vue`）与 `/claim`（管理方认领与声明，`StaticClaimView.vue`）两页；共处偏好复选清单保留在 `#prefs`。
+- **回归实测（本轮）**：`pnpm build:web:static` ok；`pnpm test:static-local` **233 / 0**；`acceptance` **114 / 0**；浏览器逐页确认「我的空间」15 项文案齐全、`/review`、`/claim`、空间矩阵、贡献步骤条均渲染。

@@ -145,3 +145,50 @@
     padding: 14px 12px 2px;
   }
 }
+
+/* 空间 tab: one card per zone, four actions judged separately. */
+.zone-matrix {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 12px;
+  background: var(--pa-color-bg-surface);
+}
+.zone-matrix + .zone-matrix {
+  margin-top: 10px;
+}
+.zone-matrix ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zone-matrix li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.zone-matrix li span {
+  color: var(--pa-color-text-muted);
+}
+.zone-matrix li[data-tone="MATCH"] b {
+  color: var(--pa-color-status-allowed);
+}
+.zone-matrix li[data-tone="CONDITIONAL"] b {
+  color: var(--pa-color-status-conditional);
+}
+.zone-matrix li[data-tone="RESTRICTED"] b,
+.zone-matrix li[data-tone="CONFLICT"] b {
+  color: var(--pa-color-status-restricted);
+}
+.zone-matrix li[data-tone="UNKNOWN"] b {
+  color: var(--pa-color-text-muted);
+}
+.zone-matrix .pa-link {
+  justify-self: start;
+  min-height: 44px;
+}

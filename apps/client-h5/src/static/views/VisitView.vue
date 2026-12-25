@@ -73,6 +73,11 @@ const receiptSummary = computed(() => {
 </script>
 <template>
   <section class="pa-page journal">
+    <ol class="pa-steps" aria-label="记录步骤">
+      <li :class="{ active: !history && !preview }">1　填写记录</li>
+      <li :class="{ active: preview }">2　确认送审</li>
+      <li :class="{ active: history }">3　查看回执</li>
+    </ol>
     <section v-if="choosing" class="pa-intro" aria-labelledby="contrib-title">
       <p class="pa-step-progress" aria-label="当前步骤">1 / 4</p>
       <h1 id="contrib-title">你刚刚发现了什么？</h1>
