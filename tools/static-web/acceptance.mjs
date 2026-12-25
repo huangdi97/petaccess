@@ -862,15 +862,20 @@ const mobile = { width: 390, height: 844 };
   const heading = (await page.locator("#contrib-title").innerText()).trim();
   const options = (await page.locator(".pa-intent").allInnerTexts()).join(" ");
   record(
-    "Contribute:step 1/4 offers the prototype's five discovery options",
+    "Contribute:step 1/4 offers the prototype's ten record types",
     progress === "1 / 4" &&
       heading === "你刚刚发现了什么？" &&
       [
-        "看到新的规则",
-        "在现场看到动物",
-        "工作人员进行了处理",
-        "发现相关设施",
-        "场所信息有疑问",
+        "看到动物",
+        "工作人员回应",
+        "告示与规则变化",
+        "亲身经历",
+        "核对原告示",
+        "与页面不一致",
+        "设施与通道",
+        "纠正场所信息",
+        "新增场所",
+        "异议与隐私反馈",
       ].every((label) => options.includes(label)),
   );
   await page.locator(".pa-intent").first().click();
@@ -878,7 +883,7 @@ const mobile = { width: 390, height: 844 };
   await page.waitForTimeout(200);
   record(
     "Contribute:next step carries the chosen kind into the record form",
-    page.url().includes("kind=sign"),
+    page.url().includes("kind=presence"),
   );
   await context.close();
 }
