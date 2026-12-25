@@ -101,7 +101,10 @@ Page({
       ),
       cats: this.data.cats.map((item) => ({
         ...item,
-        count: item.key === "all" ? all.length : all.filter((row) => row.categoryKey === item.key).length,
+        count:
+          item.key === "all"
+            ? all.length
+            : all.filter((row) => row.categoryKey === item.key).length,
       })),
     });
     this.applyView();

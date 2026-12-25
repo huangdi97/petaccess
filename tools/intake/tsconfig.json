@@ -1,1 +1,10 @@
-{"compilerOptions":{"target":"ES2022","module":"NodeNext","allowJs":true,"noEmit":true,"allowImportingTsExtensions":true},"include":["*.js","*.mjs"]}
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "allowJs": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": ["*.js", "*.mjs"]
+}

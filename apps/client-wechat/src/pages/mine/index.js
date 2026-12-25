@@ -55,7 +55,9 @@ Page({
         .map((entry) => ({
           id: entry.place_id,
           label: state.placeNames[entry.place_id],
-          city: state.cities.find((city) => city.city_id === entry.city_id)?.display_name || "城市待确认",
+          city:
+            state.cities.find((city) => city.city_id === entry.city_id)?.display_name ||
+            "城市待确认",
         })),
       watches: (state.watches ?? []).map((watch) => ({
         id: watch.place_id,

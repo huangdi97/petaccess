@@ -160,13 +160,20 @@
         state.map.on("click", (event) => {
           state.marker?.setPosition(event.lnglat);
           if (!state.marker) {
-            state.marker = new window.AMap.Marker({ position: event.lnglat, anchor: "bottom-center" });
+            state.marker = new window.AMap.Marker({
+              position: event.lnglat,
+              anchor: "bottom-center",
+            });
             state.map.add(state.marker);
           }
           $("confirm").disabled = state.current == null;
-          setStatus(`已取点 ${event.lnglat.getLat().toFixed(6)}, ${event.lnglat.getLng().toFixed(6)}`);
+          setStatus(
+            `已取点 ${event.lnglat.getLat().toFixed(6)}, ${event.lnglat.getLng().toFixed(6)}`,
+          );
         });
-        setStatus(state.places.length ? "地图就绪，选左侧场所后点地图。" : "地图就绪，再载入场所。");
+        setStatus(
+          state.places.length ? "地图就绪，选左侧场所后点地图。" : "地图就绪，再载入场所。",
+        );
       }
 
       function loadPlaces(text) {
@@ -251,7 +258,9 @@
           };
         }
         $("out").value = JSON.stringify(patch, null, 2);
-        setStatus(`导出 ${state.picked.size} 个坐标，复制进 datasets/registry/shenzhen-coords-manual.json`);
+        setStatus(
+          `导出 ${state.picked.size} 个坐标，复制进 datasets/registry/shenzhen-coords-manual.json`,
+        );
       };
     </script>
   </body>

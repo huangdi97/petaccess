@@ -52,7 +52,11 @@ test("shenzhen is a declared city with the expected place count", () => {
   assert.equal(summary.place_count, places.length);
   assert.equal(summary.rule_count, rules.length);
   assert.equal(summary.reality_count, reality.length);
-  assert.equal(places.length, 22, "the imported city ships 22 places (17 from the pack + 5 malls from OpenStreetMap)");
+  assert.equal(
+    places.length,
+    22,
+    "the imported city ships 22 places (17 from the pack + 5 malls from OpenStreetMap)",
+  );
   assert.ok(summary.place_count > 0);
   assert.ok(
     cityIndex.cities.some((city) => city.city_id === CITY),
@@ -85,7 +89,11 @@ test("every shenzhen source URL is http(s) and registered to S1..S30", () => {
     // while the bundle gate forbids duplicate source_id in one city.
     if (/^sz-src-osm-nominatim(?:-[a-z0-9-]+)?$/.test(source.source_id)) {
       // OSM is an extra, openly licensed reference outside the S1..S30 pack.
-      assert.equal(source.rights, "open_license", `${source.source_id} must carry its open licence`);
+      assert.equal(
+        source.rights,
+        "open_license",
+        `${source.source_id} must carry its open licence`,
+      );
       assert.match(source.url ?? "", /^https?:\/\//, `${source.source_id} needs a URL`);
       continue;
     }
@@ -223,7 +231,9 @@ test("no shenzhen place publishes a coordinate it cannot source", () => {
   // One coordinate comes from the pack, seven more were matched by exact name against
   // OpenStreetMap; both carry a coordinate_source. The rest publish null on purpose.
   assert.ok(withCoordinate >= 8, `expected at least 8 sourced coordinates, got ${withCoordinate}`);
-  const fromOsm = places.filter((place) => (place.coordinate_source ?? "").startsWith("sz-src-osm-nominatim"));
+  const fromOsm = places.filter((place) =>
+    (place.coordinate_source ?? "").startsWith("sz-src-osm-nominatim"),
+  );
   assert.ok(fromOsm.length >= 7, "OSM-matched coordinates must name their source");
 });
 

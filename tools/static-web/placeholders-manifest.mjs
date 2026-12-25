@@ -30,10 +30,15 @@ for (const name of files) {
   if (!current || rank < current.rank) byBase.set(base, { file: name, rank });
 }
 
-const manifest = Object.fromEntries([...byBase.entries()].map(([base, value]) => [base, value.file]));
+const manifest = Object.fromEntries(
+  [...byBase.entries()].map(([base, value]) => [base, value.file]),
+);
 const body = `// 由 tools/static-web/placeholders-manifest.mjs 生成，请勿手改。
 // 在 apps/client-h5/public-static/media/placeholders/ 放图后重新 pnpm build:web:static 即可。
 export const PLACEHOLDER_FILES: Record<string, string> = ${JSON.stringify(manifest, null, 2)};
 `;
 writeFileSync(outFile, body, "utf8");
-console.log(`placeholders: ${Object.keys(manifest).length} file(s) -> placeholders.generated.ts`, manifest);
+console.log(
+  `placeholders: ${Object.keys(manifest).length} file(s) -> placeholders.generated.ts`,
+  manifest,
+);

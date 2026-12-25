@@ -168,8 +168,8 @@ export async function boot(
     state.answerStatus = null;
     state.ruleSummary = null;
     state.favorites = snapshot.favorites;
-  state.watches = snapshot.watches ?? [];
-  state.history = snapshot.history ?? [];
+    state.watches = snapshot.watches ?? [];
+    state.history = snapshot.history ?? [];
     state.observations = snapshot.observations;
     state.drafts = snapshot.drafts;
     state.activePetId =
