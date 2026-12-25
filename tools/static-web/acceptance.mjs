@@ -109,6 +109,12 @@ const mobile = { width: 390, height: 844 };
   record("A:spaces lists published places", rowCount > 0, `${rowCount} rows`);
   if (rowCount > 0) {
     await placeRows.first().click();
+    await page.locator(".place-peek").waitFor();
+    record(
+      "A:selecting a row shows the preview card before opening the place",
+      (await page.locator(".place-peek .pa-primary").innerText()).includes("查看场所详情"),
+    );
+    await page.locator(".place-peek .pa-primary").click();
     await page.waitForTimeout(900);
     await shot(page, "web-mobile-03-place");
     const text = await page.locator("main").innerText();
@@ -825,29 +831,26 @@ const mobile = { width: 390, height: 844 };
   );
   await context.close();
 }
-// Desktop home: the prototype's list | map | detail discovery board.
+// Desktop home: the prototype's single column, not the old three-column board.
 {
   const { context, page } = await newPage({ width: 1440, height: 900 }, "HomeDesktop");
   await page.goto(`${base}/static.html`, { waitUntil: "networkidle" });
-  await page.locator(".home-board").waitFor();
-  const list = await page.locator(".board-list").boundingBox();
-  const map = await page.locator(".board-map").boundingBox();
-  const detail = await page.locator(".board-detail").boundingBox();
+  await page.locator(".results-head").waitFor();
+  const board = await page.locator(".home-board").count();
+  const heading = (await page.locator(".results-head").innerText()).trim();
+  const stacked = await page.evaluate(() => {
+    const hero = document.querySelector(".explore").getBoundingClientRect();
+    const list = document.querySelector(".results-head").getBoundingClientRect();
+    return list.top >= hero.bottom - 1;
+  });
   record(
-    "HomeDesktop:home uses the three-column discovery board",
-    Boolean(
-      list &&
-      map &&
-      detail &&
-      list.x + list.width <= map.x + 1 &&
-      map.x + map.width <= detail.x + 1,
-    ),
+    "HomeDesktop:home is the prototype's single column",
+    board === 0 && /附近场所/.test(heading) && stacked,
+    heading.replace(/\s+/g, " "),
   );
-  const second = page.locator(".board-list .result-item").nth(1);
-  const name = (await second.locator("strong").innerText()).trim();
-  await second.click();
-  const shown = (await page.locator(".board-detail .place-peek h2").innerText()).trim();
-  record("HomeDesktop:choosing a result updates the detail card", shown === name, shown);
+  await page.locator(".gallery button").first().click();
+  await page.waitForURL(/#\/place\//, { timeout: 5000 }).catch(() => undefined);
+  record("HomeDesktop:choosing a place opens its page", /#\/place\//.test(page.url()), page.url());
   await context.close();
 }
 // Prototype contribution step 1/4: what did you just discover?

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from "vue";
+import { computed } from "vue";
 import type { PlaceRecord } from "@petaccess/static-data";
 import { useRouter } from "vue-router";
 import { state, runSearch, resetFilters } from "../store";
@@ -11,16 +11,10 @@ import NearbyGrid from "./NearbyGrid.vue";
 defineProps<{ gallery?: boolean }>();
 const router = useRouter();
 const { selection, select } = useSelection();
-const media = window.matchMedia("(min-width: 820px)");
-const wide = ref(media.matches);
-function size() {
-  wide.value = media.matches;
-}
-onMounted(() => media.addEventListener("change", size));
-onUnmounted(() => media.removeEventListener("change", size));
+// The prototype's search page: tapping a row updates the preview card; the
+// card's own button opens the place (both narrow and wide layouts).
 function choose(place: PlaceRecord) {
-  if (wide.value) select(place);
-  else void router.push("/place/" + place.place_id);
+  select(place);
 }
 /** Four distinct empty states: a query miss, a filter, a missing city, a blank query. */
 const emptyState = computed(() => {
@@ -42,8 +36,7 @@ const emptyState = computed(() => {
 <template>
   <div class="results-head">
     <h2>
-      {{ gallery ? "附近场所" : "查询结果" }}
-      <small v-if="!gallery">{{ visiblePlaces.length }} 个场所</small>
+      {{ gallery ? "附近场所" : `共 ${visiblePlaces.length} 个场所` }}
     </h2>
     <button v-if="gallery" @click="router.push('/spaces')">查看全部</button>
     <button v-else @click="router.push('/map')">按区域浏览</button>
@@ -65,8 +58,8 @@ const emptyState = computed(() => {
   </section>
   <NearbyGrid v-else-if="gallery" />
   <div v-else class="split">
-    <SearchResults :selected="wide ? selection?.place_id : undefined" @choose="choose" />
-    <SearchPreview v-if="selection && wide" :place="selection" />
+    <SearchResults :selected="selection?.place_id" @choose="choose" />
+    <SearchPreview v-if="selection" :place="selection" />
   </div>
   <RestaurantLeads />
 </template>

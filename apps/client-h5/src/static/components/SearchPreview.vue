@@ -3,7 +3,7 @@ import { computed } from "vue";
 import type { PlaceRecord } from "@petaccess/static-data";
 import { useRouter } from "vue-router";
 import { state } from "../store";
-import { categoryLabel, actionLabel } from "../labels";
+import { actionLabel } from "../labels";
 import { animalTitle, listings } from "../catalog";
 import ListingBadge from "./ListingBadge.vue";
 import ListingPhoto from "./ListingPhoto.vue";
@@ -13,6 +13,15 @@ const details = computed(() => listings.value[props.place.place_id]);
 const areas = computed(
   () => state.catalog?.zones.filter((z) => z.place_id === props.place.place_id) ?? [],
 );
+// 「最近核验」= the newest last_verified_at among this place's rules. It is an
+// annotation only and never changes the verdict.
+const lastVerified = computed(() => {
+  const dates = (state.catalog?.rules ?? [])
+    .filter((r) => r.place_id === props.place.place_id && r.last_verified_at)
+    .map((r) => String(r.last_verified_at))
+    .sort();
+  return dates.length ? dates[dates.length - 1].slice(0, 10) : "";
+});
 </script>
 <template>
   <aside v-if="details" class="place-peek" :class="{ 'is-sheet': sheet }" aria-label="地点预览">
@@ -20,8 +29,7 @@ const areas = computed(
     <div class="peek-body">
       <h2>{{ place.display_name }}</h2>
       <p>
-        {{ categoryLabel(place.category) }} ·
-        {{ place.address || place.administrative_area_name || "地址待核实" }}
+        {{ place.administrative_area_name || "区域待核" }} · {{ place.address || "地址待核实" }}
       </p>
       <h3>{{ animalTitle }} · {{ actionLabel(state.action) }}</h3>
       <div v-if="details.sections.length" class="answers">
@@ -37,11 +45,10 @@ const areas = computed(
         {{ areas.map((a) => a.display_name).join("、") || "暂未划分区域" }}
       </p>
       <p v-if="details.observed" class="observed">
-        最近现场 · {{ state.placeStats[place.place_id].lastObservedAt?.slice(0, 10) }} ·
-        {{ details.observed }} 条记录
+        最近核验 · {{ lastVerified || "未记录" }}　现场 {{ details.observed }} 条
       </p>
       <button type="button" class="pa-primary" @click="router.push('/place/' + place.place_id)">
-        查看地点详情
+        查看场所详情
       </button>
     </div>
   </aside>

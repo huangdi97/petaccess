@@ -1,21 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { state } from "../store";
 import HomeHero from "../components/HomeHero.vue";
 import HomePane from "../components/HomePane.vue";
-import DesktopHomeBoard from "../components/DesktopHomeBoard.vue";
 import RecentRecords from "../components/RecentRecords.vue";
 import SearchFilters from "../components/SearchFilters.vue";
 import StaticOfflineNotice from "../components/StaticOfflineNotice.vue";
 const router = useRouter();
-const media = window.matchMedia("(min-width: 1100px)");
-const desktop = ref(media.matches);
-function size() {
-  desktop.value = media.matches;
-}
-onMounted(() => media.addEventListener("change", size));
-onUnmounted(() => media.removeEventListener("change", size));
 const browsing = computed(
   () =>
     !(
@@ -34,8 +26,7 @@ const recent = computed(() =>
   <section class="discover">
     <StaticOfflineNotice />
     <HomeHero :compact="!browsing" />
-    <DesktopHomeBoard v-if="desktop && browsing" />
-    <section v-else class="home-content" :class="{ expanded: browsing }">
+    <section class="home-content" :class="{ expanded: browsing }">
       <SearchFilters :brief="browsing" />
       <HomePane :gallery="browsing" />
       <RecentRecords v-if="browsing" />
