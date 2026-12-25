@@ -6,8 +6,10 @@ import type { PlaceBundle } from "../runtime";
 import { actionLabel } from "../labels";
 import {
   activePet,
+  queryAnimal,
   setAction,
   setAnimalChoice,
+  setQueryCount,
   setQueryRole,
   setZone,
   state,
@@ -15,10 +17,13 @@ import {
   type QueryRole,
 } from "../store";
 import { animalTitle, usePlaceDecision } from "./placeDecision";
+import { oldestVerification } from "../freshness";
 
 const props = defineProps<{ bundle: PlaceBundle; expanded: boolean }>();
 defineEmits<{ section: [section: string] }>();
 const { selected, zones } = usePlaceDecision(() => props.bundle);
+/** Age of this place's collected rules, stated as a whole so it cannot be read as one rule's date. */
+const collectedAge = computed(() => oldestVerification(props.bundle.rules));
 const zone = computed(() => zones.value.find((item) => item.zoneId === state.zoneId));
 const previewZones = computed(() =>
   zone.value || (state.answer && selected.value.count)
@@ -31,6 +36,17 @@ const notice = computed(() => {
   if (selected.value.count > 0) return "";
   if (previewZones.value.length) return "";
   return "当前范围没有对应规则，无法判断是否允许。";
+});
+/** The individual facts the evaluator actually used — never a guessed profile. */
+const contextSummary = computed(() => {
+  const animal = queryAnimal.value;
+  if (!animal) return "公开规定 · 未指定个体";
+  const bits = [animalTitle.value];
+  if (animal.weight_kg != null) bits.push(`${animal.weight_kg} kg`);
+  if (animal.shoulder_height_cm != null) bits.push(`肩高 ${animal.shoulder_height_cm} cm`);
+  if (animal.count != null) bits.push(`${animal.count} 只`);
+  if (animal.service_role === "working") bits.push("服役犬");
+  return `按 ${bits.join(" · ")} 求值`;
 });
 </script>
 
@@ -55,9 +71,11 @@ const notice = computed(() => {
       <p v-if="selected.unmet.length">当前未满足{{ selected.unmet.join("、") }}</p>
       <p v-if="selected.disputed">适用规则存在争议，建议向管理方确认。</p>
       <p v-if="notice">{{ notice }}</p>
-      <p v-if="!state.answer" class="pa-scope">公开规定 · 未指定个体</p>
+      <p class="pa-scope">{{ contextSummary }}</p>
+      <p class="pa-scope">本场所收录规则时效 · {{ collectedAge.text }}</p>
       <p v-if="selected.source && !previewZones.length" class="pa-scope">
         {{ selected.source }} · {{ selected.date ? selected.date + " 核验" : "核验日期未记录" }}
+        <template v-if="selected.date"> · {{ selected.verification.text }}</template>
         <template v-if="selected.count > 1"> · 共 {{ selected.count }} 条规则</template>
       </p>
       <p v-if="state.queryRole === 'personal_coexistence_preference'" class="pa-scope">
@@ -104,6 +122,17 @@ const notice = computed(() => {
           <option v-for="action in RULE_ACTIONS" :key="action" :value="action">
             {{ actionLabel(action) }}
           </option>
+        </select>
+      </label>
+      <label v-if="queryAnimal"
+        >数量
+        <select
+          :value="state.queryCount"
+          @change="setQueryCount(Number(($event.target as HTMLSelectElement).value))"
+        >
+          <option :value="1">1 只</option>
+          <option :value="2">2 只</option>
+          <option :value="3">3 只及以上</option>
         </select>
       </label>
       <label

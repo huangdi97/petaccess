@@ -1,16 +1,32 @@
 <view class="pa-page">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
-  <view class="pa-title">贡献记录</view>
-  <view class="pa-lede">先存到本机。主动导出后才能交给维护者核验。</view>
-
   <view class="pa-section" wx:if="{{v}}">
 <block wx:if="{{step === 1}}">
+<view class="pa-step-progress">1 / 4</view>
+<view class="pa-title">你刚刚发现了什么？</view>
+<view class="pa-intent-list">
+  <button wx:for="{{intents}}" wx:key="kind" class="pa-intent {{intent===item.kind?'is-on':''}}" data-kind="{{item.kind}}" bindtap="chooseIntent">
+    <view class="pa-intent-icon">{{item.icon}}</view>
+    <view class="pa-intent-copy">{{item.label}}<view class="pa-meta">{{item.hint}}</view></view>
+  </button>
+</view>
+<view class="pa-button" bindtap="beginIntent" aria-role="button">下一步</view>
+</block>
+<block wx:elif="{{step === 2}}">
+<view class="pa-step-progress">2 / 4</view>
+<view class="pa-title">在哪里、什么时候？</view>
 <picker range="{{places}}" range-key="name" bindchange="onPlaceChange" value="{{placeIndex}}"><view class="pa-row">场所 · {{places[placeIndex].name}}　›</view></picker>
 <picker wx:if="{{leads.length}}" range="{{leads}}" range-key="name" bindchange="chooseLead"><view class="pa-row">深圳餐厅线索 · 仅名录，规则待核实　›</view></picker>
 <input wx:if="{{!placeId}}" placeholder="分店和大致地址" maxlength="130" value="{{v.name}}" data-field="name" bindinput="change"/>
 <view class="pa-button-plain" wx:if="{{leads.length && placeName}}" bindtap="copyPlace">复制地点去地图搜索</view>
 <picker range="{{periods}}" data-field="period" data-list="periods" bindchange="change"><view class="pa-row">时段 · {{v.period}}　›</view></picker>
 <picker mode="date" fields="{{v.period===periods[6]?'month':'day'}}" value="{{v.date}}" data-field="date" bindchange="change"><view class="pa-row">{{v.period===periods[6]?month:v.date}}　›</view></picker>
+<view class="pa-button" bindtap="nextStep" aria-role="button">下一步</view>
+<view class="pa-button-plain" bindtap="prevStep">返回选择</view>
+</block>
+<block wx:elif="{{step === 3}}">
+<view class="pa-step-progress">3 / 4</view>
+<view class="pa-title">记下具体事实</view>
 <view wx:for="{{items}}" wx:key="id" class="pa-section">
 <view class="pa-section-title">记录 {{index+1}}</view>
 <picker range="{{kinds}}" range-key="label" data-index="{{index}}" data-list="kinds" data-field="kind" bindchange="change"><view class="pa-row">类型 · {{item.label}}　›</view></picker>
@@ -27,8 +43,10 @@
 </view>
 <view class="pa-button-plain" bindtap="append">＋ 同次到访再记一项</view>
 <view class="pa-actions-row"><view class="pa-button-plain" bindtap="saveLocal">仅存本机</view><view class="pa-button" bindtap="nextStep">预览送审</view></view>
+<view class="pa-button-plain" bindtap="prevStep">上一步</view>
 </block>
 <block wx:else>
+<view class="pa-step-progress">4 / 4</view>
 <view class="pa-section-title">{{placeName}} · {{v.period===periods[6]?month:v.date}} · {{v.period}}</view>
 <block wx:for="{{items}}" wx:key="id"><view wx:if="{{item.include}}" class="pa-row">{{item.label}} · {{item.answer}} · {{item.zoneLabel}} {{item.area}} · {{item.origin}} · {{item.animal}} {{item.target}} {{item.note}} {{item.source}} {{item.privateOnly?'· 只核查':''}}</view></block>
 <view class="pa-meta"><switch checked="{{allow}}" bindchange="permit"/>允许展示脱敏现场或设施摘要</view>

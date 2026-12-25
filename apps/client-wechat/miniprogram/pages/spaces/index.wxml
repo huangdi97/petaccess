@@ -1,11 +1,21 @@
-<view class="pa-page">
+<view class="pa-page pa-result-anchor">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view wx:if="{{offline && !offlineDismissed}}" class="pa-offline-banner" aria-role="status">
+    <view class="pa-offline-text">{{offlineText}}</view>
+    <view class="pa-offline-action" bindtap="showCached" aria-role="button">查看暂存结果</view>
+  </view>
   <view class="pa-title">空间</view>
   <view class="pa-lede">{{cityName}} · 已收录场所按名称与相关度排列，不按动物出现情况，也不产出评分。</view>
   <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
     <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}</view>
   </scroll-view>
-  <view wx:if="{{places.length === 0}}" class="pa-empty">该分类暂无收录，换一个分类看看。</view>
+  <view wx:if="{{!ready}}" class="pa-skeleton-list" aria-role="status" aria-label="正在读取场所">
+    <view class="pa-skeleton-card" wx:for="{{skeletonCards}}" wx:key="*this">
+      <view class="pa-skeleton pa-skeleton-line w60"><view class="pa-skeleton-sheen"></view></view>
+      <view class="pa-skeleton pa-skeleton-line w80"><view class="pa-skeleton-sheen"></view></view>
+    </view>
+  </view>
+  <view wx:if="{{ready && places.length === 0}}" class="pa-empty">该分类暂无收录，换一个分类看看。</view>
   <view class="pa-row pa-place-card" wx:for="{{places}}" wx:key="id" data-id="{{item.id}}" bindtap="openPlace">
     <image wx:if="{{item.cover}}" class="pa-thumb" src="{{item.cover}}" mode="aspectFill"></image>
         <image wx:else class="pa-thumb" src="{{item.placeholder}}" mode="aspectFill" aria-label="分类示意图"></image>

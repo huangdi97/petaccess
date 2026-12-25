@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { PlaceRecord } from "@petaccess/static-data";
-import { categoryLabel } from "../labels";
+import { categoryLabel, matchedOnLabel } from "../labels";
 import { visiblePlaces, listings } from "../catalog";
 import { state } from "../store";
 import ListingBadge from "./ListingBadge.vue";
@@ -42,6 +42,12 @@ const cards = computed(() =>
           <small v-else>{{
             entry.observed ? "最近现场 · " + stats.lastObservedAt?.slice(0, 10) : "暂无现场记录"
           }}</small>
+          <small
+            v-if="state.searchText.trim() && matchedOnLabel(state.searchMatchedOn[place.place_id])"
+            class="match-hint"
+          >
+            {{ matchedOnLabel(state.searchMatchedOn[place.place_id]) }}
+          </small>
         </span>
       </button>
     </li>
@@ -113,6 +119,10 @@ small {
 }
 small {
   color: var(--pa-color-category-transit);
+}
+small.match-hint {
+  font-size: 14px;
+  color: var(--muted);
 }
 @media (max-width: 420px) {
   .thumb {

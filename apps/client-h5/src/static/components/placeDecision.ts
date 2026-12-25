@@ -3,6 +3,7 @@ import type { ClientAccessAnswer } from "@petaccess/domain-core";
 import { computed } from "vue";
 import { actionLabel, conditionLabel, effectLabel, scopeLabel, speciesLabel } from "../labels";
 import { evaluatePlace, type PlaceBundle } from "../runtime";
+import { oldestVerification } from "../freshness";
 import { activePet, queryAnimal, state } from "../store";
 
 type Condition = NonNullable<PlaceBundle["rules"][number]["conditions"]>[number];
@@ -93,6 +94,7 @@ function describe(bundle: PlaceBundle, zoneId: string | null, answer: ClientAcce
     disputed,
     source: matched.length ? (source?.title ?? "来源未收录") : null,
     date,
+    verification: oldestVerification(matched),
     count: matched.length,
     zoneId,
   };

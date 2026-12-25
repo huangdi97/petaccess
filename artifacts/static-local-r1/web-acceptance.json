@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-20T05:02:42.759Z",
-  "base": "http://127.0.0.1:4495",
+  "generated_at": "2026-12-25T17:01:09.510Z",
+  "base": "http://127.0.0.1:4180",
   "dataset_version": null,
-  "checks": 83,
+  "checks": 114,
   "failed": 0,
-  "cross_origin_requests": 1,
-  "network_requests": 1,
+  "cross_origin_requests": 44,
+  "network_requests": 44,
   "results": [
     {
       "check": "A:static shell renders without any API",
@@ -48,6 +48,10 @@
       "detail": "2 rows"
     },
     {
+      "check": "A:selecting a row shows the preview card before opening the place",
+      "ok": true
+    },
+    {
       "check": "A:place detail renders rules",
       "ok": true
     },
@@ -60,14 +64,19 @@
       "ok": true
     },
     {
-      "check": "A:bottom bar carries four tabs",
+      "check": "A:bottom bar carries five tabs",
       "ok": true,
-      "detail": "4 tabs"
+      "detail": "5 tabs"
     },
     {
-      "check": "A:footer is not a second navigation",
+      "check": "A:footer carries the prototype's two links",
       "ok": true,
-      "detail": "0 buttons"
+      "detail": "2 buttons"
+    },
+    {
+      "check": "A:desktop header has a city switcher",
+      "ok": 1,
+      "detail": "1 city button"
     },
     {
       "check": "A:pet profile stays reachable outside the bar",
@@ -120,27 +129,27 @@
     {
       "check": "A:desktop uses the wide detail layout within its content column",
       "ok": true,
-      "detail": "1072px"
+      "detail": "1244px"
     },
     {
-      "check": "A:desktop content sits in the body column",
+      "check": "A:desktop content column is centered with equal margins",
       "ok": true,
-      "detail": "208/0"
+      "detail": "18/18"
     },
     {
-      "check": "A:desktop navigation is a left sidebar",
+      "check": "A:desktop navigation is the top header with five tabs and three icons",
       "ok": true,
-      "detail": "208px side, tab bar off"
+      "detail": "探索/搜索/地图/贡献/我的 links, icons on"
     },
     {
       "check": "A:mobile navigation is the bottom bar",
       "ok": true,
-      "detail": "tab bar on, sidebar off"
+      "detail": "tab bar on, top nav off"
     },
     {
-      "check": "A:tabs follow the product: 首页 / 地图 / 贡献 / 我的",
+      "check": "A:tabs follow the prototype: 探索 / 搜索 / 地图 / 贡献 / 我的",
       "ok": true,
-      "detail": "首页/地图/贡献/我的"
+      "detail": "探索/搜索/地图/贡献/我的"
     },
     {
       "check": "A:search page lists nothing until you ask",
@@ -375,6 +384,38 @@
       "ok": true
     },
     {
+      "check": "MapDesktop:list, map and selected card form three non-overlapping columns",
+      "ok": true
+    },
+    {
+      "check": "HomeDesktop:home is the prototype's single column",
+      "ok": true,
+      "detail": "附近场所 查看全部"
+    },
+    {
+      "check": "HomeDesktop:choosing a place opens its page",
+      "ok": true,
+      "detail": "http://127.0.0.1:4180/static.html#/place/11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "check": "Contribute:step 1/4 offers the prototype's five discovery options",
+      "ok": true
+    },
+    {
+      "check": "Contribute:next step carries the chosen kind into the record form",
+      "ok": true
+    },
+    {
+      "check": "Reality:timeline offers the prototype's four filters",
+      "ok": true,
+      "detail": "全部/动物观察/工作人员回应/设施相关"
+    },
+    {
+      "check": "Reality:filtering narrows the timeline and keeps day headings",
+      "ok": true,
+      "detail": "3 → 1"
+    },
+    {
       "check": "B:pets page is reachable without login",
       "ok": true
     },
@@ -397,7 +438,115 @@
     {
       "check": "E:reload while offline still serves the shell",
       "ok": true,
-      "detail": "PetAccess\n虚构测试数据\n数据版本 2026.12.20\n演示城市（虚构）\n演示城市（虚构） · 5 个场所\n深圳 · 22 个场所\n去哪里？\n\n去之前"
+      "detail": "PetAccess\n演示城市（虚构）\n数据版本 2026.12.20\n虚构测试数据，仅供体验\n查看数据版本\n当前处于离线状态 · 显示已下载的数据快照 （202"
+    },
+    {
+      "check": "E:offline state names the downloaded snapshot, not a false cache age",
+      "ok": true,
+      "detail": "当前处于离线状态 · 显示已下载的数据快照 （2026.12.20，发布于 2026-12-20） 查看暂存结果"
+    },
+    {
+      "check": "E:view cached results clears the offline banner",
+      "ok": true
+    },
+    {
+      "check": "F:place aside lists the key spaces",
+      "ok": true,
+      "detail": "2 zones"
+    },
+    {
+      "check": "F:key space links open the spaces tab",
+      "ok": true,
+      "detail": "空间"
+    },
+    {
+      "check": "F:facilities read as Chinese labels, not raw enum codes",
+      "ok": true,
+      "detail": "还需要什么条件 直饮水点 · 日落剧场附近直饮水点 · 供人饮用 直饮水供水点，供人使用。设施牌原本只写「讲公德，禁洗手、吐痰」，未提宠物（S10）。 提示牌 · 全场所 · 游客"
+    },
+    {
+      "check": "F:preference checkboxes follow the design system",
+      "ok": true,
+      "detail": "{\"appearance\":\"none\",\"width\":26,\"checked\":true}"
+    },
+    {
+      "check": "F:four-step wizard labels do not wrap or overflow",
+      "ok": true,
+      "detail": "{\"count\":4,\"overflow\":0,\"firstHeight\":53}"
+    },
+    {
+      "check": "F:map legend carries the five verdicts",
+      "ok": true,
+      "detail": "允许进入/有条件进入/限制进入/资料不足/规则冲突"
+    },
+    {
+      "check": "F:map legend links to the method notes",
+      "ok": true
+    },
+    {
+      "check": "F:mobile cover caption stays one readable line",
+      "ok": true,
+      "detail": "{\"x\":16,\"y\":385,\"width\":249.65625,\"height\":21}"
+    },
+    {
+      "check": "F:search loading shows skeleton cards",
+      "ok": true,
+      "detail": "3 cards"
+    },
+    {
+      "check": "G:browsing verdict states no individual context",
+      "ok": true,
+      "detail": "公开规定 · 未指定个体"
+    },
+    {
+      "check": "G:with-animal verdict names the query facts",
+      "ok": true,
+      "detail": "按 普通犬 · 1 只 求值"
+    },
+    {
+      "check": "G:progressive count control is present",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "G:count feeds the evaluator context summary",
+      "ok": true,
+      "detail": "按 普通犬 · 3 只 求值"
+    },
+    {
+      "check": "G:verdict cites verification age, not just a date",
+      "ok": true,
+      "detail": "本场所收录规则时效 · 距今 72 天"
+    },
+    {
+      "check": "G:query context survives a reload",
+      "ok": true,
+      "detail": "按 普通犬 · 3 只 求值"
+    },
+    {
+      "check": "G:data page publishes withdrawal and integrity facts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "G:data page explains freshness does not change the verdict",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "G:an alias hit is disambiguated in the results",
+      "ok": true,
+      "detail": "按别名或旧名匹配"
+    },
+    {
+      "check": "G:no-match empty state is distinct from other empties",
+      "ok": true,
+      "detail": "没有找到这个名称"
+    },
+    {
+      "check": "G:my records summarise receipt status",
+      "ok": true,
+      "detail": "共 1 条 · 待审核 0 · 已采纳 0 · 需补充 0 · 已撤回 0 · 仅存本机 1"
     }
   ]
 }

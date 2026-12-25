@@ -5,6 +5,7 @@
  * they never talk to storage, fetch, or the evaluator directly.
  */
 import { computed, reactive } from "vue";
+import { RULE_ACTIONS } from "@petaccess/domain-core";
 import type { AnimalInput, ClientAccessAnswer, RuleAction } from "@petaccess/domain-core";
 import type { CityDataset, PlaceRecord, PublicManifest } from "@petaccess/static-data";
 import type {
@@ -28,6 +29,7 @@ import {
   type RuleSummary,
   type StaticRuntime,
 } from "./runtime";
+import { readQueryPrefs, writeQueryPrefs } from "./query-prefs";
 
 export type QueryRole = "browse_public_facts" | "with_animal" | "personal_coexistence_preference";
 export type AnimalChoice = "profile" | "dog" | "cat" | "service_dog";
@@ -51,12 +53,16 @@ export interface StaticState {
   queryRole: QueryRole;
   animalChoice: AnimalChoice;
   action: RuleAction;
+  /** How many animals the query is about; feeds the evaluator's max_count condition. */
+  queryCount: number;
   zoneId: string | null;
   searchText: string;
   searchCategory: string | null;
   searchAreaId: string | null;
   searchResults: PlaceRecord[];
   searchReason: SearchReason | null;
+  /** Which field matched, per place, so the UI can disambiguate an alias hit. */
+  searchMatchedOn: Record<string, string>;
   /** Cover image path per place, as published in the dataset (media/<file>). */
   covers: Record<string, string>;
   /** Public names per place, so local history can render without storing names. */
@@ -103,12 +109,14 @@ export const state = reactive<StaticState>({
   queryRole: "browse_public_facts",
   animalChoice: "profile",
   action: "enter",
+  queryCount: 1,
   zoneId: null,
   searchText: "",
   searchCategory: null,
   searchAreaId: null,
   searchResults: [],
   searchReason: null,
+  searchMatchedOn: {},
   covers: {},
   placeNames: {},
   placeAreas: [],
@@ -142,13 +150,32 @@ export const activePet = computed<PetProfile | null>(
 export const queryAnimal = computed<AnimalInput | null>(() => {
   if (state.queryRole === "browse_public_facts") return null;
   const choice = state.queryRole === "personal_coexistence_preference" ? "dog" : state.animalChoice;
-  if (choice === "profile" && activePet.value) return animalFromPet(activePet.value);
+  if (choice === "profile" && activePet.value)
+    return animalFromPet(activePet.value, state.queryCount);
   return {
     species: choice === "cat" ? "cat" : "dog",
     service_role: choice === "service_dog" ? "working" : "none",
-    count: 1,
+    count: state.queryCount,
   };
 });
+
+/** Restore the reading context after a reload; validate every stored value. */
+export function restoreQueryPrefs(): void {
+  const prefs = readQueryPrefs();
+  if (prefs.animalChoice && ["profile", "dog", "cat", "service_dog"].includes(prefs.animalChoice))
+    state.animalChoice = prefs.animalChoice as AnimalChoice;
+  if (prefs.action && (RULE_ACTIONS as readonly string[]).includes(prefs.action))
+    state.action = prefs.action as RuleAction;
+  if (prefs.count === 1 || prefs.count === 2 || prefs.count === 3) state.queryCount = prefs.count;
+}
+
+export function persistQueryPrefs(): void {
+  writeQueryPrefs({
+    animalChoice: state.animalChoice,
+    action: state.action,
+    count: state.queryCount,
+  });
+}
 
 export const ruleSummary = computed<RuleSummary>(() =>
   state.bundle
@@ -194,6 +221,7 @@ export async function boot(): Promise<void> {
     state.warnings = runtime.warnings;
     state.storageKind = runtime.storageKind;
     applySnapshot(snapshot);
+    restoreQueryPrefs();
     const preferred =
       snapshot.settings.city_id &&
       manifest.supported_cities.some((city) => city.city_id === snapshot.settings.city_id)

@@ -1,4 +1,5 @@
 const core = require("../../shared/core.js");
+const net = require("../../network.js");
 
 const CATS = [
   { key: "all", label: "全部" },
@@ -30,10 +31,16 @@ Page({
     mapNote: null,
     chosen: null,
     places: [],
+    ready: false,
+    offline: false,
+    offlineText: "",
+    offlineDismissed: false,
+    skeletonCards: [1, 2, 3],
   },
 
   async onShow() {
     await getApp().globalData.ready;
+    net.bindNetwork(this, () => core.datasetInfo());
     await this.refresh();
     const focus = getApp().globalData.focusPlace;
     if (focus) {
@@ -43,14 +50,41 @@ Page({
     }
   },
 
+  onHide() {
+    net.unbindNetwork(this);
+  },
+
+  onUnload() {
+    net.unbindNetwork(this);
+  },
+
+  showCached() {
+    net.showCached(this);
+  },
+
   async refresh() {
     const state = core.getState();
     const all = await core.discoveryRows();
+    const city = state.cityId
+      ? await core.getRuntimeOrNull()?.publicRepository.loadCity(state.cityId)
+      : null;
+    const latestByPlace = {};
+    for (const record of city?.reality ?? []) {
+      const current = latestByPlace[record.place_id];
+      if (!current || record.observed_at > current.date) {
+        latestByPlace[record.place_id] = {
+          date: (record.observed_at || "").slice(0, 10),
+          summary: record.summary || "",
+        };
+      }
+    }
+    this.latestByPlace = latestByPlace;
     const areas = [{ id: "", name: "全部区域" }, ...state.placeAreas];
     const animals = core.queryAnimals();
     const role = state.queryRole;
     this.rows = all;
     this.setData({
+      ready: state.ready,
       banner: state.banner,
       city: state.cities.find((item) => item.city_id === state.cityId)?.display_name || "",
       total: all.length,
@@ -113,6 +147,8 @@ Page({
     const places = rows.map((row) => ({
       ...row,
       verdict: row.answers.find((item) => item.status !== "UNKNOWN") || row.answers[0] || null,
+      latestNote: this.latestByPlace?.[row.id] ?? null,
+      fav: core.isFavorite(row.id),
     }));
     const chosenId = this.data.chosen?.id;
     this.setData({
@@ -172,6 +208,18 @@ Page({
   },
   closeSheet() {
     this.setData({ chosen: null });
+  },
+  async toggleFav() {
+    const row = this.data.chosen;
+    if (!row) return;
+    const added = await core.toggleFavorite(row.id);
+    wx.showToast({ title: added ? "已收藏" : "已取消收藏", icon: "none" });
+    this.applyView();
+  },
+  openChosenReality() {
+    const row = this.data.chosen;
+    if (!row) return;
+    wx.navigateTo({ url: "/pages/place/index?place_id=" + row.id + "&tab=reality" });
   },
   openPlace(event) {
     wx.navigateTo({ url: "/pages/place/index?place_id=" + event.currentTarget.dataset.id });

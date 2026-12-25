@@ -43,6 +43,10 @@ const cafe = demo.places.find((place) => place.category === "restaurant");
 const code = (file) => read("apps/client-wechat/src/" + file + ".js");
 const labels = {};
 runInNewContext(code("app/page-helper"), { module: labels });
+// Pages bind the offline state through app/network.js; load the real module so
+// the harness exercises the same bindNetwork the mini program ships with.
+const network = {};
+runInNewContext(code("app/network"), { module: network });
 function loadPage(page) {
   let instance;
   runInNewContext(code("pages/" + page + "/index"), {
@@ -50,7 +54,12 @@ function loadPage(page) {
       instance = value;
     },
     getApp: () => ({ globalData: { ready: Promise.resolve() } }),
-    require: (name) => (name.includes("page-helper") ? labels.exports : core),
+    require: (name) =>
+      name.includes("page-helper")
+        ? labels.exports
+        : name.includes("network")
+          ? network.exports
+          : core,
   });
   instance.setData = (value, callback) => {
     Object.assign(instance.data, value);
@@ -145,6 +154,9 @@ test("guided contribution picks a place by name and shows its public label", asy
   page.onLoad();
   await page.onShow();
   assert.equal(page.data.places[page.data.placeIndex].name, cafe.display_name);
+  page.chooseIntent({ currentTarget: { dataset: { kind: "presence" } } });
+  page.beginIntent();
+  assert.equal(page.data.step, 2);
   const different = page.data.places.findIndex((place) => place.id !== cafe.place_id);
   page.onPlaceChange({ detail: { value: different } });
   const update = (field, value, list) =>
@@ -157,7 +169,9 @@ test("guided contribution picks a place by name and shows its public label", asy
     detail: { value: false },
   });
   page.nextStep();
-  assert.equal(page.data.step, 2);
+  assert.equal(page.data.step, 3);
+  page.nextStep();
+  assert.equal(page.data.step, 4);
   await page.saveVisit();
   const draft = core.getState().drafts.find((d) => d.visit);
   assert.equal(draft.visit.facts.length, 2);

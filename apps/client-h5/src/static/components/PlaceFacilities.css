@@ -10,3 +10,12 @@
   line-height: 1.55;
   border-bottom: 1px solid var(--pa-color-border-subtle);
 }
+.pa-list-plain strong {
+  font-weight: 600;
+}
+.pa-facility-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--pa-color-text-muted);
+}

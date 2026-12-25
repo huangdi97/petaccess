@@ -4,18 +4,40 @@ import CommunityFeed from "./CommunityFeed.vue";
 import PaIcon from "../../components/ui/PaIcon.vue";
 import PlaceMediaList from "./PlaceMediaList.vue";
 import type { PlaceBundle } from "../runtime";
+import { datasetFileUrl } from "../runtime";
 import { factTypeLabel, formatTimestamp, freshnessLabel } from "../labels";
 
 const props = defineProps<{ bundle: PlaceBundle; preview: boolean }>();
 defineEmits<{ show: [] }>();
 
-const filter = ref("");
+/** Prototype timeline filters: 全部 / 动物观察 / 工作人员回应 / 设施相关. */
+const categories = [
+  { key: "all", label: "全部" },
+  { key: "animal", label: "动物观察" },
+  { key: "staff", label: "工作人员回应" },
+  { key: "facility", label: "设施相关" },
+] as const;
+function categoryOf(type: string): string {
+  if (/animal_present|presence_observed|access_(allowed|denied)|media_report_incident/.test(type))
+    return "animal";
+  if (
+    /staff|condition_enforced|operator_statement|complaint_and_enforcement|enforcement_practice|official_reply/.test(
+      type,
+    )
+  )
+    return "staff";
+  if (/facility|signage|ugc_guide|scope_divergence/.test(type)) return "facility";
+  return "other";
+}
+const filter = ref<string>("all");
 const types: Record<string, string> = {
   observed_animal_present: "动物观察",
   observed_staff_response: "工作人员回应",
   observed_rule_change: "规则变更线索",
 };
-const filters = computed(() => [...new Set(props.bundle.reality.map((item) => item.fact_type))]);
+const hasFilters = computed(
+  () => new Set(props.bundle.reality.map((item) => categoryOf(item.fact_type))).size > 1,
+);
 const dayGroups = computed(() => {
   const groups = new Map<string, PlaceBundle["reality"]>();
   const records = [...props.bundle.reality].sort((a, b) =>
@@ -23,13 +45,33 @@ const dayGroups = computed(() => {
   );
   const visible = props.preview
     ? records.slice(0, 2)
-    : records.filter((item) => !filter.value || filter.value === item.fact_type);
+    : records.filter(
+        (item) => filter.value === "all" || categoryOf(item.fact_type) === filter.value,
+      );
   for (const record of visible) {
     const day = record.observed_at.slice(0, 10);
     groups.set(day, [...(groups.get(day) ?? []), record]);
   }
   return [...groups.entries()].map(([day, items]) => ({ day, items }));
 });
+function dayLabel(day: string): string {
+  const today = new Date();
+  const local = (date: Date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
+      date.getDate(),
+    ).padStart(2, "0")}`;
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+  const prefix = day === local(today) ? "今天 " : day === local(yesterday) ? "昨天 " : "";
+  return prefix + day.slice(5).replace("-", "月") + "日";
+}
+function thumb(recordId: string): string | null {
+  const item = mediaFor(recordId).find(
+    (media) => media.media_type === "image" || Boolean(media.poster_url),
+  );
+  const file = item?.media_type === "image" ? item.url : item?.poster_url;
+  return file ? datasetFileUrl(file) : null;
+}
 
 function zoneName(zoneId: string | null) {
   return props.bundle.zones.find((zone) => zone.zone_id === zoneId)?.display_name ?? "区域未注明";
@@ -63,23 +105,34 @@ function mediaFor(id: string) {
       资料包暂无现场记录，无法据此判断是否有动物出现。
     </p>
     <p v-else-if="!preview" class="pa-scope">现场记录只描述当时所见，不改变准入规则。</p>
-    <label v-if="!preview && filters.length > 1"
-      >记录类型
-      <select v-model="filter">
-        <option value="">全部</option>
-        <option v-for="type in filters" :key="type" :value="type">
-          {{ types[type] || factTypeLabel(type) }}
-        </option>
-      </select>
-    </label>
+    <div
+      v-if="!preview && hasFilters && bundle.reality.length"
+      class="pa-reality-filters"
+      role="group"
+      aria-label="现场记录类型"
+    >
+      <button
+        v-for="cat in categories"
+        :key="cat.key"
+        type="button"
+        :class="{ active: filter === cat.key }"
+        :aria-pressed="filter === cat.key"
+        @click="filter = cat.key"
+      >
+        {{ cat.label }}
+      </button>
+    </div>
     <div v-for="group in dayGroups" :key="group.day" class="pa-day">
-      <h3 class="pa-day-head">{{ group.day }}</h3>
+      <h3 class="pa-day-head">{{ dayLabel(group.day) }}</h3>
       <article v-for="record in group.items" :key="record.reality_id" class="pa-reality">
-        <time :datetime="record.observed_at">{{
-          record.observed_at.slice(11, 16) === "00:00"
-            ? "当日"
-            : record.observed_at.slice(11, 16) || "当日"
-        }}</time>
+        <div class="pa-reality-when">
+          <span class="pa-timeline-dot" aria-hidden="true"></span>
+          <time :datetime="record.observed_at">{{
+            record.observed_at.slice(11, 16) === "00:00"
+              ? "当日"
+              : record.observed_at.slice(11, 16) || "当日"
+          }}</time>
+        </div>
         <div>
           <strong>{{
             record.summary || types[record.fact_type] || factTypeLabel(record.fact_type)
@@ -137,6 +190,13 @@ function mediaFor(id: string) {
             :sources="bundle.sources"
           />
         </div>
+        <img
+          v-if="thumb(record.reality_id)"
+          class="pa-reality-thumb"
+          :src="thumb(record.reality_id) ?? undefined"
+          alt=""
+          loading="lazy"
+        />
       </article>
     </div>
   </section>

@@ -1,6 +1,16 @@
-<view class="pa-page">
+<view class="pa-page pa-result-anchor">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
-  <view wx:if="{{loading}}" class="pa-empty">正在读取场所数据…</view>
+  <view wx:if="{{offline && !offlineDismissed}}" class="pa-offline-banner" aria-role="status">
+    <view class="pa-offline-text">{{offlineText}}</view>
+    <view class="pa-offline-action" bindtap="showCached" aria-role="button">查看暂存结果</view>
+  </view>
+  <view wx:if="{{loading}}" class="pa-skeleton-list" aria-role="status" aria-label="正在读取场所数据">
+    <view class="pa-skeleton-card" wx:for="{{skeletonCards}}" wx:key="*this">
+      <view class="pa-skeleton pa-skeleton-pic"><view class="pa-skeleton-sheen"></view></view>
+      <view class="pa-skeleton pa-skeleton-line w80"><view class="pa-skeleton-sheen"></view></view>
+      <view class="pa-skeleton pa-skeleton-line w60"><view class="pa-skeleton-sheen"></view></view>
+    </view>
+  </view>
   <view wx:elif="{{missing}}">
     <view class="pa-title">场所不可用</view>
     <view class="pa-empty">{{notFoundText}}</view>

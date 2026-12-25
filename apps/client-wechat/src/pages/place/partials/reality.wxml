@@ -1,9 +1,22 @@
     <view id="q-reality" class="pa-section">
       <view class="pa-section-title">最近现场 · 有人亲眼见过吗</view>
       <view wx:if="{{reality.length === 0}}" class="pa-empty">暂无现场记录。没有记录不等于没有动物出现。</view>
-      <view class="pa-row" wx:for="{{reality}}" wx:key="id">
-        <view wx:if="{{index === 0 || item.day !== reality[index - 1].day}}" class="pa-day-head">{{item.day}}</view>
-        <view class="pa-row-main">{{item.summary}}</view>
+      <scroll-view wx:elif="{{hasRealityFilters}}" scroll-x class="pa-reality-filters" enhanced show-scrollbar="{{false}}">
+        <view class="pa-reality-chip {{realityFilter===item.key?'is-on':''}}" wx:for="{{realityCategories}}" wx:key="key" data-key="{{item.key}}" bindtap="pickRealityFilter" aria-role="button">{{item.label}}</view>
+      </scroll-view>
+      <view wx:if="{{!visibleReality.length && reality.length}}" class="pa-empty">该类型暂无现场记录，试试「全部」。</view>
+      <view class="pa-row pa-timeline-row" wx:for="{{visibleReality}}" wx:key="id">
+        <view wx:if="{{item.dayHead}}" class="pa-day-head">{{item.dayLabel}}</view>
+        <view class="pa-timeline-item">
+          <view class="pa-timeline-when">
+            <view class="pa-timeline-dot {{item.dayHead ? 'is-first' : ''}}"></view>
+            <view class="pa-timeline-time">{{item.time}}</view>
+          </view>
+          <view class="pa-timeline-body">
+            <view class="pa-row-main">{{item.summary}}</view>
+            <image wx:if="{{item.thumb}}" class="pa-timeline-thumb" src="{{item.thumb}}" mode="aspectFill"></image>
+          </view>
+        </view>
         <view wx:if="{{item.differs}}" class="pa-observed">现场记录与规则有差异，准入仍以适用规则为准。</view>
         <view class="pa-meta">观察于 {{item.observed}} · {{item.zone}} · {{item.freshness}}</view>
         <view wx:for="{{item.evidence}}" wx:for-item="evidence" wx:key="id" class="pa-evidence">

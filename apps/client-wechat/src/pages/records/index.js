@@ -40,6 +40,14 @@ function newItem(key = "presence") {
 Page({
   data: {
     step: 1,
+    intent: "",
+    intents: [
+      { kind: "sign", label: "看到新的规则", hint: "新告示、准入条件或规则变化", icon: "规" },
+      { kind: "presence", label: "在现场看到动物", hint: "看到动物、所在区域与行为", icon: "宠" },
+      { kind: "staff", label: "工作人员进行了处理", hint: "只写亲耳听到或亲眼看到的处理", icon: "员" },
+      { kind: "facility", label: "发现相关设施", hint: "饮水点、专用电梯或通道", icon: "设" },
+      { kind: "correction", label: "场所信息有疑问", hint: "名称、地址或区域有误", icon: "疑" },
+    ],
     banner: null,
     v: null,
     placeId: "",
@@ -65,11 +73,14 @@ Page({
       requested = getApp().globalData.recordTarget;
     if (!this.data.v || this.data.v.city !== s.cityId || requested) {
       if (requested) delete getApp().globalData.recordTarget;
-      await this.init(requested || { place: s.bundle?.place.place_id, zone: s.zoneId });
+      await this.init(
+        requested || { place: s.bundle?.place.place_id, zone: s.zoneId },
+        requested ? 2 : 1,
+      );
     }
     this.render();
   },
-  async init(target = {}) {
+  async init(target = {}, step = 1) {
     const s = core.getState(),
       city = s.cityId;
     this.city = await core.getRuntimeOrNull().publicRepository.loadCity(city);
@@ -84,9 +95,9 @@ Page({
     f.target = target.target || "";
     v.facts.push(f);
     this.setData({ places, leads: city === "shenzhen" ? core.leads : [] });
-    this.apply(v);
+    this.apply(v, step);
   },
-  apply(v) {
+  apply(v, step = 1) {
     const zones = [
       { zone_id: "", display_name: "不确定或另填" },
       ...this.city.zones.filter((z) => z.place_id === v.place),
@@ -116,7 +127,7 @@ Page({
       placeName: v.place ? this.data.places[placeIndex]?.name : v.name,
       zones,
       rules,
-      step: 1,
+      step,
       allow: false,
       month: v.date.slice(0, 7),
     });
@@ -126,7 +137,7 @@ Page({
     v.place = this.data.places[+event.detail.value].id;
     v.facts = [newItem(v.place ? "presence" : "new")];
     v.name = "";
-    this.apply(v);
+    this.apply(v, this.data.step);
   },
   chooseLead(e) {
     const l = this.data.leads[+e.detail.value],
@@ -134,7 +145,7 @@ Page({
     v.name = l.name + " · " + l.site;
     v.place = "";
     v.facts = [{ ...newItem("new"), answer: "餐厅", source: l.url, origin: "公开公告" }];
-    this.apply(v);
+    this.apply(v, this.data.step);
   },
   copyPlace() {
     wx.setClipboardData({
@@ -156,30 +167,50 @@ Page({
     } else if (field === "target") f.target = val.id;
     else if (field === "date") v.date = val.length === 7 ? val + "-01" : val;
     else (f || v)[field] = val;
-    this.apply(v);
+    this.apply(v, this.data.step);
   },
   append() {
     const v = this.data.v;
     if (v.facts.length < 12) {
       v.facts.push(newItem());
-      this.apply(v);
+      this.apply(v, this.data.step);
     }
   },
   remove(e) {
     const v = this.data.v;
     v.facts.splice(+e.currentTarget.dataset.index, 1);
-    this.apply(v);
+    this.apply(v, this.data.step);
+  },
+  chooseIntent(e) {
+    const kind = e.currentTarget.dataset.kind;
+    if (kind) this.setData({ intent: kind });
+  },
+  beginIntent() {
+    const kind = this.data.intent;
+    if (!kind) {
+      toast("请先选择你刚刚发现了什么");
+      return;
+    }
+    const v = this.data.v;
+    const old = v.facts[0] || newItem(kind);
+    v.facts[0] = { ...newItem(kind), zone: old.zone, area: old.area };
+    this.apply(v, 2);
   },
   nextStep() {
+    if (this.data.step <= 2) {
+      this.setData({ step: 3, allow: false });
+      return;
+    }
     const issue = core.issue(this.data.v, true);
     if (issue) {
       toast(issue);
       return;
     }
-    this.setData({ step: 2, allow: false });
+    this.setData({ step: 4, allow: false });
   },
   prevStep() {
-    this.setData({ step: 1, allow: false });
+    const step = Math.max(1, this.data.step - 1);
+    this.setData(step === 1 ? { step, intent: "", allow: false } : { step, allow: false });
   },
   permit(e) {
     this.setData({ allow: e.detail.value });
@@ -237,7 +268,7 @@ Page({
       return;
     }
     v.revision++;
-    this.apply(v);
+    this.apply(v, 3);
     wx.pageScrollTo({ scrollTop: 0 });
   },
   find(e) {

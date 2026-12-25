@@ -11,6 +11,7 @@ import SearchPreview from "../components/SearchPreview.vue";
 import HomeHero from "../components/HomeHero.vue";
 import SearchFilters from "../components/SearchFilters.vue";
 import PaIcon from "../../components/ui/PaIcon.vue";
+import StaticOfflineNotice from "../components/StaticOfflineNotice.vue";
 import { mapProvider, type MapHandle, type MapMarkerInput } from "../map-provider";
 const chosen = ref<PlaceRecord | null>(null);
 /** Real cities only: a fictional city keeps its schematic and never touches a tile. */
@@ -66,6 +67,13 @@ function tone(id: string) {
   const answer = listings.value[id]?.primary;
   return answer ? statuses[answer.status].tone : "neutral";
 }
+/** Prototype 03: a verdict legend under the map, same five outcomes as the mini program. */
+const legendOrder = ["MATCH", "CONDITIONAL", "RESTRICTED", "UNKNOWN", "CONFLICT"] as const;
+const legend = legendOrder.map((key) => ({
+  key,
+  label: statuses[key].label,
+  tone: statuses[key].tone,
+}));
 watch(visiblePlaces, () => {
   chosen.value = null;
 });
@@ -79,6 +87,7 @@ function choose(place: PlaceRecord) {
 </script>
 <template>
   <section class="atlas" @keydown.esc="chosen = null">
+    <StaticOfflineNotice />
     <HomeHero compact /><RestaurantLeads />
     <button
       class="filter-toggle"
@@ -91,7 +100,9 @@ function choose(place: PlaceRecord) {
       }}<span>{{ visiblePlaces.length }} 个结果</span>
     </button>
     <div id="map-filters" :class="{ expanded }"><SearchFilters /></div>
-    <p v-if="state.searching">正在读取区域…</p>
+    <div v-if="state.searching" class="skeleton-list" role="status" aria-label="正在读取区域">
+      <div v-for="i in 3" :key="i" class="skeleton skeleton--card"></div>
+    </div>
     <p v-else-if="!visiblePlaces.length" role="status">
       当前筛选下没有场所，试试切换区域或重置筛选。
     </p>
@@ -139,17 +150,23 @@ function choose(place: PlaceRecord) {
             {{ entry.name }} · {{ entry.count }}
           </button>
         </section>
-        <div v-if="chosen" class="map-sheet" role="region" aria-label="已选场所">
-          <button class="dismiss" aria-label="关闭预览" @click="chosen = null">
-            <PaIcon name="close" :size="18" />
-          </button>
-          <SearchPreview :place="chosen" sheet />
+        <div v-if="visiblePlaces.length" class="map-status-legend" aria-label="结论图例">
+          <span v-for="item in legend" :key="item.key" class="legend-chip">
+            <i class="legend-dot" :class="item.tone"></i>{{ item.label }}
+          </span>
+          <RouterLink to="/about" class="legend-help">图例说明</RouterLink>
         </div>
       </div>
       <section class="place-list">
         <h2>全部结果 · {{ visiblePlaces.length }}</h2>
         <SearchResults :selected="chosen?.place_id" @choose="choose" />
       </section>
+      <div v-if="chosen" class="map-sheet" role="region" aria-label="已选场所">
+        <button class="dismiss" aria-label="关闭预览" @click="chosen = null">
+          <PaIcon name="close" :size="18" />
+        </button>
+        <SearchPreview :place="chosen" sheet />
+      </div>
     </div>
   </section>
 </template>

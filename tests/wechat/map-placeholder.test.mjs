@@ -84,3 +84,36 @@ test("location is read once, on tap, and never on page load", () => {
   assert.ok(app.permission?.["scope.userLocation"]?.desc, "scope.userLocation is declared");
   assert.ok(app.requiredPrivateInfos?.includes("getLocation"));
 });
+
+test("the map legend uses the prototype's five verdicts and the selected sheet leads with verdict and recent reality", () => {
+  const wxml = read("apps/client-wechat/src/pages/map/index.wxml");
+  for (const label of ["允许进入", "有条件进入", "限制进入", "资料不足", "规则冲突"]) {
+    assert.ok(wxml.includes(label), `legend needs ${label}`);
+  }
+  assert.match(wxml, /pa-pick-verdict/);
+  assert.match(wxml, /最近现场/);
+  assert.match(wxml, /查看地点详情/);
+  const js = read("apps/client-wechat/src/pages/map/index.js");
+  assert.match(js, /latestNote:/);
+  assert.match(js, /toggleFav\(/);
+  assert.match(js, /openChosenReality\(/);
+});
+
+test("the contribution flow starts with the prototype's 1/4 discovery choices", () => {
+  const wxml = read("apps/client-wechat/src/pages/records/index.wxml");
+  const js = read("apps/client-wechat/src/pages/records/index.js");
+  assert.match(wxml, /1 \/ 4/);
+  assert.match(wxml, /你刚刚发现了什么？/);
+  assert.match(wxml, /wx:for="\{\{intents\}\}"/);
+  for (const label of [
+    "看到新的规则",
+    "在现场看到动物",
+    "工作人员进行了处理",
+    "发现相关设施",
+    "场所信息有疑问",
+  ]) {
+    assert.ok(js.includes(label), `step 1/4 needs ${label}`);
+  }
+  assert.match(js, /chooseIntent\(/);
+  assert.match(js, /beginIntent\(/);
+});

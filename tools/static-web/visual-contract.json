@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "label": "desktop-home",
+      "geometry": [
+        {
+          "selector": ".pa-static-side-nav",
+          "count": 1,
+          "width": 175,
+          "height": 267,
+          "text": null
+        },
+        {
+          "selector": ".pa-static-header-meta",
+          "count": 1,
+          "width": 0,
+          "height": 0,
+          "text": "虚构测试数据数据版本 2026.12.20"
+        },
+        {
+          "selector": ".results-head",
+          "count": 0,
+          "width": 0,
+          "height": 0,
+          "text": null
+        },
+        {
+          "selector": ".pa-static-footer",
+          "count": 1,
+          "width": 1232,
+          "height": 89,
+          "text": null
+        }
+      ]
+    },
+    {
+      "label": "desktop-map",
+      "geometry": [
+        {
+          "selector": ".map-panel",
+          "count": 1,
+          "width": 846,
+          "height": 682,
+          "text": null
+        },
+        {
+          "selector": ".map-status-legend",
+          "count": 1,
+          "width": 846,
+          "height": 43,
+          "text": null
+        },
+        {
+          "selector": ".legend-chip",
+          "count": 5,
+          "width": 72,
+          "height": 21,
+          "text": null
+        },
+        {
+          "selector": ".legend-help",
+          "count": 1,
+          "width": 56,
+          "height": 21,
+          "text": "图例说明"
+        }
+      ]
+    },
+    {
+      "label": "desktop-data",
+      "geometry": [
+        {
+          "selector": ".pa-page-head",
+          "count": 1,
+          "width": 656,
+          "height": 82,
+          "text": null
+        },
+        {
+          "selector": ".pa-meta",
+          "count": 4,
+          "width": 656,
+          "height": 93,
+          "text": null
+        },
+        {
+          "selector": ".pa-block",
+          "count": 5,
+          "width": 656,
+          "height": 271,
+          "text": null
+        },
+        {
+          "selector": ".pa-line",
+          "count": 3,
+          "width": 656,
+          "height": 22,
+          "text": null
+        }
+      ]
+    },
+    {
+      "label": "mobile-contribute",
+      "geometry": [
+        {
+          "selector": ".pa-intro",
+          "count": 1,
+          "width": 330,
+          "height": 539,
+          "text": null
+        },
+        {
+          "selector": ".pa-step-progress",
+          "count": 1,
+          "width": 330,
+          "height": 23,
+          "text": "1 / 4"
+        },
+        {
+          "selector": ".pa-intent-list",
+          "count": 1,
+          "width": 330,
+          "height": 403,
+          "text": null
+        },
+        {
+          "selector": ".pa-intent",
+          "count": 5,
+          "width": 330,
+          "height": 74,
+          "text": null
+        }
+      ]
+    },
+    {
+      "label": "mobile-place",
+      "geometry": [
+        {
+          "selector": "#q-verdict",
+          "count": 1,
+          "width": 358,
+          "height": 616,
+          "text": null
+        },
+        {
+          "selector": ".pa-answer",
+          "count": 1,
+          "width": 358,
+          "height": 257,
+          "text": null
+        },
+        {
+          "selector": ".pa-lead",
+          "count": 1,
+          "width": 330,
+          "height": 27,
+          "text": null
+        },
+        {
+          "selector": ".pa-controls",
+          "count": 1,
+          "width": 358,
+          "height": 165,
+          "text": null
+        },
+        {
+          "selector": ".pa-scope",
+          "count": 13,
+          "width": 358,
+          "height": 22,
+          "text": null
+        }
+      ]
+    }
+  ]
+}

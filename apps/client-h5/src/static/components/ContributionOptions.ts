@@ -7,6 +7,7 @@ export const kinds = [
     fact: "observed_rule_change",
     icon: "document",
     title: "补充规则告示",
+    prototypeTitle: "看到新的规则",
     hint: "记录新告示、准入条件或变更",
     example: "例如，东门告示写明，普通犬需装入推车才能进入商场。",
   },
@@ -15,6 +16,7 @@ export const kinds = [
     fact: "observed_animal_present",
     icon: "eye",
     title: "记录现场情况",
+    prototypeTitle: "在现场看到动物",
     hint: "描述看到的动物、所在区域和行为",
     example: "例如，一只牵绳的犬经过一楼走廊，停在餐厅门口。",
   },
@@ -23,6 +25,7 @@ export const kinds = [
     fact: "observed_staff_response",
     icon: "user",
     title: "记录工作人员回应",
+    prototypeTitle: "工作人员进行了处理",
     hint: "只写亲耳听到或亲眼看到的处理",
     example: "例如，工作人员请顾客把犬放进推车后再进入电梯。",
   },
@@ -31,6 +34,7 @@ export const kinds = [
     fact: "observed_facility",
     icon: "location",
     title: "补充设施信息",
+    prototypeTitle: "发现相关设施",
     hint: "饮水点、专用电梯或通道等",
     example: "例如，北侧入口右边设有宠物饮水点，旁边有使用说明。",
   },
@@ -39,6 +43,7 @@ export const kinds = [
     fact: "place_correction",
     icon: "flag",
     title: "纠正场所信息",
+    prototypeTitle: "场所信息有疑问",
     hint: "指出名称、地址或区域的错误",
     example: "例如，现场导览牌将这家店标在二楼，页面却显示一楼。",
   },
@@ -47,6 +52,7 @@ export const kinds = [
   icon: IconName;
   fact: string;
   title: string;
+  prototypeTitle: string;
   hint: string;
   example: string;
 }[];

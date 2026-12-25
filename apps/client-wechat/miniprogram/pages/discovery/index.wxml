@@ -44,10 +44,14 @@
     </view>
   </view>
 
-  <view class="pa-scroll">
+  <view class="pa-scroll pa-result-anchor">
     <view class="pa-sheet pa-sheet-list">
     <view class="pa-sheet pa-sheet-head">
       <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+      <view wx:if="{{offline && !offlineDismissed}}" class="pa-offline-banner" aria-role="status">
+        <view class="pa-offline-text">{{offlineText}}</view>
+        <view class="pa-offline-action" bindtap="showCached" aria-role="button">查看暂存结果</view>
+      </view>
       <view wx:if="{{error}}" class="pa-empty">数据加载失败，请重新打开小程序。</view>
       <block wx:elif="{{ready}}">
         <view class="pa-fine" wx:if="{{isAvoid}}">明示限制无法保证现场没有动物。服务犬另有适用规则。</view>
@@ -66,7 +70,14 @@
       </block>
     </view>
 
-      <view wx:if="{{!ready && !error}}" class="pa-empty">正在读取场所…</view>
+      <view wx:if="{{!ready && !error}}" class="pa-skeleton-list" aria-role="status" aria-label="正在读取场所">
+        <view class="pa-skeleton-card" wx:for="{{skeletonCards}}" wx:key="*this">
+          <view class="pa-skeleton pa-skeleton-pic"><view class="pa-skeleton-sheen"></view></view>
+          <view class="pa-skeleton pa-skeleton-line w80"><view class="pa-skeleton-sheen"></view></view>
+          <view class="pa-skeleton pa-skeleton-line w60"><view class="pa-skeleton-sheen"></view></view>
+          <view class="pa-skeleton pa-skeleton-line w40"><view class="pa-skeleton-sheen"></view></view>
+        </view>
+      </view>
       <block wx:if="{{ready}}">
         <view wx:if="{{!places.length}}" class="pa-empty">
           {{reason || '没有符合当前条件的记录，仍有信息待核实。'}}

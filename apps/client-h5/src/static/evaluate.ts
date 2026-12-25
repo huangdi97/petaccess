@@ -107,17 +107,20 @@ function toZoneFacts(
   return { id: zone.zone_id, name: zone.display_name, zone_type: zone.zone_type };
 }
 
-export function animalFromPet(pet: {
-  species: "dog" | "cat" | "other";
-  weight_kg: number | null;
-  shoulder_height_cm: number | null;
-  service_role: "none" | "in_training" | "working" | "unknown";
-}): AnimalInput {
+export function animalFromPet(
+  pet: {
+    species: "dog" | "cat" | "other";
+    weight_kg: number | null;
+    shoulder_height_cm: number | null;
+    service_role: "none" | "in_training" | "working" | "unknown";
+  },
+  count = 1,
+): AnimalInput {
   return {
     species: pet.species,
     service_role: pet.service_role,
     weight_kg: pet.weight_kg,
     shoulder_height_cm: pet.shoulder_height_cm,
-    count: 1,
+    count,
   };
 }

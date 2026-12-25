@@ -96,6 +96,20 @@ export const ROLE_LABELS: Record<string, string> = {
   personal_coexistence_preference: "按我的共处偏好",
 };
 
+/** Why a search result appeared; a hit found by an old name must not look like a new place. */
+export const MATCH_LABELS: Record<string, string> = {
+  alias: "按别名或旧名匹配",
+  brand: "按品牌或分店匹配",
+  area: "按区域匹配",
+  category: "按类别匹配",
+  address: "按地址匹配",
+  partial: "按名称片段匹配",
+};
+
+export function matchedOnLabel(value: string | null | undefined): string | null {
+  return value ? (MATCH_LABELS[value] ?? null) : null;
+}
+
 export function conditionLabel(type: string): string {
   return CONDITION_LABELS[type] ?? type;
 }

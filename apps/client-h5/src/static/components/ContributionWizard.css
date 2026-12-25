@@ -5,20 +5,38 @@
   background: var(--pa-color-bg-surface);
   border: 1px solid var(--pa-color-border-subtle);
 }
+.pa-step-progress {
+  text-align: center;
+  font-size: var(--pa-font-size-md);
+  font-weight: 600;
+  color: var(--pa-color-text-muted);
+  margin: 0 0 var(--pa-space-2);
+}
 .pa-contribution-steps {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 0 var(--pa-space-4);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0 0 var(--pa-space-3);
   margin: 0;
   border-bottom: 1px solid var(--pa-color-border-subtle);
   list-style: none;
   font-size: var(--pa-font-size-sm);
   color: var(--pa-color-text-muted);
 }
-.pa-contribution-steps li,
+/* Number above the label: four narrow labels must never wrap into broken columns. */
+.pa-contribution-steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+}
 .pa-contribution-steps span {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--pa-space-1);
 }
 .pa-contribution-steps .active {
@@ -56,18 +74,29 @@ h2:focus {
   border: 0;
 }
 .pa-options label {
+  position: relative;
   margin: 0;
   font-size: var(--pa-font-size-base);
   color: var(--pa-color-text-primary);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--pa-space-3);
   align-items: center;
-  padding: var(--pa-space-3);
-  border: 1px solid var(--pa-color-border-subtle);
+  padding: 10px var(--pa-space-3);
+  border: 1px solid transparent;
   border-radius: var(--pa-radius-lg);
+  background: var(--pa-color-surface-muted);
   font-weight: 600;
   cursor: pointer;
+}
+.option-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--pa-color-bg-surface);
+  display: grid;
+  place-items: center;
+  flex: none;
 }
 .pa-options small {
   font-size: var(--pa-font-size-sm);
@@ -95,11 +124,12 @@ h2:focus {
   color: var(--pa-color-category-culture);
 }
 .pa-options input {
-  width: var(--pa-space-4);
-  height: var(--pa-space-4);
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
   min-height: 0;
   margin: 0;
-  accent-color: var(--pa-color-accent);
 }
 small,
 p {

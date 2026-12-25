@@ -52,3 +52,60 @@
   font-size: 18px;
   margin-bottom: 12px;
 }
+
+/* 贡献 1/4：你刚刚发现了什么？ */
+.pa-step-progress {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #586e64;
+  margin: 4px 0 8px;
+}
+.pa-intent-list {
+  display: grid;
+  gap: 8px;
+}
+.pa-intent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1b2a24;
+  background: #eef1ec;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+  min-height: 58px;
+  margin: 0;
+}
+.pa-intent::after {
+  border: 0;
+}
+.pa-intent.is-on {
+  border-color: #174b3e;
+  background: #e0f0e5;
+}
+.pa-intent-icon {
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  text-align: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #174b3e;
+  font-size: 14px;
+  flex: none;
+}
+.pa-intent-copy {
+  flex: 1;
+  min-width: 0;
+}
+.pa-intent-copy .pa-meta {
+  font-size: 12px;
+  font-weight: 400;
+}

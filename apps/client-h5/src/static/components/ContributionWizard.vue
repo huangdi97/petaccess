@@ -9,7 +9,7 @@ const props = defineProps<{ accepted: boolean }>();
 const emit = defineEmits<{ accept: [] }>();
 const placeId = defineModel<string>("placeId", { required: true });
 const reviewing = defineModel<boolean>("reviewing", { default: false });
-const steps = ["选类型", "填信息", "确认保存"];
+const steps = ["选类型", "场所与日期", "填写现场", "核对保存"];
 const step = ref(1);
 const choice = ref(0);
 const selected = computed(() => kinds[choice.value]);
@@ -28,14 +28,13 @@ const saved = ref(false);
 const draftId = ref("");
 const heading = ref<HTMLElement>();
 const sourceValid = computed(() => observation.value || validSource(sourceUrl.value));
-const valid = computed(
+const placeReady = computed(
   () =>
     Boolean(placeNames.value[placeId.value]) &&
-    note.value.trim().length >= 10 &&
     observedAt.value.length === 10 &&
-    observedAt.value <= todayLocal() &&
-    sourceValid.value,
+    observedAt.value <= todayLocal(),
 );
+const detailsValid = computed(() => note.value.trim().length >= 10 && sourceValid.value);
 const summary = computed(() => ({
   类型: selected.value.title,
   场所: placeNames.value[placeId.value],
@@ -45,15 +44,21 @@ const summary = computed(() => ({
 }));
 const title = computed(() => {
   if (saved.value) return observation.value ? "已保存为私人观察" : "草稿已保存在本机";
-  return ["你想贡献什么？", selected.value.title, "核对你的记录"][step.value - 1];
+  return ["你刚刚发现了什么？", "在哪里、什么时候？", selected.value.title, "核对你的记录"][
+    step.value - 1
+  ];
 });
 const canNext = computed(
-  () => step.value === 1 || (valid.value && (step.value !== 3 || props.accepted)),
+  () =>
+    step.value === 1 ||
+    (step.value === 2 && placeReady.value) ||
+    (step.value === 3 && detailsValid.value) ||
+    (step.value === 4 && props.accepted),
 );
 
 function go(target: number) {
   step.value = target;
-  reviewing.value = target === 3;
+  reviewing.value = target === 4;
   heading.value?.focus();
 }
 
@@ -68,7 +73,7 @@ function restart() {
 
 async function next() {
   if (busy.value || saved.value || !canNext.value) return;
-  if (step.value < 3) return go(step.value + 1);
+  if (step.value < 4) return go(step.value + 1);
   busy.value = true;
   try {
     const common = { placeId: placeId.value, observedAt: observedAt.value };
@@ -97,6 +102,7 @@ async function next() {
 
 <template>
   <section class="pa-wizard" aria-labelledby="contribution-title">
+    <p class="pa-step-progress" aria-label="当前步骤">{{ step }} / 4</p>
     <ol class="pa-contribution-steps" aria-label="贡献步骤">
       <li
         v-for="(title, i) in steps"
@@ -131,9 +137,9 @@ async function next() {
     <form v-else @submit.prevent="next">
       <fieldset v-if="step === 1" class="pa-options" aria-labelledby="contribution-title">
         <label v-for="(item, i) in kinds" :key="item.kind" :class="{ selected: choice === i }">
-          <PaIcon :name="item.icon" :size="22" />
+          <span class="option-icon"><PaIcon :name="item.icon" :size="20" /></span>
           <span
-            >{{ item.title }}<small>{{ item.hint }}</small></span
+            >{{ item.prototypeTitle }}<small>{{ item.hint }}</small></span
           >
           <input v-model="choice" type="radio" name="contribution-kind" :value="i" />
         </label>
@@ -150,6 +156,8 @@ async function next() {
         <label
           >观察日期<input v-model="observedAt" required type="date" :max="todayLocal()"
         /></label>
+      </div>
+      <div v-else-if="step === 3" class="pa-fields">
         <label
           >现场描述
           <textarea
@@ -188,7 +196,7 @@ async function next() {
       <div class="pa-wizard-actions">
         <button v-if="step > 1" type="button" :disabled="busy" @click="go(step - 1)">上一步</button>
         <button type="submit" class="primary" :disabled="!canNext || busy">
-          {{ step === 3 ? (busy ? "保存中…" : "保存到本机") : "下一步" }}
+          {{ step === 4 ? (busy ? "保存中…" : "保存到本机") : "下一步" }}
         </button>
       </div>
     </form>

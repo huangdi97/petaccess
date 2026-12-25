@@ -74,6 +74,38 @@ function reload(): void {
     </section>
 
     <section class="pa-block">
+      <h2>撤回、更正与完整性</h2>
+      <dl class="pa-meta">
+        <div>
+          <dt>完整性清单</dt>
+          <dd>{{ manifest?.files.length ?? 0 }} 个文件 · 逐条 SHA-256</dd>
+        </div>
+        <div>
+          <dt>已撤回条目</dt>
+          <dd>{{ manifest?.tombstones?.length ?? 0 }}</dd>
+        </div>
+        <div>
+          <dt>重定向 / 更名</dt>
+          <dd>{{ Object.keys(manifest?.redirects ?? {}).length }}</dd>
+        </div>
+        <div v-if="coverage">
+          <dt>有真实坐标</dt>
+          <dd>{{ coverage.places_with_coordinates }} / {{ coverage.places }} 场所</dd>
+        </div>
+      </dl>
+      <ul v-if="manifest?.tombstones?.length" class="pa-plain">
+        <li v-for="item in manifest.tombstones" :key="item">已撤回：{{ item }}</li>
+      </ul>
+      <p v-else class="pa-line">
+        当前数据包没有已撤回条目。撤回与更名以清单形式随数据包发布，不会从界面上静默消失。
+      </p>
+      <p class="pa-line">
+        结论依据按核验日期标注时效：超过 180 天提示留意，超过 365 天建议向管理方确认。
+        时效提示只作提醒，不改变规则结论，也不会把资料不足当成允许或禁止。
+      </p>
+    </section>
+
+    <section class="pa-block">
       <h2>更新策略（本构建的真实行为）</h2>
       <ul class="pa-plain">
         <li>本构建不执行任何自动联网数据更新；数据随应用一起发布。</li>

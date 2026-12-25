@@ -1,4 +1,5 @@
 const core = require("../../shared/core.js");
+const net = require("../../network.js");
 
 const ROLES = ["browse_public_facts", "with_animal", "personal_coexistence_preference"];
 const ROLE_LABELS = {
@@ -7,6 +8,45 @@ const ROLE_LABELS = {
   personal_coexistence_preference: "按我的共处偏好",
 };
 const labels = require("../../page-helper.js");
+
+// Prototype timeline filters: 全部 / 动物观察 / 工作人员回应 / 设施相关.
+const REALITY_CATEGORIES = [
+  { key: "all", label: "全部" },
+  { key: "animal", label: "动物观察" },
+  { key: "staff", label: "工作人员回应" },
+  { key: "facility", label: "设施相关" },
+];
+function categoryOf(type) {
+  if (/animal_present|presence_observed|access_(allowed|denied)|media_report_incident/.test(type))
+    return "animal";
+  if (
+    /staff|condition_enforced|operator_statement|complaint_and_enforcement|enforcement_practice|official_reply/.test(
+      type,
+    )
+  )
+    return "staff";
+  if (/facility|signage|ugc_guide|scope_divergence/.test(type)) return "facility";
+  return "other";
+}
+function dayLabel(day) {
+  const now = new Date();
+  const local = (d) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+  const prefix = day === local(now) ? "今天 " : day === local(yesterday) ? "昨天 " : "";
+  return prefix + day.slice(5).replace("-", "月") + "日";
+}
+function withDayHeads(rows, filter) {
+  let lastDay = "";
+  return rows
+    .filter((row) => filter === "all" || row.category === filter)
+    .map((row) => {
+      const head = row.day !== lastDay;
+      if (head) lastDay = row.day;
+      return { ...row, dayHead: head, dayLabel: dayLabel(row.day) };
+    });
+}
 
 Page({
   data: {
@@ -18,6 +58,10 @@ Page({
     meta: {},
     rules: [],
     reality: [],
+    visibleReality: [],
+    hasRealityFilters: false,
+    realityFilter: "all",
+    realityCategories: REALITY_CATEGORIES,
     facilities: [],
     sources: [],
     evidence: [],
@@ -44,11 +88,16 @@ Page({
     follow: false,
     version: null,
     notFoundText: "该场所未包含在当前数据包中。可能已撤回、改名或尚未收录。",
+    offline: false,
+    offlineText: "",
+    offlineDismissed: false,
+    skeletonCards: [1, 2, 3],
   },
 
   async onLoad(query) {
     await getApp().globalData.ready;
     const placeId = query.place_id || "";
+    this.initialTab = typeof query.tab === "string" ? query.tab : "";
     this.setData({ placeId, banner: core.getState().banner, version: core.datasetInfo().version });
     // A rejection here used to leave 正在读取场所数据 on screen forever.
     const fail = (error) => {
@@ -76,7 +125,20 @@ Page({
   },
 
   onShow() {
+    net.bindNetwork(this, () => core.datasetInfo());
     if (this.data.placeId && !this.data.loading) this.render();
+  },
+
+  onHide() {
+    net.unbindNetwork(this);
+  },
+
+  onUnload() {
+    net.unbindNetwork(this);
+  },
+
+  showCached() {
+    net.showCached(this);
   },
 
   render() {
@@ -128,6 +190,35 @@ Page({
     const answers = core.zoneAnswers(bundle);
     const selected = answers.find((row) => row.id === (state.zoneId || ""));
     const source = selected?.sourceIds.map((id) => sourcesById.get(id)).find(Boolean);
+    const tabs = this.data.tabs.filter(
+      ({ key }) =>
+        (key !== "space" || bundle.facilities.length > 0 || bundle.operatorStatements.length > 0) &&
+        (key !== "reality" || bundle.reality.length > 0),
+    );
+    const reality = [...bundle.reality]
+      .sort((a, b) => b.observed_at.localeCompare(a.observed_at))
+      .map((record) => {
+        const source = sourcesById.get(record.source_id);
+        const evidence = evidenceFor("observation", record.reality_id);
+        const picture = evidence.find((item) => item.image || item.poster);
+        const clock = record.observed_at.slice(11, 16);
+        return {
+          id: record.reality_id,
+          day: core.formatDate(record.observed_at),
+          time: clock === "00:00" || !clock ? "当日" : clock,
+          factType: record.fact_type,
+          category: categoryOf(record.fact_type),
+          differs: Boolean(record.contradicts_rule_id),
+          summary: record.summary || record.fact_type,
+          observed: labels.shortTime(record.observed_at),
+          zone: zoneName(record.zone_id),
+          freshness: labels.freshnessLabel(record.freshness),
+          sourceTitle: source ? source.title : "来源未收录",
+          sourceUrl: source ? source.url : null,
+          thumb: picture ? picture.image || picture.poster : null,
+          evidence,
+        };
+      });
     this.setData({
       animals,
       answers,
@@ -136,14 +227,9 @@ Page({
       animalIndex: core.optionIndex(animals, state.queryAnimal),
       actionIndex: core.optionIndex(core.ACTION_LIST, state.action),
       sourceTitle: source?.title || "",
-      tabs: this.data.tabs.filter(
-        ({ key }) =>
-          (key !== "space" ||
-            bundle.facilities.length > 0 ||
-            bundle.operatorStatements.length > 0) &&
-          (key !== "reality" || bundle.reality.length > 0),
-      ),
+      tabs,
       loading: false,
+      tab: tabs.some(({ key }) => key === this.initialTab) ? this.initialTab : this.data.tab,
       missing: false,
       banner: state.banner,
       name: bundle.place.display_name,
@@ -188,23 +274,10 @@ Page({
           evidence: evidenceFor("rule", rule.id),
         };
       }),
-      reality: [...bundle.reality]
-        .sort((a, b) => b.observed_at.localeCompare(a.observed_at))
-        .map((record) => {
-          const source = sourcesById.get(record.source_id);
-          return {
-            id: record.reality_id,
-            day: core.formatDate(record.observed_at),
-            differs: Boolean(record.contradicts_rule_id),
-            summary: record.summary || record.fact_type,
-            observed: labels.shortTime(record.observed_at),
-            zone: zoneName(record.zone_id),
-            freshness: labels.freshnessLabel(record.freshness),
-            sourceTitle: source ? source.title : "来源未收录",
-            sourceUrl: source ? source.url : null,
-            evidence: evidenceFor("observation", record.reality_id),
-          };
-        }),
+      reality,
+      visibleReality: withDayHeads(reality, this.data.realityFilter),
+      hasRealityFilters: new Set(reality.map((row) => row.category)).size > 1,
+      realityFilter: "all",
       facilities: bundle.facilities.map(
         (facility) =>
           `${facility.facility_type} · ${facility.purpose} · ${zoneName(facility.zone_id)}`,
@@ -328,6 +401,14 @@ Page({
   toggleEvidence(event) {
     const id = event.currentTarget.dataset.id;
     this.setData({ [`evidenceOpen.${id}`]: !this.data.evidenceOpen[id] });
+  },
+
+  pickRealityFilter(event) {
+    const key = event.currentTarget.dataset.key || "all";
+    this.setData({
+      realityFilter: key,
+      visibleReality: withDayHeads(this.data.reality, key),
+    });
   },
 
   goRecords() {

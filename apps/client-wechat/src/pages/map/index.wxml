@@ -19,19 +19,31 @@
     </view>
   </view>
 
-  <view class="pa-scroll">
+  <view class="pa-scroll pa-result-anchor">
     <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
       <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat" aria-role="button">{{item.label}}</view>
     </scroll-view>
-    <view class="pa-fine">共 {{places.length}} 个场所{{city ? ' · ' + city : ''}}</view>
+    <view wx:if="{{offline && !offlineDismissed}}" class="pa-offline-banner" aria-role="status">
+      <view class="pa-offline-text">{{offlineText}}</view>
+      <view class="pa-offline-action" bindtap="showCached" aria-role="button">查看暂存结果</view>
+    </view>
+    <view wx:if="{{ready}}" class="pa-fine">共 {{places.length}} 个场所{{city ? ' · ' + city : ''}}</view>
+    <view wx:if="{{!ready}}" class="pa-skeleton-list" aria-role="status" aria-label="正在读取场所">
+      <view class="pa-skeleton-card" wx:for="{{skeletonCards}}" wx:key="*this">
+        <view class="pa-skeleton pa-skeleton-pic"><view class="pa-skeleton-sheen"></view></view>
+        <view class="pa-skeleton pa-skeleton-line w80"><view class="pa-skeleton-sheen"></view></view>
+        <view class="pa-skeleton pa-skeleton-line w60"><view class="pa-skeleton-sheen"></view></view>
+      </view>
+    </view>
 
     <view wx:if="{{showMap}}" class="pa-map-wrap">
       <map class="pa-map" latitude="{{mapCenter.latitude}}" longitude="{{mapCenter.longitude}}" scale="12" markers="{{markers}}" bindmarkertap="onMarkerTap"></map>
       <view class="pa-legend">
-        <view class="pa-legend-item"><view class="pa-dot pa-dot-allowed"></view>允许</view>
-        <view class="pa-legend-item"><view class="pa-dot pa-dot-conditional"></view>有条件</view>
-        <view class="pa-legend-item"><view class="pa-dot pa-dot-prohibited"></view>禁止</view>
-        <view class="pa-legend-item"><view class="pa-dot pa-dot-unknown"></view>未知</view>
+        <view class="pa-legend-item"><view class="pa-dot pa-dot-allowed"></view>允许进入</view>
+        <view class="pa-legend-item"><view class="pa-dot pa-dot-conditional"></view>有条件进入</view>
+        <view class="pa-legend-item"><view class="pa-dot pa-dot-prohibited"></view>限制进入</view>
+        <view class="pa-legend-item"><view class="pa-dot pa-dot-unknown"></view>资料不足</view>
+        <view class="pa-legend-item"><view class="pa-dot pa-dot-conflict"></view>规则冲突</view>
       </view>
       <view class="pa-fine">{{markers.length}} 个场所有坐标 · 底图为微信内置地图 · 缺坐标的只在下方列表显示</view>
     </view>
@@ -48,17 +60,39 @@
         </view>
       </view>
     </scroll-view>
-    <view wx:if="{{!places.length}}" class="pa-empty">当前筛选下没有场所。</view>
+    <view wx:if="{{ready && !places.length}}" class="pa-empty">当前筛选下没有场所。</view>
   </view>
 
   <view wx:if="{{chosen}}" class="pa-pick">
     <view class="pa-pick-close" bindtap="closeSheet" aria-label="关闭">×</view>
-    <image class="pa-pick-pic" src="{{chosen.cover || chosen.placeholder}}" mode="aspectFill"></image>
-    <view class="pa-pick-body">
-      <view class="pa-pick-name">{{chosen.name}}</view>
-      <view class="pa-meta">{{chosen.area}} · {{chosen.category}}</view>
-      <view wx:if="{{chosen.verdict}}" class="pa-verdict" data-effect="{{chosen.verdict.status}}">{{chosen.verdict.name}} · {{chosen.verdict.label}}</view>
-      <view class="pa-button" bindtap="openChosen">查看详情</view>
-    </view>
+    <scroll-view scroll-y class="pa-pick-scroll">
+      <image class="pa-pick-pic" src="{{chosen.cover || chosen.placeholder}}" mode="aspectFill"></image>
+      <view class="pa-pick-body">
+        <view class="pa-flex">
+          <view class="pa-pick-name">{{chosen.name}}</view>
+          <view class="pa-pick-fav" bindtap="toggleFav" aria-role="button" aria-label="收藏">{{chosen.fav ? '♥' : '♡'}}</view>
+        </view>
+        <view class="pa-meta">{{chosen.area}} · {{chosen.category}}{{chosen.distanceText ? ' · ' + chosen.distanceText : ''}}</view>
+        <view wx:if="{{chosen.verdict}}" class="pa-pick-verdict" data-effect="{{chosen.verdict.status}}">
+          <view class="pa-pick-scope">{{chosen.verdict.name}} · {{chosen.area}}</view>
+          <view class="pa-effect">{{chosen.verdict.label}}</view>
+          <view wx:if="{{chosen.verdict.conditions}}" class="pa-fine">{{chosen.verdict.conditions}}</view>
+          <view class="pa-fine">{{chosen.verdict.status === 'UNKNOWN' ? '资料不足不等于允许或禁止' : '以现场与公开来源为准'}}{{chosen.verdict.verified ? ' · 核验 ' + chosen.verdict.verified : ''}}</view>
+        </view>
+        <view wx:else class="pa-fine">暂无适用于当前查询的结论，资料不足不等于允许或禁止。</view>
+        <view class="pa-pick-reality">
+          <view class="pa-flex">
+            <view class="pa-pick-heading">最近现场</view>
+            <view class="pa-pick-more" bindtap="openChosenReality" aria-role="button">查看全部 ›</view>
+          </view>
+          <view wx:if="{{chosen.latestNote}}" class="pa-pick-note">
+            <view class="pa-meta">{{chosen.latestNote.date}}</view>
+            <view>{{chosen.latestNote.summary}}</view>
+          </view>
+          <view wx:else class="pa-fine">暂无已发布的现场记录。</view>
+        </view>
+        <view class="pa-button" bindtap="openChosen">查看地点详情</view>
+      </view>
+    </scroll-view>
   </view>
 </view>

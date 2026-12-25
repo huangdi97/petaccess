@@ -1,4 +1,5 @@
 const core = require("../../shared/core.js");
+const net = require("../../network.js");
 
 const CONCLUSION_LABELS = {
   all: "全部",
@@ -60,11 +61,28 @@ Page({
     banner: null,
     ready: false,
     error: null,
+    offline: false,
+    offlineText: "",
+    offlineDismissed: false,
+    skeletonCards: [1, 2, 3],
   },
 
   async onShow() {
     await getApp().globalData.ready;
+    net.bindNetwork(this, () => core.datasetInfo());
     await this.refresh();
+  },
+
+  onHide() {
+    net.unbindNetwork(this);
+  },
+
+  onUnload() {
+    net.unbindNetwork(this);
+  },
+
+  showCached() {
+    net.showCached(this);
   },
 
   async refresh() {

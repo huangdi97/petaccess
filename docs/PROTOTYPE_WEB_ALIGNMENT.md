@@ -101,7 +101,7 @@
 6. **我的空间**：四入口 + 菜单（关注 / 最近查看 / 消息 / 查询偏好 / 认领 / 模拟审核台 / 说明 / 清空 / 导出）。
 7. 回归：`pnpm build:web:static`、`pnpm test:static-local`、`pnpm accept:web:static`、`pnpm quality:static`（这些断言会随文案与导航同步更新）。
 
-状态：**IN_PROGRESS**（第 1 步开工）。
+状态：**IN_PROGRESS**（第 1–3 步完成；第 4–6 步待做。用户 2026-12-26 决定：桌面改原型单栏；默认上下文保持「浏览全部规则」）
 
 ## 9. 进度记录
 
@@ -123,3 +123,7 @@
 | 3 | 城市写「上海」 | 虚构城市必须显式标注 | 顶栏城市显示 `演示城市（虚构）` |
 | 4 | 桌面是单栏（hero → 卡片 → 两栏 lower） | 现 Web 桌面是 1100px+ 的三栏 board（`DesktopHomeBoard.vue`） | 未改，留待第 2 步收尾决定 |
 | 5 | 行动选项：进入 / 随行用餐 / 停留 / 通过 | 领域 `RULE_ACTIONS` 有 11 项，`labels.ts` 用「就餐」「穿行」 | 面板列出全部 11 项，沿用现词表 |
+
+- **第 2 步收尾（用户决定后）—— 已提交 `9757ed5a`**：桌面 ≥1100px 的三栏 board 删除（`DesktopHomeBoard.vue` / `QuickEntries.vue` / `SearchContext.vue`），桌面与移动统一为原型单栏（hero → 附近场所卡片 → 最近现场 → 按地图探索）。默认上下文按用户决定保持「浏览全部规则」。
+- **第 3 步（搜索页）—— 已提交 `9757ed5a`**：结果行点击改为选中并填充预览卡（窄屏与宽屏都显示）；标题 `共 N 个场所`；预览卡显示 `区 · 地址`、`最近核验 · 日期　现场 N 条`、按钮 `查看场所详情`（原「查看地点详情」）；页面加「地图」快捷入口。
+- **回归实测（`9757ed5a`）**：`pnpm build:web:static` ok；`pnpm test:static-local` **233 pass / 0 fail**；`node tools/static-web/acceptance.mjs` **114 checks / 0 failed**；`pnpm test:wechat` 56 / 0；`pnpm quality:static` 7 / 0（先 `node tools/wechat/build.mjs` 重新同步 miniprogram 产物）。

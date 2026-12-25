@@ -23,22 +23,93 @@ label {
   line-height: 1.55;
   margin: 4px 0 0;
 }
+.pa-reality-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+}
+.pa-reality-filters button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pa-color-border-subtle);
+  background: var(--pa-color-surface-muted);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.pa-reality-filters button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--pa-color-text-inverse);
+  font-weight: 600;
+}
 .pa-day-head {
   font-size: 14px;
-  margin: 12px 0;
+  font-weight: 600;
+  margin: 14px 0 8px;
 }
 .pa-reality {
+  position: relative;
   display: grid;
-  grid-template-columns: 3.4em minmax(0, 1fr);
+  grid-template-columns: 3.4em minmax(0, 1fr) auto;
   gap: 8px;
   line-height: 1.55;
   font-size: 14px;
-  border-left: 2px solid var(--pa-color-reality-observed-bg);
-  padding: 0 0 14px 12px;
+  padding: 0 0 16px 8px;
+}
+.pa-reality::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  bottom: 0;
+  width: 2px;
+  background: var(--pa-color-border-subtle);
+}
+.pa-day .pa-reality:last-child::before {
+  bottom: 60%;
+}
+.pa-reality-when {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.pa-timeline-dot {
+  position: absolute;
+  left: -9px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pa-color-border-strong);
+  box-shadow: 0 0 0 3px var(--pa-color-bg-surface);
+}
+.pa-day .pa-reality:first-of-type .pa-timeline-dot {
+  background: var(--accent);
 }
 .pa-reality time {
   color: var(--pa-color-reality-observed);
   font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.pa-reality-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  align-self: start;
+  border: 1px solid var(--pa-color-border-subtle);
+}
+@media (max-width: 420px) {
+  .pa-reality-thumb {
+    width: 56px;
+    height: 56px;
+  }
 }
 .pa-reality strong {
   font-weight: 500;
@@ -48,19 +119,12 @@ label {
   color: var(--pa-color-reality-observed);
   margin: 4px 0 0;
 }
-.pa-reality summary,
-select {
+.pa-reality summary {
   min-height: 44px;
   color: var(--pa-color-accent);
   line-height: 44px;
   font-size: 14px;
   cursor: pointer;
-}
-select {
-  margin-left: 8px;
-  background: var(--pa-color-bg-surface);
-  border-radius: 8px;
-  border: 1px solid var(--pa-color-border);
 }
 .pa-reality a {
   color: var(--pa-color-accent);

@@ -28,6 +28,7 @@
   display: grid;
   gap: 18px;
   align-items: start;
+  position: relative;
 }
 .map-panel {
   position: relative;
@@ -160,7 +161,7 @@ h2 {
 }
 @media (min-width: 820px) {
   .map-grid {
-    grid-template-columns: minmax(315px, 36%) minmax(0, 1fr);
+    grid-template-columns: minmax(290px, 34%) minmax(0, 1fr);
   }
   .map-panel {
     grid-area: 1/2;
@@ -182,13 +183,92 @@ h2 {
     width: 80%;
     max-height: 90%;
   }
-  .district + .map-sheet {
-    position: relative;
-    bottom: auto;
-    right: auto;
+}
+/* No basemap on medium screens: keep district controls and preview readable. */
+@media (min-width: 820px) and (max-width: 1099px) {
+  .map-grid:has(.district) .map-sheet {
+    position: static;
+    grid-area: 2 / 1 / 3 / 3;
     width: 100%;
     max-width: none;
-    margin-top: 16px;
+    max-height: none;
+  }
+}
+/* Desktop prototype: list | map | selected place card, with the map never obscured. */
+@media (min-width: 1100px) {
+  .map-grid {
+    grid-template-columns: minmax(250px, 26%) minmax(0, 1fr);
+  }
+  .map-grid:has(.map-sheet) {
+    grid-template-columns: minmax(240px, 25%) minmax(0, 1fr) minmax(270px, 27%);
+  }
+  .map-sheet {
+    grid-area: 1/3;
+    position: sticky;
+    top: 14px;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 100px);
+  }
+}
+
+/* Prototype 03: five verdicts under the map, never mistaken for a filter. */
+.map-status-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--pa-color-surface);
+}
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.legend-dot.allowed {
+  background: var(--pa-color-status-allowed);
+}
+.legend-dot.conditional {
+  background: var(--pa-color-status-conditional);
+}
+.legend-dot.restricted {
+  background: var(--pa-color-status-restricted);
+}
+.legend-dot.unknown {
+  background: var(--pa-color-status-unknown);
+}
+.legend-dot.conflict {
+  background: var(--pa-color-status-conflict);
+}
+.legend-help {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--accent);
+}
+@media (max-width: 819px) {
+  .map-status-legend {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 10px;
+  }
+  .legend-help {
+    margin-left: 0;
   }
 }
 

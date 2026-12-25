@@ -1,4 +1,5 @@
 const core = require("../../shared/core.js");
+const net = require("../../network.js");
 
 const CATS = [
   { key: "all", label: "全部" },
@@ -9,10 +10,24 @@ const CATS = [
 ];
 
 Page({
-  data: { places: [], all: [], cat: "all", cats: CATS, cityName: "", banner: null, ready: false, version: null },
+  data: {
+    places: [],
+    all: [],
+    cat: "all",
+    cats: CATS,
+    cityName: "",
+    banner: null,
+    ready: false,
+    version: null,
+    offline: false,
+    offlineText: "",
+    offlineDismissed: false,
+    skeletonCards: [1, 2, 3],
+  },
 
   async onShow() {
     await getApp().globalData.ready;
+    net.bindNetwork(this, () => core.datasetInfo());
     const state = core.getState();
     const rows = await core.discoveryRows(true);
     const city = state.cities.find((entry) => entry.city_id === state.cityId);
@@ -24,6 +39,18 @@ Page({
       all: rows,
       places: rows.filter((row) => this.data.cat === "all" || row.categoryKey === this.data.cat),
     });
+  },
+
+  onHide() {
+    net.unbindNetwork(this);
+  },
+
+  onUnload() {
+    net.unbindNetwork(this);
+  },
+
+  showCached() {
+    net.showCached(this);
   },
 
   pickCat(event) {

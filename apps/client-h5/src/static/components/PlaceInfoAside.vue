@@ -4,7 +4,7 @@ import { formatTimestamp } from "../labels";
 import type { PlaceBundle } from "../runtime";
 
 defineProps<{ bundle: PlaceBundle; city: string }>();
-const emit = defineEmits<{ map: [] }>();
+const emit = defineEmits<{ map: []; section: [value: string] }>();
 const lifecycle: Record<string, string> = {
   open: "开放",
   closed: "已关闭",
@@ -55,6 +55,18 @@ const lifecycle: Record<string, string> = {
       </div>
     </dl>
     <button type="button" class="pa-secondary" @click="emit('map')">在地图上查看</button>
+    <section v-if="bundle.zones.length" class="pa-side-zones">
+      <h2><PaIcon name="list" size="sm" /> 关键空间</h2>
+      <ul>
+        <li v-for="zone in bundle.zones" :key="zone.zone_id">
+          <button type="button" @click="emit('section', 'spaces')">
+            <span>{{ zone.display_name }}</span>
+            <PaIcon name="arrow-right" size="sm" />
+          </button>
+        </li>
+      </ul>
+      <p class="pa-side-note">分区各有独立规则，需在「空间」中按区域查看。</p>
+    </section>
   </aside>
 </template>
 
@@ -80,5 +92,45 @@ const lifecycle: Record<string, string> = {
 }
 .pa-place-side button {
   min-height: 44px;
+}
+.pa-side-zones {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pa-color-border-subtle);
+}
+.pa-side-zones h2 {
+  margin-bottom: 10px;
+}
+.pa-side-zones ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pa-side-zones li + li {
+  border-top: 1px solid var(--pa-color-border-subtle);
+}
+.pa-side-zones li button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 2px;
+  border: 0;
+  background: none;
+  color: var(--pa-color-accent);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.pa-side-zones li button:hover {
+  text-decoration: underline;
+}
+.pa-side-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--pa-color-text-muted);
 }
 </style>

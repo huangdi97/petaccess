@@ -77,7 +77,12 @@ watch(
             <PlaceDetailsSections :bundle="bundle" :section="section" />
             <ClaimRequest v-show="section === 'rules'" :place-id="bundle.place.place_id" />
           </div>
-          <PlaceInfoAside :bundle="bundle" :city="cityName" @map="router.push('/map')" />
+          <PlaceInfoAside
+            :bundle="bundle"
+            :city="cityName"
+            @map="router.push('/map')"
+            @section="section = $event"
+          />
         </div>
       </div>
     </div>

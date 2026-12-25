@@ -193,6 +193,8 @@ export function summarizeRules(rules: CityDataset["rules"]): RuleSummary {
 export interface SearchOutcome {
   places: PlaceRecord[];
   reason: SearchReason;
+  /** place_id -> matched_on, so a result found by alias can say so. */
+  matchedOn: Record<string, string>;
 }
 
 export async function searchCity(
@@ -213,6 +215,7 @@ export async function searchCity(
       .map((hit) => byId.get(hit.place_id))
       .filter((place): place is PlaceRecord => place != null),
     reason: outcome.reason,
+    matchedOn: Object.fromEntries(outcome.hits.map((hit) => [hit.place_id, hit.matched_on])),
   };
 }
 

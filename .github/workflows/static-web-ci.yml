@@ -68,6 +68,15 @@ jobs:
           node tools/wechat/build.mjs
           pnpm test:wechat
 
+      - name: Static quality gates (bundle budget, precache, mini program parity)
+        run: pnpm quality:static
+
+      - name: Install Chromium for geometry/a11y gates
+        run: pnpm exec playwright install chromium
+
+      - name: Geometry contract + structured a11y
+        run: node tools/static-web/visual-contract.mjs --serve
+
       - name: Upload static site + dataset
         uses: actions/upload-artifact@v4
         with:

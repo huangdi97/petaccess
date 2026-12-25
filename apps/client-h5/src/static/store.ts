@@ -10,6 +10,7 @@ import { loadPlaceBundle, searchCity } from "./runtime.ts";
 import {
   getRuntime,
   notify,
+  persistQueryPrefs,
   recomputeAnswer,
   type AnimalChoice,
   type QueryRole,
@@ -36,6 +37,7 @@ export async function setCity(cityId: string): Promise<void> {
   resetFilters();
   state.catalog = null;
   state.searchResults = [];
+  state.searchMatchedOn = {};
   state.placeAreas = [];
   state.placeStats = {};
   state.covers = {};
@@ -71,6 +73,7 @@ export async function runSearch(text: string, options: { keepText?: boolean } = 
     state.catalog = city ?? null;
     state.searchResults = outcome.places;
     state.searchReason = outcome.reason;
+    state.searchMatchedOn = outcome.matchedOn;
     state.placeNames = Object.fromEntries(
       (city?.places ?? []).map((place) => [place.place_id, place.display_name]),
     );
@@ -147,16 +150,29 @@ export async function openPlace(placeId: string): Promise<void> {
 export function setQueryRole(role: QueryRole): void {
   if (state.queryRole !== role) state.verdictFilter = "all";
   state.queryRole = role;
+  // The "how I usually look" preference is the durable form of this choice;
+  // write it without the toast/recompute that the settings page uses.
+  state.preferences = { ...state.preferences, query_role: role };
+  void getRuntime().personal.savePreferences(state.preferences);
   recomputeAnswer();
 }
 
 export function setAnimalChoice(choice: AnimalChoice): void {
   state.animalChoice = choice;
+  persistQueryPrefs();
   setQueryRole("with_animal");
 }
 
 export function setAction(action: RuleAction): void {
   state.action = action;
+  persistQueryPrefs();
+  recomputeAnswer();
+}
+
+/** Progressive "how many animals" question; the evaluator consumes max_count. */
+export function setQueryCount(count: number): void {
+  state.queryCount = count === 1 || count === 2 || count === 3 ? count : 1;
+  persistQueryPrefs();
   recomputeAnswer();
 }
 

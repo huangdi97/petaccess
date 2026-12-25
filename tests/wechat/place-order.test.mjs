@@ -124,3 +124,16 @@ test("the contribution wizard carries both a record and a draft", () => {
   assert.match(js, /core\.draftFor/);
   assert.match(js, /core\.readReceipt/);
 });
+
+test("the reality timeline offers the prototype's four filters and day-grouped entries", () => {
+  const wxml = partial("reality");
+  const js = readFileSync(join(PAGE, "index.js"), "utf8");
+  assert.match(wxml, /bindtap="pickRealityFilter"/);
+  assert.match(wxml, /wx:for="\{\{visibleReality\}\}"/);
+  assert.match(wxml, /item\.dayHead/);
+  assert.match(wxml, /pa-timeline-thumb/);
+  for (const label of ["全部", "动物观察", "工作人员回应", "设施相关"]) {
+    assert.ok(js.includes(label), `reality filter needs ${label}`);
+  }
+  assert.match(js, /function withDayHeads/);
+});
