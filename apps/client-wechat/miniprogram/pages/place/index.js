@@ -376,7 +376,7 @@ Page({
       wx.navigateBack();
       return;
     }
-    wx.navigateTo({ url: "/pages/spaces/index" });
+    wx.switchTab({ url: "/pages/spaces/index" });
   },
 
   toggleSources() {

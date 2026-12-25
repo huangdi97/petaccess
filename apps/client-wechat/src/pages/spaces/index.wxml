@@ -4,8 +4,22 @@
     <view class="pa-offline-text">{{offlineText}}</view>
     <view class="pa-offline-action" bindtap="showCached" aria-role="button">查看暂存结果</view>
   </view>
-  <view class="pa-title">空间</view>
-  <view class="pa-lede">{{cityName}} · 已收录场所按名称与相关度排列，不按动物出现情况，也不产出评分。</view>
+  <view class="pa-title">搜索</view>
+  <view class="pa-search-row">
+    <icon type="search" color="#174b3e" size="17"></icon>
+    <input
+      placeholder="搜索场所、商圈或地址"
+      confirm-type="search"
+      value="{{text}}"
+      bindinput="onInput"
+      bindconfirm="onSearch"
+    />
+    <view wx:if="{{text}}" class="pa-clear" bindtap="onClear" aria-label="清空">
+      <icon type="clear" size="17" color="#687973"></icon>
+    </view>
+    <view class="pa-submit" bindtap="onSearch" aria-role="button">搜索</view>
+  </view>
+  <view class="pa-lede">共 {{count}} 个场所 · {{cityName}} · 不按动物出现情况排序，也不产出评分。</view>
   <scroll-view scroll-x class="pa-status-list" enhanced show-scrollbar="{{false}}">
     <view class="pa-chip {{cat===item.key?'is-on':''}}" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="pickCat">{{item.label}}</view>
   </scroll-view>

@@ -1,1 +1,24 @@
-/* 我的页复用 app.wxss */
+/* 我的空间: four counters, matching the prototype/web layout. */
+.pa-counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.pa-counter {
+  flex: 1 1 40%;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid #e2e6e0;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 13px;
+  color: #586e64;
+}
+.pa-counter-n {
+  font-size: 18px;
+  font-weight: 600;
+  color: #174b3e;
+}

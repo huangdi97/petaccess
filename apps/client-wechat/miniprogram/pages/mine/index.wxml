@@ -1,7 +1,13 @@
 <view class="pa-page">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
-  <view class="pa-title">我的</view>
-  <view class="pa-lede">无需登录，没有账号。偏好只影响你自己的阅读，不会变成对场所的公开评价。</view>
+  <view class="pa-title">我的空间</view>
+  <view class="pa-lede">本机访客 · 数据仅保留在当前浏览器（微信本机存储）。</view>
+  <view class="pa-counters">
+    <view class="pa-counter"><text class="pa-counter-n">{{favorites.length}}</text><text>收藏</text></view>
+    <view class="pa-counter"><text class="pa-counter-n">{{watches.length}}</text><text>关注</text></view>
+    <view class="pa-counter"><text class="pa-counter-n">{{viewed.length}}</text><text>最近查看</text></view>
+    <view class="pa-counter" bindtap="openPets"><text class="pa-counter-n">{{pets}}</text><text>宠物档案</text></view>
+  </view>
 
   <view class="pa-section">
     <view class="pa-section-title">查询语境</view>
@@ -45,18 +51,20 @@
   </view>
 
   <view class="pa-section">
-    <view class="pa-section-title">本设备数据</view>
+    <view class="pa-section-title">本机数据</view>
     <view class="pa-meta">宠物 {{pets}} · 私人观察 {{observations}} · 草稿 {{drafts}} · 存储 {{storageKind}}</view>
-    <view class="pa-button-plain" style="margin-top:8px" bindtap="exportAll">复制我的数据（JSON）</view>
-    <view class="pa-button-plain" bindtap="clearAll">清除本设备数据</view>
+    <view class="pa-button-plain" style="margin-top:8px" bindtap="exportAll">导出本机个人备份</view>
+    <view class="pa-button-plain" bindtap="clearAll">清空体验数据</view>
     <view class="pa-fine">清除微信缓存同样会丢失这些数据，且无法从服务器恢复（没有服务器）。</view>
   </view>
 
   <view class="pa-section">
-    <view class="pa-section-title">关于</view>
+    <view class="pa-section-title">我的记录与设置</view>
+    <view class="pa-button-plain" bindtap="goRecords">我的记录与回执</view>
+    <view class="pa-button-plain" bindtap="goClaim">管理方认领与声明</view>
+    <view class="pa-button-plain" bindtap="goTerms">用户协议与隐私</view>
+    <view class="pa-button-plain" bindtap="goAbout">原型体验说明</view>
     <view class="pa-button-plain" bindtap="goData">数据版本与覆盖</view>
-    <view class="pa-button-plain" bindtap="goAbout">方法说明</view>
     <view class="pa-button-plain" bindtap="goPrivacy">隐私政策</view>
-    <view class="pa-button-plain" bindtap="goTerms">用户协议</view>
   </view>
 </view>

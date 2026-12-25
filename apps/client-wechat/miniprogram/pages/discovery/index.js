@@ -255,7 +255,7 @@ Page({
     wx.switchTab({ url: "/pages/mine/index" });
   },
   goSpaces() {
-    wx.navigateTo({ url: "/pages/spaces/index" });
+    wx.switchTab({ url: "/pages/spaces/index" });
   },
   onShareAppMessage() {
     return {

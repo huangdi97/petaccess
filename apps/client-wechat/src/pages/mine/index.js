@@ -85,6 +85,14 @@ Page({
     wx.navigateTo({ url: `/pages/place/index?place_id=${event.currentTarget.dataset.id}` });
   },
 
+  goRecords() {
+    wx.switchTab({ url: "/pages/records/index" });
+  },
+
+  goClaim() {
+    wx.navigateTo({ url: "/pages/claim/index" });
+  },
+
   goData() {
     wx.navigateTo({ url: "/pages/data/index" });
   },

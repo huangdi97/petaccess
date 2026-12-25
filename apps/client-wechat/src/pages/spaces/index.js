@@ -15,6 +15,8 @@ Page({
     all: [],
     cat: "all",
     cats: CATS,
+    text: "",
+    count: 0,
     cityName: "",
     banner: null,
     ready: false,
@@ -29,16 +31,14 @@ Page({
     await getApp().globalData.ready;
     net.bindNetwork(this, () => core.datasetInfo());
     const state = core.getState();
-    const rows = await core.discoveryRows(true);
     const city = state.cities.find((entry) => entry.city_id === state.cityId);
     this.setData({
       cityName: city ? city.display_name : "未选择",
       banner: state.banner,
       ready: state.ready,
       version: core.datasetInfo().version,
-      all: rows,
-      places: rows.filter((row) => this.data.cat === "all" || row.categoryKey === this.data.cat),
     });
+    await this.refresh();
   },
 
   onHide() {
@@ -53,20 +53,43 @@ Page({
     net.showCached(this);
   },
 
+  /** The search box, the category chips and the loaded city all feed one list. */
+  async refresh() {
+    const rows = await core.discoveryRows(true);
+    const cat = this.data.cat;
+    const places = rows.filter((row) => cat === "all" || row.categoryKey === cat);
+    this.setData({ all: rows, places, count: places.length });
+  },
+
+  onInput(event) {
+    this.setData({ text: event.detail.value });
+    core.search(event.detail.value).then(() => this.refresh());
+  },
+
+  onSearch() {
+    core.search(this.data.text).then(() => this.refresh());
+  },
+
+  onClear() {
+    this.setData({ text: "" });
+    core.search("").then(() => this.refresh());
+  },
+
   pickCat(event) {
     const cat = event.currentTarget.dataset.key || "all";
     this.setData({
       cat,
       places: (this.data.all || []).filter((row) => cat === "all" || row.categoryKey === cat),
+      count: (this.data.all || []).filter((row) => cat === "all" || row.categoryKey === cat).length,
     });
   },
 
   onShareAppMessage() {
-    return { title: "按城市浏览：哪些场所允许带宠物", path: "/pages/spaces/index" };
+    return { title: "搜索场所：哪些场所允许带宠物", path: "/pages/spaces/index" };
   },
 
   onShareTimeline() {
-    return { title: "按城市浏览：哪些场所允许带宠物" };
+    return { title: "搜索场所：哪些场所允许带宠物" };
   },
 
   openPlace(event) {
