@@ -336,7 +336,7 @@ const receiptSummary = computed(() => {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--pa-color-bg-surface);
   border: 1px solid var(--pa-color-border-subtle);
   display: grid;
   place-items: center;

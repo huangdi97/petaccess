@@ -1,15 +1,31 @@
 <script setup lang="ts">
 /**
  * 消息中心 — mirrors the prototype: 投稿回执 (links to 我的记录) and
- * 关注动态 (followed places publish their newest on-site record).
- * Everything lives in this browser only; nothing is pushed from a server.
+ * 关注动态 (the newest published on-site record of each followed place).
+ * Everything is read from this browser's own data; nothing is pushed.
  */
 import { computed } from "vue";
 import { useRouter } from "vue-router";
 import { state } from "../store";
+import { followedPlaces } from "../follows";
 
 const router = useRouter();
 const receipts = computed(() => state.drafts.filter((d) => !!d.visit).length);
+const updates = computed(() =>
+  followedPlaces.value
+    .map((placeId) => {
+      const latest = (state.catalog?.reality ?? [])
+        .filter((record) => record.place_id === placeId)
+        .sort((a, b) => (a.observed_at < b.observed_at ? 1 : -1))[0];
+      return {
+        placeId,
+        name: state.placeNames[placeId] ?? "已关注场所",
+        date: latest?.observed_at.slice(0, 10) ?? "",
+        summary: latest?.summary ?? "",
+      };
+    })
+    .sort((a, b) => (a.date < b.date ? 1 : -1)),
+);
 </script>
 
 <template>
@@ -34,7 +50,20 @@ const receipts = computed(() => state.drafts.filter((d) => !!d.visit).length);
     <h2>关注动态</h2>
     <div class="messages-block">
       <p class="messages-hint">在场所详情点关注，可在此查看最新现场。仅在本机展示。</p>
-      <p class="messages-empty">暂无更新</p>
+      <p v-if="!updates.length" class="messages-empty">暂无更新</p>
+      <ul v-else class="messages-list">
+        <li v-for="item in updates" :key="item.placeId">
+          <button
+            type="button"
+            class="messages-link"
+            @click="router.push('/place/' + item.placeId)"
+          >
+            {{ item.name }}
+          </button>
+          <p v-if="item.summary" class="messages-hint">{{ item.date }} · {{ item.summary }}</p>
+          <p v-else class="messages-hint">暂无已发布的现场记录</p>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
@@ -86,6 +115,17 @@ h2 {
   margin: 8px 0 0;
   font-size: 14px;
   color: var(--pa-color-text-primary);
+}
+.messages-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.messages-list li {
+  padding-top: 10px;
+  border-top: 1px solid var(--pa-color-border-subtle);
 }
 .messages-link {
   margin-top: 10px;

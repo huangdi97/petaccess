@@ -817,7 +817,7 @@ details.pa-more {
   background: linear-gradient(
     90deg,
     var(--pa-color-border-subtle) 25%,
-    var(--pa-color-bg-subtle, #f2f2ef) 37%,
+    var(--pa-color-bg-subtle) 37%,
     var(--pa-color-border-subtle) 63%
   );
   background-size: 400% 100%;

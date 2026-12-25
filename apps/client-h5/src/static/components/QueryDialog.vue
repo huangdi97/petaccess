@@ -9,14 +9,7 @@
  */
 import { computed, ref } from "vue";
 import { RULE_ACTIONS, type RuleAction } from "@petaccess/domain-core";
-import {
-  state,
-  notify,
-  setAction,
-  setAnimalChoice,
-  setQueryRole,
-  type AnimalChoice,
-} from "../store";
+import { state, notify, setAction, setAnimalChoice, type AnimalChoice } from "../store";
 import { queryIntent } from "../catalog";
 import { actionLabel } from "../labels";
 

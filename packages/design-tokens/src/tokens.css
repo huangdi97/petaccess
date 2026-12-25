@@ -18,6 +18,7 @@
   --pa-color-bg-app: #f7f5f1;
   --pa-color-bg-surface: #ffffff;
   --pa-color-bg-sunken: #f2f4f6;
+  --pa-color-bg-subtle: #f2f2ef;
   --pa-color-bg-overlay: rgba(20, 28, 36, 0.44);
 
   /* Surface vocabulary (Design System §7): every layer of the app is a named
@@ -446,6 +447,7 @@
   --pa-color-accent-hover: #123c32;
   --pa-color-accent-weak: #e5efe9;
   --pa-color-bg-app: #f8f8f4;
+  --pa-color-bg-subtle: #f2f2ef;
   --pa-color-text-primary: #162d27;
   --pa-color-text-secondary: #42554e;
   --pa-color-text-muted: #586b64;
