@@ -4,7 +4,12 @@ import { formatTimestamp } from "../labels";
 import type { PlaceBundle } from "../runtime";
 
 defineProps<{ bundle: PlaceBundle; city: string }>();
-const emit = defineEmits<{ map: []; section: [value: string] }>();
+const emit = defineEmits<{
+  map: [];
+  section: [value: string];
+  contribute: [kind?: string];
+  claim: [];
+}>();
 const lifecycle: Record<string, string> = {
   open: "开放",
   closed: "已关闭",
@@ -66,6 +71,15 @@ const lifecycle: Record<string, string> = {
         </li>
       </ul>
       <p class="pa-side-note">分区各有独立规则，需在「空间」中按区域查看。</p>
+    </section>
+    <section class="pa-side-contribute">
+      <h2>参与共建</h2>
+      <p class="pa-side-note">你刚刚在这里看到了什么？</p>
+      <button type="button" class="pa-secondary" @click="emit('contribute')">我要贡献</button>
+      <button type="button" class="pa-secondary" @click="emit('contribute', 'correction')">
+        纠正场所信息
+      </button>
+      <button type="button" class="pa-secondary" @click="emit('claim')">管理方认领与声明</button>
     </section>
   </aside>
 </template>
@@ -132,5 +146,18 @@ const lifecycle: Record<string, string> = {
   font-size: 14px;
   line-height: 1.5;
   color: var(--pa-color-text-muted);
+}
+.pa-side-contribute {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pa-color-border-subtle);
+  display: grid;
+  gap: 8px;
+}
+.pa-side-contribute h2 {
+  margin: 0;
+}
+.pa-side-contribute .pa-secondary {
+  width: 100%;
 }
 </style>

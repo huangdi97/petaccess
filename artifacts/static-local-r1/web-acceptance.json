@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T17:01:09.510Z",
+  "generated_at": "2026-12-25T17:12:20.363Z",
   "base": "http://127.0.0.1:4180",
   "dataset_version": null,
   "checks": 114,
@@ -169,7 +169,7 @@
     {
       "check": "A:buttons clear 44px touch height",
       "ok": true,
-      "detail": "44,44,44"
+      "detail": "44,44,44,44,44,44,44"
     },
     {
       "check": "A:place header carries a category band",
@@ -486,7 +486,7 @@
     {
       "check": "F:mobile cover caption stays one readable line",
       "ok": true,
-      "detail": "{\"x\":16,\"y\":385,\"width\":249.65625,\"height\":21}"
+      "detail": "{\"x\":16,\"y\":437,\"width\":249.65625,\"height\":21}"
     },
     {
       "check": "F:search loading shows skeleton cards",

@@ -127,3 +127,9 @@
 - **第 2 步收尾（用户决定后）—— 已提交 `9757ed5a`**：桌面 ≥1100px 的三栏 board 删除（`DesktopHomeBoard.vue` / `QuickEntries.vue` / `SearchContext.vue`），桌面与移动统一为原型单栏（hero → 附近场所卡片 → 最近现场 → 按地图探索）。默认上下文按用户决定保持「浏览全部规则」。
 - **第 3 步（搜索页）—— 已提交 `9757ed5a`**：结果行点击改为选中并填充预览卡（窄屏与宽屏都显示）；标题 `共 N 个场所`；预览卡显示 `区 · 地址`、`最近核验 · 日期　现场 N 条`、按钮 `查看场所详情`（原「查看地点详情」）；页面加「地图」快捷入口。
 - **回归实测（`9757ed5a`）**：`pnpm build:web:static` ok；`pnpm test:static-local` **233 pass / 0 fail**；`node tools/static-web/acceptance.mjs` **114 checks / 0 failed**；`pnpm test:wechat` 56 / 0；`pnpm quality:static` 7 / 0（先 `node tools/wechat/build.mjs` 重新同步 miniprogram 产物）。
+- **第 4 步（场所详情）—— 本轮完成并提交（见下一个提交）**：
+  - 头部：新增 `← 返回`（有历史则后退，否则回 `/spaces`）；按钮改为 `收藏 / 分享 / 关注`；「我要贡献」从头部移到「参与共建」。
+  - 关注：新增 `follows.ts`（本机 `pa.follow`，仅为提醒开关，不是收藏，不上传）。
+  - 参与共建（场所信息侧栏底部）：`我要贡献`（/contribute?place=）、`纠正场所信息`（+kind=correction）、`管理方认领与声明`（切到规则页的认领区）。
+  - 锚点 5 项（概览/空间/规则/现场/证据）原本已与原型一致；规则/现场/证据各分区内容沿用现有实现，原型里的「空间四行动矩阵（进入/随行用餐/停留/通过）」尚未补，记为下一步。
+- **回归实测**：`pnpm build:web:static` ok；`pnpm test:static-local` 233 / 0；`acceptance` 114 / 0。

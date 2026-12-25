@@ -31,6 +31,20 @@ watch(
   },
   { immediate: true },
 );
+function back(): void {
+  // Only go back when this tab actually has an earlier in-app entry; a shared
+  // deep link lands here with no app history and must fall back to the list.
+  const state = window.history.state as { back?: string | null } | null;
+  if (state?.back) router.back();
+  else void router.push("/spaces");
+}
+function contribute(kind?: string): void {
+  const place = bundle.value?.place.place_id;
+  void router.push({
+    path: "/contribute",
+    query: { ...(place ? { place } : {}), ...(kind ? { kind } : {}) },
+  });
+}
 </script>
 
 <template>
@@ -44,6 +58,7 @@ watch(
       </button>
     </div>
     <div v-else-if="bundle" :key="bundle.place.place_id" class="place-surface">
+      <button type="button" class="place-back" @click="back()">← 返回</button>
       <header class="pa-identity pa-category-band" :data-category="bundle.place.category">
         <PlaceCover :bundle="bundle" />
         <div class="place-intro">
@@ -82,6 +97,8 @@ watch(
             :city="cityName"
             @map="router.push('/map')"
             @section="section = $event"
+            @contribute="contribute"
+            @claim="section = 'rules'"
           />
         </div>
       </div>

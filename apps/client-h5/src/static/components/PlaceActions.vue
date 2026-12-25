@@ -4,6 +4,7 @@ import PaIcon from "../../components/ui/PaIcon.vue";
 import type { PlaceBundle } from "../runtime";
 import { shareLink } from "../share";
 import { state, isFavorite, notify, toggleFavorite } from "../store";
+import { isFollowed, toggleFollow } from "../follows";
 
 const props = defineProps<{ place: PlaceBundle["place"] }>();
 const router = useRouter();
@@ -40,6 +41,17 @@ async function share(copyOnly: boolean) {
         <button type="button" @click="share(true)">复制链接</button>
       </div>
     </details>
+    <button
+      type="button"
+      class="pa-secondary"
+      :aria-pressed="isFollowed(place.place_id)"
+      @click="
+        notify(toggleFollow(place.place_id) ? '已关注，最新现场会出现在消息中心' : '已取消关注')
+      "
+    >
+      <PaIcon :name="isFollowed(place.place_id) ? 'check' : 'bell'" size="sm" />
+      {{ isFollowed(place.place_id) ? "已关注" : "关注" }}
+    </button>
     <button
       type="button"
       class="pa-primary"
