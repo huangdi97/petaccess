@@ -241,3 +241,59 @@
     max-width: 100px;
   }
 }
+
+/* Prototype query chip + fixture caption (replacing the old city select and
+   details summary). */
+.context-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  min-height: 45px;
+  max-width: 100%;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--pa-color-surface);
+  color: var(--text);
+  box-shadow: var(--pa-city-shadow);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.context-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.explore-caption {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.query-box button {
+  padding: 0 16px;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+.compact .context-chip {
+  height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+@media (max-width: 750px) {
+  .compact .context-chip {
+    grid-column: 1 / -1;
+    height: 44px;
+    width: 100%;
+  }
+}

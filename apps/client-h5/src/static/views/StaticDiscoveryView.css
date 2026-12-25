@@ -33,3 +33,32 @@
     background: var(--pa-color-bg-app);
   }
 }
+
+/* Prototype "按地图探索": heading + 打开地图 link and a teaser button. */
+.explore-map {
+  margin-top: 28px;
+}
+.explore-map-head,
+.pa-records-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.explore-map-head h2,
+.pa-records-head h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.explore-map-teaser {
+  display: block;
+  width: 100%;
+  min-height: 67px;
+  margin-top: 10px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 12px;
+  background: var(--pa-color-surface-warm);
+  font-size: 14px;
+  color: var(--pa-color-text-primary);
+  cursor: pointer;
+}

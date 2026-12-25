@@ -22,7 +22,10 @@ const records = computed(() => {
 
 <template>
   <section v-if="records.length" class="pa-block pa-records">
-    <h2>全部记录</h2>
+    <div class="pa-records-head">
+      <h2>最近现场</h2>
+      <button type="button" class="pa-link" @click="router.push('/archive')">全部记录</button>
+    </div>
     <ul class="pa-list">
       <li v-for="record in records" :key="record.id">
         <button type="button" class="pa-link" @click="router.push('/place/' + record.placeId)">

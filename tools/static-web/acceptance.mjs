@@ -69,8 +69,9 @@ const mobile = { width: 390, height: 844 };
     "A:verdict controls wait for an animal context",
     (await page.locator(".scope-options").count()) === 0,
   );
-  const avoid = page.locator(".intents button").first();
-  await avoid.click();
+  await page.locator(".context-chip").click();
+  await page.locator('.pa-query-intents button:has-text("尽量避开宠物")').first().click();
+  await page.locator(".pa-query-btn-strong").click();
   await page.locator(".result-item").first().waitFor();
   const areas = await page.locator(".scope-filters select option").count();
   record("A:search filters by area, from the loaded city", areas >= 2, `${areas} area options`);
@@ -84,11 +85,13 @@ const mobile = { width: 390, height: 844 };
     answers.some((t) => t.includes("室内")) && answers.every((t) => t.includes("限制进入")),
     answers.join("/"),
   );
-  await avoid.click();
+  await page.locator(".context-chip").click();
+  await page.locator('.pa-query-intents button:has-text("浏览全部规则")').first().click();
+  await page.locator(".pa-query-btn-strong").click();
   record(
     "A:leaving avoid restores the neutral gallery",
     (await page.locator(".scope-options").count()) === 0 &&
-      (await page.locator(".results-head").innerText()).includes("探索场所"),
+      (await page.locator(".results-head").innerText()).includes("附近场所"),
   );
 
   // Typing must answer without a click.
@@ -787,7 +790,10 @@ const mobile = { width: 390, height: 844 };
   );
   await page.keyboard.press("Escape");
   record("Map:Escape dismisses the preview", (await panel.count()) === 0);
-  await page.locator(".city-choice select").selectOption("shenzhen");
+  await page.locator(".pa-static-city").click();
+  await page.locator('.pa-static-city-option:has-text("深圳")').click();
+  await page.locator(".pa-static-dialog .pa-static-btn-strong").click();
+  await page.waitForTimeout(1200);
   await page.locator(".district button").first().waitFor();
   const total = await rows.count();
   record(
@@ -877,7 +883,10 @@ const mobile = { width: 390, height: 844 };
 {
   const { context, page } = await newPage(mobile, "Reality");
   await page.goto(`${base}/static.html`, { waitUntil: "networkidle" });
-  await page.locator(".city-choice select").selectOption("shenzhen");
+  await page.locator(".pa-static-city").click();
+  await page.locator('.pa-static-city-option:has-text("深圳")').click();
+  await page.locator(".pa-static-dialog .pa-static-btn-strong").click();
+  await page.waitForTimeout(1200);
   await page.waitForTimeout(400);
   const reality = await (await fetch(`${base}/data/cities/shenzhen/reality.json`)).json();
   await page.goto(`${base}/static.html#/place/${reality[0].place_id}`, {

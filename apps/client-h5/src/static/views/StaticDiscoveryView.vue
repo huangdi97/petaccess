@@ -1,13 +1,21 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { state } from "../store";
 import HomeHero from "../components/HomeHero.vue";
 import HomePane from "../components/HomePane.vue";
+import DesktopHomeBoard from "../components/DesktopHomeBoard.vue";
 import RecentRecords from "../components/RecentRecords.vue";
-import QuickEntries from "../components/QuickEntries.vue";
 import SearchFilters from "../components/SearchFilters.vue";
+import StaticOfflineNotice from "../components/StaticOfflineNotice.vue";
 const router = useRouter();
+const media = window.matchMedia("(min-width: 1100px)");
+const desktop = ref(media.matches);
+function size() {
+  desktop.value = media.matches;
+}
+onMounted(() => media.addEventListener("change", size));
+onUnmounted(() => media.removeEventListener("change", size));
 const browsing = computed(
   () =>
     !(
@@ -24,12 +32,22 @@ const recent = computed(() =>
 </script>
 <template>
   <section class="discover">
+    <StaticOfflineNotice />
     <HomeHero :compact="!browsing" />
-    <section class="home-content" :class="{ expanded: browsing }">
-      <QuickEntries :compact="!browsing" />
+    <DesktopHomeBoard v-if="desktop && browsing" />
+    <section v-else class="home-content" :class="{ expanded: browsing }">
       <SearchFilters :brief="browsing" />
       <HomePane :gallery="browsing" />
       <RecentRecords v-if="browsing" />
+      <section v-if="browsing" class="pa-block explore-map">
+        <div class="explore-map-head">
+          <h2>按地图探索</h2>
+          <button type="button" class="pa-link" @click="router.push('/map')">打开地图</button>
+        </div>
+        <button type="button" class="explore-map-teaser" @click="router.push('/map')">
+          在地图中查看
+        </button>
+      </section>
       <section v-if="recent.length && browsing" class="recent">
         <h2>最近浏览</h2>
         <button

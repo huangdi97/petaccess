@@ -102,3 +102,24 @@
 7. 回归：`pnpm build:web:static`、`pnpm test:static-local`、`pnpm accept:web:static`、`pnpm quality:static`（这些断言会随文案与导航同步更新）。
 
 状态：**IN_PROGRESS**（第 1 步开工）。
+
+## 9. 进度记录
+
+- **第 1 步（壳层）—— 已完成并提交 `b9c90aa7`**：顶栏 5 标签 + 城市面板 + 3 个圆形图标；移动底栏 5 标签；页脚两段；`/messages` 页；验收断言同步（113 checks / 0 failed）。
+- **第 2 步（首页）—— 代码完成，待提交**：
+  - `components/QueryDialog.vue`：原型「设置查询条件」面板（4 个意图按钮 + 查询对象 / 行动 / 空间范围 + 重置 / 应用条件，应用后 toast「已更新查询条件」）。取代首页的 4 张任务卡。
+  - `components/HomeHero.vue`：去掉 hero 里的城市下拉与说明按钮（已上移到顶栏）；查询 chip 文案改为 `普通犬 · 进入 · 全部区域` 样式；新增「虚构场所 · 原型体验」说明按钮；搜索按钮改文字「搜索」。
+  - `components/HomePane.vue`：首页列表标题 `探索场所` → `附近场所`（搜索页仍为「查询结果」）。
+  - `components/RecentRecords.vue`：`全部记录` → `最近现场` + 右侧「全部记录」链接。
+  - `views/StaticDiscoveryView.vue`：新增「按地图探索」区块（打开地图 / 在地图中查看）。
+  - 验收：意图入口改走面板（`.context-chip` → `.pa-query-intents` → 应用条件），城市切换改走城市面板。
+
+### 已发现、尚未决断的口径冲突
+
+| # | 原型 | 现产品原则 / 代码 | 现状 |
+|---|---|---|---|
+| 1 | 首屏默认上下文是「普通犬 · 进入 · 全部区域」，卡片直接显示结论 | `evaluate.ts`：未表达动物上下文时不替用户编造结论（浏览者只看公开规则）；验收 `A:verdict controls wait for an animal context`、`G:browsing verdict states no individual context` | 保持现产品语义：默认「浏览全部规则」，用户选意图/查询对象后才出结论 |
+| 2 | 卡片显示「420 m」等模拟距离 | 不造距离；距离只在用户主动按距离排序时用定位 | 不显示距离 |
+| 3 | 城市写「上海」 | 虚构城市必须显式标注 | 顶栏城市显示 `演示城市（虚构）` |
+| 4 | 桌面是单栏（hero → 卡片 → 两栏 lower） | 现 Web 桌面是 1100px+ 的三栏 board（`DesktopHomeBoard.vue`） | 未改，留待第 2 步收尾决定 |
+| 5 | 行动选项：进入 / 随行用餐 / 停留 / 通过 | 领域 `RULE_ACTIONS` 有 11 项，`labels.ts` 用「就餐」「穿行」 | 面板列出全部 11 项，沿用现词表 |

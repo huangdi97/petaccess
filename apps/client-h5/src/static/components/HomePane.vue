@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, computed, onMounted, onUnmounted } from "vue";
 import type { PlaceRecord } from "@petaccess/static-data";
 import { useRouter } from "vue-router";
 import { state, runSearch, resetFilters } from "../store";
@@ -22,22 +22,38 @@ function choose(place: PlaceRecord) {
   if (wide.value) select(place);
   else void router.push("/place/" + place.place_id);
 }
+/** Four distinct empty states: a query miss, a filter, a missing city, a blank query. */
+const emptyState = computed(() => {
+  if (state.searchReason === "city_not_loaded")
+    return {
+      title: "当前城市数据暂不可用",
+      hint: "数据包未完整加载，请重新加载已发布数据包后再查。",
+    };
+  if (state.searchReason === "no_match")
+    return {
+      title: "没有找到这个名称",
+      hint: "已收录场所中无匹配项。可试试简称、别名、旧名或所在区域；确实没有收录时欢迎补充线索。",
+    };
+  if (state.searchText.trim())
+    return { title: "筛选后没有可显示的场所", hint: "放宽区域、类别或结论筛选，再查看结果。" };
+  return { title: "暂无可浏览的场所", hint: "试试其他区域或查询条件。" };
+});
 </script>
 <template>
   <div class="results-head">
     <h2>
-      {{ gallery ? "探索场所" : "查询结果" }}
+      {{ gallery ? "附近场所" : "查询结果" }}
       <small v-if="!gallery">{{ visiblePlaces.length }} 个场所</small>
     </h2>
     <button v-if="gallery" @click="router.push('/spaces')">查看全部</button>
     <button v-else @click="router.push('/map')">按区域浏览</button>
   </div>
-  <p v-if="state.searching" class="quiet" role="status">正在查询…</p>
+  <div v-if="state.searching" class="skeleton-list" role="status" aria-label="正在查询">
+    <div v-for="i in 3" :key="i" class="skeleton skeleton--card"></div>
+  </div>
   <section v-else-if="!visiblePlaces.length" class="empty" role="status">
-    <h3>
-      {{ state.searchReason === "city_not_loaded" ? "当前城市数据暂不可用" : "没有符合条件的场所" }}
-    </h3>
-    <p>试试其他区域或查询条件。资料不足时，暂时无法判断是否允许进入。</p>
+    <h3>{{ emptyState.title }}</h3>
+    <p>{{ emptyState.hint }} 资料不足时，暂时无法判断是否允许进入。</p>
     <button
       @click="
         resetFilters();
