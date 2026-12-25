@@ -88,7 +88,13 @@
       <view class="pa-button-plain" bindtap="goRecords">记录现场</view>
     </view>
     <view class="pa-button-plain" bindtap="goMap">在地图上查看</view>
-    <view class="pa-button-plain" bindtap="fileDisputePlace">报告不符 / 提出异议</view>
-    <view class="pa-button-plain" bindtap="fileClaim">我是管理方，申请认领</view>
+    <view class="pa-section">
+      <view class="pa-section-title">参与共建</view>
+      <view class="pa-fine">你刚刚在这里看到了什么？</view>
+      <view class="pa-button-plain" bindtap="goRecords">我要贡献</view>
+      <view class="pa-button-plain" bindtap="goRecords">纠正场所信息</view>
+      <view class="pa-button-plain" bindtap="fileDisputePlace">报告不符 / 提出异议</view>
+      <view class="pa-button-plain" bindtap="fileClaim">管理方认领与声明</view>
+    </view>
   </block>
 </view>

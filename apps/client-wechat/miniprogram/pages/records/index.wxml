@@ -1,6 +1,11 @@
 <view class="pa-page">
   <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
   <view class="pa-section" wx:if="{{v}}">
+<view class="pa-steps">
+  <view class="pa-step {{step <= 3 ? 'is-on' : ''}}">1　填写记录</view>
+  <view class="pa-step {{step === 4 ? 'is-on' : ''}}">2　确认送审</view>
+  <view class="pa-step {{records.length ? 'is-on' : ''}}">3　查看回执</view>
+</view>
 <block wx:if="{{step === 1}}">
 <view class="pa-step-progress">1 / 4</view>
 <view class="pa-title">你刚刚发现了什么？</view>

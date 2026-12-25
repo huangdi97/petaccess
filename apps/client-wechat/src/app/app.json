@@ -8,6 +8,8 @@
     "pages/dispute/index",
     "pages/claim/index",
     "pages/pets/index",
+    "pages/messages/index",
+    "pages/review/index",
     "pages/mine/index",
     "pages/data/index",
     "pages/about/index",

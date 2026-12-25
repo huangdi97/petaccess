@@ -93,6 +93,14 @@ Page({
     wx.navigateTo({ url: "/pages/claim/index" });
   },
 
+  goMessages() {
+    wx.navigateTo({ url: "/pages/messages/index" });
+  },
+
+  goReview() {
+    wx.navigateTo({ url: "/pages/review/index" });
+  },
+
   goData() {
     wx.navigateTo({ url: "/pages/data/index" });
   },

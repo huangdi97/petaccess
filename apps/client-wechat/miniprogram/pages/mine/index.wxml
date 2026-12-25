@@ -61,7 +61,9 @@
   <view class="pa-section">
     <view class="pa-section-title">我的记录与设置</view>
     <view class="pa-button-plain" bindtap="goRecords">我的记录与回执</view>
+    <view class="pa-button-plain" bindtap="goMessages">消息与关注更新</view>
     <view class="pa-button-plain" bindtap="goClaim">管理方认领与声明</view>
+    <view class="pa-button-plain" bindtap="goReview">模拟审核台</view>
     <view class="pa-button-plain" bindtap="goTerms">用户协议与隐私</view>
     <view class="pa-button-plain" bindtap="goAbout">原型体验说明</view>
     <view class="pa-button-plain" bindtap="goData">数据版本与覆盖</view>

@@ -1,0 +1,29 @@
+<view class="pa-page">
+  <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view class="pa-button-plain" style="margin-bottom:6px" bindtap="goBack">‹ 返回</view>
+  <view class="pa-title">消息中心</view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">投稿回执</view>
+    <view class="pa-meta">审核后，分项处理通知会出现在这里。</view>
+    <view wx:if="{{drafts || observations}}" class="pa-meta">
+      本机有 {{drafts}} 条记录、{{observations}} 条个人观察等待处理。
+    </view>
+    <view class="pa-button-plain" bindtap="goRecords">去我的记录</view>
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">关注动态</view>
+    <view class="pa-meta">在场所详情点关注，可在此查看最新现场。仅在本机展示。</view>
+    <view wx:if="{{watches.length === 0}}" class="pa-empty">暂无更新</view>
+    <view
+      class="pa-row"
+      wx:for="{{watches}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="openPlace"
+    >
+      <view class="pa-row-main">{{item.label}}</view>
+    </view>
+  </view>
+</view>

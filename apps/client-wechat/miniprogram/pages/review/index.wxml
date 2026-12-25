@@ -1,0 +1,22 @@
+<view class="pa-page">
+  <view wx:if="{{banner}}" class="pa-banner">{{banner}}</view>
+  <view class="pa-button-plain" style="margin-bottom:6px" bindtap="goBack">‹ 返回</view>
+  <view class="pa-title">模拟审核台</view>
+  <view class="pa-meta">
+    审核权限仅用于演示。访客与模拟审核员共用当前设备数据，角色切换不具备真实的身份认证或权限隔离。请勿录入真实用户或场所资料。
+  </view>
+
+  <view class="pa-section">
+    <view class="pa-section-title">模拟来件</view>
+    <view wx:if="{{drafts === 0 && observations === 0}}" class="pa-empty">这里暂时没有来件。</view>
+    <view wx:else class="pa-meta">
+      <view wx:if="{{drafts}}">待处理投稿回执 · {{drafts}} 条</view>
+      <view wx:if="{{observations}}">本机个人观察 · {{observations}} 条</view>
+    </view>
+    <view class="pa-button-plain" bindtap="goRecords">去我的记录</view>
+  </view>
+
+  <view class="pa-fine">
+    审核只发生在这台设备上；真正的发布仍要走维护者命令与具名审核人，页面不会自动改变任何公共数据。
+  </view>
+</view>

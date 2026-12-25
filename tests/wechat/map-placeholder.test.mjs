@@ -106,11 +106,16 @@ test("the contribution flow starts with the prototype's 1/4 discovery choices", 
   assert.match(wxml, /你刚刚发现了什么？/);
   assert.match(wxml, /wx:for="\{\{intents\}\}"/);
   for (const label of [
-    "看到新的规则",
-    "在现场看到动物",
-    "工作人员进行了处理",
-    "发现相关设施",
-    "场所信息有疑问",
+    "看到动物",
+    "工作人员回应",
+    "告示与规则变化",
+    "亲身经历",
+    "核对原告示",
+    "与页面不一致",
+    "设施与通道",
+    "纠正场所信息",
+    "新增场所",
+    "异议与隐私反馈",
   ]) {
     assert.ok(js.includes(label), `step 1/4 needs ${label}`);
   }
