@@ -123,14 +123,15 @@ const mobile = { width: 390, height: 844 };
     const nav = await page.evaluate(() => ({
       tabs: document.querySelectorAll(".pa-static-tab").length,
       footerButtons: document.querySelectorAll(".pa-static-footer button").length,
-      railLinks: document.querySelectorAll(".pa-static-rail-link").length,
+      cityButton: document.querySelectorAll(".pa-static-city").length,
     }));
-    record("A:bottom bar carries four tabs", nav.tabs === 4, `${nav.tabs} tabs`);
+    record("A:bottom bar carries five tabs", nav.tabs === 5, `${nav.tabs} tabs`);
     record(
-      "A:footer is not a second navigation",
-      nav.footerButtons === 0,
+      "A:footer carries the prototype's two links",
+      nav.footerButtons === 2,
       `${nav.footerButtons} buttons`,
     );
+    record("A:desktop header has a city switcher", nav.cityButton, `${nav.cityButton} city button`);
     await page.goto(`${base}/static.html#/pets`, { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
     const petsText = await page.locator("main").innerText();
@@ -155,6 +156,9 @@ const mobile = { width: 390, height: 844 };
     );
     await page.goto(`${base}/static.html#/records`, { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
+    await page.locator(".pa-intent").first().click();
+    await page.locator(".pa-intro .main").click();
+    await page.waitForTimeout(300);
     const consent = await page.evaluate(() => ({
       checkbox: document.querySelectorAll('input[type="checkbox"]').length,
       link: Boolean(document.querySelector('a[href="#/terms"]')),
@@ -289,47 +293,54 @@ const mobile = { width: 390, height: 844 };
       `${Math.round(desktop.width)}px`,
     );
     record(
-      "A:desktop content sits in the body column",
-      desktop.left >= 200 && desktop.right >= 0,
+      "A:desktop content column is centered with equal margins",
+      Math.abs(desktop.left - desktop.right) <= 2 && desktop.left >= 0,
       `${Math.round(desktop.left)}/${Math.round(desktop.right)}`,
     );
     const shell = await page.evaluate(() => {
-      const side = document.querySelector(".pa-static-side");
+      const topnav = document.querySelector(".pa-static-topnav");
+      const icons = document.querySelector(".pa-static-icons");
       const tabbar = document.querySelector(".pa-static-tabbar");
       const style = (el) => (el ? getComputedStyle(el) : null);
       return {
-        sideWidth: side ? Math.round(side.getBoundingClientRect().width) : 0,
-        sideShown: style(side)?.display !== "none",
+        topnavShown: style(topnav)?.display !== "none",
+        iconsShown: style(icons)?.display !== "none",
         tabbarShown: style(tabbar)?.display !== "none",
+        links: [...document.querySelectorAll(".pa-static-toplink")].map((b) =>
+          b.textContent.trim(),
+        ),
       };
     });
     record(
-      "A:desktop navigation is a left sidebar",
-      shell.sideShown && shell.sideWidth >= 200 && !shell.tabbarShown,
-      `${shell.sideWidth}px side, tab bar ${shell.tabbarShown ? "on" : "off"}`,
+      "A:desktop navigation is the top header with five tabs and three icons",
+      shell.topnavShown &&
+        shell.iconsShown &&
+        !shell.tabbarShown &&
+        shell.links.join("/") === "探索/搜索/地图/贡献/我的",
+      `${shell.links.join("/")} links, icons ${shell.iconsShown ? "on" : "off"}`,
     );
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(300);
     const mobileShell = await page.evaluate(() => {
-      const side = document.querySelector(".pa-static-side");
+      const topnav = document.querySelector(".pa-static-topnav");
       const tabbar = document.querySelector(".pa-static-tabbar");
       const style = (el) => (el ? getComputedStyle(el) : null);
       return {
-        sideShown: style(side)?.display !== "none",
+        topnavShown: style(topnav)?.display !== "none",
         tabbarShown: style(tabbar)?.display !== "none",
       };
     });
     record(
       "A:mobile navigation is the bottom bar",
-      mobileShell.tabbarShown && !mobileShell.sideShown,
-      "tab bar on, sidebar off",
+      mobileShell.tabbarShown && !mobileShell.topnavShown,
+      "tab bar on, top nav off",
     );
     const tabs = await page.evaluate(() =>
       [...document.querySelectorAll(".pa-static-tab")].map((tab) => tab.textContent.trim()),
     );
     record(
-      "A:tabs follow the product: 首页 / 地图 / 贡献 / 我的",
-      tabs.join("/") === "首页/地图/贡献/我的",
+      "A:tabs follow the prototype: 探索 / 搜索 / 地图 / 贡献 / 我的",
+      tabs.join("/") === "探索/搜索/地图/贡献/我的",
       tabs.join("/"),
     );
     const idleRows = await page.evaluate(() => {
@@ -791,6 +802,106 @@ const mobile = { width: 390, height: 844 };
   );
   await context.close();
 }
+// Desktop prototype: list | map | selected place card, with no overlap.
+{
+  const { context, page } = await newPage({ width: 1440, height: 900 }, "MapDesktop");
+  await page.goto(`${base}/static.html#/map`, { waitUntil: "networkidle" });
+  await page.locator(".point").first().waitFor();
+  await page.locator(".point").first().click();
+  const list = await page.locator(".place-list").boundingBox();
+  const map = await page.locator(".map-panel").boundingBox();
+  const sheet = await page.locator(".map-sheet").boundingBox();
+  record(
+    "MapDesktop:list, map and selected card form three non-overlapping columns",
+    Boolean(
+      list && map && sheet && list.x + list.width <= map.x + 1 && map.x + map.width <= sheet.x + 1,
+    ),
+  );
+  await context.close();
+}
+// Desktop home: the prototype's list | map | detail discovery board.
+{
+  const { context, page } = await newPage({ width: 1440, height: 900 }, "HomeDesktop");
+  await page.goto(`${base}/static.html`, { waitUntil: "networkidle" });
+  await page.locator(".home-board").waitFor();
+  const list = await page.locator(".board-list").boundingBox();
+  const map = await page.locator(".board-map").boundingBox();
+  const detail = await page.locator(".board-detail").boundingBox();
+  record(
+    "HomeDesktop:home uses the three-column discovery board",
+    Boolean(
+      list &&
+      map &&
+      detail &&
+      list.x + list.width <= map.x + 1 &&
+      map.x + map.width <= detail.x + 1,
+    ),
+  );
+  const second = page.locator(".board-list .result-item").nth(1);
+  const name = (await second.locator("strong").innerText()).trim();
+  await second.click();
+  const shown = (await page.locator(".board-detail .place-peek h2").innerText()).trim();
+  record("HomeDesktop:choosing a result updates the detail card", shown === name, shown);
+  await context.close();
+}
+// Prototype contribution step 1/4: what did you just discover?
+{
+  const { context, page } = await newPage(mobile, "Contribute");
+  await page.goto(`${base}/static.html#/contribute`, { waitUntil: "networkidle" });
+  await page.locator(".pa-intro").waitFor();
+  const progress = (await page.locator(".pa-step-progress").innerText()).trim();
+  const heading = (await page.locator("#contrib-title").innerText()).trim();
+  const options = (await page.locator(".pa-intent").allInnerTexts()).join(" ");
+  record(
+    "Contribute:step 1/4 offers the prototype's five discovery options",
+    progress === "1 / 4" &&
+      heading === "你刚刚发现了什么？" &&
+      [
+        "看到新的规则",
+        "在现场看到动物",
+        "工作人员进行了处理",
+        "发现相关设施",
+        "场所信息有疑问",
+      ].every((label) => options.includes(label)),
+  );
+  await page.locator(".pa-intent").first().click();
+  await page.locator(".pa-intro .main").click();
+  await page.waitForTimeout(200);
+  record(
+    "Contribute:next step carries the chosen kind into the record form",
+    page.url().includes("kind=sign"),
+  );
+  await context.close();
+}
+// Prototype reality timeline: four filters and day-grouped entries.
+{
+  const { context, page } = await newPage(mobile, "Reality");
+  await page.goto(`${base}/static.html`, { waitUntil: "networkidle" });
+  await page.locator(".city-choice select").selectOption("shenzhen");
+  await page.waitForTimeout(400);
+  const reality = await (await fetch(`${base}/data/cities/shenzhen/reality.json`)).json();
+  await page.goto(`${base}/static.html#/place/${reality[0].place_id}`, {
+    waitUntil: "networkidle",
+  });
+  await page.locator('[data-section="reality"]').click();
+  const chips = page.locator("#q-reality .pa-reality-filters button");
+  await chips.first().waitFor();
+  const labels = (await chips.allInnerTexts()).map((text) => text.trim());
+  const all = await page.locator("#q-reality article.pa-reality").count();
+  record(
+    "Reality:timeline offers the prototype's four filters",
+    labels.join("/") === "全部/动物观察/工作人员回应/设施相关" && all > 0,
+    labels.join("/"),
+  );
+  await chips.nth(2).click();
+  const staff = await page.locator("#q-reality article.pa-reality").count();
+  record(
+    "Reality:filtering narrows the timeline and keeps day headings",
+    staff > 0 && staff < all && (await page.locator("#q-reality .pa-day-head").count()) > 0,
+    `${all} → ${staff}`,
+  );
+  await context.close();
+}
 
 // ---- Journey B: owner with a local pet -------------------------------------
 {
@@ -860,7 +971,218 @@ const mobile = { width: 390, height: 844 };
     /PetAccess|发现|数据/.test(offlineText),
     offlineText.slice(0, 80),
   );
+  const offlineBanner = page.locator(".offline-banner");
+  const bannerVisible = await offlineBanner.isVisible().catch(() => false);
+  const bannerText = bannerVisible ? await offlineBanner.innerText() : "";
+  record(
+    "E:offline state names the downloaded snapshot, not a false cache age",
+    bannerVisible && /离线/.test(bannerText) && /数据快照/.test(bannerText),
+    bannerText.replace(/\s+/g, " ").slice(0, 100),
+  );
+  if (bannerVisible) {
+    await shot(page, "web-mobile-09-offline-state");
+    await page.locator(".offline-banner button").click();
+    record("E:view cached results clears the offline banner", (await offlineBanner.count()) === 0);
+  }
   await context.setOffline(false);
+  await context.close();
+}
+
+// ---- Journey F: Web polish — aside, facilities, controls, mobile cover -----
+{
+  const zones = await (await fetch(`${base}/data/cities/shenzhen/zones.json`)).json();
+  const placeId = zones[0]?.place_id;
+  const { context, page } = await newPage({ width: 1440, height: 900 }, "F");
+  await page.goto(`${base}/static.html#/place/${placeId}`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(500);
+  const spaceButtons = page.locator(".pa-side-zones li button");
+  const spaceCount = await spaceButtons.count();
+  record("F:place aside lists the key spaces", spaceCount > 0, `${spaceCount} zones`);
+  if (spaceCount) await spaceButtons.first().click();
+  await page.waitForTimeout(200);
+  const activeTab = await page
+    .locator('.place-tabs button[aria-pressed="true"]')
+    .innerText()
+    .catch(() => "");
+  record("F:key space links open the spaces tab", activeTab.includes("空间"), activeTab);
+  const facilities = await page.locator("#q-facilities").innerText();
+  record(
+    "F:facilities read as Chinese labels, not raw enum codes",
+    !/(drinking_water|human_drinking|signage|pet_rule_notice|visitor_notice)/.test(facilities),
+    facilities.replace(/\s+/g, " ").slice(0, 90),
+  );
+  await shot(page, "web-desktop-place-key-spaces");
+
+  await page.goto(`${base}/static.html#/mine`, { waitUntil: "networkidle" });
+  const checkStyle = await page.evaluate(() => {
+    const el = document.querySelector('.pa-check input[type="checkbox"]');
+    if (!el) return null;
+    const style = getComputedStyle(el);
+    return { appearance: style.appearance, width: parseFloat(style.width), checked: el.checked };
+  });
+  record(
+    "F:preference checkboxes follow the design system",
+    Boolean(checkStyle && checkStyle.appearance === "none" && checkStyle.width >= 18),
+    JSON.stringify(checkStyle),
+  );
+
+  await page.goto(`${base}/static.html#/archive`, { waitUntil: "networkidle" });
+  await page
+    .locator(".pa-contribution-steps li")
+    .first()
+    .waitFor()
+    .catch(() => {});
+  const steps = await page.evaluate(() => {
+    const items = [...document.querySelectorAll(".pa-contribution-steps li")];
+    return {
+      count: items.length,
+      overflow: items.filter((el) => el.scrollWidth > el.clientWidth + 1).length,
+      firstHeight: items[0]?.getBoundingClientRect().height ?? 0,
+    };
+  });
+  record(
+    "F:four-step wizard labels do not wrap or overflow",
+    steps.count === 4 && steps.overflow === 0,
+    JSON.stringify(steps),
+  );
+
+  // Prototype 03: the five-verdict legend follows the map, as on the mini program.
+  await page.goto(`${base}/static.html#/map`, { waitUntil: "networkidle" });
+  const legendLabels = await page.locator(".map-status-legend .legend-chip").allInnerTexts();
+  const wantedLegends = ["允许进入", "有条件进入", "限制进入", "资料不足", "规则冲突"];
+  record(
+    "F:map legend carries the five verdicts",
+    legendLabels.length === 5 && wantedLegends.every((label) => legendLabels.includes(label)),
+    legendLabels.join("/"),
+  );
+  record(
+    "F:map legend links to the method notes",
+    (await page.locator(".map-status-legend .legend-help").getAttribute("href")) === "#/about",
+  );
+  await shot(page, "web-desktop-03-map-legend");
+  await context.close();
+
+  const { context: mobileContext, page: mobilePage } = await newPage(mobile, "F2");
+  await mobilePage.goto(`${base}/static.html#/place/${placeId}`, { waitUntil: "networkidle" });
+  await mobilePage.waitForTimeout(400);
+  const caption = await mobilePage.locator(".pa-cover-empty-line").boundingBox();
+  record(
+    "F:mobile cover caption stays one readable line",
+    Boolean(caption && caption.height < 30 && caption.width > 200),
+    JSON.stringify(caption),
+  );
+  await shot(mobilePage, "web-mobile-place-cover-caption");
+  await mobileContext.close();
+
+  // Prototype 08: loading is a real skeleton, not a bare "loading..." line.
+  const loadingContext = await browser.newContext({ viewport: mobile, locale: "zh-CN" });
+  const loadingPage = await loadingContext.newPage();
+  await loadingPage.route("**/data/cities/**", async (route) => {
+    await new Promise((done) => setTimeout(done, 1800));
+    await route.continue();
+  });
+  await loadingPage.goto(`${base}/static.html#/spaces`, { waitUntil: "domcontentloaded" });
+  await loadingPage.waitForTimeout(450);
+  const skeletons = await loadingPage.locator(".skeleton--card").count();
+  record("F:search loading shows skeleton cards", skeletons >= 3, `${skeletons} cards`);
+  await shot(loadingPage, "web-mobile-10-loading-skeleton");
+  await loadingContext.close();
+}
+
+// ---- Journey G: data trust + personal query context ------------------------
+{
+  const { context, page } = await newPage(mobile, "G");
+  const placeUrl = `${base}/static.html#/place/11111111-1111-4111-8111-111111111111`;
+  await page.goto(placeUrl, { waitUntil: "networkidle" });
+  await page.waitForTimeout(350);
+  const answerScope = () => page.locator("#q-verdict .pa-answer .pa-scope").first().innerText();
+  const browsing = await answerScope();
+  record(
+    "G:browsing verdict states no individual context",
+    browsing.includes("公开规定 · 未指定个体"),
+    browsing,
+  );
+
+  await page.locator("#q-context select").first().selectOption("with_animal");
+  await page.waitForTimeout(150);
+  const individual = await answerScope();
+  record(
+    "G:with-animal verdict names the query facts",
+    individual.startsWith("按 ") && individual.includes("1 只"),
+    individual,
+  );
+  const countSelect = page
+    .locator("#q-context label")
+    .filter({ hasText: "数量" })
+    .locator("select");
+  const countControls = await countSelect.count();
+  record("G:progressive count control is present", countControls === 1, `${countControls}`);
+  await countSelect.selectOption("3");
+  await page.waitForTimeout(150);
+  const three = await answerScope();
+  record("G:count feeds the evaluator context summary", three.includes("3 只"), three);
+  await shot(page, "web-mobile-11-query-context");
+
+  const scopes = await page.locator("#q-verdict .pa-answer .pa-scope").allInnerTexts();
+  const freshness = scopes.find((text) => text.includes("距今") || text.includes("核验日期"));
+  record(
+    "G:verdict cites verification age, not just a date",
+    Boolean(freshness && /距今 \d+ 天/.test(freshness)),
+    freshness ?? "missing",
+  );
+
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForTimeout(400);
+  const persisted = await answerScope();
+  record("G:query context survives a reload", persisted.includes("3 只"), persisted);
+
+  await page.goto(`${base}/static.html#/data`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(300);
+  const dataText = await page.locator("main").innerText();
+  record(
+    "G:data page publishes withdrawal and integrity facts",
+    dataText.includes("撤回、更正与完整性") &&
+      dataText.includes("完整性清单") &&
+      dataText.includes("已撤回条目"),
+    "",
+  );
+  record(
+    "G:data page explains freshness does not change the verdict",
+    dataText.includes("不改变规则结论"),
+    "",
+  );
+  await shot(page, "web-mobile-12-data-trust");
+
+  await page.goto(`${base}/static.html#/spaces`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(300);
+  const input = page.locator('input[aria-label="搜索场所"]');
+  await input.fill("演示公园");
+  await page.waitForTimeout(450);
+  const hints = await page.locator("small.match-hint").allInnerTexts();
+  record(
+    "G:an alias hit is disambiguated in the results",
+    hints.some((text) => text.includes("别名")),
+    hints.join(" / "),
+  );
+  await input.fill("绝不可能存在的场所XYZ");
+  await page.waitForTimeout(450);
+  const emptyTitle = await page.locator(".empty h3").innerText();
+  record(
+    "G:no-match empty state is distinct from other empties",
+    emptyTitle.includes("没有找到这个名称"),
+    emptyTitle,
+  );
+
+  await page.goto(`${base}/static.html#/contribute?kind=presence`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(400);
+  await page.getByRole("button", { name: "仅存本机" }).click();
+  await page.waitForTimeout(500);
+  const receiptSummary = await page.locator(".pa-receipt-summary").innerText();
+  record(
+    "G:my records summarise receipt status",
+    receiptSummary.includes("共 1 条") && receiptSummary.includes("仅存本机"),
+    receiptSummary.replace(/\s+/g, " "),
+  );
   await context.close();
 }
 

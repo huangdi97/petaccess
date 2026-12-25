@@ -60,6 +60,16 @@ export const staticRoutes: RouteRecordRaw[] = [
     meta: { title: "我的" },
   },
   {
+    path: "/search",
+    redirect: { name: "spaces" },
+  },
+  {
+    path: "/messages",
+    name: "messages",
+    component: () => import("./views/StaticMessagesView.vue"),
+    meta: { title: "消息" },
+  },
+  {
     path: "/data",
     name: "data",
     component: () => import("./views/StaticDataView.vue"),
@@ -92,10 +102,12 @@ export const staticRoutes: RouteRecordRaw[] = [
 ];
 
 /**
- * The pet profile is available under 我的. Both contribution routes use one view.
+ * The prototype's five top-level tabs: 探索 / 搜索 / 地图 / 贡献 / 我的.
+ * They are the same on the desktop header and the mobile bottom bar.
  */
 export const primaryTabs = [
-  { name: "discovery", path: "/", label: "首页", icon: "home" },
+  { name: "discovery", path: "/", label: "探索", icon: "home" },
+  { name: "spaces", path: "/spaces", label: "搜索", icon: "search" },
   { name: "map", path: "/map", label: "地图", icon: "map" },
   { name: "contribute", path: "/contribute", label: "贡献", icon: "plus" },
   { name: "mine", path: "/mine", label: "我的", icon: "user" },

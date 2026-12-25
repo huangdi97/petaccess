@@ -1,22 +1,19 @@
 <script setup lang="ts">
 /**
- * Static-mode shell: navigation, honest data badge, toasts.
+ * Static-mode shell — mirrors the interactive prototype:
+ * header with brand · city button · five tabs · three round icons,
+ * the same five tabs in the mobile bottom bar, and the two-part footer.
  *
- * The header states the dataset version and publication status on every screen.
- * A reader is entitled to know whether what they are looking at is reviewed
- * public data or a development fixture, without opening a settings page.
+ * The dataset version and the fixture status stay visible on every screen:
+ * a reader is entitled to know whether this is reviewed public data or a
+ * development fixture, without opening a settings page.
  */
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { primaryTabs } from "./router-static";
 import PaIcon from "../components/ui/PaIcon.vue";
-import { state, notify } from "./store";
+import { state, notify, setCity } from "./store";
 
-const desktopTabs = [
-  primaryTabs[0],
-  { name: "spaces", path: "/spaces", label: "搜索", icon: "search" as const },
-  ...primaryTabs.slice(1),
-];
 const route = useRoute();
 const router = useRouter();
 
@@ -25,49 +22,42 @@ const datasetLabel = computed(() => {
   return `数据版本 ${state.manifest.dataset_version}`;
 });
 const isFixture = computed(() => state.manifest?.publication_status === "development_fixture");
-const demo = computed(() => isFixture.value && state.cityId === "demo");
 const cityName = computed(
   () => state.cities.find((city) => city.city_id === state.cityId)?.display_name ?? "未选择城市",
 );
 
+const pickerOpen = ref(false);
+const pendingCity = ref<string | null>(null);
+
+const cityNotes: Record<string, string> = {
+  demo: "虚构场所演示",
+  shenzhen: "待核实餐厅名录",
+};
+function noteOf(cityId: string): string {
+  return cityNotes[cityId] ?? "已发布数据";
+}
+
 function go(path: string): void {
   void router.push(path);
+}
+function isActive(path: string): boolean {
+  return route.path === path || route.path.startsWith(`${path}/`);
+}
+function openPicker(): void {
+  pendingCity.value = state.cityId;
+  pickerOpen.value = true;
+}
+async function confirmCity(): Promise<void> {
+  const next = pendingCity.value;
+  pickerOpen.value = false;
+  if (!next || next === state.cityId) return;
+  await setCity(next);
+  notify("已切换城市");
 }
 </script>
 
 <template>
-  <div :class="['pa-static-shell', { 'on-home': route.name === 'discovery' }]">
-    <aside class="pa-static-side" aria-label="侧栏">
-      <button type="button" class="pa-static-brand" @click="go('/')">
-        <PaIcon name="location" :size="27" />
-        <span class="pa-static-brand-text">
-          <strong>PetAccess</strong>
-        </span>
-      </button>
-      <nav class="pa-static-side-nav" aria-label="主导航（桌面）">
-        <button
-          v-for="tab in desktopTabs"
-          :key="tab.name"
-          type="button"
-          class="pa-static-side-link"
-          :class="{ 'is-active': route.path === tab.path || route.path.startsWith(`${tab.path}/`) }"
-          :aria-current="route.path === tab.path ? 'page' : undefined"
-          @click="go(tab.path)"
-        >
-          <PaIcon :name="tab.icon" :size="20" />
-          {{ tab.label }}
-        </button>
-      </nav>
-      <div class="pa-static-side-meta">
-        <button type="button" class="pa-link" @click="go('/data')">数据与更新</button>
-        <button type="button" class="pa-link" @click="go('/terms')">用户协议</button>
-        <span>{{ cityName }}</span>
-        <span :data-fixture="isFixture"
-          >{{ datasetLabel }}<template v-if="isFixture"> · 测试数据</template></span
-        >
-      </div>
-    </aside>
-
+  <div class="pa-static-shell">
     <header class="pa-static-header">
       <button type="button" class="pa-static-brand" @click="go('/')">
         <PaIcon name="location" :size="27" />
@@ -75,18 +65,59 @@ function go(path: string): void {
           <strong>PetAccess</strong>
         </span>
       </button>
-      <button class="pa-static-header-meta" type="button" @click="go('/data')">
-        <span class="pa-static-dataset" :data-fixture="isFixture">{{
-          demo ? "虚构测试数据" : isFixture ? cityName + " · 测试数据" : cityName
-        }}</span>
+
+      <button
+        type="button"
+        class="pa-static-city"
+        :aria-label="`当前城市 ${cityName}，点击切换`"
+        @click="openPicker"
+      >
+        {{ cityName }}
+      </button>
+
+      <nav class="pa-static-topnav" aria-label="主导航（桌面）">
+        <button
+          v-for="tab in primaryTabs"
+          :key="tab.name"
+          type="button"
+          class="pa-static-toplink"
+          :class="{ 'is-active': isActive(tab.path) }"
+          :aria-current="isActive(tab.path) ? 'page' : undefined"
+          @click="go(tab.path)"
+        >
+          {{ tab.label }}
+        </button>
+      </nav>
+
+      <div class="pa-static-icons">
+        <button type="button" class="pa-static-round" aria-label="原型说明" @click="go('/about')">
+          <PaIcon name="info" :size="18" />
+        </button>
+        <button type="button" class="pa-static-round" aria-label="消息" @click="go('/messages')">
+          <PaIcon name="bell" :size="18" />
+        </button>
+        <button
+          type="button"
+          class="pa-static-round pa-static-avatar"
+          aria-label="我的空间"
+          @click="go('/mine')"
+        >
+          <PaIcon name="user" :size="18" />
+        </button>
+      </div>
+
+      <button
+        class="pa-static-header-meta"
+        type="button"
+        :data-fixture="isFixture"
+        @click="go('/data')"
+      >
         <span>{{ datasetLabel }}</span>
       </button>
     </header>
 
     <button v-if="isFixture" type="button" class="pa-static-fixture-banner" @click="go('/data')">
-      <PaIcon name="info" :size="15" />{{
-        demo ? "虚构测试数据，仅供体验" : "测试数据，尚未正式发布"
-      }}<span>查看数据版本</span>
+      <PaIcon name="info" :size="15" />虚构测试数据，仅供体验<span>查看数据版本</span>
     </button>
 
     <main
@@ -111,8 +142,8 @@ function go(path: string): void {
         :key="tab.name"
         type="button"
         class="pa-static-tab"
-        :class="{ 'is-active': route.path === tab.path }"
-        :aria-current="route.path === tab.path ? 'page' : undefined"
+        :class="{ 'is-active': isActive(tab.path) }"
+        :aria-current="isActive(tab.path) ? 'page' : undefined"
         @click="go(tab.path)"
       >
         <PaIcon :name="tab.icon" :size="20" />
@@ -121,9 +152,47 @@ function go(path: string): void {
     </nav>
 
     <footer class="pa-static-footer">
-      <span class="pa-static-version">{{ datasetLabel }} · {{ cityName }}</span>
-      <span class="pa-static-version">规则与来源随数据包更新，不发变更推送。</span>
+      <button type="button" class="pa-static-footer-link" @click="go('/about')">
+        PetAccess · 交互原型，资料仅供演示
+      </button>
+      <button type="button" class="pa-static-footer-link" @click="go('/terms')">
+        用户协议与隐私
+      </button>
     </footer>
+
+    <div
+      v-if="pickerOpen"
+      class="pa-static-dialog-veil"
+      role="dialog"
+      aria-modal="true"
+      aria-label="选择城市"
+      @click.self="pickerOpen = false"
+    >
+      <div class="pa-static-dialog" role="document">
+        <h2>选择城市</h2>
+        <button
+          v-for="city in state.cities"
+          :key="city.city_id"
+          type="button"
+          class="pa-static-city-option"
+          :class="{ 'is-picked': pendingCity === city.city_id }"
+          :aria-pressed="pendingCity === city.city_id"
+          @click="pendingCity = city.city_id"
+        >
+          <strong>{{ city.display_name }}</strong>
+          <span>{{ noteOf(city.city_id) }} · {{ city.place_count }} 个场所</span>
+        </button>
+        <p class="pa-static-dialog-note">
+          演示城市为虚构内容，仅用于体验；深圳名录资料待核实，仅供查阅。
+        </p>
+        <div class="pa-static-dialog-actions">
+          <button type="button" class="pa-static-btn" @click="pickerOpen = false">取消</button>
+          <button type="button" class="pa-static-btn pa-static-btn-strong" @click="confirmCity">
+            确认
+          </button>
+        </div>
+      </div>
+    </div>
 
     <div v-if="state.toast" class="pa-static-toast" role="status" @click="notify(null)">
       {{ state.toast }}

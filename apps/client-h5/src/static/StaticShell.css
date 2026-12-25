@@ -1,5 +1,7 @@
 /* Style for StaticShell.vue — kept out of the SFC so the file stays inside
-   the engineering gate's vue budget. Tokens only: no raw colour literals. */
+   the engineering gate's vue budget. Tokens only: no raw colour literals.
+   Layout follows the interactive prototype: one header (brand · city · five
+   tabs · three round icons), the same five tabs as the mobile bottom bar. */
 .pa-static-shell {
   min-height: 100vh;
   min-height: 100dvh;
@@ -11,9 +13,8 @@
 .pa-static-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 16px;
+  gap: 10px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--pa-color-border-subtle);
   background: var(--pa-color-bg-app);
   position: sticky;
@@ -25,16 +26,9 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-}
-.pa-static-brand-mark {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--pa-color-accent);
-  border-radius: 8px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  border: none;
+  padding: 0;
+  background: none;
   color: var(--pa-color-accent);
 }
 .pa-static-brand-text {
@@ -43,40 +37,119 @@
   line-height: 1.25;
 }
 .pa-static-brand-text strong {
-  font-size: 16px;
-  letter-spacing: 0.01em;
+  font-size: 21px;
+  letter-spacing: -0.6px;
 }
-.pa-static-brand-text small {
-  font-size: 12px;
+.pa-static-city {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 999px;
+  background: var(--pa-color-bg-surface);
+  font-size: 14px;
+  color: var(--pa-color-text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pa-static-topnav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+.pa-static-toplink {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 8px 14px;
+  min-height: 40px;
+  border-radius: 999px;
+  font-size: 15px;
   color: var(--pa-color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease-out,
+    color 140ms ease-out;
+}
+.pa-static-toplink:hover {
+  background: var(--pa-color-accent-weak);
+  color: var(--pa-color-text-primary);
+}
+.pa-static-toplink.is-active {
+  background: var(--pa-color-accent-weak);
+  color: var(--pa-color-accent);
+  font-weight: 600;
+}
+.pa-static-icons {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.pa-static-round {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 50%;
+  background: var(--pa-color-bg-surface);
+  color: var(--pa-color-text-muted);
+  cursor: pointer;
+}
+.pa-static-avatar {
+  border-color: var(--pa-color-accent);
+  color: var(--pa-color-accent);
 }
 .pa-static-header-meta {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
+  align-items: center;
+  min-height: 36px;
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: none;
   font-size: 12px;
   color: var(--pa-color-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
 }
-.pa-static-dataset[data-fixture="true"] {
+.pa-static-header-meta[data-fixture="true"] {
   color: var(--pa-color-status-conditional);
 }
 .pa-static-fixture-banner {
-  padding: 8px 16px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 0;
   font-size: 12px;
   line-height: 1.55;
-  background: var(--pa-color-status-conditional-bg);
+  background: var(--pa-color-surface-warm);
   color: var(--pa-color-status-conditional);
-  border-bottom: 1px solid var(--pa-color-border-warm);
+  cursor: pointer;
 }
-/* One secondary button for the whole static client: same metrics everywhere,
-   and a touch target that clears 44px. */
+.pa-static-fixture-banner span {
+  margin-left: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .pa-static-main {
   flex: 1;
   width: 100%;
+  min-width: 0;
   max-width: 720px;
   margin: 0 auto;
-  padding: 16px 16px 96px;
+  padding: 16px 16px 24px;
+}
+.pa-static-main.is-wide {
+  max-width: 1244px;
 }
 .pa-static-boot {
   padding: 48px 0;
@@ -97,18 +170,22 @@
   right: 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   border-top: 1px solid var(--pa-color-border-subtle);
   background: var(--pa-color-bg-app);
   backdrop-filter: blur(8px);
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 .pa-static-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
   appearance: none;
   border: 0;
   background: none;
-  padding: 12px 4px 16px;
-  font-size: 14px;
+  padding: 10px 4px;
+  font-size: 12px;
   color: var(--pa-color-text-muted);
   cursor: pointer;
 }
@@ -118,11 +195,15 @@
 }
 .pa-static-footer {
   display: flex;
-  gap: 16px;
-  justify-content: center;
-  padding: 24px 16px 90px;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding: 20px 16px 96px;
+  font-size: 12px;
+  color: var(--pa-color-text-muted);
 }
-.pa-static-link {
+.pa-static-footer-link {
   appearance: none;
   border: 0;
   background: none;
@@ -142,170 +223,103 @@
   border-radius: 8px;
   z-index: 40;
 }
-.pa-static-tab {
+.pa-static-dialog-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--pa-color-overlay-scrim, var(--pa-color-text-primary));
+  background-color: color-mix(in srgb, var(--pa-color-text-primary) 45%, transparent);
+}
+.pa-static-dialog {
+  width: min(420px, 100%);
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  align-items: center;
-  font-size: 12px;
-  padding: 10px 4px;
-}
-.pa-static-brand {
-  border: none;
-  padding: 0;
-  background: none;
-  color: var(--pa-color-accent);
-}
-.pa-static-brand-text strong {
-  font-size: 21px;
-  letter-spacing: -0.6px;
-}
-.pa-static-footer {
-  margin-top: auto;
-  font-size: 12px;
-  text-align: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 5px;
-  color: var(--pa-color-text-muted);
-}
-.pa-static-fixture-banner {
-  min-height: 34px;
-  display: flex;
-  border-radius: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border: none;
-  width: 100%;
-  cursor: pointer;
-  background: var(--pa-color-surface-warm);
-  padding: 6px 14px;
-}
-.pa-static-fixture-banner span {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  margin-left: 5px;
-}
-.pa-static-main {
-  min-width: 0;
-  margin: 0 auto;
-  padding-bottom: 16px;
-}
-.pa-static-main.is-wide {
-  max-width: 1244px;
-}
-@media (max-width: 1023px) {
-  .on-home .pa-static-main {
-    padding-top: 0;
-  }
-  .pa-static-header {
-    padding: 5px 16px;
-  }
-  .pa-static-fixture-banner {
-    display: none;
-  }
-  .pa-static-header-meta {
-    padding: 0;
-    border: 0;
-    background: none;
-    justify-content: center;
-    min-height: 44px;
-    cursor: pointer;
-  }
-}
-/* Desktop: a real left sidebar, not a row of links above the content. */
-.pa-static-side {
-  display: none;
-}
-.pa-static-side-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 20px;
-}
-.pa-static-side-link {
-  display: flex;
-  align-items: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--pa-color-bg-app);
+  box-shadow: 0 12px 32px var(--pa-color-border-warm);
+}
+.pa-static-dialog h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.pa-static-city-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--pa-color-border-subtle);
   border-radius: 8px;
-  background: none;
-  font-size: 16px;
-  color: var(--pa-color-text-muted);
+  background: var(--pa-color-bg-surface);
   text-align: left;
   cursor: pointer;
-  transition:
-    background-color 140ms ease-out,
-    color 140ms ease-out;
-}
-.pa-static-side-link:hover {
-  background: var(--pa-color-accent-weak);
   color: var(--pa-color-text-primary);
 }
-.pa-static-side-link.is-active {
-  background: var(--pa-color-accent-weak);
-  color: var(--pa-color-accent);
-  font-weight: 600;
-}
-.pa-static-side-meta {
-  margin-top: auto;
-  padding-top: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.pa-static-city-option span {
   font-size: 12px;
   color: var(--pa-color-text-muted);
 }
-
+.pa-static-city-option.is-picked {
+  border-color: var(--pa-color-accent);
+  background: var(--pa-color-accent-weak);
+}
+.pa-static-dialog-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--pa-color-text-muted);
+}
+.pa-static-dialog-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.pa-static-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--pa-color-border-subtle);
+  border-radius: 8px;
+  background: var(--pa-color-bg-surface);
+  font-size: 14px;
+  color: var(--pa-color-text-primary);
+  cursor: pointer;
+}
+.pa-static-btn-strong {
+  border-color: var(--pa-color-accent);
+  background: var(--pa-color-accent);
+  color: var(--pa-color-bg-app);
+}
 @media (min-width: 1024px) {
-  .pa-static-shell {
-    padding-left: 208px;
-  }
-  .pa-static-side {
-    width: 208px;
-    left: 0;
-    overflow: auto;
+  .pa-static-topnav {
     display: flex;
-    flex-direction: column;
-    height: 100vh;
-    position: fixed;
-    top: 0;
-    padding: 20px 16px 24px;
-    border-right: 1px solid var(--pa-color-border-subtle);
-    background: var(--pa-color-bg-surface);
   }
-  .pa-static-footer {
-    padding-bottom: 24px;
+  .pa-static-icons {
+    display: flex;
   }
-  .pa-static-side-meta {
-    gap: 10px;
-    align-items: flex-start;
-  }
-  .pa-static-side-link {
-    padding: 13px 16px;
-    gap: 14px;
-  }
-  .pa-static-side-nav {
-    gap: 8px;
-    margin-top: 36px;
+  .pa-static-header-meta {
+    margin-left: 12px;
   }
   .pa-static-header {
-    display: none;
+    padding: 12px 32px;
   }
   .pa-static-tabbar {
     display: none;
-  }
-  .pa-static-fixture-banner,
-  .pa-static-main,
-  .pa-static-footer {
-    min-width: 0;
   }
   .pa-static-main {
     max-width: 720px;
     padding: 24px 32px;
     margin: 0 auto;
+  }
+  .pa-static-main.is-wide {
+    max-width: 1244px;
+  }
+  .pa-static-footer {
+    padding: 24px 32px 32px;
   }
 }

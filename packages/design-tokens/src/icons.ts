@@ -20,6 +20,7 @@ export interface IconGlyph {
 export const ICON_NAMES = [
   "arrow-left",
   "arrow-right",
+  "bell",
   "building",
   "camera",
   "check",
@@ -59,6 +60,12 @@ export type IconName = (typeof ICON_NAMES)[number];
 export const ICONS: Readonly<Record<IconName, IconGlyph>> = {
   "arrow-left": { paths: ["M19 12H5", "M11 18l-6-6 6-6"] },
   "arrow-right": { paths: ["M5 12h14", "M13 6l6 6-6 6"] },
+  bell: {
+    paths: [
+      "M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.6 5.5 1.6 5.5H4.9S6.5 14 6.5 10z",
+      "M10 19a2.2 2.2 0 0 0 4 0",
+    ],
+  },
   building: {
     paths: [
       "M4 21V6a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v15",
