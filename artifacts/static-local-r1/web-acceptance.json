@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T20:04:14.225Z",
+  "generated_at": "2026-12-25T21:03:26.150Z",
   "base": "http://127.0.0.1:4180",
   "dataset_version": null,
   "checks": 114,
@@ -64,9 +64,9 @@
       "ok": true
     },
     {
-      "check": "A:bottom bar carries five tabs",
+      "check": "A:bottom bar carries four tabs",
       "ok": true,
-      "detail": "5 tabs"
+      "detail": "4 tabs"
     },
     {
       "check": "A:footer carries the prototype's two links",
@@ -137,9 +137,9 @@
       "detail": "18/18"
     },
     {
-      "check": "A:desktop navigation is the top header with five tabs and three icons",
+      "check": "A:desktop navigation is the top header with four tabs and three icons",
       "ok": true,
-      "detail": "探索/搜索/地图/贡献/我的 links, icons on"
+      "detail": "探索/地图/贡献/我的 links, icons on"
     },
     {
       "check": "A:mobile navigation is the bottom bar",
@@ -147,9 +147,9 @@
       "detail": "tab bar on, top nav off"
     },
     {
-      "check": "A:tabs follow the prototype: 探索 / 搜索 / 地图 / 贡献 / 我的",
+      "check": "A:tabs follow the product: 探索 / 地图 / 贡献 / 我的",
       "ok": true,
-      "detail": "探索/搜索/地图/贡献/我的"
+      "detail": "探索/地图/贡献/我的"
     },
     {
       "check": "A:search page lists nothing until you ask",

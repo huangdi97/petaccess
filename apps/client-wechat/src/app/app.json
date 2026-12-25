@@ -35,12 +35,6 @@
         "selectedIconPath": "assets/tabs/home-on.png"
       },
       {
-        "pagePath": "pages/spaces/index",
-        "text": "搜索",
-        "iconPath": "assets/tabs/search.png",
-        "selectedIconPath": "assets/tabs/search-on.png"
-      },
-      {
         "pagePath": "pages/map/index",
         "text": "地图",
         "iconPath": "assets/tabs/map.png",

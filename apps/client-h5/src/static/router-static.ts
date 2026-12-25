@@ -114,12 +114,12 @@ export const staticRoutes: RouteRecordRaw[] = [
 ];
 
 /**
- * The prototype's five top-level tabs: 探索 / 搜索 / 地图 / 贡献 / 我的.
- * They are the same on the desktop header and the mobile bottom bar.
+ * Four top-level tabs: 探索 / 地图 / 贡献 / 我的.
+ * 探索 already carries the search box, so 搜索 stays a page (/spaces) reached
+ * from there or from 查看全部 — it is not a tab of its own.
  */
 export const primaryTabs = [
   { name: "discovery", path: "/", label: "探索", icon: "home" },
-  { name: "spaces", path: "/spaces", label: "搜索", icon: "search" },
   { name: "map", path: "/map", label: "地图", icon: "map" },
   { name: "contribute", path: "/contribute", label: "贡献", icon: "plus" },
   { name: "mine", path: "/mine", label: "我的", icon: "user" },

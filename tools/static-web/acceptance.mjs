@@ -134,7 +134,7 @@ const mobile = { width: 390, height: 844 };
       footerButtons: document.querySelectorAll(".pa-static-footer button").length,
       cityButton: document.querySelectorAll(".pa-static-city").length,
     }));
-    record("A:bottom bar carries five tabs", nav.tabs === 5, `${nav.tabs} tabs`);
+    record("A:bottom bar carries four tabs", nav.tabs === 4, `${nav.tabs} tabs`);
     record(
       "A:footer carries the prototype's two links",
       nav.footerButtons === 2,
@@ -321,11 +321,11 @@ const mobile = { width: 390, height: 844 };
       };
     });
     record(
-      "A:desktop navigation is the top header with five tabs and three icons",
+      "A:desktop navigation is the top header with four tabs and three icons",
       shell.topnavShown &&
         shell.iconsShown &&
         !shell.tabbarShown &&
-        shell.links.join("/") === "探索/搜索/地图/贡献/我的",
+        shell.links.join("/") === "探索/地图/贡献/我的",
       `${shell.links.join("/")} links, icons ${shell.iconsShown ? "on" : "off"}`,
     );
     await page.setViewportSize({ width: 390, height: 844 });
@@ -348,8 +348,8 @@ const mobile = { width: 390, height: 844 };
       [...document.querySelectorAll(".pa-static-tab")].map((tab) => tab.textContent.trim()),
     );
     record(
-      "A:tabs follow the prototype: 探索 / 搜索 / 地图 / 贡献 / 我的",
-      tabs.join("/") === "探索/搜索/地图/贡献/我的",
+      "A:tabs follow the product: 探索 / 地图 / 贡献 / 我的",
+      tabs.join("/") === "探索/地图/贡献/我的",
       tabs.join("/"),
     );
     const idleRows = await page.evaluate(() => {
