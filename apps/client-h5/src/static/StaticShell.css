@@ -295,6 +295,25 @@
   background: var(--pa-color-accent);
   color: var(--pa-color-bg-app);
 }
+/* Narrow phones: keep the brand mark only, so brand + city + dataset
+   version fit a 390px header without a horizontal scrollbar. */
+@media (max-width: 430px) {
+  .pa-static-header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .pa-static-brand-text {
+    display: none;
+  }
+  .pa-static-city {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .pa-static-header-meta {
+    padding: 0;
+    font-size: 11px;
+  }
+}
 @media (min-width: 1024px) {
   .pa-static-topnav {
     display: flex;

@@ -5,30 +5,30 @@
       "geometry": [
         {
           "selector": ".pa-static-side-nav",
-          "count": 1,
-          "width": 175,
-          "height": 267,
-          "text": null
-        },
-        {
-          "selector": ".pa-static-header-meta",
-          "count": 1,
-          "width": 0,
-          "height": 0,
-          "text": "虚构测试数据数据版本 2026.12.20"
-        },
-        {
-          "selector": ".results-head",
           "count": 0,
           "width": 0,
           "height": 0,
           "text": null
         },
         {
+          "selector": ".pa-static-header-meta",
+          "count": 1,
+          "width": 122,
+          "height": 36,
+          "text": "数据版本 2026.12.20"
+        },
+        {
+          "selector": ".results-head",
+          "count": 1,
+          "width": 1180,
+          "height": 44,
+          "text": null
+        },
+        {
           "selector": ".pa-static-footer",
           "count": 1,
-          "width": 1232,
-          "height": 89,
+          "width": 1440,
+          "height": 149,
           "text": null
         }
       ]
@@ -39,14 +39,14 @@
         {
           "selector": ".map-panel",
           "count": 1,
-          "width": 846,
+          "width": 855,
           "height": 682,
           "text": null
         },
         {
           "selector": ".map-status-legend",
           "count": 1,
-          "width": 846,
+          "width": 855,
           "height": 43,
           "text": null
         },
@@ -106,7 +106,7 @@
           "selector": ".pa-intro",
           "count": 1,
           "width": 330,
-          "height": 539,
+          "height": 611,
           "text": null
         },
         {
@@ -120,14 +120,14 @@
           "selector": ".pa-intent-list",
           "count": 1,
           "width": 330,
-          "height": 403,
+          "height": 484,
           "text": null
         },
         {
           "selector": ".pa-intent",
-          "count": 5,
-          "width": 330,
-          "height": 74,
+          "count": 10,
+          "width": 310,
+          "height": 46,
           "text": null
         }
       ]

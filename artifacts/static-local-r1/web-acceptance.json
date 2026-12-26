@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-25T22:43:16.633Z",
+  "generated_at": "2026-12-26T09:11:51.703Z",
   "base": "http://127.0.0.1:4180",
   "dataset_version": null,
   "checks": 114,
   "failed": 0,
-  "cross_origin_requests": 44,
-  "network_requests": 44,
+  "cross_origin_requests": 36,
+  "network_requests": 36,
   "results": [
     {
       "check": "A:static shell renders without any API",
@@ -438,7 +438,7 @@
     {
       "check": "E:reload while offline still serves the shell",
       "ok": true,
-      "detail": "PetAccess\n演示城市（虚构）\n数据版本 2026.12.20\n虚构测试数据，仅供体验\n查看数据版本\n当前处于离线状态 · 显示已下载的数据快照 （202"
+      "detail": "演示城市（虚构）\n数据版本 2026.12.20\n虚构测试数据，仅供体验\n查看数据版本\n当前处于离线状态 · 显示已下载的数据快照 （2026.12.20，发布"
     },
     {
       "check": "E:offline state names the downloaded snapshot, not a false cache age",
