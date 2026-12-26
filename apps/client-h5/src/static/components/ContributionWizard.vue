@@ -4,7 +4,6 @@ import PaIcon from "../../components/ui/PaIcon.vue";
 import { addDraft, addObservation, exportContribution, notify, state } from "../store";
 import { kinds, todayLocal, validSource } from "./ContributionOptions";
 import ConsentGate from "./ConsentGate.vue";
-
 const props = defineProps<{ accepted: boolean }>();
 const emit = defineEmits<{ accept: [] }>();
 const placeId = defineModel<string>("placeId", { required: true });
@@ -55,13 +54,11 @@ const canNext = computed(
     (step.value === 3 && detailsValid.value) ||
     (step.value === 4 && props.accepted),
 );
-
 function go(target: number) {
   step.value = target;
   reviewing.value = target === 4;
   heading.value?.focus();
 }
-
 function restart() {
   note.value = "";
   sourceUrl.value = "";
@@ -70,7 +67,6 @@ function restart() {
   draftId.value = "";
   go(1);
 }
-
 async function next() {
   if (busy.value || saved.value || !canNext.value) return;
   if (step.value < 4) return go(step.value + 1);
@@ -99,7 +95,6 @@ async function next() {
   }
 }
 </script>
-
 <template>
   <section class="pa-wizard" aria-labelledby="contribution-title">
     <p class="pa-step-progress" aria-label="当前步骤">{{ step }} / 4</p>
@@ -202,5 +197,4 @@ async function next() {
     </form>
   </section>
 </template>
-
 <style scoped src="./ContributionWizard.css"></style>

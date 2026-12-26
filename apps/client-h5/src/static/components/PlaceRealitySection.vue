@@ -6,10 +6,8 @@ import PlaceMediaList from "./PlaceMediaList.vue";
 import type { PlaceBundle } from "../runtime";
 import { datasetFileUrl } from "../runtime";
 import { factTypeLabel, formatTimestamp, freshnessLabel } from "../labels";
-
 const props = defineProps<{ bundle: PlaceBundle; preview: boolean }>();
 defineEmits<{ show: [] }>();
-
 /** Prototype timeline filters: 全部 / 动物观察 / 工作人员回应 / 设施相关. */
 const categories = [
   { key: "all", label: "全部" },
@@ -72,7 +70,6 @@ function thumb(recordId: string): string | null {
   const file = item?.media_type === "image" ? item.url : item?.poster_url;
   return file ? datasetFileUrl(file) : null;
 }
-
 function zoneName(zoneId: string | null) {
   return props.bundle.zones.find((zone) => zone.zone_id === zoneId)?.display_name ?? "区域未注明";
 }
@@ -86,7 +83,6 @@ function mediaFor(id: string) {
   );
 }
 </script>
-
 <template>
   <section id="q-reality" class="pa-block" :class="{ 'is-preview': preview }">
     <h2>
@@ -201,5 +197,4 @@ function mediaFor(id: string) {
     </div>
   </section>
 </template>
-
 <style scoped src="./PlaceRealitySection.css"></style>

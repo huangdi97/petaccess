@@ -1,12 +1,7 @@
 <script setup lang="ts">
 /**
- * Static-mode shell — mirrors the interactive prototype:
- * header with brand · city button · five tabs · three round icons,
- * the same five tabs in the mobile bottom bar, and the two-part footer.
- *
- * The dataset version and the fixture status stay visible on every screen:
- * a reader is entitled to know whether this is reviewed public data or a
- * development fixture, without opening a settings page.
+ * Static shell: header (brand · city · four tabs · three icons), mobile bottom bar,
+ * two-part footer. Dataset version and fixture status stay visible everywhere.
  */
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
